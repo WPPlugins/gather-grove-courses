@@ -1,0 +1,184 @@
+/**
+ * Starter scaffold — chrome for the pages and Theme Builder templates created by
+ * Admin\StarterPageImporter.
+ *
+ * Everything here is token-driven (`--gg-color-*`, `--gg-space-*`) and carries no
+ * literal brand colour, so an imported page inherits the studio's palette through
+ * the tier-1 StyleBridge overrides rather than shipping our green.
+ *
+ * Scoped to the body classes stamped by Frontend\StarterPages — NOT to the
+ * containers' own `css_classes`, which Elementor has dropped on nested containers
+ * across versions. See that class for the full reasoning.
+ */
+
+/* ── Hero band ─────────────────────────────────────────────────────────────── */
+
+.gg-courses-starter-page .gg-courses-starter-hero,
+.gg-courses-starter-template .gg-courses-starter-hero {
+	background: var(--gg-color-primary-soft, #eef4f0);
+	border-bottom: 1px solid var(--gg-color-border, #e3e6e4);
+}
+
+.gg-courses-starter-page .gg-courses-starter-hero__inner,
+.gg-courses-starter-template .gg-courses-starter-hero__inner {
+	padding-block: var(--gg-space-8, 48px);
+	text-align: center;
+}
+
+.gg-courses-starter-page .gg-courses-starter-hero__sub,
+.gg-courses-starter-template .gg-courses-starter-hero__sub {
+	margin-block-start: var(--gg-space-3, 12px);
+	color: var(--gg-color-text-muted, #5c6360);
+	font-size: var(--gg-type-size-lg, 1.125rem);
+	line-height: var(--gg-type-leading-relaxed, 1.7);
+}
+
+/* The single-course hero sits above the player, which brings its own rhythm. */
+.gg-courses-starter-template .gg-courses-starter-hero--template .gg-courses-starter-hero__inner {
+	padding-block: var(--gg-space-7, 40px);
+}
+
+/* ── Meta row (lesson count / module count / instructor) ───────────────────── */
+
+.gg-courses-starter-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-2, 8px) var(--gg-space-5, 24px);
+	justify-content: center;
+	margin-block-start: var(--gg-space-4, 16px);
+}
+
+.gg-courses-starter-meta__item {
+	color: var(--gg-color-text-muted, #5c6360);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+}
+
+/*
+ * A tag with no value renders an EMPTY heading, not no heading — Elementor still
+ * emits the wrapper. Collapsing empties is what keeps a course with no instructor
+ * from showing a stray gap in the meta row.
+ */
+.gg-courses-starter-meta__item:empty,
+.gg-courses-starter-meta__item .elementor-heading-title:empty {
+	display: none;
+}
+
+/* ── Loop card ────────────────────────────────────────────────────────────── */
+
+.gg-courses-loop-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3, 12px);
+	height: 100%;
+	padding: var(--gg-space-5, 24px);
+	border: 1px solid var(--gg-color-border, #e3e6e4);
+	border-radius: var(--gg-radius-lg, 12px);
+	background: var(--gg-color-surface, #fff);
+}
+
+.gg-courses-loop-card__media img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--gg-radius-md, 8px);
+	object-fit: cover;
+	aspect-ratio: 16 / 9;
+}
+
+/* No featured image → the tag emits no <img>; drop the empty frame entirely. */
+.gg-courses-loop-card__media:not(:has(img)) {
+	display: none;
+}
+
+.gg-courses-loop-card__title {
+	font-size: var(--gg-type-size-xl, 1.25rem);
+	line-height: var(--gg-type-leading-snug, 1.3);
+}
+
+.gg-courses-loop-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.gg-courses-loop-card__title a:hover,
+.gg-courses-loop-card__title a:focus-visible {
+	text-decoration: underline;
+}
+
+.gg-courses-loop-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--gg-space-2, 8px) var(--gg-space-4, 16px);
+}
+
+.gg-courses-loop-card__badge {
+	padding: 2px var(--gg-space-2, 8px);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-success-soft, #e6f4ec);
+	color: var(--gg-color-success, #1f7a4d);
+	font-size: var(--gg-type-size-xs, 0.75rem);
+	font-weight: var(--gg-type-weight-medium, 500);
+}
+
+/* An unenrolled viewer gets no status at all — hide the pill, not just its text. */
+.gg-courses-loop-card__badge:empty,
+.gg-courses-loop-card__badge:has(.elementor-heading-title:empty) {
+	display: none;
+}
+
+.gg-courses-loop-card__excerpt {
+	color: var(--gg-color-text-muted, #5c6360);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	line-height: var(--gg-type-leading-relaxed, 1.7);
+}
+
+/* Pin the CTA to the bottom so cards in a row line up regardless of copy length. */
+.gg-courses-loop-card__cta {
+	margin-block-start: auto;
+}
+
+/* ── Steps strip (Learn page) ─────────────────────────────────────────────── */
+
+.gg-courses-starter-steps {
+	padding-block: var(--gg-space-8, 48px);
+	border-top: 1px solid var(--gg-color-border, #e3e6e4);
+}
+
+.gg-courses-starter-steps__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-6, 32px);
+	margin-block-start: var(--gg-space-6, 32px);
+}
+
+.gg-courses-starter-step {
+	flex: 1 1 220px;
+	text-align: center;
+}
+
+/* ── Closing CTA band ─────────────────────────────────────────────────────── */
+
+.gg-courses-starter-cta {
+	padding-block: var(--gg-space-8, 48px);
+	border-radius: var(--gg-radius-xl, 16px);
+	background: var(--gg-color-primary-soft, #eef4f0);
+	text-align: center;
+}
+
+.gg-courses-starter-cta__sub {
+	margin-block: var(--gg-space-2, 8px) var(--gg-space-5, 24px);
+	color: var(--gg-color-text-muted, #5c6360);
+}
+
+/* ── Reduced motion / small screens ───────────────────────────────────────── */
+
+@media (max-width: 767px) {
+	.gg-courses-starter-page .gg-courses-starter-hero__inner,
+	.gg-courses-starter-template .gg-courses-starter-hero__inner {
+		padding-block: var(--gg-space-6, 32px);
+	}
+
+	.gg-courses-starter-steps__row {
+		gap: var(--gg-space-5, 24px);
+	}
+}

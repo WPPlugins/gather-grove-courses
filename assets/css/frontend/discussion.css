@@ -1,0 +1,213 @@
+/**
+ * Gather Grove Courses — lesson reflections & discussion block.
+ *
+ * Sits inside `.gg-courses-lesson`, after the completion controls and before
+ * the pager, as the last block of the lesson article. Token-driven like the
+ * player; the shared thread inside it is Communities markup
+ * (`.gg-communities-discussion__*`) and keeps Communities' own styling, with
+ * a few surface tweaks below so it sits on the player's background.
+ */
+
+.gg-courses-discussion {
+	margin-top: var(--gg-space-6);
+	padding-top: var(--gg-space-5);
+	border-top: 1px solid var(--gg-color-border);
+	font-family: var(--gg-type-body);
+}
+
+.gg-courses-discussion__title {
+	margin: 0 0 var(--gg-space-4);
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-xl);
+	line-height: var(--gg-type-leading-tight);
+}
+
+.gg-courses-discussion__subtitle {
+	margin: var(--gg-space-5) 0 var(--gg-space-3);
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-md);
+	font-weight: var(--gg-type-weight-bold);
+}
+
+.gg-courses-discussion__subtitle.is-hidden {
+	display: none;
+}
+
+/* ---------------------------------------------------------- The note box. */
+
+.gg-courses-discussion__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-discussion__label {
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-discussion__input {
+	width: 100%;
+	min-height: 5rem;
+	padding: var(--gg-space-3);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+	color: var(--gg-color-text);
+	font: inherit;
+	line-height: var(--gg-type-leading-normal);
+	resize: vertical;
+}
+
+.gg-courses-discussion__input:focus {
+	outline: 2px solid var(--gg-color-primary);
+	outline-offset: 1px;
+}
+
+.gg-courses-discussion__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--gg-space-2) var(--gg-space-3);
+}
+
+.gg-courses-discussion__button {
+	padding: var(--gg-space-2) var(--gg-space-4);
+	border: 1px solid var(--gg-color-primary);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: transparent;
+	color: var(--gg-color-primary);
+	font: inherit;
+	font-size: var(--gg-type-size-sm);
+	font-weight: var(--gg-type-weight-bold);
+	cursor: pointer;
+}
+
+.gg-courses-discussion__button--share {
+	background: var(--gg-color-primary);
+	color: var(--gg-color-on-primary, #fff);
+}
+
+.gg-courses-discussion__button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.gg-courses-discussion__hint {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: var(--gg-type-size-xs, 0.8em);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-discussion__status {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-success);
+}
+
+.gg-courses-discussion__status.is-error {
+	color: var(--gg-color-error);
+}
+
+.gg-courses-discussion__status:empty {
+	display: none;
+}
+
+/* ------------------------------------------------------- Private notes. */
+
+.gg-courses-discussion__note {
+	padding: var(--gg-space-3) var(--gg-space-4);
+	margin-bottom: var(--gg-space-3);
+	border-left: 3px solid var(--gg-color-border);
+	background: var(--gg-color-surface);
+	border-radius: 0 var(--gg-radius-md) var(--gg-radius-md) 0;
+}
+
+.gg-courses-discussion__note.is-shared {
+	border-left-color: var(--gg-color-primary);
+}
+
+.gg-courses-discussion__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--gg-space-2);
+	margin: 0 0 var(--gg-space-2);
+	font-size: var(--gg-type-size-xs, 0.8em);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-discussion__author {
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-discussion__badge {
+	padding: 0 var(--gg-space-2);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-primary-soft, var(--gg-color-muted-soft));
+	color: var(--gg-color-primary);
+}
+
+/* Doubled selector: Elementor's kit paints every <button> with the site's
+   primary button (`.elementor-kit-N button`), which out-specifies a single
+   class and turned this text link into a big pill. */
+.gg-courses-player .gg-courses-discussion__delete.gg-courses-discussion__delete {
+	margin-left: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--gg-color-text-muted);
+	font: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.gg-courses-discussion__body > :last-child {
+	margin-bottom: 0;
+}
+
+.gg-courses-discussion__body > :first-child {
+	margin-top: 0;
+}
+
+.gg-courses-discussion__empty {
+	margin: 0;
+	color: var(--gg-color-text-muted);
+	font-style: italic;
+}
+
+/* ----------------------------------------------------- Instructor view. */
+
+.gg-courses-discussion__review {
+	margin-top: var(--gg-space-5);
+	padding: var(--gg-space-3) var(--gg-space-4);
+	border: 1px dashed var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+}
+
+.gg-courses-discussion__review > summary {
+	margin: 0;
+	cursor: pointer;
+}
+
+.gg-courses-discussion__review[open] > summary {
+	margin-bottom: var(--gg-space-3);
+}
+
+/* ------------------------------------- The shared thread (Communities). */
+
+.gg-courses-discussion__thread .gg-communities-discussion__item {
+	background: var(--gg-color-surface);
+	box-shadow: none;
+	border: 1px solid var(--gg-color-border);
+}
+
+.gg-courses-discussion__thread .gg-communities-discussion__reply-status.is-error {
+	color: var(--gg-color-error);
+}

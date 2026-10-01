@@ -1,0 +1,60 @@
+{
+    "name": "gather-grove/courses",
+    "description": "The on-demand learning layer of the Gather Grove studio ecosystem \u2014 courses, cohorts, drip release, and the live-class attendance handshake.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://gathergrove.io/courses",
+    "require": {
+        "php": ">=8.1",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "wp-phpunit/wp-phpunit": ">=6.9",
+        "yoast/phpunit-polyfills": "^2.0",
+        "squizlabs/php_codesniffer": "^3.10",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GatherGrove\\Courses\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GatherGrove\\Courses\\Tests\\": "tests/",
+            "GatherGrove\\Courses\\Tests\\Unit\\": "tests/unit/",
+            "GatherGrove\\Courses\\Tests\\Integration\\": "tests/integration/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit -c phpunit.xml.dist",
+        "test:integration": "phpunit -c phpunit-integration.xml.dist",
+        "test:all": [
+            "@test",
+            "@test:integration"
+        ],
+        "install-wp-tests": "bash bin/install-wp-tests.sh",
+        "lint": "phpcs --standard=phpcs.xml.dist",
+        "lint:fix": "phpcbf --standard=phpcs.xml.dist",
+        "lint:conventions": "bash bin/shared/check-conventions.sh",
+        "lint:wporg": "bash bin/shared/check-wporg-sniffs.sh",
+        "hooks:install": "bash bin/install-hooks.sh",
+        "post-install-cmd": "@hooks:install",
+        "post-update-cmd": "@hooks:install"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true,
+        "platform": {
+            "php": "8.1.0"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

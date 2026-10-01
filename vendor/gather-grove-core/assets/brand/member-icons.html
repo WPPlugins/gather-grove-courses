@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>GG Member Icon Set</title>
+<style>
+  :root {
+    --forest: #254032; --sage: #8EB18C; --sage-pale: #E8EFE5;
+    --sand: #C4A484; --sand-pale: #F3E9DE; --cream: #FEFAF7;
+    --charcoal: #2c2a26; --gray: #8A8A8A; --border: #E8E3D8; --white: #FFF;
+    --shadow-float: 0 8px 28px rgba(37, 64, 50, 0.16);
+    --display: "Red Hat Display", "Avenir Next", system-ui, sans-serif;
+    --body: "Montserrat", "Avenir Next", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--charcoal); font-family: var(--body); padding: 56px 40px 96px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--sand); }
+  h1 { font-family: var(--display); font-size: 2.4rem; font-weight: 700; letter-spacing: -0.8px; color: var(--forest); margin: 10px 0 12px; }
+  p.lede { max-width: 62ch; line-height: 1.55; margin-bottom: 40px; }
+  p.lede b { color: var(--forest); }
+  h2 { font-family: var(--display); font-size: 1.1rem; color: var(--forest); margin: 44px 0 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
+  .cell { background: var(--white); border-radius: 16px; box-shadow: 0 2px 12px rgba(28,26,22,.06); padding: 20px 12px 14px; text-align: center; color: var(--forest); }
+  .cell .name { font-size: 11px; color: var(--gray); margin-top: 10px; letter-spacing: .04em; }
+  .cell.reserved { border: 1.5px dashed var(--border); box-shadow: none; background: transparent; }
+  .cell.reserved .name { color: var(--sand); }
+
+  /* Every context the set has to survive. */
+  .ctx { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .swatch { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; }
+  .on-cream  { background: var(--cream); color: var(--forest); border: 1px solid var(--border); }
+  .on-white  { background: var(--white); color: var(--forest); box-shadow: 0 2px 12px rgba(28,26,22,.06); }
+  .on-forest { background: var(--forest); color: var(--cream); }
+  .on-sage   { background: var(--sage-pale); color: var(--forest); }
+  .on-sand   { background: var(--sand-pale); color: var(--forest); }
+  .muted     { background: var(--white); color: var(--gray); box-shadow: 0 2px 12px rgba(28,26,22,.06); }
+
+  .sizes { display: flex; align-items: flex-end; gap: 26px; }
+  .sizes .s { text-align: center; color: var(--forest); }
+  .sizes .s span { display: block; font-size: 11px; color: var(--gray); margin-top: 8px; }
+
+  /* The dock, as the mockup draws it — icons + labels + active state. */
+  .dockrow { display: flex; gap: 10px; align-items: center; }
+  .dock { display: flex; align-items: center; gap: 4px; background: var(--white); border-radius: 999px; padding: 7px 10px; box-shadow: var(--shadow-float); }
+  .dock-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 13px; border-radius: 999px; color: var(--gray); }
+  .dock-item.active { background: var(--sage-pale); color: var(--forest); }
+  .dock-item .lbl { font-size: 8.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .dock-search { width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--forest); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-float); }
+
+  .note { margin-top: 40px; font-size: 13px; color: var(--gray); max-width: 68ch; line-height: 1.6; }
+  .note b { color: var(--forest); }
+</style></head><body>
+<div class="wrap">
+  <span class="eyebrow">Gather Grove · member-icon-system.md · slice I1</span>
+  <h1>The member icon set</h1>
+  <p class="lede">Ten glyphs, one family. <b>Stroked, 1.8, round caps and joins</b>, every one on <code>currentColor</code> — the inverse of the admin set's filled <code>#000</code> masks, because these live inside a page that already carries the studio's palette. <b>No leaf in every glyph</b>: the brand is the weight, the caps and the colour. The leaf appears once, as the mark.</p>
+
+  <h2>The set</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>On every ground the shell puts them on</h2>
+  <div class="ctx" id="ctx"></div>
+
+  <h2>At the sizes they actually render</h2>
+  <div class="sizes" id="sizes"></div>
+
+  <h2>The dock, as the mockup draws it</h2>
+  <div class="dockrow" id="dock"></div>
+
+  <p class="note">⚠ <b>messages</b> is drawn and deliberately not rendered anywhere — it is reserved for DM slice M3. Having the glyph ready is what makes M3 a one-line change; shipping it early is the dead tab §2.7.3 forbids.</p>
+</div>
+
+<script>
+const S = 1.8;
+const P = {
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  messages: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  rooms: '<rect x="3" y="3" width="13" height="13" rx="2.5"/><path d="M8 21h10a3 3 0 0 0 3-3V8"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  back: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+};
+const svg = (n, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${S}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+grid.innerHTML = Object.keys(P).map(n =>
+  `<div class="cell${n === 'messages' ? ' reserved' : ''}">${svg(n, 26)}<div class="name">${n}${n === 'messages' ? ' · M3' : ''}</div></div>`
+).join('');
+
+ctx.innerHTML = [
+  ['on-cream', 'cream'], ['on-white', 'white'], ['on-forest', 'forest'],
+  ['on-sage', 'sage'], ['on-sand', 'sand'], ['muted', 'muted'],
+].map(([cls, label]) =>
+  `<div class="swatch ${cls}">${svg('bell')}${svg('search')}${svg('rooms')}${svg('leaf')}<span style="font-size:12px">${label}</span></div>`
+).join('');
+
+sizes.innerHTML = [16, 18, 20, 24, 32, 44].map(s =>
+  `<div class="s">${svg('bell', s)}<span>${s}px</span></div>`
+).join('');
+
+dock.innerHTML = `<div class="dock">
+  <div class="dock-item active">${svg('home', 18)}<span class="lbl">Home</span></div>
+  <div class="dock-item">${svg('bell', 18)}<span class="lbl">Bell</span></div>
+</div><div class="dock-search">${svg('search', 18)}</div>`;
+</script>
+</body></html>

@@ -1,0 +1,831 @@
+/**
+ * Gather Grove Courses — lesson player (frontend).
+ *
+ * The native course player: a lesson-nav sidebar + progress ring beside the
+ * lesson content area, transcript, and pager. Token-driven throughout
+ * (assets/css/tokens/tokens.css) so it inherits the studio brand cascade. Class
+ * prefix `.gg-courses-` per ecosystem-conventions §4.
+ *
+ * Layout collapses to a single column under 860px; the sidebar moves above the
+ * content so the player stays usable on phones (where most members watch).
+ *
+ * The player carries its own page measure (max-width + centered + inline
+ * padding) so it reads well on wrapper-less themes (e.g. Hello Elementor)
+ * where content would otherwise run edge-to-edge. On themes that DO wrap
+ * content, a max-width with auto inline margins is inert — it never
+ * double-constrains a narrower wrapper.
+ */
+
+.gg-courses-player {
+	display: grid;
+	grid-template-columns: minmax(220px, 300px) 1fr;
+	gap: var(--gg-space-6);
+	align-items: start;
+	font-family: var(--gg-type-body);
+	color: var(--gg-color-text);
+	max-width: 1160px;
+	margin: var(--gg-space-5) auto;
+	padding-inline: var(--gg-space-5);
+}
+
+@media (max-width: 860px) {
+	.gg-courses-player {
+		grid-template-columns: 1fr;
+	}
+}
+
+/*
+ * Explicit grid placement — never rely on DOM order. The enrolled player emits
+ * sidebar → main, but the locked view emits main → sidebar (marketing content
+ * first), which under auto-placement would drop the lesson/description content
+ * into the narrow sidebar track. Pin each area to its column so emission order
+ * can never break the layout. Scoped to the two-column viewport: under 860px
+ * the grid is a single column and source order stacks naturally.
+ */
+@media (min-width: 861px) {
+	.gg-courses-player__sidebar {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.gg-courses-player__main {
+		grid-column: 2;
+		grid-row: 1;
+		min-width: 0;
+	}
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────── */
+
+.gg-courses-player__sidebar {
+	position: sticky;
+	top: var(--gg-space-5);
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-5);
+}
+
+@media (max-width: 860px) {
+	.gg-courses-player__sidebar {
+		position: static;
+	}
+}
+
+/* ── Lessons / Resources tabs ─────────────────────────────────────── */
+
+.gg-courses-player__tabs {
+	display: flex;
+	gap: var(--gg-space-1);
+	padding: var(--gg-space-1);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-pill);
+}
+
+.gg-courses-player__tab {
+	flex: 1 1 0;
+	padding: var(--gg-space-2) var(--gg-space-3);
+	border-radius: var(--gg-radius-pill);
+	text-align: center;
+	text-decoration: none;
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-xs);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out), color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-player__tab:hover,
+.gg-courses-player__tab:focus-visible {
+	background: var(--gg-color-primary-soft);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-player__tab:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+.gg-courses-player__tab.is-current {
+	background: var(--gg-color-primary);
+	color: var(--gg-color-text-inverse);
+}
+
+/* ── Resource Library ─────────────────────────────────────────────── */
+
+.gg-courses-resources__section + .gg-courses-resources__section {
+	margin-top: var(--gg-space-6);
+}
+
+.gg-courses-resources__title {
+	margin: 0 0 var(--gg-space-3);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-resources__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-resources__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--gg-space-2) var(--gg-space-3);
+	padding: var(--gg-space-3) var(--gg-space-4);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+}
+
+.gg-courses-resources__link {
+	font-weight: var(--gg-type-weight-medium);
+	color: var(--gg-color-primary-strong);
+	text-decoration: none;
+}
+
+.gg-courses-resources__link::before {
+	content: '↓';
+	margin-inline-end: var(--gg-space-2);
+	color: var(--gg-color-accent);
+}
+
+.gg-courses-resources__link:hover,
+.gg-courses-resources__link:focus-visible {
+	text-decoration: underline;
+}
+
+.gg-courses-resources__source {
+	margin-inline-start: auto;
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+}
+
+/* Lesson-grouped library — a course whose author marked blocks "Also show in
+   Resources". The module is the small uppercase label; each lesson reads as a
+   heading, with its practice media first and its handouts underneath. */
+.gg-courses-resources__module {
+	margin: var(--gg-space-8) 0 var(--gg-space-3);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-resources > header + .gg-courses-resources__module {
+	margin-top: 0;
+}
+
+.gg-courses-resources__section--lesson {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+}
+
+.gg-courses-resources .gg-courses-resources__lesson-title {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--gg-color-text);
+}
+
+.gg-courses-resources__media {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+}
+
+.gg-courses-resources__lesson-link {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-resources__lesson-link a {
+	color: var(--gg-color-primary-strong);
+}
+
+/* ── Progress ring ────────────────────────────────────────────────── */
+
+.gg-courses-progress {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-3);
+}
+
+.gg-courses-progress__ring {
+	--gg-courses-progress: 0;
+	flex: 0 0 auto;
+	width: 56px;
+	height: 56px;
+	border-radius: var(--gg-radius-pill);
+	display: grid;
+	place-items: center;
+	background:
+		radial-gradient(closest-side, var(--gg-color-surface) 70%, transparent 71% 100%),
+		conic-gradient(
+			var(--gg-color-primary) calc(var(--gg-courses-progress) * 1%),
+			var(--gg-color-border) 0
+		);
+}
+
+.gg-courses-progress__pct {
+	font-size: var(--gg-type-size-xs);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-progress__label {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+	line-height: var(--gg-type-leading-snug);
+}
+
+/* ── Nav ──────────────────────────────────────────────────────────── */
+
+.gg-courses-nav__module + .gg-courses-nav__module {
+	margin-top: var(--gg-space-4);
+}
+
+/*
+ * The module disclosure. The default triangle marker is replaced with our own
+ * chevron so it takes the brand colour and sits where the eye expects it, but
+ * the <summary> itself keeps every native behaviour — click, Enter, Space, and
+ * the screen-reader disclosure semantics.
+ */
+.gg-courses-nav__module-summary {
+	display: flex;
+	align-items: baseline;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-1) 0;
+	cursor: pointer;
+	list-style: none;
+}
+
+/* Both spellings are needed: WebKit uses the pseudo-element, others the property. */
+.gg-courses-nav__module-summary::-webkit-details-marker {
+	display: none;
+}
+
+.gg-courses-nav__module-summary::before {
+	content: '';
+	flex: none;
+	width: 0;
+	height: 0;
+	border-inline-start: 5px solid currentColor;
+	border-block: 4px solid transparent;
+	color: var(--gg-color-text-muted);
+	transform: translateY(-1px);
+	transition: transform var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-nav__module[open] > .gg-courses-nav__module-summary::before {
+	transform: translateY(-1px) rotate(90deg);
+}
+
+.gg-courses-nav__module-summary:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+	border-radius: var(--gg-radius-sm);
+}
+
+.gg-courses-nav__module-title {
+	margin: 0;
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-xs);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+/*
+ * Only meaningful when the module is closed, but shown always — appearing on
+ * collapse would make the row jump, and it reads fine open.
+ */
+.gg-courses-nav__module-count {
+	margin-inline-start: auto;
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+	white-space: nowrap;
+}
+
+.gg-courses-nav__module > .gg-courses-nav__lessons {
+	margin-top: var(--gg-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gg-courses-nav__module-summary::before {
+		transition: none;
+	}
+}
+
+.gg-courses-nav__lessons {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.gg-courses-nav__lesson > a,
+.gg-courses-nav__lesson > .gg-courses-nav__lesson-title {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-2) var(--gg-space-3);
+	border-radius: var(--gg-radius-sm);
+	text-decoration: none;
+	color: var(--gg-color-text);
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-snug);
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-nav__lesson > a:hover,
+.gg-courses-nav__lesson > a:focus-visible {
+	background: var(--gg-color-primary-soft);
+}
+
+.gg-courses-nav__lesson.is-current > a {
+	background: var(--gg-color-primary-soft);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-nav__lesson.is-locked > .gg-courses-nav__lesson-title {
+	color: var(--gg-color-text-muted);
+	cursor: default;
+}
+
+.gg-courses-nav__check {
+	flex: 0 0 1.25em;
+	text-align: center;
+	color: var(--gg-color-success);
+	font-weight: var(--gg-type-weight-bold);
+}
+
+.gg-courses-nav__lesson-title {
+	flex: 1 1 auto;
+}
+
+.gg-courses-nav__duration,
+.gg-courses-nav__tag {
+	flex: 0 0 auto;
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-nav__tag {
+	font-family: var(--gg-type-label);
+	text-transform: uppercase;
+	letter-spacing: var(--gg-type-tracking-wide);
+	color: var(--gg-color-accent);
+}
+
+/* ── Lesson content ───────────────────────────────────────────────── */
+
+.gg-courses-lesson__eyebrow {
+	margin: 0 0 var(--gg-space-1);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-xs);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-accent);
+}
+
+/*
+ * Scoped under .gg-courses-player on purpose: Elementor's kit stylesheet
+ * styles bare headings as `.elementor-kit-N h1 { font-family… }`, which
+ * out-specifies a lone class and would pin the title to the kit's face even
+ * when a course chose its own font (1.23.0). Two classes beat class+element.
+ */
+.gg-courses-player .gg-courses-lesson__title {
+	margin: 0 0 var(--gg-space-4);
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-3xl);
+	line-height: var(--gg-type-leading-tight);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-lesson__content {
+	font-size: var(--gg-type-size-md);
+	line-height: var(--gg-type-leading-relaxed);
+}
+
+/*
+ * THE rhythm between blocks — the only one. One step larger than a paragraph
+ * gap so two blocks read as two things; an author who wants more adds a
+ * Spacer block, and nothing else in this file may add a block-specific
+ * margin (that is exactly what produced the "random" gaps before 1.23.0).
+ */
+.gg-courses-lesson__content > * + * {
+	margin-top: var(--gg-space-5);
+}
+
+/* ── Text blocks: heading scale + author text sizes ───────────────── */
+
+/*
+ * Headings typed inside a text block used to take whatever the theme or the
+ * Elementor kit gave a raw <h2>, then got scaled again by the content area's
+ * font-size — so an H2 in a paragraph block could come out larger than the
+ * lesson title above it. Pin every level to the same ladder the title uses
+ * (title = 3xl, then 2xl / xl / lg) in the heading face.
+ */
+.gg-courses-player .gg-courses-lesson__text h2,
+.gg-courses-player .gg-courses-lesson__text h3,
+.gg-courses-player .gg-courses-lesson__text h4,
+.gg-courses-player .gg-courses-lesson__transcript-body h2,
+.gg-courses-player .gg-courses-lesson__transcript-body h3,
+.gg-courses-player .gg-courses-lesson__transcript-body h4 {
+	margin: var(--gg-space-5) 0 var(--gg-space-2);
+	font-family: var(--gg-type-heading);
+	font-weight: var(--gg-type-weight-bold);
+	line-height: var(--gg-type-leading-tight);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-lesson__text > :first-child {
+	margin-top: 0;
+}
+
+.gg-courses-player .gg-courses-lesson__text h2 {
+	font-size: var(--gg-type-size-2xl);
+}
+
+.gg-courses-player .gg-courses-lesson__text h3 {
+	font-size: var(--gg-type-size-xl);
+}
+
+.gg-courses-player .gg-courses-lesson__text h4 {
+	font-size: var(--gg-type-size-lg);
+}
+
+/*
+ * The editor's "Text size" menu writes one of these classes onto the block the
+ * author was in. Token steps, so they scale with the type scale and follow a
+ * font change; they deliberately do not touch headings' own sizes above unless
+ * the author applied one to a heading on purpose.
+ */
+.gg-courses-lesson__text .gg-text-sm {
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-lesson__text .gg-text-md {
+	font-size: var(--gg-type-size-md);
+}
+
+.gg-courses-lesson__text .gg-text-lg {
+	font-size: var(--gg-type-size-lg);
+}
+
+.gg-courses-lesson__text .gg-text-xl {
+	font-size: var(--gg-type-size-xl);
+	line-height: var(--gg-type-leading-snug);
+}
+
+/* ── Author-placed rhythm: Spacer + Divider blocks ────────────────── */
+
+/*
+ * The one rule above (`> * + *`) is the only spacing between blocks. These two
+ * blocks are how an author departs from it on purpose. A spacer's height is
+ * its whole contribution; it still receives the sibling gap above and gives
+ * one below, so "sm" is a nudge and "xl" is a section break. Token steps, not
+ * pixels, so they follow the studio's spacing scale.
+ */
+.gg-courses-lesson__spacer {
+	height: var(--gg-space-5);
+}
+
+.gg-courses-lesson__spacer--sm {
+	height: var(--gg-space-3);
+}
+
+.gg-courses-lesson__spacer--lg {
+	height: var(--gg-space-7);
+}
+
+.gg-courses-lesson__spacer--xl {
+	height: var(--gg-space-9);
+}
+
+.gg-courses-lesson__divider {
+	margin: 0;
+	border: 0;
+	border-top: 1px solid var(--gg-color-border);
+	height: 0;
+}
+
+.gg-courses-lesson__divider--dots {
+	border-top-style: dotted;
+	border-top-width: 3px;
+}
+
+.gg-courses-lesson__divider--short {
+	width: 4rem;
+	margin-inline: auto;
+	border-top-width: 2px;
+	border-top-color: var(--gg-color-accent);
+}
+
+/* Responsive 16:9 embed wrapper for oembed iframes. */
+.gg-courses-embed {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+}
+
+.gg-courses-embed iframe,
+.gg-courses-embed video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	border-radius: var(--gg-radius-md);
+}
+
+.gg-courses-lesson__video video,
+.gg-courses-lesson__audio audio {
+	width: 100%;
+}
+
+.gg-courses-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: var(--gg-space-3);
+}
+
+.gg-courses-gallery__item {
+	margin: 0;
+}
+
+.gg-courses-gallery__item img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--gg-radius-md);
+	display: block;
+}
+
+.gg-courses-lesson__empty {
+	color: var(--gg-color-text-muted);
+	font-style: italic;
+}
+
+/* ── Transcript ───────────────────────────────────────────────────── */
+
+.gg-courses-lesson__transcript {
+	margin-top: var(--gg-space-5);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-3) var(--gg-space-4);
+}
+
+.gg-courses-lesson__transcript-toggle {
+	cursor: pointer;
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-lesson__transcript-body {
+	margin-top: var(--gg-space-3);
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-relaxed);
+	color: var(--gg-color-text);
+}
+
+/* ── Embedded form (GG Forms block) ───────────────────────────────── */
+
+/*
+ * A shell only. Everything inside is Forms' own markup rendered by the
+ * [gather_grove_form] shortcode, styled by Forms' bundle off the shared --gg-*
+ * token cascade — deliberately not restyled here, so an embedded form looks
+ * exactly like the same form on a page. No margin of its own: every block
+ * shares the one rhythm rule above, and an author who wants more room adds a
+ * Spacer block.
+ */
+.gg-courses-lesson__form {
+	margin: 0;
+}
+
+.gg-courses-lesson__form-notice {
+	padding: var(--gg-space-3) var(--gg-space-4);
+	border-left: 3px solid var(--gg-color-border);
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+/* ── Materials (per-lesson downloads) ─────────────────────────────── */
+
+/*
+ * No border-top and no extra margin any more. Until 1.23.0 this block drew its
+ * own rule above itself, which read as a divider that appeared before *some*
+ * sections and not others — nobody had asked for it and nothing could remove
+ * it. Lines and gaps are now the author's: the Divider and Spacer blocks.
+ */
+.gg-courses-lesson__materials {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.gg-courses-lesson__materials-title {
+	margin: 0 0 var(--gg-space-3);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-lesson__materials-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ── Buttons + status ─────────────────────────────────────────────── */
+
+.gg-courses-button {
+	display: inline-block;
+	padding: var(--gg-space-2) var(--gg-space-5);
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+	color: var(--gg-color-text-inverse);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-button:hover,
+.gg-courses-button:focus-visible {
+	background: var(--gg-color-primary-strong);
+}
+
+.gg-courses-button:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+.gg-courses-button[disabled] {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.gg-courses-button--download {
+	background: var(--gg-color-accent);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-lesson__actions {
+	margin-top: var(--gg-space-6);
+}
+
+/*
+ * The watch-gate hint, shown beside a disabled Mark complete button. Plain and
+ * quiet on purpose: it is explaining why a control is off, not selling a
+ * feature, and it disappears the moment the lesson completes itself.
+ */
+.gg-courses-lesson__watch-hint {
+	margin: var(--gg-space-2) 0 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+/* In place of Mark complete, for a member who only teaches the course. */
+.gg-courses-lesson__teaching-note {
+	margin: var(--gg-space-6) 0 0;
+	padding: var(--gg-space-3) var(--gg-space-4);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-primary-soft);
+	color: var(--gg-color-primary-strong);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-lesson__status.is-complete {
+	margin-top: var(--gg-space-6);
+	display: inline-flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	color: var(--gg-color-success);
+	font-weight: var(--gg-type-weight-bold);
+}
+
+/* ── Pager ────────────────────────────────────────────────────────── */
+
+.gg-courses-pager {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--gg-space-4);
+	margin-top: var(--gg-space-7);
+	padding-top: var(--gg-space-5);
+	border-top: 1px solid var(--gg-color-border);
+}
+
+.gg-courses-pager__link {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-1);
+	text-decoration: none;
+	color: var(--gg-color-text);
+	max-width: 45%;
+}
+
+.gg-courses-pager__next {
+	margin-left: auto;
+	text-align: right;
+}
+
+.gg-courses-pager__dir {
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-xs);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-pager__title {
+	font-weight: var(--gg-type-weight-medium);
+}
+
+/* ── Locked / enroll ──────────────────────────────────────────────── */
+
+.gg-courses-locked__cta {
+	margin-top: var(--gg-space-6);
+	padding: var(--gg-space-5);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-primary-soft);
+	text-align: center;
+}
+
+.gg-courses-locked__notice {
+	margin: 0 0 var(--gg-space-3);
+	color: var(--gg-color-primary-strong);
+}
+
+/* ── Preview-mode banner ──────────────────────────────────────────────
+   A preview is meant to look exactly like the member view, which is
+   precisely what makes an unlabelled one dangerous — so the banner is
+   loud, sticks to the top of the viewport, and states plainly that
+   nothing here is recorded. */
+
+.gg-courses-preview-banner {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--gg-space-2, 0.5rem);
+	padding: var(--gg-space-3, 0.75rem) var(--gg-space-4, 1rem);
+	margin-bottom: var(--gg-space-4, 1rem);
+	background: var(--gg-color-warning-soft, #fff4d6);
+	border: 1px solid var(--gg-color-warning, #c9a227);
+	border-radius: var(--gg-radius-md, 6px);
+	color: var(--gg-color-ink, #2b2733);
+	font-size: var(--gg-type-size-sm, 0.9375rem);
+	line-height: 1.4;
+}
+
+.gg-courses-preview-banner__tag {
+	text-transform: uppercase;
+	letter-spacing: var(--gg-type-tracking-wide, 0.06em);
+	font-size: var(--gg-type-size-xs, 0.8125rem);
+}
+
+.gg-courses-preview-banner__text {
+	flex: 1 1 16rem;
+}
+
+.gg-courses-preview-banner__toggle {
+	flex: 0 0 auto;
+	font-weight: 600;
+}
+
+/* Secondary to the mode explanation, but must not be droppable — it is the
+   line that stops an author thinking they have completed their own course. */
+.gg-courses-preview-banner__note {
+	flex: 1 1 100%;
+	opacity: 0.8;
+	font-size: var(--gg-type-size-xs, 0.8125rem);
+}

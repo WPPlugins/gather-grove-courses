@@ -1,0 +1,25 @@
+/*!
+ * Gather Grove — Stone palette
+ *
+ * Pebble, slate, sandstone. Mineral rather than vegetal — for architectural,
+ * minimalist studios. Alternative to the default Grove theme.
+ *
+ * Themed scope: brand + neutral tokens only. Semantic tokens (success / error /
+ * warning) are intentionally NOT overridden — they stay constant across every
+ * palette. See ../palettes.md.
+ *
+ * Mood: quiet, architectural, considered.
+ */
+
+:root {
+  --gg-color-primary:        #3f4b54;
+  --gg-color-primary-strong: #2c353c;
+  --gg-color-primary-soft:   #e9ecef;
+  --gg-color-secondary:      #8a98a3;
+  --gg-color-accent:         #b8a48b;
+  --gg-color-accent-soft:    #f0eae2;
+  --gg-color-text:           #26292d;
+  --gg-color-text-muted:     #646a70;
+  --gg-color-background:     #f7f6f4;
+  --gg-color-border:         #e2e0db;
+}

@@ -1,0 +1,313 @@
+/**
+ * Gather Grove — WordPress admin chrome overrides.
+ *
+ * Re-themes every WP-admin chrome element that ships in WP-blue with
+ * Gather Grove color tokens. Scoped to `body.gg-admin` so it only
+ * applies on Gather Grove admin contexts and leaves WP's Posts /
+ * Comments / Users / other-plugin admin screens untouched.
+ *
+ * The `body.gg-admin` class is added by each consuming plugin via
+ * its own `admin_body_class` filter, since only the plugin knows
+ * which screens are its own. Convention documented in
+ * `ecosystem-conventions.md` §7.
+ *
+ * Cascade (applied to both frontend and admin):
+ *   Studio brand override (Booking → Settings → Style)
+ *     → Elementor Global (--e-global-*)
+ *       → Gather Grove default (hardcoded in tokens.css)
+ *
+ * Notice colors (notice-success / -warning / -error / -info) are
+ * intentionally NOT overridden — those are universal UX signals
+ * not brand chrome.
+ *
+ * 🚨 SUBSTRATE TOKENS ARE OFF LIMITS IN HERE.
+ * This sheet must never read --gg-color-background / -text / -text-muted /
+ * -surface / -surface-raised / -border. Those describe the studio's FRONT-END
+ * ground, and wp-admin's ground is WP's, permanently light. Reading them is
+ * what made the suite's first dark-brand studio render its admin <h1> at
+ * 1.01:1 and its secondary buttons at 2.30:1. Use the --gg-admin-* layer
+ * below; StyleBridge::admin_vars() contrast-clamps everything that reaches it.
+ */
+
+/* ---- The admin token layer ----------------------------------------------
+ * Substrate values are CONSTANTS matching WP's own admin chrome, so no brand
+ * can move them. Only the accent is studio-derived, and it arrives already
+ * clamped to >= 4.5:1 on --gg-admin-surface. The fallbacks here are GG forest,
+ * so this sheet is still correct if StyleBridge never runs.
+ * ------------------------------------------------------------------------- */
+/* ⚠ The accent tokens are deliberately NOT defaulted in a rule here. They carry
+   their forest fallback inline at each use site — var(--gg-admin-accent, #254032)
+   — because a :root default in this sheet is order-dependent: consumers attach
+   StyleBridge's inline block to their OWN handle (Communities uses
+   gg-communities-tokens, which loads BEFORE this sheet), and an equal-specificity
+   :root here would then land last and pin that studio to forest green. A var()
+   fallback cannot lose that race: it applies only when nothing set the token.
+
+   The substrate below IS a rule, at body.gg-admin, for the opposite reason: it
+   must out-specify anything emitted at :root, so no plugin — present or future —
+   can push a front-end ground into admin chrome the way the shell used to. */
+body.gg-admin {
+	--gg-admin-surface: #fff;
+	--gg-admin-surface-raised: #f6f7f7;
+	--gg-admin-background: #f0f0f1;
+	--gg-admin-text: #1d2327;
+	--gg-admin-text-muted: #50575e;
+	--gg-admin-border: #c3c4c7;
+	--gg-admin-on-accent: #fff;
+}
+
+/* ---- Primary action buttons ---- */
+body.gg-admin .button-primary,
+body.gg-admin .wp-core-ui .button-primary {
+	background: var(--gg-admin-accent, #254032);
+	border-color: var(--gg-admin-accent, #254032);
+	color: var(--gg-admin-on-accent);
+	text-shadow: none;
+	box-shadow: none;
+}
+
+body.gg-admin .button-primary:hover,
+body.gg-admin .button-primary:focus {
+	background: var(--gg-admin-accent-strong, #1d3227);
+	border-color: var(--gg-admin-accent-strong, #1d3227);
+	color: var(--gg-admin-on-accent);
+}
+
+body.gg-admin .button-primary:focus {
+	box-shadow: 0 0 0 1px var(--gg-admin-surface), 0 0 0 3px var(--gg-admin-accent, #254032);
+	outline: none;
+}
+
+body.gg-admin .button-primary:disabled,
+body.gg-admin .button-primary[disabled] {
+	background: var(--gg-admin-accent-soft, #e9eceb);
+	border-color: var(--gg-admin-accent-soft, #e9eceb);
+	color: var(--gg-admin-accent-strong, #1d3227);
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+/* ---- Secondary buttons (.button without .button-primary / -link variants) ----
+ * ⚠ The shell's card CTAs are excluded deliberately. They are FILLED accent
+ * buttons by design (gather-grove-admin-shell.css), but this selector is
+ * (0,5,1) and the shell's is (0,3,0), so without the exclusions this rule
+ * silently repainted them as secondary buttons — the CTA was losing a
+ * specificity fight nobody had noticed. Excluding here, rather than inflating
+ * the shell's selector, keeps the shell's own intent readable in its own file.
+ * ------------------------------------------------------------------------- */
+body.gg-admin .button:not(.button-primary):not(.button-link):not(.button-link-delete):not(.gg-shell-card__cta):not(.gg-shell-tile__action) {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	border-color: var(--gg-admin-accent, #254032);
+	background: var(--gg-admin-surface);
+}
+
+body.gg-admin .button:not(.button-primary):not(.button-link):not(.button-link-delete):not(.gg-shell-card__cta):not(.gg-shell-tile__action):hover,
+body.gg-admin .button:not(.button-primary):not(.button-link):not(.button-link-delete):not(.gg-shell-card__cta):not(.gg-shell-tile__action):focus {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	border-color: var(--gg-admin-accent-strong, #1d3227);
+	background: var(--gg-admin-accent-soft, #e9eceb);
+}
+
+body.gg-admin .button:not(.button-primary):focus {
+	box-shadow: 0 0 0 1px var(--gg-admin-accent, #254032);
+	outline: none;
+}
+
+/* ---- Button-link (text-link-styled <button> elements) ---- */
+body.gg-admin .button-link {
+	color: var(--gg-admin-accent-strong, #1d3227);
+}
+
+body.gg-admin .button-link:hover,
+body.gg-admin .button-link:focus {
+	color: var(--gg-admin-accent, #254032);
+	box-shadow: none;
+}
+
+/* ---- Page-title action (the "Add New" pill button next to H1) ---- */
+body.gg-admin .wrap .page-title-action {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	border-color: var(--gg-admin-accent, #254032);
+	background: var(--gg-admin-surface);
+}
+
+body.gg-admin .wrap .page-title-action:hover,
+body.gg-admin .wrap .page-title-action:focus {
+	color: var(--gg-admin-on-accent);
+	background: var(--gg-admin-accent, #254032);
+	border-color: var(--gg-admin-accent, #254032);
+	box-shadow: none;
+}
+
+/* ---- Generic links inside the .wrap container + list-table cells ---- */
+body.gg-admin .wrap a:not(.button):not(.page-title-action),
+body.gg-admin .wp-list-table a:not(.button) {
+	color: var(--gg-admin-accent-strong, #1d3227);
+}
+
+body.gg-admin .wrap a:not(.button):not(.page-title-action):hover,
+body.gg-admin .wrap a:not(.button):not(.page-title-action):focus,
+body.gg-admin .wp-list-table a:not(.button):hover,
+body.gg-admin .wp-list-table a:not(.button):focus {
+	color: var(--gg-admin-accent, #254032);
+}
+
+/* ---- Form inputs: focus state ---- */
+body.gg-admin input[type="text"]:focus,
+body.gg-admin input[type="email"]:focus,
+body.gg-admin input[type="number"]:focus,
+body.gg-admin input[type="search"]:focus,
+body.gg-admin input[type="tel"]:focus,
+body.gg-admin input[type="url"]:focus,
+body.gg-admin input[type="password"]:focus,
+body.gg-admin input[type="date"]:focus,
+body.gg-admin input[type="time"]:focus,
+body.gg-admin select:focus,
+body.gg-admin textarea:focus {
+	border-color: var(--gg-admin-accent, #254032);
+	box-shadow: 0 0 0 1px var(--gg-admin-accent, #254032);
+	outline: none;
+}
+
+/* ---- Checkbox + radio ----------------------------------------------------
+ * 🚨 **This block was inert twice over, and nothing said so.** Every Gather
+ * Grove screen has been drawing checked boxes in WordPress blue since the
+ * sweep landed — a silent, purely visual failure, which is the one kind
+ * nothing in the build can catch.
+ *
+ * 1. `accent-color` does nothing here. WP sets `-webkit-appearance: none` on
+ *    both controls (wp-admin/css/forms.css) and paints them itself, so the
+ *    browser's native accent never gets a say.
+ * 2. `:checked::before { color }` does nothing either. Since WP 5.7 the
+ *    checkmark is `content: url("data:image/svg+xml…fill='%23ffffff'")` — an
+ *    IMAGE, not a font glyph — and the radio's dot is a `background-color:
+ *    #fff` pseudo-element. `color` cannot reach either. That rule was written
+ *    for the dashicon-font era and quietly stopped applying.
+ *
+ * What actually paints the control is this, in forms.css:
+ *
+ *     input[type="checkbox"]:checked,
+ *     input[type="radio"]:checked {
+ *         background: var(--wp-admin-theme-color);
+ *         border-color: var(--wp-admin-theme-color);
+ *     }
+ *
+ * ⚠ Overridden here rather than by re-pointing `--wp-admin-theme-color` at
+ * `body.gg-admin`. That variable also drives the admin menu, list-table links
+ * and focus rings across screens this sheet deliberately does not own, and the
+ * user's own admin colour scheme sets it — moving it would be a far larger
+ * change wearing a one-line disguise.
+ *
+ * 🔑 The tick stays legible on any studio's brand, and not by luck: both marks
+ * are hardcoded white and unreachable by CSS, but `StyleBridge::admin_vars()`
+ * clamps `--gg-admin-accent` to ratio( accent, #fff ) >= 4.5 — and contrast is
+ * symmetric, so white-on-accent carries the same guarantee as accent-on-white.
+ * That is the same assertion the accent token already exists to make.
+ * ------------------------------------------------------------------------- */
+body.gg-admin input[type="checkbox"]:checked,
+body.gg-admin input[type="radio"]:checked {
+	background: var(--gg-admin-accent, #254032);
+	border-color: var(--gg-admin-accent, #254032);
+}
+
+/* Kept for controls WP does NOT restyle — a checkbox rendered by a third-party
+   library inside a GG screen still gets the brand from the native accent. */
+body.gg-admin input[type="checkbox"],
+body.gg-admin input[type="radio"] {
+	accent-color: var(--gg-admin-accent, #254032);
+}
+
+body.gg-admin input[type="checkbox"]:focus,
+body.gg-admin input[type="radio"]:focus {
+	border-color: var(--gg-admin-accent, #254032);
+	box-shadow: 0 0 0 1px var(--gg-admin-accent, #254032);
+}
+
+/* ---- WP_List_Table: header sortable links + sorting indicator ---- */
+body.gg-admin .wp-list-table thead th a,
+body.gg-admin .wp-list-table tfoot th a {
+	color: var(--gg-admin-text);
+}
+
+body.gg-admin .wp-list-table thead th a:hover,
+body.gg-admin .wp-list-table tfoot th a:hover,
+body.gg-admin .wp-list-table thead th a:focus,
+body.gg-admin .wp-list-table tfoot th a:focus {
+	color: var(--gg-admin-accent-strong, #1d3227);
+}
+
+body.gg-admin .wp-list-table .sorting-indicator::before {
+	color: var(--gg-admin-text-muted);
+}
+
+/* Hyper-subtle row hover — barely-perceptible tint using the admin page-bg
+   token. WP core doesn't add a hover at all; this is a gentle GG signal
+   without reading as a selected state. */
+body.gg-admin .wp-list-table tbody tr:hover {
+	background: var(--gg-admin-background);
+}
+
+/* ---- Pagination ---- */
+body.gg-admin .tablenav-pages .pagination-links a {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	background: var(--gg-admin-surface);
+	border-color: var(--gg-admin-border);
+}
+
+body.gg-admin .tablenav-pages .pagination-links a:hover,
+body.gg-admin .tablenav-pages .pagination-links a:focus {
+	color: var(--gg-admin-on-accent);
+	background: var(--gg-admin-accent, #254032);
+	border-color: var(--gg-admin-accent, #254032);
+}
+
+body.gg-admin .tablenav-pages .pagination-links .tablenav-pages-navspan,
+body.gg-admin .tablenav-pages .pagination-links .current-page {
+	color: var(--gg-admin-text);
+}
+
+/* ---- Page headings ---- */
+body.gg-admin .wrap > h1,
+body.gg-admin .wrap > h1.wp-heading-inline,
+body.gg-admin .wrap > h2:not(.nav-tab-wrapper):not(.gg-card__title) {
+	color: var(--gg-admin-text);
+	font-family: var(--gg-type-heading, inherit);
+}
+
+/* ---- Settings nav tabs ---- */
+body.gg-admin .nav-tab {
+	color: var(--gg-admin-text-muted);
+	border-color: transparent transparent var(--gg-admin-border);
+	background: transparent;
+}
+
+body.gg-admin .nav-tab:hover,
+body.gg-admin .nav-tab:focus {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	background: var(--gg-admin-background);
+	border-bottom-color: var(--gg-admin-border);
+}
+
+body.gg-admin .nav-tab-active,
+body.gg-admin .nav-tab-active:hover,
+body.gg-admin .nav-tab-active:focus {
+	color: var(--gg-admin-accent-strong, #1d3227);
+	background: var(--gg-admin-surface);
+	border-color: var(--gg-admin-border) var(--gg-admin-border) var(--gg-admin-surface);
+}
+
+/* ---- Screen options / Help collapsible bars ---- */
+body.gg-admin #screen-options-link-wrap,
+body.gg-admin #contextual-help-link-wrap {
+	background: var(--gg-admin-surface);
+	border-color: var(--gg-admin-border);
+}
+
+body.gg-admin #screen-meta-links .show-settings {
+	color: var(--gg-admin-text-muted);
+}
+
+body.gg-admin #screen-meta-links .show-settings:hover,
+body.gg-admin #screen-meta-links .show-settings:focus {
+	color: var(--gg-admin-accent-strong, #1d3227);
+}

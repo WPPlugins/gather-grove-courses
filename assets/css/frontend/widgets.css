@@ -1,0 +1,174 @@
+/**
+ * Gather Grove Courses — Elementor widgets (ADR 0008).
+ *
+ * Token-driven throughout so every widget inherits the studio brand cascade and
+ * recolours from per-placement palettes (the `gg-courses--gg` marker + injected
+ * `--gg-color-*` vars on the wrapper). Class prefix `.gg-courses-` per
+ * ecosystem-conventions §4. No hardcoded colours or font stacks — every value
+ * flows through `var(--gg-*)`.
+ */
+
+/* ── Shared wrapper (the type/colour foundation + Widget Frame) ───────── */
+/* The Widget Frame (rule 122): widget-inner is width:100%, capped at
+   --gg-widget-max-width, and centred via auto inline margins. The per-placement
+   Layout "Max Width" + "Alignment" controls override the var + margin-inline on
+   this same element at (0,2,0); the per-type :where() caps below set beautiful
+   defaults at ZERO specificity so both the controls and a studio override win
+   without !important. */
+
+.gg-courses-widget-inner {
+	width: 100%;
+	max-width: var(--gg-widget-max-width, 64rem);
+	margin-inline: auto;
+	font-family: var(--gg-type-body);
+	color: var(--gg-color-text);
+}
+
+/* Per-widget-type content caps (beautiful-by-default widths). Keyed off
+   Elementor's own `.elementor-widget-{name}` wrapper, wrapped in :where() for
+   zero specificity. A single Course Card or button shouldn't span the page; the
+   catalog / library grids want room; the ring / enroll button own their size. */
+:where(
+	.elementor-widget-gg_course_catalog,
+	.elementor-widget-gg_my_courses_library
+) .gg-courses-widget-inner {
+	--gg-widget-max-width: 80rem;
+}
+
+:where( .elementor-widget-gg_course_card ) .gg-courses-widget-inner {
+	--gg-widget-max-width: 32rem;
+}
+
+:where(
+	.elementor-widget-gg_next_lesson_hero,
+	.elementor-widget-gg_cohort_countdown
+) .gg-courses-widget-inner {
+	--gg-widget-max-width: 40rem;
+}
+
+:where( .elementor-widget-gg_curriculum ) .gg-courses-widget-inner {
+	--gg-widget-max-width: 56rem;
+}
+
+/* The button / ring widgets own their own size — no frame cap. */
+:where(
+	.elementor-widget-gg_enroll_button,
+	.elementor-widget-gg_progress_ring
+) .gg-courses-widget-inner {
+	--gg-widget-max-width: none;
+}
+
+/* ── Shared button ───────────────────────────────────────────────────── */
+/* Double-class brand rule (specificity 0,2,0) so it beats the Elementor editor
+   canvas's atomic <a>/<button> baseline without !important (Booking rule 117). */
+
+.gg-courses-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-2) var(--gg-space-5);
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	text-decoration: none;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out),
+		color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-btn.gg-courses-btn--primary {
+	background: var(--gg-color-primary);
+	color: var(--gg-color-text-inverse);
+}
+
+/* Hover/focus + the editor force-state preview: an ancestor `.gg-force-hover`
+   (emitted only in the Elementor editor by the "Preview: Interactive State"
+   control) shows the hover look without real interaction, so the beautiful
+   default previews too — not just studio-set Hover-tab overrides. The Kit's
+   ButtonControls hover output is paired with the same `.gg-force-hover` and
+   out-specifies this base (≈0,4,0), so studio overrides still win. Inert live. */
+.gg-courses-btn.gg-courses-btn--primary:hover,
+.gg-courses-btn.gg-courses-btn--primary:focus,
+.gg-force-hover .gg-courses-btn.gg-courses-btn--primary {
+	background: var(--gg-color-primary-strong);
+	color: var(--gg-color-text-inverse);
+}
+
+.gg-courses-btn:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+/* ── Course Card ─────────────────────────────────────────────────────── */
+
+.gg-courses-card-widget {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+	padding: var(--gg-space-5);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-courses-card__media {
+	border-radius: var(--gg-radius-sm);
+	overflow: hidden;
+}
+
+.gg-courses-card__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: none;
+	object-fit: cover;
+	aspect-ratio: 16 / 9;
+}
+
+.gg-courses-card__img--placeholder {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: var(--gg-color-border);
+}
+
+.gg-courses-card__title {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	line-height: var(--gg-type-leading-snug);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.gg-courses-card__title a:hover,
+.gg-courses-card__title a:focus-visible {
+	color: var(--gg-color-primary);
+}
+
+.gg-courses-card__excerpt {
+	margin: 0;
+	font-size: var(--gg-type-size-md);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-card__meta {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-card__button {
+	align-self: flex-start;
+	margin-top: var(--gg-space-2);
+}
+

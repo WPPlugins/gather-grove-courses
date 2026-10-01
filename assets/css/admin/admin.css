@@ -1,0 +1,424 @@
+/**
+ * Gather Grove Courses — the admin sheet, built on core's component layer.
+ *
+ * 🔑 This file styles what core's primitives do NOT: the slots `Admin\Ui`
+ * adds around them (a card head with actions, a purpose-built table, a
+ * collapsible panel) and the handful of screen-level layouts. Every colour,
+ * space, radius and type value is a `var(--gg-*)` token, so a studio's brand
+ * flows in through the cascade with no per-plugin configuration
+ * (`ecosystem-conventions.md` §7).
+ *
+ * ⚠ Loaded AFTER core's five component sheets, which it names as
+ * dependencies (`Admin\Menu::component_handles()`). Anything here that
+ * re-declares a `.gg-card` / `.gg-badge` / `.gg-banner` / `.gg-empty-state`
+ * property is deliberately winning that cascade; everything else extends.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Page chrome
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-intro {
+	max-width: 680px;
+	margin: 0 0 var(--gg-space-5);
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-normal);
+}
+
+/* A row of KPI tiles that wraps rather than scrolls. */
+.gg-admin .gg-courses-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--gg-space-3);
+	margin: 0 0 var(--gg-space-4);
+}
+
+.gg-admin .gg-courses-tile {
+	margin: 0;
+	text-align: center;
+}
+
+.gg-admin .gg-courses-tile__value {
+	display: block;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-2xl);
+	font-weight: var(--gg-type-weight-bold);
+	line-height: var(--gg-type-leading-tight);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-admin .gg-courses-tile__label {
+	display: block;
+	margin-top: var(--gg-space-1);
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ * Card — the head slot Ui::card_open() adds to core's .gg-card
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-card__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--gg-space-3);
+	flex-wrap: wrap;
+	margin-bottom: var(--gg-space-1);
+}
+
+.gg-admin .gg-courses-card__head .gg-card__title {
+	margin-bottom: 0;
+}
+
+.gg-admin .gg-courses-card__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	flex-shrink: 0;
+}
+
+/* A card whose body is a table: the table draws its own edges. */
+.gg-admin .gg-card--table {
+	padding-bottom: var(--gg-space-2);
+}
+
+/* ------------------------------------------------------------------ *
+ * Table — ours, not `widefat striped`
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-table__scroll {
+	overflow-x: auto;
+	margin: var(--gg-space-3) 0 0;
+}
+
+.gg-admin .gg-courses-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text);
+}
+
+.gg-admin .gg-courses-table th,
+.gg-admin .gg-courses-table td {
+	padding: var(--gg-space-2) var(--gg-space-3);
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--gg-color-border);
+}
+
+.gg-admin .gg-courses-table thead th {
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-xs);
+	font-weight: var(--gg-type-weight-bold);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--gg-color-text-muted);
+	border-bottom-width: 2px;
+	white-space: nowrap;
+}
+
+.gg-admin .gg-courses-table tbody tr:last-child th,
+.gg-admin .gg-courses-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.gg-admin .gg-courses-table tbody tr:hover {
+	background: var(--gg-color-primary-soft);
+}
+
+.gg-admin .gg-courses-table__empty {
+	padding: var(--gg-space-5) var(--gg-space-3);
+	text-align: center;
+	color: var(--gg-color-text-muted);
+}
+
+/* Right-align the trailing action column without a per-row class. */
+.gg-admin .gg-courses-table td:last-child:has(.button),
+.gg-admin .gg-courses-table th:last-child:empty {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ *
+ * Panel — <details>, so it collapses with no JS at all
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-panel {
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+	margin: 0 0 var(--gg-space-3);
+}
+
+.gg-admin .gg-courses-panel > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-3) var(--gg-space-4);
+	cursor: pointer;
+	list-style: none;
+}
+
+.gg-admin .gg-courses-panel > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* The disclosure triangle, drawn so it can rotate. */
+.gg-admin .gg-courses-panel > summary::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 0;
+	height: 0;
+	border-left: 5px solid currentColor;
+	border-top: 4px solid transparent;
+	border-bottom: 4px solid transparent;
+	opacity: 0.5;
+	transition: transform var(--gg-duration-fast, 120ms) ease;
+}
+
+.gg-admin .gg-courses-panel[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+.gg-admin .gg-courses-panel__title {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-md);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-text);
+}
+
+.gg-admin .gg-courses-panel__count {
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-admin .gg-courses-panel__body {
+	padding: 0 var(--gg-space-4) var(--gg-space-4);
+}
+
+/* ------------------------------------------------------------------ *
+ * Small shared bits
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-muted {
+	display: block;
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-xs);
+	line-height: var(--gg-type-leading-snug);
+}
+
+/* A banner inside a card sits flush with the card's own rhythm. */
+.gg-admin .gg-card > .gg-banner:first-child {
+	margin-top: 0;
+}
+
+/* An empty state inside a card has the card's border already. */
+.gg-admin .gg-card > .gg-empty-state--compact {
+	border: 0;
+	background: transparent;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Form rows inside a card, replacing `.form-table`'s two-column grid. */
+.gg-admin .gg-courses-field {
+	margin: 0 0 var(--gg-space-4);
+}
+
+.gg-admin .gg-courses-field:last-child {
+	margin-bottom: 0;
+}
+
+.gg-admin .gg-courses-field > label {
+	display: block;
+	margin-bottom: var(--gg-space-1);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-text);
+}
+
+.gg-admin .gg-courses-field .description {
+	display: block;
+	margin-top: var(--gg-space-1);
+	max-width: 680px;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-admin .gg-courses-field input[type="text"],
+.gg-admin .gg-courses-field input[type="url"],
+.gg-admin .gg-courses-field select {
+	max-width: 32rem;
+	width: 100%;
+}
+
+/* A row of fields that share a line on wide screens. */
+.gg-admin .gg-courses-fields--inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-4);
+	align-items: flex-end;
+}
+
+.gg-admin .gg-courses-fields--inline .gg-courses-field {
+	margin-bottom: 0;
+}
+
+.gg-admin .gg-courses-actions {
+	display: flex;
+	gap: var(--gg-space-2);
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: var(--gg-space-4);
+}
+
+/* ------------------------------------------------------------------ *
+ * Badges in our contexts
+ * ------------------------------------------------------------------ */
+
+/* A badge in a table cell must not wrap mid-label or stretch the row. */
+.gg-admin .gg-courses-table .gg-badge {
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+/* Badges beside a heading read as annotation, not as a second title. */
+.gg-admin .gg-courses-card__head .gg-badge {
+	align-self: center;
+}
+
+/* A run of badges in one cell keeps a gap without a wrapper element. */
+.gg-admin .gg-badge + .gg-badge {
+	margin-left: var(--gg-space-1);
+}
+
+
+/* ------------------------------------------------------------------ *
+ * LearnDash import
+ * ------------------------------------------------------------------ */
+
+/* The per-group cohort toggles hang off their parent checkbox. */
+.gg-admin .gg-courses-import-cohorts {
+	margin-left: var(--gg-space-5);
+	padding-left: var(--gg-space-4);
+	border-left: 2px solid var(--gg-color-border);
+}
+
+.gg-admin .gg-courses-import-progress-bar {
+	width: 100%;
+	max-width: 32rem;
+}
+
+/* The check column is a control, not content — it should not take a share
+   of the table's width the way a real column does. */
+.gg-admin .gg-courses-table .check-column {
+	width: 2.5rem;
+	padding-right: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Course settings meta box
+ *
+ * A postbox is already a card, so the panels inside it drop their own
+ * border and sit closer together than they would on a full page.
+ * (The `add_meta_box` id stays `gg-course-settings` — it is the key each
+ * user's meta-box order and collapsed state is stored under.)
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-settings__field {
+	margin: 0 0 var(--gg-space-3);
+}
+
+.gg-admin .gg-courses-settings__field label {
+	display: block;
+	margin-bottom: var(--gg-space-1);
+}
+
+.gg-admin .gg-courses-settings__field .description {
+	display: block;
+	margin-top: var(--gg-space-1);
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-xs);
+	line-height: var(--gg-type-leading-snug);
+}
+
+.gg-admin .gg-courses-settings .gg-courses-panel {
+	border-width: 1px 0 0;
+	border-radius: 0;
+	background: transparent;
+	margin: var(--gg-space-4) 0 0;
+}
+
+.gg-admin .gg-courses-settings .gg-courses-panel > summary {
+	padding: var(--gg-space-3) 0 var(--gg-space-2);
+}
+
+.gg-admin .gg-courses-settings .gg-courses-panel__title {
+	font-size: var(--gg-type-size-sm);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-admin .gg-courses-settings .gg-courses-panel__body {
+	padding: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Meta box: keep the controls inside the sidebar
+ *
+ * ⚠ Found in a browser, not by a test. The course settings meta box now
+ * renders in Gutenberg's 280px sidebar, where a `<select>` carrying long
+ * option labels ("Revoke access, keep progress (default)", a font family
+ * name) takes its INTRINSIC width — measured at 270px inside a 232px
+ * container, overflowing past the viewport edge and clipping. `.widefat`
+ * alone does not stop it, because a select's min-content width wins unless
+ * the box is told otherwise.
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-settings {
+	max-width: 100%;
+	overflow-wrap: break-word;
+}
+
+.gg-admin .gg-courses-settings select,
+.gg-admin .gg-courses-settings input[type="text"],
+.gg-admin .gg-courses-settings input[type="url"],
+.gg-admin .gg-courses-settings input[type="number"] {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	/* The line that actually does it: without an explicit minimum, a select
+	   sizes to its longest option and ignores the width above. */
+	min-width: 0;
+}
+
+/* A long option label truncates rather than widening the control. */
+.gg-admin .gg-courses-settings select {
+	text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ *
+ * Inline field rows line up on their controls
+ *
+ * ⚠ Also found in a browser: `align-items: flex-end` bottom-aligns the
+ * FIELD boxes, so a field carrying a `.description` under its input sat
+ * higher than its neighbours and its label drifted out of line. The
+ * controls are what a person reads across, so align to the top and let the
+ * descriptions hang.
+ * ------------------------------------------------------------------ */
+
+.gg-admin .gg-courses-fields--inline {
+	align-items: flex-start;
+}
+
+.gg-admin .gg-courses-fields--inline .gg-courses-field {
+	display: flex;
+	flex-direction: column;
+}
+
+.gg-admin .gg-courses-fields--inline .gg-courses-field > label {
+	min-height: 1.5em;
+}

@@ -1,0 +1,196 @@
+/**
+ * Gather Grove Courses — "My Courses" library (frontend).
+ *
+ * The member's course grid: one card per accessible course with a progress bar
+ * and a Continue/Start/Review deep link into the player. Token-driven so it
+ * inherits the studio brand cascade; class prefix `.gg-courses-` per
+ * ecosystem-conventions §4. Visually neutral so it sits cleanly inside Booking's
+ * member-portal panel as well as standalone via the shortcode.
+ */
+
+.gg-courses-library {
+	font-family: var(--gg-type-body);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-library__heading {
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-2xl);
+	line-height: var(--gg-type-leading-tight);
+	margin: 0 0 var(--gg-space-5);
+	color: var(--gg-color-text);
+}
+
+/* ⚠ A surface, not a bare paragraph. When the library has nothing to show it
+   is the only thing on the page, and a lone left-aligned sentence read as a
+   rendering failure beside the Next-Lesson Hero's bordered card on the very
+   same Classroom page. Same treatment as `.gg-courses-hero`, which is the
+   widget it sits under. */
+.gg-courses-library__notice {
+	margin: 0;
+	padding: var(--gg-space-5);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	box-shadow: var(--gg-shadow-sm);
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-md);
+	line-height: var(--gg-type-leading-normal);
+	text-align: center;
+}
+
+.gg-courses-library__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: var(--gg-space-5);
+}
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+
+.gg-courses-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-5);
+	box-shadow: var(--gg-shadow-sm);
+	transition: box-shadow var(--gg-duration-fast) var(--gg-ease-out);
+	overflow: hidden;
+}
+
+/* Cover (1.39.1): the course's featured image, full-bleed across the top of
+   the card at a fixed ratio so a row of cards stays even; or, with no image,
+   a quiet tint carrying the course's initial (decorative, aria-hidden). */
+.gg-courses-card__cover {
+	margin: calc(-1 * var(--gg-space-5)) calc(-1 * var(--gg-space-5)) var(--gg-space-1);
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--gg-color-primary-soft);
+}
+
+.gg-courses-card__cover-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.gg-courses-card__cover--fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.gg-courses-card__initial {
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-3xl);
+	line-height: 1;
+	color: var(--gg-color-primary);
+	opacity: 0.55;
+}
+
+.gg-courses-card:hover {
+	box-shadow: var(--gg-shadow-md);
+}
+
+.gg-courses-card__title {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	line-height: var(--gg-type-leading-snug);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.gg-courses-card__title a:hover,
+.gg-courses-card__title a:focus-visible {
+	color: var(--gg-color-primary);
+}
+
+.gg-courses-card__meta {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-card__meta.is-complete {
+	color: var(--gg-color-success);
+	font-weight: var(--gg-type-weight-bold);
+}
+
+/* "You teach this" — a course the member is the instructor of. Sits above the
+   title as a small pill, so a facilitator's own classes are recognisable at a
+   glance in a grid that may also hold courses they are taking. */
+.gg-courses-card__badge {
+	align-self: flex-start;
+	margin: 0;
+	padding: var(--gg-space-1) var(--gg-space-3);
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary-soft);
+	color: var(--gg-color-primary-strong);
+	font-size: var(--gg-type-size-xs);
+	font-weight: var(--gg-type-weight-medium);
+	line-height: var(--gg-type-leading-snug);
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────── */
+
+.gg-courses-cardbar {
+	height: 6px;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-border);
+	overflow: hidden;
+}
+
+.gg-courses-cardbar__fill {
+	height: 100%;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+	transition: width var(--gg-duration-base) var(--gg-ease-out);
+}
+
+/* ── Footer / action ──────────────────────────────────────────────── */
+
+.gg-courses-card__footer {
+	margin-top: auto;
+	padding-top: var(--gg-space-2);
+}
+
+/* The .gg-courses-button base lives in player.css; restate the essentials here
+   so the library renders correctly even when the player style isn't loaded on
+   the page (e.g. the member-portal panel). */
+.gg-courses-library .gg-courses-button {
+	display: inline-block;
+	padding: var(--gg-space-2) var(--gg-space-5);
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+	color: var(--gg-color-text-inverse);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-library .gg-courses-button:hover,
+.gg-courses-library .gg-courses-button:focus-visible {
+	background: var(--gg-color-primary-strong);
+}
+
+.gg-courses-library .gg-courses-button:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}

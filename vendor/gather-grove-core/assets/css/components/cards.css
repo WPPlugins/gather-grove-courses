@@ -1,0 +1,78 @@
+/**
+ * Gather Grove — Card / panel containers.
+ *
+ * The default surface for grouping related controls or content in
+ * admin pages. Built from the best of `gather-grove-notion-sync`'s
+ * `.gg-ns-card` (token-driven, clean) and `gather-grove-booking`'s
+ * card family (richer hierarchy, gradient-accent variant for
+ * dashboard snapshots).
+ *
+ * BEM-ish: `.gg-card` is the container; `__title` / `__subtitle` /
+ * `__body` / `__meta` are slots. Modifier `--accent` adds a subtle
+ * gradient header for KPI / snapshot use.
+ */
+
+.gg-card {
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-5);
+	margin: 0 0 var(--gg-space-4);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-card__title {
+	margin: 0 0 var(--gg-space-1);
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	font-weight: var(--gg-type-weight-bold);
+	line-height: var(--gg-type-leading-tight);
+	color: var(--gg-color-text);
+}
+
+.gg-card__subtitle,
+.gg-card__help {
+	margin: 0 0 var(--gg-space-4);
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-snug);
+	max-width: 680px;
+}
+
+.gg-card__help:last-child {
+	margin-bottom: 0;
+}
+
+.gg-card__meta {
+	display: inline-flex;
+	gap: var(--gg-space-2);
+	margin-left: var(--gg-space-2);
+	color: var(--gg-color-text-muted);
+	font-weight: var(--gg-type-weight-regular);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-card__body {
+	color: var(--gg-color-text);
+}
+
+/* ----- Accent variant: subtle gradient header for KPI / snapshot --- */
+
+.gg-card--accent {
+	background: linear-gradient(135deg, var(--gg-color-primary-soft) 0%, var(--gg-color-surface) 70%);
+}
+
+.gg-card--accent .gg-card__title {
+	color: var(--gg-color-primary-strong);
+}
+
+/* ----- Compact density for tight dashboards ---------------------- */
+
+.gg-card--compact {
+	padding: var(--gg-space-3) var(--gg-space-4);
+}
+
+.gg-card--compact .gg-card__title {
+	font-size: var(--gg-type-size-md);
+	margin-bottom: 0;
+}

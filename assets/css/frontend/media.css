@@ -1,0 +1,469 @@
+/**
+ * Gather Grove Courses — native media control strip (frontend).
+ *
+ * The chrome for the `<video>`/`<audio>` elements the lesson renderer emits for
+ * direct-URL media. Token-driven throughout (assets/css/tokens/tokens.css) so it
+ * inherits the studio brand cascade rather than sitting in the room looking like
+ * someone else's player — which is half the reason this component exists at all.
+ * Class prefix `.gg-courses-` per ecosystem-conventions §4.
+ *
+ * Nothing here styles a provider embed. YouTube and Vimeo render inside an
+ * iframe we cannot reach into and do not try to.
+ *
+ * **The strip only exists once media.js has mounted.** Before that (and forever,
+ * if the script never runs) the element shows the browser's own controls, which
+ * these rules leave completely alone.
+ *
+ * Accessibility floor, not decoration: focus rings are never removed — only
+ * replaced with the token ring — and every animation is dropped under
+ * prefers-reduced-motion.
+ */
+
+/* ── The un-mounted element ──────────────────────────────────────────── */
+
+/*
+ * Applies whether or not the script ever runs, so native-controls playback is
+ * still sized correctly on a page where media.js failed to load.
+ */
+.gg-courses-media {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-neutral, #000);
+}
+
+.gg-courses-media--audio {
+	border-radius: var(--gg-radius-pill);
+	background: transparent;
+}
+
+/* ── Mounted player ──────────────────────────────────────────────────── */
+
+.gg-courses-media-player {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-2);
+	font-family: var(--gg-type-body);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-media-player__stage {
+	position: relative;
+	display: flex;
+	overflow: hidden;
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-neutral, #000);
+	line-height: 0;
+}
+
+.gg-courses-media-player--video .gg-courses-media {
+	border-radius: 0;
+	cursor: pointer;
+}
+
+/*
+ * Audio has no picture, so the strip is the whole component — give it the
+ * surface treatment the video stage gets from its own black box.
+ */
+.gg-courses-media-player--audio .gg-courses-media-player__controls {
+	background: var(--gg-color-surface-raised);
+	border: 1px solid var(--gg-color-border);
+}
+
+/* The element is still in the DOM as the audio source; it just has no UI. */
+.gg-courses-media-player--audio .gg-courses-media {
+	display: none;
+}
+
+/*
+ * The error state (media.js hands control back on a dead source): the strip is
+ * hidden and the element's own controls return, so nothing here should style a
+ * player that is no longer ours.
+ */
+.gg-courses-media-player.is-errored .gg-courses-media {
+	display: block;
+}
+
+/* ── Control strip ───────────────────────────────────────────────────── */
+
+.gg-courses-media-player__controls {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-2) var(--gg-space-3);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+	font-size: var(--gg-type-size-sm);
+}
+
+/*
+ * ⚠ Every rule below is scoped under `__controls` for SPECIFICITY, not for
+ * structure — the class name alone is already unique. Elementor's kit
+ * stylesheet ships `.elementor-kit-<id> button { background: var(--e-global-color-accent) }`,
+ * which is (0,1,1) and beats a lone (0,1,0) class selector: without the extra
+ * class every control in this strip comes out painted in the site's accent
+ * colour on any Elementor site, which is most Gather Grove studios. Verified on
+ * gather-grove-dev (hello-elementor + Elementor Pro), 2026-08-22. Do not
+ * "simplify" these selectors back down, and do not reach for !important —
+ * one class is enough and leaves the studio a way to override deliberately.
+ */
+
+.gg-courses-media-player__controls .gg-courses-media-player__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	background: transparent;
+	color: var(--gg-color-text);
+	cursor: pointer;
+	transition: background-color var(--gg-duration-fast) var(--gg-ease-out),
+		color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__button:hover {
+	background: var(--gg-color-primary-soft);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__button:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__play {
+	background: var(--gg-color-primary);
+	color: var(--gg-color-text-inverse);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__play:hover {
+	background: var(--gg-color-primary-strong);
+	color: var(--gg-color-text-inverse);
+}
+
+/* ── Scrubber ────────────────────────────────────────────────────────── */
+
+.gg-courses-media-player__scrub {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 4rem;
+	display: flex;
+	align-items: center;
+	height: 1.25rem;
+}
+
+/*
+ * Buffered-ahead bar. Sits behind the range input, painted from the
+ * --gg-courses-buffered percentage media.js sets. Purely informational, so it
+ * is not in the tab order and carries no semantics.
+ */
+.gg-courses-media-player__buffered {
+	--gg-courses-buffered: 0;
+
+	position: absolute;
+	inset-inline: 0;
+	z-index: 0;
+	height: 4px;
+	border-radius: var(--gg-radius-pill);
+	background: linear-gradient(
+		to right,
+		var(--gg-color-border-strong) calc(var(--gg-courses-buffered) * 1%),
+		var(--gg-color-border) 0
+	);
+	pointer-events: none;
+}
+
+/*
+ * A real <input type="range">, so keyboard stepping, screen-reader value
+ * announcement and touch targets come from the platform. The appearance is
+ * reset, the behavior is not.
+ */
+.gg-courses-media-player__controls .gg-courses-media-player__seek,
+.gg-courses-media-player__controls .gg-courses-media-player__volume {
+	--gg-courses-seek: 0;
+
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	height: 1.25rem;
+	margin: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+/*
+ * ⚠ The seek input must be POSITIONED to paint above the buffered bar.
+ * The bar is absolutely positioned, and a positioned element paints over a
+ * non-positioned sibling no matter what the DOM order says — so without this
+ * the bar covers the whole input: the playhead is sliced in half by the track
+ * line, and the played-progress fill disappears entirely behind it. Both read
+ * as "the scrubber doesn't work", and both are this one line.
+ */
+.gg-courses-media-player__controls .gg-courses-media-player__seek {
+	position: relative;
+	z-index: 1;
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__volume {
+	flex: 0 1 5rem;
+	min-width: 3rem;
+}
+
+/*
+ * The seek track's unplayed remainder is TRANSPARENT on purpose: the buffered
+ * bar sits behind it and shows through. The volume track has nothing behind it,
+ * so it gets a real base colour instead — sharing the seek's gradient made it
+ * invisible on the dev site, which is how this was caught.
+ */
+.gg-courses-media-player__controls .gg-courses-media-player__seek::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: var(--gg-radius-pill);
+	background: linear-gradient(
+		to right,
+		var(--gg-color-primary) calc(var(--gg-courses-seek) * 1%),
+		transparent 0
+	);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__volume::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: var(--gg-radius-pill);
+	background: linear-gradient(
+		to right,
+		var(--gg-color-primary) calc(var(--gg-courses-seek) * 1%),
+		var(--gg-color-border) 0
+	);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-track,
+.gg-courses-media-player__controls .gg-courses-media-player__volume::-moz-range-track {
+	height: 4px;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-border);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-progress,
+.gg-courses-media-player__controls .gg-courses-media-player__volume::-moz-range-progress {
+	height: 4px;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek::-webkit-slider-thumb,
+.gg-courses-media-player__controls .gg-courses-media-player__volume::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 0.875rem;
+	height: 0.875rem;
+	margin-top: -0.25rem;
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-thumb,
+.gg-courses-media-player__controls .gg-courses-media-player__volume::-moz-range-thumb {
+	width: 0.875rem;
+	height: 0.875rem;
+	border: 0;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-primary);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek:focus-visible,
+.gg-courses-media-player__controls .gg-courses-media-player__volume:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+	border-radius: var(--gg-radius-pill);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__seek[disabled] {
+	cursor: default;
+	opacity: 0.5;
+}
+
+/* ── Time ────────────────────────────────────────────────────────────── */
+
+.gg-courses-media-player__time {
+	flex: none;
+	font-family: var(--gg-type-mono);
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+	/* Tabular figures stop the strip twitching as the seconds tick over. */
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* ── Speed menu ──────────────────────────────────────────────────────── */
+
+.gg-courses-media-player__speed {
+	position: relative;
+	flex: none;
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__speed-toggle {
+	width: auto;
+	min-width: 2.75rem;
+	padding-inline: var(--gg-space-2);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-xs);
+	font-weight: var(--gg-type-weight-medium);
+	letter-spacing: var(--gg-type-tracking-wide);
+}
+
+.gg-courses-media-player__speed-list {
+	position: absolute;
+	bottom: calc(100% + var(--gg-space-2));
+	inset-inline-end: 0;
+	z-index: var(--gg-z-elevated);
+	min-width: 5rem;
+	margin: 0;
+	padding: var(--gg-space-1);
+	list-style: none;
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface-raised);
+	box-shadow: var(--gg-shadow-md);
+}
+
+.gg-courses-media-player__speed-item {
+	margin: 0;
+	list-style: none;
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__speed-choice {
+	display: block;
+	width: 100%;
+	padding: var(--gg-space-1) var(--gg-space-2);
+	border: 0;
+	border-radius: var(--gg-radius-sm);
+	background: transparent;
+	color: var(--gg-color-text);
+	font-family: var(--gg-type-body);
+	font-size: var(--gg-type-size-sm);
+	text-align: start;
+	cursor: pointer;
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__speed-choice:hover {
+	background: var(--gg-color-primary-soft);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__speed-choice:focus-visible {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+.gg-courses-media-player__controls .gg-courses-media-player__speed-choice[aria-checked='true'] {
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-primary-strong);
+}
+
+/* ── Fullscreen ──────────────────────────────────────────────────────── */
+
+/*
+ * In fullscreen the wrapper IS the viewport, so the stage takes the space the
+ * lesson layout was giving it and the strip sits over the picture rather than
+ * under it — a bar below a fullscreen video would letterbox it.
+ */
+.gg-courses-media-player:fullscreen {
+	width: 100%;
+	height: 100%;
+	gap: 0;
+	background: var(--gg-color-neutral, #000);
+}
+
+.gg-courses-media-player:fullscreen .gg-courses-media-player__stage {
+	flex: 1 1 auto;
+	min-height: 0;
+	border-radius: 0;
+}
+
+.gg-courses-media-player:fullscreen .gg-courses-media {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/*
+ * A scrim, not a surface — and the one place this file deliberately does not
+ * use a token. In fullscreen the strip sits over arbitrary video, so it needs
+ * *guaranteed* contrast: `--gg-color-overlay` resolves to 40% opacity in the
+ * shipped tokens, which washes the controls out over bright footage. Brand
+ * colour still comes through on the play button and the scrub fill; only the
+ * backing needed to stop being negotiable.
+ */
+.gg-courses-media-player:fullscreen .gg-courses-media-player__controls {
+	border-radius: 0;
+	background: linear-gradient( to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.6) );
+	color: #fff;
+}
+
+/*
+ * Same reason: the muted text token is a warm grey meant for a light surface
+ * and is close to unreadable on the scrim.
+ */
+.gg-courses-media-player:fullscreen .gg-courses-media-player__time {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.gg-courses-media-player:fullscreen .gg-courses-media-player__controls .gg-courses-media-player__button {
+	color: #fff;
+}
+
+/* ── Elementor media widgets ─────────────────────────────────────────── */
+
+/*
+ * The standalone Video/Audio Player widgets render the same element the lesson
+ * does, so they need almost nothing of their own — only the lesson's page
+ * measure removed, since an Elementor container already decides the width.
+ */
+.gg-courses-media-widget .gg-courses-lesson__video,
+.gg-courses-media-widget .gg-courses-lesson__audio {
+	margin: 0;
+}
+
+.gg-courses-media-widget__empty {
+	margin: 0;
+	padding: var(--gg-space-5);
+	border: 1px dashed var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	color: var(--gg-color-text-muted);
+	font-family: var(--gg-type-body);
+	font-size: var(--gg-type-size-sm);
+	text-align: center;
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────── */
+
+/*
+ * Most members watch on a phone. Below 480px the volume slider is the first
+ * thing to go: it is the one control with a hardware equivalent on every
+ * device, and dropping it keeps the scrub track wide enough to actually hit.
+ * Mute stays — muting is not the same gesture as turning the phone down.
+ */
+@media (max-width: 480px) {
+	.gg-courses-media-player__volume {
+		display: none;
+	}
+
+	.gg-courses-media-player__controls {
+		gap: var(--gg-space-1);
+		padding-inline: var(--gg-space-2);
+	}
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	.gg-courses-media-player__button,
+	.gg-courses-media-player__speed-choice {
+		transition: none;
+	}
+}

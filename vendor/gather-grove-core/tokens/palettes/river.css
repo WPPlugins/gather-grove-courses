@@ -1,0 +1,25 @@
+/*!
+ * Gather Grove — River palette
+ *
+ * Soft teal, driftwood, chalk. Cooler than Grove — water-near rather than
+ * forest-near. Alternative to the default Grove theme.
+ *
+ * Themed scope: brand + neutral tokens only. Semantic tokens (success / error /
+ * warning) are intentionally NOT overridden — they stay constant across every
+ * palette. See ../palettes.md.
+ *
+ * Mood: cool, fluid, restorative.
+ */
+
+:root {
+  --gg-color-primary:        #2c5a5a;
+  --gg-color-primary-strong: #1f4140;
+  --gg-color-primary-soft:   #e3efee;
+  --gg-color-secondary:      #7fa6a3;
+  --gg-color-accent:         #c2a981;
+  --gg-color-accent-soft:    #f1ebde;
+  --gg-color-text:           #233030;
+  --gg-color-text-muted:     #5f6f6e;
+  --gg-color-background:     #f7faf9;
+  --gg-color-border:         #dde7e5;
+}

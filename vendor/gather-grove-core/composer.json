@@ -1,0 +1,40 @@
+{
+	"name": "gather-grove/core",
+	"description": "Shared PHP and design tokens for the Gather Grove plugin ecosystem. File-copy vendored into each plugin and loaded via the version-gated GG_Core_Loader.",
+	"type": "library",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/GTurtle108/gather-grove-core",
+	"require": {
+		"php": ">=8.1"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.6",
+		"squizlabs/php_codesniffer": "^3.10",
+		"wp-coding-standards/wpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"GatherGrove\\Core\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"GatherGrove\\Core\\Tests\\": "tests/"
+		}
+	},
+	"scripts": {
+		"test": "phpunit",
+		"lint": "phpcs --standard=phpcs.xml.dist",
+		"lint:fix": "phpcbf --standard=phpcs.xml.dist"
+	},
+	"config": {
+		"sort-packages": true,
+		"platform": {
+			"php": "8.1.0"
+		},
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	}
+}

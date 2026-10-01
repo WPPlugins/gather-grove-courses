@@ -1,0 +1,26 @@
+/*!
+ * Gather Grove — Grove palette (default)
+ *
+ * The canonical Gather Grove theme. These values match the hardcoded defaults
+ * in ../tokens.css; this file exists so a palette-aware consumer can load
+ * "grove" the same way it loads the alternatives (uniform mechanism).
+ *
+ * Themed scope: brand + neutral tokens only. Semantic tokens (success / error /
+ * warning) are intentionally NOT overridden — they stay constant across every
+ * palette. See ../palettes.md.
+ *
+ * Mood: sunlit, calm, intentional.
+ */
+
+:root {
+  --gg-color-primary:        #254032;
+  --gg-color-primary-strong: #1a2e1a;
+  --gg-color-primary-soft:   #e8efe5;
+  --gg-color-secondary:      #8eb18c;
+  --gg-color-accent:         #c4a484;
+  --gg-color-accent-soft:    #f5ede0;
+  --gg-color-text:           #2c2a26;
+  --gg-color-text-muted:     #6b675f;
+  --gg-color-background:     #fefaf7;
+  --gg-color-border:         #e8e3d8;
+}

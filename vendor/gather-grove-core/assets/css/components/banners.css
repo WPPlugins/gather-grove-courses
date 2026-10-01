@@ -1,0 +1,74 @@
+/**
+ * Gather Grove — Inline status banners.
+ *
+ * For surface-level notices (connection state, success confirmations,
+ * inline warnings) that aren't full-page WP-style `.notice` boxes.
+ * Pattern lifted from `gather-grove-notion-sync`'s `.gg-ns-banner` —
+ * already token-driven and clean — and generalized from 3 variants
+ * (ok/warn/err) to 4 (success/warning/error/info).
+ *
+ * Use a real `<div role="alert">` (for warning/error) or
+ * `<div role="status">` (for info/success) so screen readers announce
+ * state changes.
+ */
+
+.gg-banner {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--gg-space-3);
+	padding: var(--gg-space-3) var(--gg-space-4);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-left-width: 4px;
+	border-radius: var(--gg-radius-sm);
+	color: var(--gg-color-text);
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-snug);
+}
+
+.gg-banner__icon {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+}
+
+.gg-banner__body {
+	flex: 1;
+}
+
+.gg-banner__title {
+	display: block;
+	margin: 0 0 var(--gg-space-1);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-text);
+}
+
+.gg-banner__actions {
+	flex-shrink: 0;
+	display: flex;
+	gap: var(--gg-space-2);
+	align-items: center;
+}
+
+/* ----- Semantic variants ----------------------------------------------- */
+
+.gg-banner--success {
+	border-left-color: var(--gg-color-success);
+	background: var(--gg-color-success-soft);
+}
+
+.gg-banner--warning {
+	border-left-color: var(--gg-color-warning);
+	background: var(--gg-color-warning-soft);
+}
+
+.gg-banner--error {
+	border-left-color: var(--gg-color-error);
+	background: var(--gg-color-error-soft);
+}
+
+.gg-banner--info {
+	border-left-color: var(--gg-color-info);
+	background: var(--gg-color-info-soft);
+}

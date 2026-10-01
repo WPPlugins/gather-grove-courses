@@ -1,0 +1,81 @@
+/**
+ * Gather Grove — Empty state container.
+ *
+ * Centered icon + title + description + CTA. Use on listing pages
+ * when no rows exist yet ("You haven't created any forms — let's make
+ * your first one"), in cards when a query returns nothing, or as a
+ * full-page state for "this section needs setup."
+ *
+ * Pattern lifted from `gather-grove-booking`'s `.gg-empty-state-block`
+ * (polished — icon at 40px / opacity 0.4, 18px title, 14px muted
+ * description, 460px description max-width) and rebuilt against the
+ * token cascade.
+ *
+ * Markup:
+ *
+ *   <div class="gg-empty-state">
+ *     <span class="gg-empty-state__icon" aria-hidden="true">📋</span>
+ *     <h3 class="gg-empty-state__title">No forms yet</h3>
+ *     <p class="gg-empty-state__description">Let's set up your first one.</p>
+ *     <div class="gg-empty-state__actions">
+ *       <a class="button button-primary" href="...">Create your first form</a>
+ *     </div>
+ *   </div>
+ */
+
+.gg-empty-state {
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-7) var(--gg-space-6);
+	margin: var(--gg-space-5) 0;
+	text-align: center;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-empty-state__icon {
+	display: block;
+	font-size: 40px;
+	line-height: 1;
+	opacity: 0.4;
+	margin-bottom: var(--gg-space-4);
+}
+
+.gg-empty-state__title {
+	margin: 0 0 var(--gg-space-2);
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-text);
+	line-height: var(--gg-type-leading-tight);
+}
+
+.gg-empty-state__description {
+	margin: 0 auto var(--gg-space-5);
+	max-width: 460px;
+	font-size: var(--gg-type-size-sm);
+	line-height: var(--gg-type-leading-normal);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-empty-state__actions {
+	display: inline-flex;
+	gap: var(--gg-space-2);
+	justify-content: center;
+}
+
+/* ----- Compact variant for empty cards / sidebar slots -------------- */
+
+.gg-empty-state--compact {
+	padding: var(--gg-space-5) var(--gg-space-4);
+	margin: 0;
+}
+
+.gg-empty-state--compact .gg-empty-state__icon {
+	font-size: 28px;
+	margin-bottom: var(--gg-space-2);
+}
+
+.gg-empty-state--compact .gg-empty-state__description {
+	margin-bottom: var(--gg-space-3);
+}

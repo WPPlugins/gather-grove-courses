@@ -1,0 +1,25 @@
+/*!
+ * Gather Grove — Hearth palette
+ *
+ * Terracotta, cream, warm brown. The warmest of the four — firelight-and-clay
+ * rather than green-and-leaf. Alternative to the default Grove theme.
+ *
+ * Themed scope: brand + neutral tokens only. Semantic tokens (success / error /
+ * warning) are intentionally NOT overridden — they stay constant across every
+ * palette. See ../palettes.md.
+ *
+ * Mood: warm, grounded, intimate.
+ */
+
+:root {
+  --gg-color-primary:        #6e3f2e;
+  --gg-color-primary-strong: #532e21;
+  --gg-color-primary-soft:   #f1e3da;
+  --gg-color-secondary:      #c98a6b;
+  --gg-color-accent:         #d4774e;
+  --gg-color-accent-soft:    #f8e6da;
+  --gg-color-text:           #2f261f;
+  --gg-color-text-muted:     #6f6258;
+  --gg-color-background:     #fdf6ef;
+  --gg-color-border:         #ece0d3;
+}

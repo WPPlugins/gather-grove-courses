@@ -1,0 +1,2263 @@
+# Copyright (C) 2026 Rob Hewitt / Gather Grove
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gather Grove Courses 1.40.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gather-grove-courses\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-30T22:45:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: gather-grove-courses\n"
+
+#. Plugin Name of the plugin
+#: gather-grove-courses.php
+#: src/Admin/Menu.php:227
+#: src/Admin/Menu.php:228
+#: src/Elementor/ElementorManager.php:145
+msgid "Gather Grove Courses"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: gather-grove-courses.php
+msgid "https://gathergrove.io/courses"
+msgstr ""
+
+#. Description of the plugin
+#: gather-grove-courses.php
+msgid "The on-demand learning layer of the Gather Grove studio ecosystem — courses, cohorts, drip release, and the live-class attendance handshake with Gather Grove Booking."
+msgstr ""
+
+#. Author of the plugin
+#: gather-grove-courses.php
+msgid "Rob Hewitt / Gather Grove"
+msgstr ""
+
+#. Author URI of the plugin
+#: gather-grove-courses.php
+msgid "https://gathergrove.io"
+msgstr ""
+
+#: gather-grove-courses.php:63
+msgid "Gather Grove Courses:"
+msgstr ""
+
+#. translators: %s: the command to run, as inline code.
+#: gather-grove-courses.php:66
+#, php-format
+msgid "Required files are missing. Run %s in the plugin directory, or reinstall the plugin."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:44
+msgid "You do not have permission to manage courses."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:68
+#: src/Admin/Menu.php:238
+#: src/Admin/Menu.php:239
+#: src/PostTypes/CoursePostType.php:449
+msgid "All Courses"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:76
+#: src/Admin/CourseSettingsMetaBox.php:72
+msgid "Course settings"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:85
+msgid "Live preview"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:87
+msgid "Preview as member"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:94
+msgid "Loading course…"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:122
+#: src/Admin/ImportPage.php:115
+#: src/Admin/ImportPage.php:157
+#: src/Admin/ModularBootstrap.php:86
+#: src/Admin/Module.php:63
+#: src/Admin/StarterPageImporter.php:625
+#: src/PostTypes/CoursePostType.php:450
+#: src/Support/Wording.php:263
+msgid "Courses"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:124
+#: src/Admin/CourseBuilderPage.php:134
+#: src/PostTypes/CoursePostType.php:442
+msgid "Add New Course"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:129
+msgid "No courses yet"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:130
+msgid "Create your first course, then build out its modules and lessons here."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:142
+msgid "Your courses"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:143
+msgid "Most recently edited first. Open one to build its modules and lessons."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:150
+#: src/Admin/ImportPage.php:166
+#: src/Elementor/Widgets/CourseCardWidget.php:62
+#: src/Elementor/Widgets/CourseCardWidget.php:72
+#: src/PostTypes/CoursePostType.php:451
+#: src/Support/Wording.php:262
+msgid "Course"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:151
+#: src/Admin/ImportPage.php:170
+msgid "Status"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:173
+msgid "Build"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:310
+msgid "Add module"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:311
+msgid "Add lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:312
+msgid "Delete module"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:313
+msgid "Delete lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:314
+msgid "Delete this module and all its lessons?"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:315
+msgid "Delete this lesson?"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:316
+msgid "Untitled"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:317
+#: src/Elementor/Widgets/CourseCardWidget.php:252
+#: src/Elementor/Widgets/CourseCardWidget.php:373
+msgid "Title"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:318
+msgid "Body"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:319
+msgid "Video URL"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:320
+msgid "Audio URL"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:321
+#: src/Admin/CourseBuilderPage.php:370
+#: src/Admin/CourseBuilderPage.php:433
+msgid "File URL"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:322
+msgid "File label"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:323
+#: src/Frontend/LessonContentRenderer.php:191
+msgid "Transcript"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:325
+msgid "Lesson content"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:326
+msgid "Add block"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:327
+msgid "Remove block"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:328
+msgid "Remove this block?"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:329
+msgid "No content yet. Add a block below — text, video, audio, gallery, file, materials, or form — and arrange them in any order."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:330
+#: src/Admin/CourseBuilderPage.php:331
+msgid "Form"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:332
+msgid "— Choose a form —"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:333
+msgid "No forms available. Create one in Gather Grove Forms first."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:334
+msgid "Submitting this form completes the lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:335
+msgid "Use for a closing survey or reflection you want to count as finishing the lesson. Leave off for a mid-lesson prompt. Never applies to lessons completed by live attendance."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:336
+msgid "Require watching this to complete the lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:337
+msgid "Available for video and audio files you upload or host yourself. YouTube, Vimeo, Spotify and other embedded players cannot report how much was watched, so they cannot require watching."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:338
+msgid "How much of it a member must actually watch. Skipping ahead does not count. The lesson completes on its own once they get there, and the manual button stays off until then. Only applies to video and audio you host yourself — YouTube and Vimeo cannot report this."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:340
+msgid "Also show in Resources"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:341
+msgid "Members can come back to it from the course’s Resources tab, grouped under this lesson. Playing it there does not count toward completing the lesson."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:342
+msgid "Lists it in the course’s Resources tab, grouped under this lesson. While “Include files attached to lessons” is on, every lesson file is listed there anyway — this keeps it listed if you turn that off."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:343
+msgid "This lesson has reached the maximum number of blocks."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:344
+msgid "Format"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:345
+msgid "Rich text"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:346
+msgid "Markdown"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:347
+msgid "Markdown — converted on save."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:349
+msgid "Choose file"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:350
+msgid "Choose video"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:351
+msgid "Choose audio"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:352
+msgid "Add images"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:353
+msgid "Choose a video"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:354
+msgid "Choose an audio file"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:355
+msgid "Choose a file"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:356
+msgid "Add images to the gallery"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:357
+msgid "Use this file"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:358
+msgid "Paste a YouTube or Vimeo link, or choose a video from your Media Library. YouTube videos must be Public or Unlisted — Private videos cannot be embedded."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:360
+msgid "Drag to reorder"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:361
+msgid "Preview this lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:362
+msgid "Authoring format"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:363
+msgid "The default format for new text blocks you add. Each text block keeps its own toggle."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:365
+msgid "Materials (downloads)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:366
+msgid "Downloadable files offered with this lesson — worksheets, PDFs, audio downloads. Shown as a titled \"Materials\" list wherever this block sits."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:367
+msgid "Add material"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:368
+msgid "Remove material"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:369
+#: src/Admin/CourseBuilderPage.php:432
+msgid "Label"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:371
+msgid "Free preview (viewable without enrolling)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:372
+msgid "Save lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:373
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:374
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:375
+msgid "Select a lesson to edit, or add one."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:376
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:378
+#: src/Frontend/CourseTypography.php:300
+msgid "Text"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:379
+msgid "Video (embed)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:380
+msgid "Audio (embed)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:381
+msgid "Image gallery"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:382
+msgid "Downloadable file"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:384
+msgid "Spacer"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:385
+msgid "Divider"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:386
+msgid "Space"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:387
+msgid "Extra breathing room before the next block. Blocks are otherwise evenly spaced."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:388
+msgid "Small"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:389
+msgid "Medium"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:390
+msgid "Large"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:391
+msgid "Extra large"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:394
+msgid "Poster image"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:395
+msgid "The still shown before the video plays. Captured from the video automatically when you choose one from the Media Library — or pick a moment and capture again, or choose any image. YouTube and Vimeo use their own thumbnail."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:396
+msgid "Choose image"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:397
+msgid "Capture frame"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:398
+msgid "at second"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:399
+msgid "Capturing…"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:400
+msgid "Could not capture a frame from this video (it may be on another site). Choose an image instead."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:401
+msgid "Choose a poster image"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:402
+msgid "Normal text"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:403
+msgid "Lead (largest)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:404
+msgid "Style"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:405
+msgid "Line"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:406
+msgid "Dots"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:407
+msgid "Short accent line"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:408
+msgid "Image URLs (one per line)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:409
+msgid "One image URL per line."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:410
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:411
+msgid "Move down"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:412
+msgid "New module"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:413
+msgid "New lesson"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:415
+msgid "Unlocks after"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:416
+msgid "— Available immediately —"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:418
+msgid "Estimated duration (minutes)"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:419
+msgid "Shown as a \"~N min\" badge next to the lesson in the player. Leave blank for none."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:421
+#: src/Frontend/PlayerView.php:276
+msgid "Resource Library"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:422
+msgid "A \"Resources\" tab in the player listing every download in one place. Add course-wide sections here (a syllabus, a welcome pack); files attached to lessons are gathered in automatically, by module. To add a lesson’s video or audio too, tick \"Also show in Resources\" on that block — the library is then grouped by lesson."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:423
+msgid "Lesson files follow prerequisite locks"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:424
+msgid "On: a lesson’s files, video and audio only appear once that lesson has unlocked for the member. Off: everything is listed from day one. Course-wide sections are always open to enrolled members."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:425
+msgid "Include files attached to lessons"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:426
+msgid "Add section"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:427
+msgid "Section title"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:428
+msgid "Remove section"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:429
+msgid "Remove this section and its resources?"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:430
+msgid "Add resource"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:431
+msgid "Remove resource"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:434
+msgid "No course-wide sections yet. Lesson files still appear in the Resources tab on their own."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:435
+msgid "Save resources"
+msgstr ""
+
+#. translators: 1: the studio's word for members (plural, lowercase), 2: its word for a course (lowercase).
+#: src/Admin/CourseBuilderPage.php:438
+#, php-format
+msgid "Everyone enrolled in this %2$s. Add %1$s by name or email, or remove someone — their progress is kept if you add them back."
+msgstr ""
+
+#. translators: 1: the studio's word for members (plural, lowercase), 2: its word for a course (lowercase).
+#: src/Admin/CourseBuilderPage.php:439
+msgid "Nobody is enrolled yet."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:440
+msgid "Add a person"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:441
+msgid "Search by name or email"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:442
+msgid "No one matches that search."
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:443
+msgid "Already enrolled"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:444
+msgid "Add"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:445
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/CourseBuilderPage.php:446
+msgid "Remove this person from the course? Their progress is kept."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:102
+msgid "On refund"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:104
+msgid "Revoke access, keep progress (default)"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:105
+#: src/Admin/SettingsPage.php:123
+msgid "Revoke access and delete progress"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:106
+msgid "Keep access"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:127
+msgid "Enrollment"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:131
+#: src/Admin/CourseSettingsMetaBox.php:277
+msgid "Open enrollment"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:133
+#: src/Admin/CourseSettingsMetaBox.php:197
+msgid "Off"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:134
+msgid "On — logged-in members can enroll themselves"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:138
+msgid "Adds an Enroll button to the course page. Visitors who are not logged in are asked to log in first. When this is on, the button enrolls for free even if the course is also sold or needs an application; course prerequisites still apply."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:155
+#: src/Admin/SettingsPage.php:273
+msgid "Typography"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:156
+msgid "Fonts for the lesson player. Pick an Elementor global font to match the rest of your site, or choose a face just for this course."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:158
+msgid "— Studio default —"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:162
+#: src/Admin/SettingsPage.php:354
+msgid "Heading font"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:168
+#: src/Admin/SettingsPage.php:355
+msgid "Body font"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:190
+#: src/Discussion/DiscussionPresenter.php:83
+msgid "Reflections & discussion"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:191
+msgid "Adds a note box under every lesson. Notes save privately (visible to the member and to you); members can also choose to share a note with their cohort, or — for members without a cohort — with the space chosen below."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:195
+msgid "Lesson reflections"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:198
+msgid "On"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:203
+msgid "— None (cohort members only) —"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:209
+msgid "Discussion space for members without a cohort"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:257
+msgid "Application gate"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:258
+msgid "Require an approved application (a Gather Grove Forms form) before members can enroll."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:262
+msgid "Application form"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:265
+msgid "— No application required —"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:274
+msgid "If Forms is unavailable"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:276
+msgid "Block enrollment (default)"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:283
+msgid "Application page URL"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:285
+msgid "The page embedding the application form — where the Apply button sends visitors. Add course_id (and cohort_id) to the form shortcode on that page."
+msgstr ""
+
+#. translators: %s: cohort name.
+#: src/Admin/CourseSettingsMetaBox.php:309
+#, php-format
+msgid "Cohort override — %s"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:315
+msgid "— Inherit course setting —"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:316
+msgid "No application for this cohort"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:339
+msgid "Form uuid"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:340
+msgid "Gather Grove Forms is not active — paste the application form's uuid."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:453
+#: src/Admin/StarterPageImporter.php:564
+msgid "Instructor"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:461
+msgid "No one to choose yet. Instructors come from Gather Grove Booking, or from any user with a teaching role."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:468
+msgid "— None —"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:506
+msgid "Prerequisite courses"
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:509
+msgid "No other published courses to require yet."
+msgstr ""
+
+#: src/Admin/CourseSettingsMetaBox.php:519
+msgid "Members must complete these courses before they can enroll. Hold Ctrl/⌘ to select more than one."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:72
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:92
+msgid "General"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:93
+msgid "Site-wide choices that belong to no single course."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:97
+msgid "Ask a site administrator to change these settings."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:103
+#: src/Admin/SettingsPage.php:218
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:116
+msgid "When the plugin is deleted, also delete every course lesson, enrollment and progress record"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:119
+msgid "Off by default. Leave it off if you might reinstall — everything will be exactly as you left it. Your courses themselves are WordPress posts and stay either way."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:124
+msgid "Save"
+msgstr ""
+
+#: src/Admin/ImportPage.php:45
+#: src/Admin/ImportPage.php:58
+#: src/Admin/Menu.php:249
+msgid "Import from LearnDash"
+msgstr ""
+
+#: src/Admin/ImportPage.php:72
+msgid "It only reads your LearnDash data — nothing is written, changed, or deleted. Your LearnDash courses stay exactly as they are."
+msgstr ""
+
+#: src/Admin/ImportPage.php:74
+msgid "This is a dry run."
+msgstr ""
+
+#: src/Admin/ImportPage.php:79
+msgid "LearnDash was not detected on this site"
+msgstr ""
+
+#: src/Admin/ImportPage.php:80
+msgid "When you are ready to migrate, activate LearnDash and return to this page to preview the import."
+msgstr ""
+
+#. translators: %s: LearnDash version.
+#: src/Admin/ImportPage.php:90
+#, php-format
+msgid "LearnDash %s detected. Review the plan below, then download it or wait for the one-click migration step."
+msgstr ""
+
+#: src/Admin/ImportPage.php:95
+msgid "LearnDash detected. Review the plan below."
+msgstr ""
+
+#: src/Admin/ImportPage.php:116
+#: src/Admin/ImportPage.php:167
+#: src/Support/Wording.php:268
+msgid "Modules"
+msgstr ""
+
+#: src/Admin/ImportPage.php:117
+#: src/Admin/ImportPage.php:168
+#: src/Admin/MediaUsageNotice.php:125
+#: src/Support/Wording.php:273
+msgid "Lessons"
+msgstr ""
+
+#: src/Admin/ImportPage.php:118
+msgid "Groups → cohorts"
+msgstr ""
+
+#: src/Admin/ImportPage.php:119
+#: src/Admin/ImportPage.php:169
+msgid "Students"
+msgstr ""
+
+#: src/Admin/ImportPage.php:120
+msgid "Completions"
+msgstr ""
+
+#: src/Admin/ImportPage.php:123
+msgid "What will be imported"
+msgstr ""
+
+#: src/Admin/ImportPage.php:150
+msgid "No LearnDash courses found"
+msgstr ""
+
+#: src/Admin/ImportPage.php:151
+msgid "LearnDash is active but has no courses to migrate."
+msgstr ""
+
+#: src/Admin/ImportPage.php:158
+msgid "Everything ticked here comes across. A course already imported is unticked so a second run does not duplicate it."
+msgstr ""
+
+#: src/Admin/ImportPage.php:192
+msgid "Already imported"
+msgstr ""
+
+#: src/Admin/ImportPage.php:194
+msgid "New"
+msgstr ""
+
+#: src/Admin/ImportPage.php:214
+msgid "Students & progress"
+msgstr ""
+
+#: src/Admin/ImportPage.php:218
+msgid "Also import students, their completed-lesson progress, and groups"
+msgstr ""
+
+#: src/Admin/ImportPage.php:220
+msgid "When on, each selected course's LearnDash students are enrolled and the lessons they completed are marked done. Off by default — start with curriculum only if you prefer."
+msgstr ""
+
+#: src/Admin/ImportPage.php:228
+msgid "Turn LearnDash groups into cohorts"
+msgstr ""
+
+#: src/Admin/ImportPage.php:229
+msgid "Optional, and only applies when importing students above. Leave a group unchecked and its members are still enrolled — just without a cohort."
+msgstr ""
+
+#. translators: 1: number of courses, 2: number of members.
+#: src/Admin/ImportPage.php:239
+#, php-format
+msgid "(%1$d courses, %2$d members)"
+msgstr ""
+
+#. translators: %d: number of quizzes.
+#: src/Admin/ImportPage.php:262
+#, php-format
+msgid "%d quizzes (no Gather Grove quiz target yet)"
+msgstr ""
+
+#. translators: %d: number of certificates.
+#: src/Admin/ImportPage.php:269
+#, php-format
+msgid "%d certificates (regenerated from Gather Grove templates)"
+msgstr ""
+
+#. translators: %d: number of assignments.
+#: src/Admin/ImportPage.php:276
+#, php-format
+msgid "%d assignments (a later release)"
+msgstr ""
+
+#. translators: %d: number of section headings.
+#: src/Admin/ImportPage.php:283
+#, php-format
+msgid "%d section headings (flattened)"
+msgstr ""
+
+#: src/Admin/ImportPage.php:293
+msgid "Not migrated in this version"
+msgstr ""
+
+#: src/Admin/ImportPage.php:294
+msgid "Everything here stays untouched in LearnDash. Nothing is lost — it simply does not come across yet."
+msgstr ""
+
+#: src/Admin/ImportPage.php:319
+msgid "Heads up"
+msgstr ""
+
+#: src/Admin/ImportPage.php:337
+msgid "Run migration"
+msgstr ""
+
+#: src/Admin/ImportPage.php:341
+msgid "Download migration plan (JSON)"
+msgstr ""
+
+#: src/Admin/ImportPage.php:344
+msgid "Migration runs in the background, one course at a time. You can leave this page once it starts."
+msgstr ""
+
+#: src/Admin/ImportPage.php:379
+#: src/REST/ImportController.php:161
+msgid "Select at least one course to migrate."
+msgstr ""
+
+#. translators: 1: courses finished, 2: total courses.
+#: src/Admin/ImportPage.php:381
+#, php-format
+msgid "Migrating: %1$d of %2$d courses…"
+msgstr ""
+
+#. translators: 1: imported, 2: skipped, 3: failed.
+#: src/Admin/ImportPage.php:383
+#, php-format
+msgid "Migration complete: %1$d imported, %2$d skipped, %3$d failed."
+msgstr ""
+
+#. translators: 1: students enrolled, 2: completions restored, 3: cohorts created.
+#: src/Admin/ImportPage.php:385
+#, php-format
+msgid "People: %1$d students enrolled, %2$d completions restored, %3$d cohorts created."
+msgstr ""
+
+#: src/Admin/ImportPage.php:386
+msgid "Something went wrong starting the migration. Please try again."
+msgstr ""
+
+#: src/Admin/MediaUsageNotice.php:87
+msgid "Used in lessons"
+msgstr ""
+
+#: src/Admin/MediaUsageNotice.php:91
+msgid "Deleting this file breaks these lessons for students."
+msgstr ""
+
+#. translators: %s: file names, each followed by its bulleted lessons.
+#: src/Admin/MediaUsageNotice.php:193
+#, php-format
+msgid ""
+"Some of these files are used in lessons:\n"
+"\n"
+"%s\n"
+"\n"
+"Deleting them breaks those lessons for students. The site is not short on storage — deleting files never makes room for a bigger upload.\n"
+"\n"
+"Delete them permanently anyway?"
+msgstr ""
+
+#: src/Admin/MediaUsageNotice.php:221
+msgid "That limit is per file, not a storage limit — deleting other files will not make room. For a bigger video, compress it first or add it to the lesson as a YouTube or Vimeo link."
+msgstr ""
+
+#. translators: 1: placeholder for the file name (keep as %s), 2: the per-file limit, e.g. "100 MB".
+#: src/Admin/MediaUsageNotice.php:236
+#, php-format
+msgid "%1$s is larger than the %2$s per-file upload limit. The site has plenty of storage — please compress the file, or add it to the lesson as a YouTube or Vimeo link."
+msgstr ""
+
+#. translators: 1: file name, 2: bulleted list of "Course › Lesson" entries.
+#: src/Admin/MediaUsageNotice.php:256
+#, php-format
+msgid ""
+"“%1$s” is used in these lessons:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you delete it, students will find a broken video or file there. The site is not short on storage — deleting files never makes room for a bigger upload.\n"
+"\n"
+"Delete it permanently anyway?"
+msgstr ""
+
+#: src/Admin/MediaUsageNotice.php:265
+msgid "(draft)"
+msgstr ""
+
+#: src/Admin/Menu.php:250
+msgid "Import"
+msgstr ""
+
+#: src/Admin/Menu.php:258
+#: src/Admin/Menu.php:259
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/ModularBootstrap.php:107
+msgid "Online courses: modules, lessons, and each member's progress through them."
+msgstr ""
+
+#: src/Admin/Module.php:66
+msgid "Published courses"
+msgstr ""
+
+#: src/Admin/Module.php:72
+#: src/PostTypes/CoursePostType.php:441
+msgid "Add New"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:122
+msgid "Revoke access, keep progress (recommended)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:124
+msgid "Keep access (honor despite the refund)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:150
+msgid "Gather Grove Courses Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:162
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:239
+msgid "Course delivery"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:240
+msgid "How courses behave for members across the whole studio."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:245
+msgid "Default refund policy"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:257
+msgid "Applied when a course is refunded and that course has no policy of its own. Individual courses can override this in the course editor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:266
+msgid "Member wording"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:267
+msgid "What members see in their account. The words course, module, lesson, cohort and member come from the studio's shared Gather Grove wording."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:274
+msgid "The fonts the lesson player uses on every course. Individual courses can override these in the course editor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:282
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:307
+msgid "Classroom page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:310
+msgid "The page your members land on when they choose \"Classroom\" in the community navigation — usually the page holding the [gather_grove_courses_library] shortcode. Leave this empty and no Classroom tab appears at all."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:326
+msgid "Account page tab label"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:327
+#: src/Support/Wording.php:232
+#: src/Support/Wording.php:241
+msgid "Learning"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:329
+msgid "The name of the tab that holds a member's courses on their account page. Leave empty for \"Learning\"."
+msgstr ""
+
+#. translators: %s: the account-menu label, e.g. "My Courses".
+#: src/Admin/SettingsPage.php:336
+#, php-format
+msgid "Add \"%s\" to the account menu"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:339
+msgid "Shown to members with at least one course, directly under \"My Account\", and linking to their courses on the account page. Skipped when the menu already has a link there."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:351
+msgid "— Theme / brand default —"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:381
+msgid "Elementor global fonts follow your Site Settings; Google Fonts ship with the plugin and load from your own site on course pages."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:402
+msgid "Builds the page your members actually reach Courses through — a Classroom — and, with Elementor Pro, the Theme Builder templates for your course pages. Your Classroom page address is filled in above automatically."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:404
+#: src/Admin/SettingsPage.php:480
+msgid "Starter pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:411
+msgid "Members have no way into your courses until one exists."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:413
+msgid "No Classroom page yet."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:419
+msgid "The Theme Builder templates will be skipped. The pages themselves are still created."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:421
+msgid "Elementor Pro is not active."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:434
+msgid "Nest pages under"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:439
+msgid "— Top level —"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:445
+msgid "Optional. Choose a parent to group the new pages beneath an existing one."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:453
+msgid "Create starter pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:484
+msgid "Page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:485
+msgid "Outcome"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:496
+msgid "Created"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:497
+msgid "Already existed"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:498
+msgid "Skipped"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:516
+msgid "View"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:519
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:536
+msgid "You are not allowed to create these pages."
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:146
+#: src/Admin/StarterPageImporter.php:148
+#: src/Library/ClassroomSection.php:107
+msgid "Classroom"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:149
+msgid "Everything you are learning, in one place."
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:195
+msgid "Course Card — Loop Item"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:201
+msgid "Course — Default"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:207
+msgid "Courses — Archive"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:227
+msgid "Elementor Pro is required for Theme Builder templates."
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:295
+msgid "Everything already exists. Any missing URLs have been written to Settings."
+msgstr ""
+
+#. translators: %d: number of created items.
+#: src/Admin/StarterPageImporter.php:299
+#, php-format
+msgid "%d item created."
+msgid_plural "%d items created."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated list of skipped item titles.
+#: src/Admin/StarterPageImporter.php:307
+#, php-format
+msgid "Skipped: %s."
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:560
+#: src/Admin/StarterPageImporter.php:593
+msgid "Course title"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:562
+#: src/Admin/StarterPageImporter.php:601
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:30
+msgid "12 lessons"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:563
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:30
+msgid "4 modules"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:602
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:34
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:60
+msgid "In progress"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:607
+msgid "View course"
+msgstr ""
+
+#: src/Admin/StarterPageImporter.php:626
+msgid "Everything on offer, all in one place."
+msgstr ""
+
+#. translators: %s: comma-separated instructor names.
+#: src/Bridge/InstructorOptions.php:174
+#, php-format
+msgid "%s has no login account yet, so they cannot be selected here. Add one from their instructor profile in Gather Grove Booking."
+msgid_plural "%s have no login account yet, so they cannot be selected here. Add one from their instructor profile in Gather Grove Booking."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the studio's word for a cohort, lowercase.
+#: src/Discussion/DiscussionPresenter.php:79
+#, php-format
+msgid "Share with my %s"
+msgstr ""
+
+#. translators: %s: the studio's word for a cohort, lowercase.
+#: src/Discussion/DiscussionPresenter.php:80
+msgid "Share with the group"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:92
+msgid "Shared with the group"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:97
+msgid "Nothing shared here yet — yours could be the first."
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:98
+msgid "Nothing shared here yet."
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:114
+msgid "A question, a noticing, a reflection…"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:117
+msgid "Save privately"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:120
+msgid "Private notes are yours (and your instructor’s). Sharing posts it to the group, where others can reply."
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:122
+msgid "Private notes are yours (and your instructor’s)."
+msgstr ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Discussion/DiscussionPresenter.php:135
+#, php-format
+msgid "My notes on this %s"
+msgstr ""
+
+#. translators: %d: number of private notes.
+#: src/Discussion/DiscussionPresenter.php:164
+#, php-format
+msgid "Private notes from members (%d) — instructor view"
+msgid_plural "Private notes from members (%d) — instructor view"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Discussion/DiscussionPresenter.php:169
+#, php-format
+msgid "No private notes on this %s yet."
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:195
+msgid "A member"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:213
+msgid "Shared"
+msgstr ""
+
+#: src/Discussion/DiscussionPresenter.php:216
+msgid "Delete"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseDescriptionTag.php:38
+msgid "Course: Description"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseDescriptionTag.php:42
+msgid "A six-week introduction to breath, posture and rest — at your own pace."
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseEnrollUrlTag.php:32
+msgid "Course: Enrol URL"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseImageTag.php:30
+msgid "Course: Featured image"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseInstructorTag.php:27
+msgid "Course: Instructor"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseInstructorTag.php:31
+msgid "Dana Reyes"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:26
+msgid "Course: Lesson count"
+msgstr ""
+
+#. translators: %s: number of published lessons.
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:41
+#, php-format
+msgid "%s lesson"
+msgid_plural "%s lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:26
+msgid "Course: Module count"
+msgstr ""
+
+#. translators: %s: number of modules.
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:42
+#, php-format
+msgid "%s module"
+msgid_plural "%s modules"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:25
+msgid "Course: Progress (N of M)"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:29
+msgid "5 of 12 lessons"
+msgstr ""
+
+#. translators: 1: lessons completed, 2: total published lessons.
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:43
+#, php-format
+msgid "%1$s of %2$s lesson"
+msgid_plural "%1$s of %2$s lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Elementor/DynamicTags/CourseProgressPercentTag.php:28
+msgid "Course: Progress (%)"
+msgstr ""
+
+#. translators: %s: completion percentage, already localised.
+#: src/Elementor/DynamicTags/CourseProgressPercentTag.php:46
+#, php-format
+msgid "%s%%"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseTitleTag.php:21
+msgid "Course: Title"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseTitleTag.php:25
+msgid "Foundations of Breathwork"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseUrlTag.php:30
+msgid "Course: URL"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:30
+msgid "Course: Viewer status"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:50
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:61
+msgid "Enrolled"
+msgstr ""
+
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:56
+#: src/Frontend/PlayerController.php:154
+#: src/Frontend/PlayerView.php:624
+#: src/Library/LibraryView.php:256
+msgid "Completed"
+msgstr ""
+
+#: src/Elementor/ElementorManager.php:117
+msgid "Gather Grove"
+msgstr ""
+
+#: src/Elementor/Widgets/AbstractCoursesWidget.php:117
+msgid "Inherit the page brand, use the Gather Grove default, or apply a named palette to this widget."
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:39
+msgid "Course Card"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:67
+msgid "— Current / select a course —"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:76
+msgid "Leave on \"Current\" to show the course of the page this widget sits on (e.g. a Theme Builder course template)."
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:86
+msgid "Show"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:87
+msgid "Hide"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:97
+msgid "Button Text"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:99
+#: src/Elementor/Widgets/CourseCardWidget.php:100
+#: src/Elementor/Widgets/CourseCardWidget.php:470
+#: src/PostTypes/CoursePostType.php:445
+msgid "View Course"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:109
+msgid "Description Length (words)"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:126
+msgid "Editor Preview"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:140
+msgid "Layout"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:149
+msgid "Content Alignment"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:157
+#: src/Elementor/Widgets/CourseCardWidget.php:336
+#: src/Elementor/Widgets/CourseCardWidget.php:376
+msgid "Button"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:170
+msgid "Card"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:177
+msgid "Background"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:194
+msgid "Border Radius"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:211
+msgid "Padding"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:232
+#: src/Elementor/Widgets/CourseCardWidget.php:372
+msgid "Featured Image"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:267
+#: src/Elementor/Widgets/CourseCardWidget.php:295
+#: src/Elementor/Widgets/CourseCardWidget.php:323
+msgid "Colour"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:280
+#: src/Elementor/Widgets/CourseCardWidget.php:374
+msgid "Description"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:308
+msgid "Meta"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:375
+msgid "Lesson Count"
+msgstr ""
+
+#. translators: %d: number of lessons in the course.
+#: src/Elementor/Widgets/CourseCardWidget.php:460
+#, php-format
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:490
+msgid "Sunrise Vinyasa Foundations"
+msgstr ""
+
+#: src/Elementor/Widgets/CourseCardWidget.php:492
+msgid "A four-week journey into a grounded morning practice — breath, alignment, and a steady flow you can return to."
+msgstr ""
+
+#: src/Enrollment/OpenEnrollment.php:143
+msgid "Log in to enroll"
+msgstr ""
+
+#: src/Frontend/BlockTemplates.php:67
+msgid "Single course"
+msgstr ""
+
+#: src/Frontend/BlockTemplates.php:68
+msgid "A course page: the course title, its featured image and the lesson player, inside your theme’s header and footer."
+msgstr ""
+
+#: src/Frontend/BlockTemplates.php:80
+msgid "Course catalogue"
+msgstr ""
+
+#: src/Frontend/BlockTemplates.php:81
+msgid "The list of all courses: each course’s image, title and summary, inside your theme’s header and footer."
+msgstr ""
+
+#: src/Frontend/BlockTemplates.php:113
+msgid "No courses yet."
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:255
+msgid "Elementor global fonts"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:262
+msgid "Google Fonts"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:264
+msgid "System"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:265
+msgid "System sans-serif"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:266
+msgid "System serif"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:298
+msgid "Primary"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:299
+msgid "Secondary"
+msgstr ""
+
+#: src/Frontend/CourseTypography.php:301
+msgid "Accent"
+msgstr ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/LessonContentRenderer.php:92
+#, php-format
+msgid "This %s has no content yet."
+msgstr ""
+
+#: src/Frontend/LessonContentRenderer.php:431
+msgid "Download this file"
+msgstr ""
+
+#: src/Frontend/LessonContentRenderer.php:479
+msgid "This lesson embeds a form, but Gather Grove Forms is not active."
+msgstr ""
+
+#: src/Frontend/LessonContentRenderer.php:496
+msgid "This lesson embeds a form that is missing or inactive."
+msgstr ""
+
+#: src/Frontend/LessonContentRenderer.php:554
+#: src/Frontend/LessonContentRenderer.php:582
+#: src/Resources/ResourceLibrary.php:184
+#: src/Resources/ResourceLibrary.php:357
+msgid "Download"
+msgstr ""
+
+#: src/Frontend/LessonContentRenderer.php:595
+msgid "Materials"
+msgstr ""
+
+#. translators: 1: number of lessons in the module, 2: the studio's word for lesson(s), lowercase, already singular or plural to match the number.
+#. translators: 1: lesson count, 2: the studio's word for lesson(s), lowercase, singular or plural to match the count.
+#: src/Frontend/NavModule.php:65
+#: src/Library/LibraryView.php:224
+#, php-format
+msgid "%1$d %2$s"
+msgid_plural "%1$d %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Frontend/PlayerController.php:155
+#: src/Frontend/PlayerController.php:215
+#: src/REST/ReflectionsController.php:141
+msgid "Could not save — please try again."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:211
+msgid "Saved privately."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:212
+msgid "Shared with the group."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:213
+msgid "Saved privately — sharing is not available right now."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:214
+#: src/REST/ReflectionsController.php:130
+msgid "Write something first."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:216
+msgid "Could not reply — please try again."
+msgstr ""
+
+#: src/Frontend/PlayerController.php:237
+msgid "Play"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:238
+msgid "Pause"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:239
+msgid "Seek"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:240
+msgid "Mute"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:241
+msgid "Unmute"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:242
+msgid "Volume"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:243
+msgid "Playback speed"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:244
+msgid "Full screen"
+msgstr ""
+
+#: src/Frontend/PlayerController.php:245
+msgid "Exit full screen"
+msgstr ""
+
+#. translators: 1: the studio's word for a course, 2: its word for lessons (both lowercase).
+#: src/Frontend/PlayerView.php:214
+#, php-format
+msgid "This %1$s has no %2$s yet."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:251
+msgid "Course sections"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:255
+msgid "Resources"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:279
+msgid "No resources yet."
+msgstr ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:333
+#, php-format
+msgid "Go to this %s"
+msgstr ""
+
+#. translators: %d: course completion percentage.
+#: src/Frontend/PlayerView.php:370
+#, php-format
+msgid "%d%% complete"
+msgstr ""
+
+#. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lesson(s), lowercase, already singular or plural to match the total.
+#: src/Frontend/PlayerView.php:390
+#, php-format
+msgid "%1$d of %2$d %3$s complete"
+msgid_plural "%1$d of %2$d %3$s complete"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Frontend/PlayerView.php:408
+#: src/Frontend/PlayerView.php:872
+msgid "Course lessons"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:472
+msgid "Today's practice"
+msgstr ""
+
+#. translators: %s: the studio's word for a course, lowercase.
+#: src/Frontend/PlayerView.php:525
+#, php-format
+msgid "You teach this %s, so nothing here is tracked as progress for you."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:564
+msgid "Session recording"
+msgstr ""
+
+#. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
+#: src/Frontend/PlayerView.php:570
+#, php-format
+msgid "This recording is available to %1$s %2$s who attended the live session."
+msgstr ""
+
+#. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
+#: src/Frontend/PlayerView.php:571
+msgid "The recording for this session is not yet available."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:634
+msgid "Mark as watched"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:635
+msgid "Mark complete"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:653
+#: src/REST/ProgressController.php:233
+msgid "Watch to the end to mark this complete."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:736
+msgid "Lesson navigation"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:739
+msgid "Previous"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:744
+msgid "Next"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:773
+msgid "Free preview"
+msgstr ""
+
+#. translators: 1: the studio's word for a lesson, 2: its word for a course (both lowercase).
+#: src/Frontend/PlayerView.php:819
+#, php-format
+msgid "Enroll to unlock every %1$s in this %2$s."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:831
+msgid "Enroll now"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:848
+msgid "Application received — we'll email you once it has been reviewed."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:853
+msgid "Enrollment is currently closed."
+msgstr ""
+
+#. translators: %s: the studio's word for a course, lowercase.
+#: src/Frontend/PlayerView.php:857
+#, php-format
+msgid "This %s requires an application before you can enroll."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:859
+msgid "Apply now"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:886
+msgid "Preview"
+msgstr ""
+
+#. translators: 1: the studio's word for a lesson, 2: its word for a module (both lowercase).
+#: src/Frontend/PlayerView.php:968
+#, php-format
+msgid "This %1$s unlocks once you complete the earlier %2$s."
+msgstr ""
+
+#. translators: 1: the studio's word for a lesson (lowercase), 2: the date it becomes available.
+#: src/Frontend/PlayerView.php:974
+#, php-format
+msgid "This %1$s unlocks on %2$s."
+msgstr ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:981
+#, php-format
+msgid "This %s unlocks after you attend the live session."
+msgstr ""
+
+#. translators: %s: the date the lesson becomes available.
+#: src/Frontend/PlayerView.php:992
+#, php-format
+msgid "Unlocks %s"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:995
+msgid "Locked"
+msgstr ""
+
+#. translators: %d: estimated lesson duration in minutes.
+#: src/Frontend/PlayerView.php:1015
+#, php-format
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of LearnDash section headings.
+#: src/Import/LearnDash/MappingStrategy.php:104
+#, php-format
+msgid "%d section heading is flattened (section → module mapping arrives in a later version)."
+msgid_plural "%d section headings are flattened (section → module mapping arrives in a later version)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: course title, 2: warning detail.
+#: src/Import/LearnDash/Scanner.php:73
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %d: number of LearnDash quizzes.
+#: src/Import/LearnDash/Scanner.php:136
+#, php-format
+msgid "%d quiz is not migrated in this version (quizzes have no Gather Grove target yet)."
+msgid_plural "%d quizzes are not migrated in this version (quizzes have no Gather Grove target yet)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of LearnDash certificates.
+#: src/Import/LearnDash/Scanner.php:149
+#, php-format
+msgid "%d certificate is not migrated; certificates are regenerated from Gather Grove templates after migration."
+msgid_plural "%d certificates are not migrated; certificates are regenerated from Gather Grove templates after migration."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of LearnDash assignments.
+#: src/Import/LearnDash/Scanner.php:162
+#, php-format
+msgid "%d assignment is not migrated in this version (assignments arrive in a later release)."
+msgid_plural "%d assignments are not migrated in this version (assignments arrive in a later release)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Lessons/MediaUsage.php:71
+msgid "(untitled lesson)"
+msgstr ""
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/CoursesSwitcher.php:108
+#, php-format
+msgid "Filter %s…"
+msgstr ""
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/CoursesSwitcher.php:110
+#, php-format
+msgid "Browse all %s →"
+msgstr ""
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/LibraryView.php:50
+#, php-format
+msgid "Log in to see your %s."
+msgstr ""
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/LibraryView.php:105
+#, php-format
+msgid "You're not enrolled in any %s yet."
+msgstr ""
+
+#: src/Library/LibraryView.php:129
+msgid "You teach this"
+msgstr ""
+
+#. translators: %s: the studio's word for lessons, lowercase plural.
+#: src/Library/LibraryView.php:221
+#: src/Library/LibraryView.php:254
+#, php-format
+msgid "No %s yet"
+msgstr ""
+
+#: src/Library/LibraryView.php:242
+msgid "Open"
+msgstr ""
+
+#. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lessons (lowercase plural), 4: percent complete.
+#: src/Library/LibraryView.php:260
+#, php-format
+msgid "%1$d of %2$d %3$s · %4$d%% complete"
+msgstr ""
+
+#: src/Library/LibraryView.php:295
+msgid "Review"
+msgstr ""
+
+#: src/Library/LibraryView.php:297
+msgid "Continue"
+msgstr ""
+
+#: src/Library/LibraryView.php:299
+msgid "Start"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:195
+msgid "WordPress user id of the instructor of record for this course. 0 = none."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:208
+msgid "Course status: draft, published, or archived."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:231
+msgid "On product_refunded: revoke_keep_progress (default), revoke_all, or keep_access."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:245
+msgid "Open enrollment — logged-in members can enroll themselves: 'on' or '' (off)."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:260
+msgid "Lesson reflections & discussion: 'on' or '' (off)."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:272
+msgid "Communities Space id members without a cohort share reflections into (0 = none)."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:288
+msgid "Font key for the lesson player (elementor:<id>, google:<Family>, system:sans|serif). Empty = studio default."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:303
+msgid "GG Forms form uuid gating enrollment behind an approved application. Empty = no gate."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:316
+msgid "Gate behavior when Forms cannot answer: block (default) or open."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:329
+msgid "The page embedding the application form — the Apply CTA destination. Empty = notice without a link."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:345
+msgid "Per-cohort application-form overrides, keyed by cohort id. Value \"none\" drops the gate for that cohort."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:439
+msgctxt "post type general name"
+msgid "Courses"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:440
+msgctxt "post type singular name"
+msgid "Course"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:443
+msgid "Edit Course"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:444
+msgid "New Course"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:446
+msgid "Search Courses"
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:447
+msgid "No courses found."
+msgstr ""
+
+#: src/PostTypes/CoursePostType.php:448
+msgid "No courses found in Trash."
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:197
+msgid "Preview — as an enrolled member. Prerequisites apply, so locked lessons stay locked."
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:198
+msgid "Preview — every lesson shown, ignoring prerequisites."
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:203
+msgid "Show every lesson"
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:204
+msgid "Preview as a member"
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:207
+msgid "Preview mode"
+msgstr ""
+
+#: src/Preview/PreviewAccess.php:210
+msgid "Nothing you do here is recorded as progress."
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:58
+#: src/Privacy/WatchStatePersonalData.php:73
+msgid "Gather Grove Courses — watch progress"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:97
+msgid "Course watch progress"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:101
+msgid "Lesson ID"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:105
+msgid "Media block"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:109
+msgid "Watched enough to complete"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:110
+msgid "Yes"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:110
+msgid "No"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:113
+msgid "Last position (seconds)"
+msgstr ""
+
+#: src/Privacy/WatchStatePersonalData.php:117
+msgid "Last updated (UTC)"
+msgstr ""
+
+#: src/REST/BuilderController.php:246
+msgid "Send the Resource Library as a JSON object with a \"sections\" list."
+msgstr ""
+
+#: src/REST/BuilderController.php:267
+msgid "Untitled module"
+msgstr ""
+
+#: src/REST/BuilderController.php:313
+#: src/REST/BuilderController.php:440
+msgid "Nothing to update."
+msgstr ""
+
+#: src/REST/BuilderController.php:353
+msgid "Untitled lesson"
+msgstr ""
+
+#: src/REST/MembersController.php:154
+msgid "That person has no member record on this site yet."
+msgstr ""
+
+#. translators: %d: member id, shown when the member has no display name.
+#: src/REST/MembersController.php:236
+#, php-format
+msgid "Member #%d"
+msgstr ""
+
+#: src/REST/ProgressController.php:193
+#: src/REST/ProgressController.php:205
+#: src/REST/ReflectionsController.php:125
+#: src/REST/WatchStateController.php:121
+msgid "You are not enrolled in this course."
+msgstr ""
+
+#: src/REST/ProgressController.php:197
+msgid "This lesson is completed by attending the live session; no recording is available to watch."
+msgstr ""
+
+#: src/REST/ProgressController.php:247
+#: src/REST/WatchStateController.php:125
+msgid "This lesson is not yet available."
+msgstr ""
+
+#: src/REST/ReflectionsController.php:122
+msgid "Reflections are not enabled for this course."
+msgstr ""
+
+#: src/REST/ReflectionsController.php:133
+msgid "That note is too long — please shorten it."
+msgstr ""
+
+#: src/REST/ReflectionsController.php:173
+msgid "Could not delete — please try again."
+msgstr ""
+
+#: src/REST/WatchStateController.php:131
+msgid "That media is not part of this lesson."
+msgstr ""
+
+#: src/REST/WatchStateController.php:138
+msgid "Nothing to save."
+msgstr ""
+
+#: src/Support/SpacesCatalog.php:47
+msgid "members-only"
+msgstr ""
+
+#: src/Support/SpacesCatalog.php:48
+msgid "open"
+msgstr ""
+
+#. translators: %s: the studio's plural word for courses, e.g. "Courses".
+#: src/Support/Wording.php:216
+#, php-format
+msgid "My %s"
+msgstr ""
+
+#: src/Support/Wording.php:267
+msgid "Module"
+msgstr ""
+
+#: src/Support/Wording.php:272
+msgid "Lesson"
+msgstr ""
+
+#: src/Support/Wording.php:277
+msgid "Cohort"
+msgstr ""
+
+#: src/Support/Wording.php:278
+msgid "Cohorts"
+msgstr ""
+
+#: src/Support/Wording.php:282
+msgid "Member"
+msgstr ""
+
+#: src/Support/Wording.php:283
+msgid "Members"
+msgstr ""

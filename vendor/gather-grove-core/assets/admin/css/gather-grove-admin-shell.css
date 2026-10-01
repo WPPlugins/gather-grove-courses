@@ -1,0 +1,356 @@
+/**
+ * Gather Grove Admin Shell — dashboard widget.
+ *
+ * Standalone styles: this loads on wp-admin/index.php, where the plugin's
+ * token sheet (gather-grove-admin.css) is not enqueued, so values are
+ * self-contained. Forest (#254032) is the GG brand accent (matches the menu
+ * icon, rule 70).
+ */
+
+.gg-admin-shell-dashboard__panel {
+	padding: 4px 0 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.gg-admin-shell-dashboard__panel:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.gg-admin-shell-dashboard__title {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.gg-admin-shell-dashboard__metrics {
+	display: grid;
+	grid-template-columns: repeat( 2, 1fr );
+	gap: 12px;
+	margin: 0;
+}
+
+.gg-admin-shell-dashboard__metric {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.gg-admin-shell-dashboard__value {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+a.gg-admin-shell-dashboard__value:hover,
+a.gg-admin-shell-dashboard__value:focus {
+	color: var( --gg-admin-accent, #254032 );
+}
+
+.gg-admin-shell-dashboard__label {
+	font-size: 12px;
+	color: #646970;
+	margin-top: 2px;
+}
+
+.gg-admin-shell-dashboard__cta {
+	display: inline-block;
+	margin-top: 12px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var( --gg-admin-accent, #254032 );
+	text-decoration: none;
+}
+
+.gg-admin-shell-dashboard__cta:hover,
+.gg-admin-shell-dashboard__cta:focus {
+	text-decoration: underline;
+}
+
+.gg-admin-shell-dashboard__loading,
+.gg-admin-shell-dashboard__empty {
+	margin: 0;
+	color: #646970;
+}
+
+.gg-admin-shell-dashboard__loading--error {
+	color: #b32d2e;
+}
+
+/* ----------------------------------------------------------------------------
+ * Shell admin pages (Gather Grove → Dashboard / Integrations / Settings).
+ *
+ * These render under the `gather-grove` slug, where the plugin's token sheet
+ * does not load (Admin::enqueue_assets gates on `gg-`), so styles here are
+ * self-contained like the widget above. Forest #254032 is the GG brand accent.
+ * ------------------------------------------------------------------------- */
+
+.gg-shell-page__intro {
+	margin: 4px 0 18px;
+	font-size: 14px;
+	color: #50575e;
+	max-width: 60em;
+}
+
+.gg-shell-empty {
+	margin: 16px 0;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	color: #646970;
+}
+
+.gg-shell-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 320px, 1fr ) );
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.gg-shell-card {
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	padding: 18px 20px 20px;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.gg-shell-card__title {
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.gg-shell-card__metrics {
+	display: grid;
+	grid-template-columns: repeat( 2, 1fr );
+	gap: 14px 18px;
+	margin: 0 0 4px;
+}
+
+.gg-shell-card__metric {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.gg-shell-card__value {
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.15;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+a.gg-shell-card__value:hover,
+a.gg-shell-card__value:focus {
+	color: var( --gg-admin-accent, #254032 );
+}
+
+.gg-shell-card__label {
+	font-size: 12px;
+	color: #646970;
+	margin-top: 3px;
+}
+
+.gg-shell-card__cta {
+	margin-top: 16px;
+}
+
+/* Settings tabs */
+
+.gg-shell-tabs {
+	margin-bottom: 0;
+}
+
+.gg-shell-settings__body {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: 0;
+	padding: 20px 22px;
+}
+
+/* Integrations tiles */
+
+.gg-shell-tile__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+
+.gg-shell-tile .gg-shell-card__title {
+	margin: 0;
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 16px;
+	color: #1d2327;
+}
+
+.gg-shell-tile__status {
+	flex: 0 0 auto;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 2px 9px;
+	border-radius: 10px;
+}
+
+.gg-shell-tile__status--active {
+	color: #0a5a2e;
+	background: #e3f3e8;
+}
+
+.gg-shell-tile__desc {
+	margin: 0 0 10px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.gg-shell-tile__meta {
+	margin: 0 0 14px;
+	color: #8c8f94;
+	font-size: 12px;
+}
+
+.gg-shell-tile__action {
+	margin-top: auto;
+}
+
+.gg-shell-grid--tiles .gg-shell-tile {
+	display: flex;
+	flex-direction: column;
+}
+
+/* ----------------------------------------------------------------------------
+ * Branded CTAs. The shell's own card / tile call-to-action buttons render as
+ * WordPress-native `.button` (default blue). Repaint ONLY our CTA classes to the
+ * "leave a review" prompt) keep their native styling. Colours come from the
+ * StyleBridge `:root` overrides when set, else fall back to GG forest.
+ * ------------------------------------------------------------------------- */
+
+.gg-shell-page .button.gg-shell-card__cta,
+.gg-shell-page .button.gg-shell-tile__action {
+	background: var( --gg-admin-accent, #254032 );
+	border-color: var( --gg-admin-accent, #254032 );
+	color: #fff;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.gg-shell-page .button.gg-shell-card__cta:hover,
+.gg-shell-page .button.gg-shell-card__cta:focus,
+.gg-shell-page .button.gg-shell-tile__action:hover,
+.gg-shell-page .button.gg-shell-tile__action:focus {
+	background: var( --gg-admin-accent-strong, #1b2e24 );
+	border-color: var( --gg-admin-accent-strong, #1b2e24 );
+	color: #fff;
+}
+
+.gg-shell-page .button.gg-shell-card__cta:focus,
+.gg-shell-page .button.gg-shell-tile__action:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var( --gg-admin-accent, #254032 );
+}
+
+/* ----------------------------------------------------------------------------
+ * Wording screen (core 0.63.0, Vocabulary\WordingPage). One card per plugin,
+ * a form-table of terms and sentences inside it. Tokens with the same
+ * self-contained fallbacks as the rest of this sheet.
+ * ------------------------------------------------------------------------- */
+
+.gg-wording__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+	margin: 0 0 16px;
+}
+
+.gg-wording__jump a {
+	margin-right: 12px;
+}
+
+.gg-wording__group {
+	margin-bottom: 20px;
+}
+
+.gg-wording__table {
+	margin-top: 0;
+}
+
+.gg-wording__table th {
+	width: 220px;
+}
+
+.gg-wording__name {
+	font-weight: 600;
+}
+
+.gg-wording__changed {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 500;
+	background: var( --gg-color-primary-soft, #e7efe7 );
+	color: var( --gg-color-text, #1d2327 );
+}
+
+.gg-wording__where {
+	font-weight: 400;
+	margin-top: 4px;
+}
+
+.gg-wording__pair {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+.gg-wording__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+.gg-wording__field label {
+	font-size: 12px;
+	color: var( --gg-color-text-muted, #50575e );
+}
+
+.gg-wording__pair .regular-text {
+	width: 16em;
+	max-width: 100%;
+}
+
+.gg-wording__keep,
+.gg-wording__pack,
+.gg-wording__preview,
+.gg-wording__tokens {
+	margin: 8px 0 0;
+}
+
+.gg-wording__pack label {
+	margin-right: 6px;
+}
+
+.gg-wording__reset-wrap {
+	margin: 6px 0 0;
+}
+
+.gg-wording .button-link.gg-wording__reset {
+	color: var( --gg-color-error, #b32d2e );
+}

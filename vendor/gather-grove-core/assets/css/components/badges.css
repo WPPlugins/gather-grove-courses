@@ -1,0 +1,79 @@
+/**
+ * Gather Grove — Status badges.
+ *
+ * Pill-shaped status indicators used in list tables, dashboards, and
+ * detail headers. Pattern lifted from gather-grove-booking (49 domain
+ * variants, tighter `2px 8px` padding for refined rhythm at 12px text)
+ * and rebuilt against the canonical token cascade so a studio's brand
+ * palette (set in Booking → Settings → Style) flows through to every
+ * plugin without any per-plugin work.
+ *
+ * Base + 8 semantic variants. Plugins extend with domain-specific
+ * aliases (`.gg-badge--confirmed extends .gg-badge--success`).
+ *
+ * All values flow through `--gg-color-*` tokens; the resolution
+ * cascade (Booking user-style → Elementor global → GG default) is
+ * documented in `gather-grove-core/docs/ecosystem-conventions.md` §7.
+ */
+
+.gg-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: var(--gg-radius-pill);
+	font-size: var(--gg-type-size-xs);
+	font-weight: var(--gg-type-weight-bold);
+	line-height: 1.5;
+	letter-spacing: var(--gg-type-tracking-wide);
+	text-transform: uppercase;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+/* ----- Semantic variants ----------------------------------------------- */
+
+.gg-badge--success {
+	background-color: var(--gg-color-success-soft);
+	color: var(--gg-color-success);
+}
+
+.gg-badge--warning {
+	background-color: var(--gg-color-warning-soft);
+	color: var(--gg-color-warning);
+}
+
+.gg-badge--error {
+	background-color: var(--gg-color-error-soft);
+	color: var(--gg-color-error);
+}
+
+.gg-badge--info {
+	background-color: var(--gg-color-info-soft);
+	color: var(--gg-color-info);
+}
+
+.gg-badge--neutral {
+	background-color: var(--gg-color-neutral-soft);
+	color: var(--gg-color-neutral);
+}
+
+.gg-badge--muted {
+	background-color: var(--gg-color-muted-soft);
+	color: var(--gg-color-muted);
+}
+
+.gg-badge--accent {
+	background-color: var(--gg-color-accent-soft);
+	color: var(--gg-color-accent);
+}
+
+.gg-badge--violet {
+	background-color: var(--gg-color-violet-soft);
+	color: var(--gg-color-violet);
+}
+
+/* ----- Optional outline variant for borderless surfaces ---------------- */
+
+.gg-badge--outline {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1px currentcolor;
+}

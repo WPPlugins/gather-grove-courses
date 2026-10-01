@@ -1,0 +1,608 @@
+/**
+ * Gather Grove Courses — two-pane course builder (admin).
+ *
+ * Outline tree (left) + lesson editor (right). Token-driven so it inherits the
+ * studio brand cascade Admin\Menu sets up; class prefix `.gg-courses-` per
+ * ecosystem-conventions §4. Collapses to a single column on narrow screens.
+ */
+
+.gg-courses-builder__app {
+	margin-top: var(--gg-space-4);
+}
+
+.gg-courses-builder__panes {
+	display: grid;
+	grid-template-columns: minmax(240px, 340px) 1fr;
+	gap: var(--gg-space-5);
+	align-items: start;
+}
+
+@media (max-width: 782px) {
+	.gg-courses-builder__panes {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ── Outline ──────────────────────────────────────────────────────── */
+
+.gg-courses-builder__outline {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-4);
+}
+
+.gg-courses-builder__module {
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-3);
+}
+
+.gg-courses-builder__module-head {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	margin-bottom: var(--gg-space-2);
+}
+
+.gg-courses-builder__module-title {
+	flex: 1 1 auto;
+	font-weight: var(--gg-type-weight-bold);
+	border: 1px solid transparent;
+	background: transparent;
+	padding: var(--gg-space-1) var(--gg-space-2);
+	border-radius: var(--gg-radius-sm);
+}
+
+.gg-courses-builder__module-title:hover,
+.gg-courses-builder__module-title:focus {
+	border-color: var(--gg-color-border);
+	background: var(--gg-color-background);
+}
+
+.gg-courses-builder__module-controls {
+	display: inline-flex;
+	gap: var(--gg-space-1);
+	flex: 0 0 auto;
+}
+
+.gg-courses-builder__lessons {
+	list-style: none;
+	margin: 0 0 var(--gg-space-2);
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.gg-courses-builder__lesson {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-1) var(--gg-space-2);
+	border-radius: var(--gg-radius-sm);
+}
+
+.gg-courses-builder__lesson.is-current {
+	background: var(--gg-color-primary-soft);
+}
+
+.gg-courses-builder__lesson-title {
+	flex: 1 1 auto;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	padding: 0;
+	color: var(--gg-color-text);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-builder__lesson.is-current .gg-courses-builder__lesson-title {
+	font-weight: var(--gg-type-weight-bold);
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-builder__lesson-controls {
+	display: inline-flex;
+	gap: var(--gg-space-1);
+	flex: 0 0 auto;
+}
+
+.gg-courses-builder__tag {
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-accent);
+	text-transform: uppercase;
+	letter-spacing: var(--gg-type-tracking-wide);
+}
+
+.gg-courses-builder__danger {
+	color: var(--gg-color-error);
+}
+
+.gg-courses-builder__add-lesson {
+	font-size: var(--gg-type-size-sm);
+}
+
+/* ── Editor ───────────────────────────────────────────────────────── */
+
+.gg-courses-builder__editor {
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	padding: var(--gg-space-5);
+}
+
+.gg-courses-builder__fields {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-4);
+	max-width: 720px;
+}
+
+.gg-courses-builder__field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-1);
+}
+
+.gg-courses-builder__field label {
+	font-weight: var(--gg-type-weight-bold);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-builder__field input[type="text"],
+.gg-courses-builder__field input[type="url"],
+.gg-courses-builder__field input[type="number"],
+.gg-courses-builder__field select,
+.gg-courses-builder__field textarea {
+	width: 100%;
+	max-width: 100%;
+}
+
+.gg-courses-builder__field input[type="number"] {
+	max-width: 8rem;
+}
+
+.gg-courses-builder__field-help {
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+}
+
+/* Inline checkbox + label (the form block's "completes the lesson" opt-in). */
+.gg-courses-builder__checkbox {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+}
+
+/* Module "unlocks after" gate picker (ADR 0009). */
+.gg-courses-builder__module-prereq-label {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	margin-bottom: var(--gg-space-2);
+	font-size: var(--gg-type-size-xs);
+	color: var(--gg-color-text-muted);
+	white-space: nowrap;
+}
+
+.gg-courses-builder__module-prereq {
+	flex: 1 1 auto;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.gg-courses-builder__check {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-builder__editor-actions {
+	margin-top: var(--gg-space-5);
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-3);
+}
+
+.gg-courses-builder__save-status {
+	color: var(--gg-color-text-muted);
+	font-size: var(--gg-type-size-sm);
+}
+
+.gg-courses-builder__empty,
+.gg-courses-builder__loading {
+	color: var(--gg-color-text-muted);
+	font-style: italic;
+}
+
+/* ── Course picker ────────────────────────────────────────────────── */
+
+/* The picker is a `.gg-card--table` of `.gg-courses-table` rows since 1.26.0;
+   the hand-built `__picker` / `__picker-item` / `__picker-status` surface it
+   used to be is gone, because it was a card and a badge spelled differently.
+   Only the link weight is still ours. */
+
+.gg-admin .gg-courses-builder__picker-title {
+	font-weight: var(--gg-type-weight-bold);
+	text-decoration: none;
+}
+
+
+/* ── Content blocks (ordered multi-block lesson content) ──────────── */
+
+.gg-courses-builder__blocks {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+}
+
+/* A block card mirrors the quiz question card so the editor reads as one
+   system: bordered surface, type tag top-left, controls top-right. */
+.gg-courses-builder__block {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+	padding: var(--gg-space-4);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+}
+
+.gg-courses-builder__block-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-builder__block-controls {
+	display: inline-flex;
+	gap: var(--gg-space-1);
+}
+
+.gg-courses-builder__add-block {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	margin-top: var(--gg-space-2);
+}
+
+.gg-courses-builder__authoring-format {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--gg-space-2);
+	margin-top: var(--gg-space-3);
+}
+
+.gg-courses-builder__authoring-format > label {
+	font-weight: 600;
+}
+
+/* ── Materials repeater (the materials block's rows) ──────────────── */
+
+.gg-courses-builder__material-rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-builder__material {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-builder__material-label {
+	flex: 0 0 30%;
+}
+
+/* Explicit flex bases govern main-axis sizing, so the generic
+   .gg-courses-builder__field width: 100% rules stay harmless here. */
+.gg-courses-builder__material-url {
+	flex: 1 1 0%;
+}
+
+.gg-courses-builder__materials > .button-link {
+	align-self: flex-start;
+	margin-top: var(--gg-space-1);
+}
+
+/* ── Media Library picker (a URL field + its "Choose…" button) ────── */
+
+.gg-courses-builder__media-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--gg-space-2);
+}
+
+/* The input takes the slack; the button keeps its intrinsic width. The
+   explicit flex basis governs main-axis sizing, so the generic
+   .gg-courses-builder__field width: 100% rules stay harmless here. */
+.gg-courses-builder__media-row > input,
+.gg-courses-builder__media-row > textarea {
+	flex: 1 1 0%;
+	min-width: 0;
+}
+
+.gg-courses-builder__media-button {
+	flex: 0 0 auto;
+}
+
+/* ── Drag and drop reordering ─────────────────────────────────────── */
+
+.gg-courses-builder__drag-handle {
+	flex: 0 0 auto;
+	cursor: grab;
+	user-select: none;
+	padding: 0 var(--gg-space-1);
+	line-height: 1;
+	color: var(--gg-color-muted, #787c82);
+}
+
+.gg-courses-builder__drag-handle:active {
+	cursor: grabbing;
+}
+
+.gg-courses-builder__module,
+.gg-courses-builder__lesson,
+.gg-courses-builder__block {
+	position: relative;
+}
+
+.is-dragging {
+	opacity: 0.5;
+}
+
+/* Insertion line. Drawn on a pseudo-element so it never reflows the list
+   underneath it mid-drag — a shifting target is impossible to aim at. */
+.is-drop-before::before,
+.is-drop-after::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--gg-color-primary, #2271b1);
+	pointer-events: none;
+}
+
+.is-drop-before::before {
+	top: -1px;
+}
+
+.is-drop-after::after {
+	bottom: -1px;
+}
+
+/* An empty module's lesson list is a drop target in its own right, so it
+   needs a visible body to aim at even with no rows in it. */
+.gg-courses-builder__lessons:empty {
+	min-height: var(--gg-space-6, 2rem);
+}
+
+.gg-courses-builder__lessons.is-drop-after {
+	outline: 2px dashed var(--gg-color-primary, #2271b1);
+	outline-offset: -2px;
+}
+
+/* ── Rich text (wp.editor inside a block card) ────────────────────── */
+
+/* wp_editor's wrapper is width-agnostic; without this it can overhang the
+   block card on narrow admin viewports. */
+.gg-courses-builder__block .wp-editor-wrap {
+	max-width: 100%;
+}
+
+/* ── Per-lesson "open in the player" link ─────────────────────────── */
+
+.gg-courses-builder__lesson-preview {
+	text-decoration: none;
+	color: var(--gg-color-muted, #787c82);
+	padding: 0 var(--gg-space-1);
+}
+
+.gg-courses-builder__lesson-preview:hover,
+.gg-courses-builder__lesson-preview:focus {
+	color: var(--gg-color-primary, #2271b1);
+}
+
+/* ── Video poster (capture / choose / preview) ────────────────────── */
+
+.gg-courses-builder__poster-capture {
+	align-items: center;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-builder__poster-capture .gg-courses-builder__block-poster-at {
+	max-width: 5rem;
+}
+
+.gg-courses-builder__poster-status {
+	font-size: var(--gg-type-size-xs);
+}
+
+.gg-courses-builder__poster-preview:empty {
+	display: none;
+}
+
+.gg-courses-builder__poster-preview img {
+	display: block;
+	max-width: 240px;
+	height: auto;
+	border-radius: var(--gg-radius-sm);
+	border: 1px solid var(--gg-color-border);
+}
+
+/* ── Collapsible course-level panels (1.39.1) ──────────────────────
+   Members and the Resource Library render as <details>, closed by
+   default, so the outline stays above the fold. The summary is the
+   heading plus a count; the platform supplies keyboard + screen-reader
+   behaviour. */
+
+.gg-courses-builder__panel {
+	margin-bottom: var(--gg-space-3);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+}
+
+.gg-courses-builder__panel:last-of-type {
+	margin-bottom: var(--gg-space-5);
+}
+
+.gg-courses-builder__panel-summary {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-3) var(--gg-space-4);
+	cursor: pointer;
+	list-style: none;
+}
+
+.gg-courses-builder__panel-summary::-webkit-details-marker {
+	display: none;
+}
+
+.gg-courses-builder__panel-summary::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 0.5em;
+	height: 0.5em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(-45deg);
+	transition: transform 0.15s ease;
+}
+
+.gg-courses-builder__panel[open] > .gg-courses-builder__panel-summary::before {
+	transform: rotate(45deg);
+}
+
+.gg-courses-builder__panel-summary:focus-visible {
+	outline: 2px solid var(--gg-color-focus, currentColor);
+	outline-offset: 2px;
+}
+
+.gg-courses-builder__panel-title {
+	margin: 0;
+	font-size: var(--gg-type-size-lg);
+}
+
+.gg-courses-builder__panel-count {
+	color: var(--gg-color-text-muted);
+	font-weight: var(--gg-type-weight-regular, 400);
+}
+
+.gg-courses-builder__panel-body {
+	padding: 0 var(--gg-space-4) var(--gg-space-4);
+}
+
+/* ── Members (add / remove people) ─────────────────────────────────── */
+
+.gg-courses-builder__members.is-empty {
+	display: none;
+}
+
+.gg-courses-builder__members-intro {
+	margin: 0 0 var(--gg-space-3);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-builder__member-list,
+.gg-courses-builder__member-results {
+	margin: 0 0 var(--gg-space-3);
+	padding: 0;
+	list-style: none;
+}
+
+.gg-courses-builder__member,
+.gg-courses-builder__member-result {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--gg-space-3);
+	padding: var(--gg-space-2) 0;
+	border-bottom: 1px solid var(--gg-color-border);
+}
+
+.gg-courses-builder__member-name {
+	font-weight: var(--gg-type-weight-bold);
+}
+
+.gg-courses-builder__member-email {
+	flex: 1 1 auto;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-builder__member-add input[type="search"] {
+	max-width: 24rem;
+	width: 100%;
+}
+
+/* ── Resource Library (course-wide sections) ──────────────────────── */
+
+.gg-courses-builder__resources-intro {
+	margin: 0 0 var(--gg-space-3);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-builder__resources-flags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-4);
+	margin-bottom: var(--gg-space-3);
+}
+
+.gg-courses-builder__resource-sections {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+	margin-bottom: var(--gg-space-3);
+}
+
+.gg-courses-builder__resource-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-2);
+	padding: var(--gg-space-4);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+}
+
+.gg-courses-builder__resource-section-head {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-builder__resource-section-head input {
+	flex: 1 1 auto;
+	font-weight: var(--gg-type-weight-bold);
+}
+
+.gg-courses-builder__resource {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-2);
+}
+
+.gg-courses-builder__resource-label {
+	flex: 1 1 30%;
+}
+
+.gg-courses-builder__resource-url {
+	flex: 1 1 50%;
+}
+
+.gg-courses-builder__resources-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-3);
+}
+
