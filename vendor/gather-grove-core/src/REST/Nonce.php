@@ -113,6 +113,7 @@ final class Nonce {
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( self::class, 'read' ),
+					// Public on purpose: it only mints a nonce for the caller's OWN session (expired-nonce clients may be logged out); it discloses nothing.
 					'permission_callback' => '__return_true',
 				),
 			)
@@ -216,10 +217,13 @@ final class Nonce {
 
 		$printed = true;
 
-		printf(
-			'<script id="gg-rest-nonce-config">window.ggRestNonce=%s;</script><script src="%s" id="gg-rest-nonce-js"></script>',
-			wp_json_encode( self::script_config() ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output is JS, not HTML.
-			esc_url( Core::asset_url( 'assets/js/gg-rest-nonce.js' ) )
-		);
+		// 0.71.1 — the registered handle, printed through the dependency API
+		// (wp.org Communities Round 1: "use wp_enqueue commands"). Same output
+		// as before in substance: the config object (now via the
+		// `wp_localize_script()` that registration already attaches), then the
+		// file. `wp_print_scripts()` marks the handle done, so a later
+		// `wp_footer()` on the same page does not print a second copy.
+		self::register_script();
+		wp_print_scripts( array( self::HANDLE ) );
 	}
 }

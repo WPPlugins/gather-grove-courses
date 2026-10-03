@@ -30,8 +30,14 @@ final class DashboardWidget {
 	/** WP dashboard widget id. */
 	public const WIDGET_ID = 'gg_admin_shell_dashboard';
 
-	/** Script + style handle. */
+	/** Script handle. */
 	private const ASSET_HANDLE = 'gg-admin-shell';
+
+	/**
+	 * Style handle — the widget's own scoped sheet. Distinct from the shell
+	 * pages' `gg-admin-shell` style so the two never share inline CSS.
+	 */
+	public const STYLE_HANDLE = 'gg-dashboard-widget';
 
 	/**
 	 * Registers the dashboard widget. Called on wp_dashboard_setup.
@@ -74,30 +80,24 @@ final class DashboardWidget {
 			return;
 		}
 
-		// Tokens first (0.22.0) so the widget's var(--gg-color-*) references
-		// resolve to the Grove defaults even before a studio sets a brand —
-		// matching what every sibling admin screen already shows.
+		// 🚨 Nothing at `:root` / `body` on the WordPress Dashboard (0.71.1,
+		// wp.org review). This used to enqueue tokens.css and the studio's
+		// FRONT-END palette (StyleBridge::inline_css()) here, which declared
+		// `--gg-*` on `:root` for a screen Gather Grove does not own. The widget
+		// now carries its own sheet with every selector under the widget's
+		// postbox id, and the studio accent — the admin-safe, contrast-clamped
+		// identity layer (StyleBridge::admin_vars()) — is declared on that same
+		// id, so it inherits into the widget and nowhere else.
 		wp_enqueue_style(
-			'gg-tokens',
-			Core::asset_url( 'tokens/tokens.css' ),
+			self::STYLE_HANDLE,
+			Core::asset_url( 'assets/admin/css/gg-dashboard-widget.css' ),
 			[],
 			Core::VERSION
 		);
 
-		wp_enqueue_style(
-			self::ASSET_HANDLE,
-			Core::asset_url( 'assets/admin/css/gather-grove-admin-shell.css' ),
-			[ 'gg-tokens' ],
-			Core::VERSION
-		);
-
-		// Studio brand cascade for the at-a-glance widget on index.php — emit the
-		// `:root { --gg-color-* }` overrides the studio set so the widget's accents
-		// track the chosen palette. Empty when nothing is set (forest fallbacks in
-		// the CSS stand). (ADR 0001 payload 3a — StyleBridge is core now.)
-		$brand = ( new \GatherGrove\Core\Brand\StyleBridge() )->inline_css();
-		if ( '' !== $brand ) {
-			wp_add_inline_style( self::ASSET_HANDLE, wp_strip_all_tags( $brand ) );
+		$accent = self::scoped_accent_css( ( new \GatherGrove\Core\Brand\StyleBridge() )->admin_vars() );
+		if ( '' !== $accent ) {
+			wp_add_inline_style( self::STYLE_HANDLE, wp_strip_all_tags( $accent ) );
 		}
 
 		wp_enqueue_script(
@@ -118,6 +118,24 @@ final class DashboardWidget {
 				'errorText' => __( 'Could not load dashboard data.', 'gather-grove-core' ),
 			]
 		);
+	}
+
+	/**
+	 * The admin accent declarations wrapped in the widget's own postbox id.
+	 *
+	 * Custom properties inherit, so declaring them on `#<widget id>` reaches
+	 * every rule in gg-dashboard-widget.css and nothing outside the widget.
+	 *
+	 * @param string $declarations `--gg-*: value;` pairs, no selector.
+	 * @return string A single `#gg_admin_shell_dashboard { … }` block, or ''.
+	 */
+	public static function scoped_accent_css( string $declarations ): string {
+		$declarations = trim( $declarations );
+		if ( '' === $declarations || false !== strpbrk( $declarations, '{}<>' ) ) {
+			return '';
+		}
+
+		return '#' . self::WIDGET_ID . ' { ' . $declarations . ' }';
 	}
 
 	/**

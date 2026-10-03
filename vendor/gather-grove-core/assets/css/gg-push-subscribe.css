@@ -1,0 +1,15 @@
+/* The push subscribe control — Pwa\Push\Subscribe::print_control(). */
+.gg-push { margin: .75rem 0; font-size: .9rem; }
+.gg-push[hidden] { display: none; }
+.gg-push__go {
+	border: 0;
+	border-radius: 999px;
+	padding: .45rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	background: var(--gg-color-primary-soft, #EEF4EC);
+	color: var(--gg-color-primary, #254032);
+}
+.gg-push__go[disabled] { opacity: .6; cursor: default; }
+.gg-push__done { color: var(--gg-color-text-muted, #6b675f); }

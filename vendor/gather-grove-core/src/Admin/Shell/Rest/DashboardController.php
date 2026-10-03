@@ -49,7 +49,17 @@ final class DashboardController {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_dashboard' ],
-				'permission_callback' => [ $this, 'check_permission' ],
+				// Coarse gate: the viewer must hold the capability of at least one
+				// registered module (logged in, for a module that names none).
+				'permission_callback' => function (): bool {
+					foreach ( $this->registry->all() as $module ) {
+						$capability = (string) ( $module['capability'] ?? '' );
+						if ( '' === $capability ? is_user_logged_in() : current_user_can( $capability ) ) {
+							return true;
+						}
+					}
+					return false;
+				},
 			]
 		);
 	}

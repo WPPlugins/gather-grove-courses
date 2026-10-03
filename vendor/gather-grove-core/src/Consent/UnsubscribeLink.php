@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * not signed in, possibly on a device that has never seen the site. A link that
  * lands on a login screen is not an unsubscribe mechanism. That is also why the
  * token carries the member id rather than an email address — nothing readable
- * about the account travels in a URL that will sit in an inbox forever.
+ * about the account travels in a URL that will sit in a mailbox forever.
  *
  * **It offers two choices, not one.** §16.7(b): unsubscribing from a sequence
  * offers *this sequence* and *all marketing*, and the global choice is honoured
@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
  * Nothing can click one of these links before Pulse ships, because nothing
  * sends marketing mail before Pulse ships. The primitives land first so the
  * consent model is settled before the first send exists, which is the whole
- * point of §14 listing this as a pre-1.0 blocker.
+ * point of §14 listing this as a pre-1.0 must-have.
  */
 final class UnsubscribeLink {
 

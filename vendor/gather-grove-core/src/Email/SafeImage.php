@@ -46,7 +46,7 @@ final class SafeImage {
 	 * Formats no email client is safe to be handed.
 	 *
 	 * ⚠ AVIF rides along with WebP deliberately. It is the next format an
-	 * optimiser reaches for, its inbox support is worse rather than better,
+	 * optimiser reaches for, its mail-client support is worse rather than better,
 	 * and finding that out the way WebP was found out costs a studio a send.
 	 */
 	private const UNSAFE = array( 'webp', 'avif' );
@@ -92,7 +92,7 @@ final class SafeImage {
 	 * ⚠ **Changed with `META_KEY`, never reused.** A copy re-encoded under the
 	 * old name keeps the old URL, and Gmail's image proxy caches by URL — so a
 	 * better file behind the same address would keep serving the old one to
-	 * exactly the inboxes that matter. A new name is a new URL.
+	 * exactly the mail clients that matter. A new name is a new URL.
 	 */
 	private const SUFFIX = 'ggemail-1200';
 

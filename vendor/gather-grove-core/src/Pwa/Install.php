@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace GatherGrove\Core\Pwa;
 
+use GatherGrove\Core\Core;
 use GatherGrove\Core\Portal\Shell\MemberSurface;
 
 defined( 'ABSPATH' ) || exit;
@@ -58,28 +59,31 @@ final class Install {
 		add_action( 'wp_head', array( __CLASS__, 'print_head' ), 5 );
 	}
 
+	/** Script handle for the service-worker registration (0.71.1). */
+	public const WORKER_HANDLE = 'gg-pwa-worker';
+
+	/** Script AND style handle for the install prompt (0.71.1). */
+	public const PROMPT_HANDLE = 'gg-pwa-install';
+
 	/**
-	 * The tags that make a page installable.
+	 * The tags that make a page installable, as a string.
 	 *
-	 * 🚨 **Returned as a string, not just echoed on `wp_head`**, because the
-	 * suite's most-used member surfaces — a room, a campfire, the messages
-	 * inbox — are **standalone documents that never run `wp_head()`**. A
-	 * manifest link emitted only on that hook would be missing from exactly
-	 * the pages a member would want to install. Those views print this
-	 * themselves; see the Communities side of P1 — or, better, call
+	 * 🚨 **Kept for callers that place the tags themselves**, because the
+	 * suite's most-used member surfaces — a room, a campfire, a
+	 * conversation — are **standalone documents that never run `wp_head()`**. Prefer
 	 * {@see self::print_tags()}, which prints the same thing escaped at the
-	 * echo.
+	 * echo; this returns exactly what it prints.
+	 *
+	 * 0.71.1: no hand-written `<script>` any more (wp.org Communities Round 1,
+	 * "use wp_enqueue commands"). The worker registration is the registered
+	 * `gg-pwa-worker` script, printed through `wp_print_scripts()`.
 	 */
 	public static function head_html(): string {
-		$tags = self::tags_html();
+		ob_start();
+		self::print_tags();
+		$html = ob_get_clean();
 
-		if ( '' === $tags ) {
-			return '';
-		}
-
-		$js = self::worker_js();
-
-		return $tags . ( '' !== $js ? '<script>' . $js . '</script>' . "\n" : '' );
+		return (string) $html;
 	}
 
 	/**
@@ -87,11 +91,15 @@ final class Install {
 	 *
 	 * 🚨 wp.org's scanner ignores `phpcs:ignore`, so "built from escaped parts"
 	 * behind an annotation is still a finding. The `<link>` / `<meta>` tags go
-	 * through `wp_kses()` with an allow-list of exactly those two tags, and the
-	 * worker registration through `wp_print_inline_script_tag()`. The output
-	 * is the same markup {@see self::head_html()} returns.
+	 * through `wp_kses()` with an allow-list of exactly those two tags.
 	 *
-	 * For the standalone member documents that run no `wp_head()`.
+	 * 0.71.1: the worker registration is an enqueue-API script —
+	 * `assets/js/gg-pwa-worker.js`, with the two per-site values as a one-line
+	 * `wp_add_inline_script()` before it — printed right here through
+	 * `wp_print_scripts()`, because the standalone member documents this is
+	 * for run no `wp_head()` / `wp_footer()` to print a queue. On a themed page
+	 * this runs on `wp_head` and prints the same way; a handle already printed
+	 * is not printed twice.
 	 */
 	public static function print_tags(): void {
 		$tags = self::tags_html();
@@ -102,10 +110,8 @@ final class Install {
 
 		echo wp_kses( $tags, self::TAG_HTML );
 
-		$js = self::worker_js();
-
-		if ( '' !== $js ) {
-			wp_print_inline_script_tag( $js );
+		if ( self::register_worker() ) {
+			wp_print_scripts( array( self::WORKER_HANDLE ) );
 		}
 	}
 
@@ -152,29 +158,45 @@ final class Install {
 	}
 
 	/**
-	 * Start the service worker (P2).
+	 * Register the service-worker start-up script (P2), or false when there is
+	 * no worker to start.
 	 *
-	 * ⚠ **Registered from the head tags rather than on its own hook**, because
+	 * ⚠ **Printed with the head tags rather than on its own hook**, because
 	 * the surfaces that matter are standalone documents which run no
-	 * `wp_head()` — the same reason {@see self::head_html()} is a string. One
+	 * `wp_head()` — the same reason {@see self::head_html()} exists. One
 	 * source, one place to keep in step.
 	 *
-	 * 🔑 `scope: '/'` is stated explicitly. The worker is served from the site
-	 * root so its default scope is already right, and saying so means a browser
-	 * that resolves the URL oddly fails loudly here rather than quietly
-	 * controlling nothing.
+	 * The file carries the logic; the only thing that crosses from PHP is the
+	 * worker URL and its scope, as one `window.ggPwaWorker = {…};` line.
 	 */
-	private static function worker_js(): string {
+	private static function register_worker(): bool {
 		if ( ! class_exists( ServiceWorker::class ) ) {
-			return '';
+			return false;
 		}
 
-		$url   = esc_url( ServiceWorker::url() );
-		$scope = esc_url( home_url( '/' ) );
+		if ( wp_script_is( self::WORKER_HANDLE, 'registered' ) ) {
+			return true;
+		}
 
-		return 'if("serviceWorker" in navigator){window.addEventListener("load",function(){'
-			. 'navigator.serviceWorker.register("' . $url . '",{scope:"' . $scope . '"}).catch(function(){});'
-			. '});}';
+		wp_register_script(
+			self::WORKER_HANDLE,
+			Core::asset_url( 'assets/js/gg-pwa-worker.js' ),
+			array(),
+			Core::VERSION,
+			array(
+				'in_footer' => false,
+				'strategy'  => 'defer',
+			)
+		);
+
+		$config = array(
+			'url'   => esc_url_raw( ServiceWorker::url() ),
+			'scope' => esc_url_raw( home_url( '/' ) ),
+		);
+
+		wp_add_inline_script( self::WORKER_HANDLE, 'window.ggPwaWorker = ' . wp_json_encode( $config ) . ';', 'before' );
+
+		return true;
 	}
 
 	/**
@@ -198,26 +220,30 @@ final class Install {
 	/**
 	 * The prompt itself — one calm line, dismissible, platform-aware.
 	 *
-	 * Rendered by a host plugin where it makes sense (the community home, the
-	 * inbox), never injected site-wide by core: core does not own a
+	 * Rendered by a host plugin where it makes sense (the community home, a
+	 * conversation), never injected site-wide by core: core does not own a
 	 * member-facing screen (portal-shell contract §9.4), and a floating banner
 	 * that appears on somebody else's page is the opposite of the boundary the
 	 * whole R-arc drew.
 	 */
 	public static function prompt_html(): string {
-		if ( ! self::should_offer() ) {
-			return '';
-		}
+		ob_start();
+		self::print_prompt();
+		$html = ob_get_clean();
 
-		return self::prompt_markup() . '<script>' . self::prompt_js() . '</script><style>' . self::prompt_css() . '</style>';
+		return (string) $html;
 	}
 
 	/**
 	 * Print the install prompt, escaped at the echo (0.70.0) — the same
 	 * output {@see self::prompt_html()} returns. Markup through `wp_kses()`
-	 * with an allow-list of exactly its tags and data attributes, the script
-	 * through `wp_print_inline_script_tag()`, the rules through `wp_kses()`
-	 * allowing `<style>` alone (the CSS holds no `>` or `&` for it to touch).
+	 * with an allow-list of exactly its tags and data attributes.
+	 *
+	 * 0.71.1: the behaviour and the rules are files —
+	 * `assets/js/gg-pwa-install.js` and `assets/css/gg-pwa-install.css`, one
+	 * `gg-pwa-install` handle each — printed here through `wp_print_styles()`
+	 * and `wp_print_scripts()` rather than queued, because the host pages
+	 * include standalone documents that print no queue. Printed once per page.
 	 */
 	public static function print_prompt(): void {
 		if ( ! self::should_offer() ) {
@@ -225,8 +251,38 @@ final class Install {
 		}
 
 		echo wp_kses( self::prompt_markup(), self::PROMPT_HTML );
-		wp_print_inline_script_tag( self::prompt_js() );
-		echo wp_kses( '<style>' . self::prompt_css() . '</style>', array( 'style' => array() ) );
+
+		self::register_prompt_assets();
+		wp_print_styles( array( self::PROMPT_HANDLE ) );
+		wp_print_scripts( array( self::PROMPT_HANDLE ) );
+	}
+
+	/**
+	 * The prompt's script and stylesheet. Static files: nothing per-site
+	 * crosses, so there is no inline data at all.
+	 */
+	private static function register_prompt_assets(): void {
+		if ( ! wp_style_is( self::PROMPT_HANDLE, 'registered' ) ) {
+			wp_register_style(
+				self::PROMPT_HANDLE,
+				Core::asset_url( 'assets/css/gg-pwa-install.css' ),
+				array(),
+				Core::VERSION
+			);
+		}
+
+		if ( ! wp_script_is( self::PROMPT_HANDLE, 'registered' ) ) {
+			wp_register_script(
+				self::PROMPT_HANDLE,
+				Core::asset_url( 'assets/js/gg-pwa-install.js' ),
+				array(),
+				Core::VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 
 	/** What {@see self::print_prompt()} lets through `wp_kses()`. */
@@ -284,61 +340,6 @@ final class Install {
 			. '</div>';
 
 		return $html;
-	}
-
-	/**
-	 * ⚠ Inline, like the shell's own behaviour budget: this is ~30 lines that
-	 * must run on standalone documents which load no enqueued assets at all.
-	 */
-	private static function prompt_js(): string {
-		return '(function(){'
-			. 'var box=document.querySelector("[data-gg-pwa-install]");if(!box)return;'
-			// Already installed? Then this was answered long ago.
-			. 'if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return;'
-			. 'if(window.navigator.standalone)return;'
-			// 🚨 **"Not now" means not now, not never.** The first version stored
-			// a permanent flag, so one tap — or a mis-tap on a small × — closed
-			// the only invitation a member would ever get, with no way back.
-			// Found the hard way on a real phone. It now expires, and the KEY
-			// NAME CHANGED deliberately: an old permanent dismissal is ignored
-			// rather than migrated, so anybody stuck behind one gets the offer
-			// back on this release.
-			. 'try{var until=parseInt(window.localStorage.getItem("ggPwaSnoozedUntil")||"0",10);'
-			. 'if(until&&Date.now()<until)return;}catch(e){}'
-			. 'var go=box.querySelector("[data-gg-pwa-go]"),ios=box.querySelector("[data-gg-pwa-ios]"),no=box.querySelector("[data-gg-pwa-dismiss]");'
-			. 'var deferred=null;'
-			. 'window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;box.hidden=false;if(go)go.hidden=false;});'
-			// iOS: no event will ever come, so decide from the platform and
-			// show the gesture instead.
-			. 'var isIos=/iPad|iPhone|iPod/.test(window.navigator.userAgent)&&!window.MSStream;'
-			. 'if(isIos){box.hidden=false;if(ios)ios.hidden=false;}'
-			. 'if(go){go.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred=null;box.hidden=true;});}'
-			. 'if(no){no.addEventListener("click",function(){box.hidden=true;'
-			. 'try{window.localStorage.setItem("ggPwaSnoozedUntil",String(Date.now()+30*24*60*60*1000));}catch(e){}});}'
-			. '})();';
-	}
-
-	/**
-	 * ⚠ Literal fallbacks on every token: a standalone Communities document
-	 * loads no `tokens.css` (the 1.5.0 lesson, still true).
-	 */
-	private static function prompt_css(): string {
-		// ⚠ Stacked, not a row. The first version was a flex row of copy +
-		// hint + a bare ×, which on a phone wrapped into an unreadable block
-		// with the one thing you could press hidden at the end of it.
-		return '.gg-pwa-install{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;'
-			. 'margin:1.25rem 0;padding:1rem 1.1rem;'
-			. 'border-radius:var(--gg-radius-lg,16px);background:var(--gg-color-surface,#FFFFFF);'
-			. 'box-shadow:var(--gg-shadow-sm,0 2px 12px rgba(28,26,22,.06));font-size:.9rem;line-height:1.5;}'
-			. '.gg-pwa-install[hidden]{display:none;}'
-			. '.gg-pwa-install__text{margin:0;font-weight:600;}'
-			. '.gg-pwa-install__ios{margin:0;color:var(--gg-color-text-muted,#6b675f);}'
-			. '.gg-pwa-install__go{border:0;border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-weight:600;cursor:pointer;'
-			. 'background:var(--gg-color-primary,#254032);color:var(--gg-color-text-inverse,#FEFAF7);}'
-			// A labelled control, not a bare ×: a member should know what they
-			// are pressing, and "Not now" says what it now actually does.
-			. '.gg-pwa-install__no{border:0;background:none;font:inherit;font-size:.85rem;cursor:pointer;padding:.35rem 0;'
-			. 'color:var(--gg-color-text-muted,#6b675f);text-decoration:underline;min-height:2.75rem;}';
 	}
 
 	private static function on_member_surface(): bool {

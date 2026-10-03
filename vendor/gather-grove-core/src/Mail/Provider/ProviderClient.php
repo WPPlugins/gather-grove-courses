@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * One outbound HTTP call, isolated so the adapters are testable.
  *
- * 🔑 A seam for the fourth time in this plugin — after `HistorySource`,
- * `CohortSource` and `HouseholdSource` — and here it is doing the most work.
+ * 🔑 A seam for the fourth time in this plugin — after the history,
+ * group and household sources — and here it is doing the most work.
  * Provider onboarding is *entirely* HTTP: create a sending server, register a
  * domain, read back DKIM records, poll verification. Without this interface
  * none of it is verifiable without live accounts at three vendors, and the whole

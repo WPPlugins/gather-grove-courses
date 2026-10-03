@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * from a secret the browser generated and shared only with this site. That is
  * also why the payload can carry a member's name — and why it still carries
  * **only** *"Ada sent you a message"* and never the message body (§7.5, the
- * same rule `HOOK_DM_SENT` follows).
+ * same rule the hooks that announce a message follow: ids, never the body).
  *
  * ## 🚨 The portability finding — the spec was wrong, and better than it feared
  *
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
  * - `openssl_encrypt()` with `aes-128-gcm` for the sealing.
  *
  * `ext-openssl` is present on every host that can serve HTTPS. So the tier's
- * one feared blocker is not a blocker; §7.2 is corrected in the same PR.
+ * one feared obstacle is not one; §7.2 is corrected in the same PR.
  */
 final class Payload {
 

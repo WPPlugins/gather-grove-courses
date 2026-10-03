@@ -85,6 +85,10 @@ final class Connection {
 				'webhooks'            => array(),
 				'webhooks_checked_at' => '',
 				'last_reports'        => array(),
+				// Which provider account the stored key sends through
+				// (`server:<ID>` for Postmark) — what lets a re-saved key for
+				// the SAME account keep the setup it already proved (#193).
+				'sending_account'     => '',
 			),
 			is_array( $stored ) ? $stored : array()
 		);
@@ -144,7 +148,7 @@ final class Connection {
 	}
 
 	/**
-	 * The name a recipient sees in their inbox.
+	 * The name a recipient sees in their mail client.
 	 *
 	 * 🚨 **Blank is not "no name" — it is a bad name.** A bare address in a
 	 * `From` header makes every mail client invent a display name from the

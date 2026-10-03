@@ -14,7 +14,9 @@
  * one-file patch, and everything above it degrades cleanly via
  * {@see self::is_available()} to the legacy `gather_grove_style` override path.
  *
+ * Spike (2026-05-25, Elementor 4.0.9 + Elementor Pro 4.0.4) confirmed:
  *   - Color (`global-color-variable`) + Font (`global-font-variable`) Variables
+ *     are FREE-tier; only Size Variables need Elementor Pro. Our 7 brand Variables are
  *     5 colors + 2 fonts → all free.
  *   - `Variables_Service::create(['type','label','value'])` persists to the
  *     active Kit's JSON meta; the Kit CSS file then emits

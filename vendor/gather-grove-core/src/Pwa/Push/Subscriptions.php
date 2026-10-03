@@ -47,7 +47,7 @@ final class Subscriptions {
 	 * The browser vendors' push services. 🚨 An endpoint is somewhere THIS
 	 * SITE will POST to with a JWT minted for that origin, so a member must
 	 * not be able to point it at anything else — `https://10.0.0.5/admin/…`
-	 * would make every DM push a blind request into the studio's own network.
+	 * would make every push a blind request into the studio's own network.
 	 *
 	 * @var string[]
 	 */

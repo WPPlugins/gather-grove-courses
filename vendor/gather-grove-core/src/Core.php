@@ -46,6 +46,8 @@ final class Core {
 	 * widgets compose. The Brand payload is not extracted yet.
 	 * 0.2.0: the Admin Shell payload (ADR 0001) lives in core (`src/Admin/Shell/`),
 	 * booted from bootstrap.php.
+	 * 0.12.0: the account-provider interface (ecosystem-conventions §10/§10.1) lives
+	 * in core — the contract only; each plugin keeps its own implementation.
 	 * 0.13.0: Async\DeadLetterLog gains optional per-hook scoping on recent()/counts()/
 	 * clear() so a single consumer's dead-letter UI (and its "clear" button) touches
 	 * only its own jobs on a co-installed site (notion-sync RetryQueue convergence).
@@ -147,7 +149,7 @@ final class Core {
 	 * stroked and inherit because they render at 18–24px inside a page already
 	 * carrying the studio's palette. What carries over verbatim is the
 	 * rejected direction — no leaf in every glyph; the leaf appears once, as
-	 * the mark. `messages` is drawn but must not be rendered until DM M3.
+	 * the mark. `messages` is drawn but must not be rendered until something is behind it.
 	 * 0.27.0: `Portal\Shell` roles — `$context['role']`, stamped by
 	 * `for_surface()` beside `surface`, carrying the client-vs-instructor
 	 * split Booking's tab contract has had since 1.64.0. Slice P1 of
@@ -331,7 +333,7 @@ final class Core {
 	 * 0.37.0: the PWA tier, slice P2 — `Pwa\ServiceWorker` and `Pwa\Offline`.
 	 * 🚨 The worker NEVER caches an HTML document. A service worker cache is
 	 * shared by every profile on the device and survives logout, so a cached
-	 * room or DM thread is one member's private messages served to the next
+	 * room or private conversation is one member's private messages served to the next
 	 * person who opens the app — a data breach with a loading-spinner benefit.
 	 * Cache-first for static assets only; network-only for every document, every
 	 * `/wp-json/` call and admin-ajax; one plugin-owned offline page as the
@@ -353,7 +355,7 @@ final class Core {
 	 * its own notifications with its own VAPID key and posts them straight to
 	 * the browser vendor. No relay, no per-message cost, nobody else holding a
 	 * copy of a studio's notifications.
-	 * ✅ The spec's feared blocker does not exist: `gmp`/`bcmath` are NOT
+	 * ✅ The spec's feared obstacle does not exist: `gmp`/`bcmath` are NOT
 	 * needed. `openssl` + `hash_hkdf()` do RFC 8291 and RFC 8292 whole, so no
 	 * push library is vendored — ~150 lines against the RFCs, round-tripped by
 	 * a test that plays the browser.
@@ -410,7 +412,7 @@ final class Core {
 	 * bell's dedupe key, and the bell announces only after a successful insert.
 	 * Additive.
 	 * 0.43.0: NEW `Consent\Consent`, `Consent\UnsubscribeLink` and
-	 * `Email\MarketingFooter` — the two Pulse Part 1 blockers from
+	 * `Email\MarketingFooter` — the two Pulse Part 1 prerequisites from
 	 * `pulse-spec-draft.md` §14, landed in core before the first send exists
 	 * rather than after, which is the whole reason §16.7 called consent *"the
 	 * cheapest decision in the spec to make now and one of the most expensive
@@ -516,7 +518,7 @@ final class Core {
 	 * covers both roles the accent plays, since clearing 4.5 on the darker
 	 * ground clears it on white too. Tribal Vision's accent moves
 	 * #5f797f → #576f75.
-	 * 0.55.0: Email\Layout accepts `preview_text` — the inbox snippet, when it
+	 * 0.55.0: Email\Layout accepts `preview_text` — the mail-list snippet, when it
 	 * should differ from the subject. Until now the hidden preview div was
 	 * filled with the subject itself, so every email spent its second line in a
 	 * mail list repeating its first. Pulse had collected a preheader per email
@@ -910,8 +912,71 @@ final class Core {
 	 *         escaped AT the echo; the service worker's JS body is the one
 	 *         baselined finding (`bin/wporg/sniff-baseline.txt`), gated in
 	 *         core's CI. The offline page's retry is a link, not `onclick`.
+	 * 0.71.0: a key change no longer switches site email off (#193). Live
+	 *         incident, Inspire Roots, 2026-09-30: a studio re-saved its
+	 *         Postmark key without the setup-only Account token — same server —
+	 *         and `Onboarding::save_key()` restarted setup and turned routing
+	 *         off, so every `wp_mail()` fell back to the web server's own mail.
+	 *         NEW optional `Mail\Provider\KnowsSendingAccount`
+	 *         (`sending_account()` → `server:<ID>`, `sending_key()` → the
+	 *         Server token alone), implemented by `PostmarkProvider`; kept off
+	 *         `Provider` so existing provider classes still load. `save_key()`
+	 *         keeps state, records and routing when the new key reaches the
+	 *         SAME account (connection field `sending_account`; a pre-#193
+	 *         connection is identified with the key it still holds); a
+	 *         different or unidentifiable account restarts as before and now
+	 *         says site email has fallen back. NEW
+	 *         `Onboarding::shed_setup_credentials()` drops the Account token
+	 *         once the domain is verified (after a verified domain check, after
+	 *         the finishing test send, and once per pre-#193 connection via
+	 *         `shed_legacy_setup_credentials()` when the Email delivery card is
+	 *         opened) — straight to the vault, never through `save_key()`.
+	 *         `check_domain()` without the Account token on a verified domain
+	 *         answers verified and asks for the token, never downgrades. The
+	 *         card gains "Replace key" (step `replace`), so rotating a key no
+	 *         longer means Disconnect.
+	 * 0.71.1: the dashboard widget no longer restyles the WordPress Dashboard
+	 *         (wp.org review, Communities Round 1). `DashboardWidget::enqueue()`
+	 *         dropped tokens.css, the shell sheet and the studio's FRONT-END
+	 *         palette (`StyleBridge::inline_css()`, `:root`) on index.php. The
+	 *         widget's rules moved to their own sheet,
+	 *         `assets/admin/css/gg-dashboard-widget.css` (handle
+	 *         `DashboardWidget::STYLE_HANDLE`), every selector under the
+	 *         postbox id `#gg_admin_shell_dashboard`; the admin-safe accent
+	 *         (`StyleBridge::admin_vars()`) is declared on that id only
+	 *         (`DashboardWidget::scoped_accent_css()`). Shell pages unchanged.
+	 *         Also for the reviewer's permission_callback scanner (no
+	 *         behaviour change): the `/dashboard` route's gate and the mail
+	 *         webhook's token gate are inline closures, and `/nonce`'s
+	 *         `__return_true` says why it is public.
+	 *         And no hand-written `<script>` / `<style>` left in src/ (same
+	 *         review: "use wp_enqueue commands"; the zip ships core). The PWA
+	 *         install prompt, worker start-up and push control are registered
+	 *         files (`gg-pwa-install`, `gg-pwa-worker`, `gg-push-subscribe`,
+	 *         under assets/js + assets/css), their per-site values one-line
+	 *         `wp_add_inline_script()`s, printed via `wp_print_scripts()` /
+	 *         `wp_print_styles()` for standalone documents; the offline page's
+	 *         rules ride a source-less `gg-pwa-offline` style handle;
+	 *         `Nonce::print_inline_boot()` prints its registered handle. NEW
+	 *         `Subscribe::print_control()`; the `*_html()` getters still
+	 *         return exactly what the printers print. NEW gate
+	 *         `tooling/check-raw-tags.php` (CI + unit suite; email layout
+	 *         allowed — an email cannot enqueue).
+	 *         And core names no plugin's paid feature or edition (same
+	 *         review, Guideline 5 read off the words). ⚠ `Pwa\Push\Notifier`
+	 *         no longer listens for Communities' two conversation hooks or
+	 *         runs the four `gather_grove/push/*` recipient/sender/url
+	 *         filters: NEW `Notifier::register_conversation_source( $hook,
+	 *         $resolve, $accepted_args )` — the plugin registers its own hook
+	 *         and answers recipient / sender / url; core still composes the
+	 *         fixed "%s sent you a message" push (empty body, per-sender tag),
+	 *         and NEW `Notifier::conversation_message()` is that one shape.
+	 *         Communities registers its sources itself (same release). NEW
+	 *         gate `tooling/check-free-vocabulary.php` (CI + unit suite; same
+	 *         terms as Communities' gate; the one provider-contract directory
+	 *         is excluded because every --org build deletes it).
 	 */
-	public const VERSION = '0.70.0';
+	public const VERSION = '0.71.1';
 
 	/**
 	 * Whether boot() has already announced readiness.

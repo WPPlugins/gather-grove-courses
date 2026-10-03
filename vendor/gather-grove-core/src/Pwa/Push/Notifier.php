@@ -12,24 +12,30 @@ namespace GatherGrove\Core\Pwa\Push;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `pwa-tier-spec.md` §7.3 — the one category push starts with, and the rule
- * about every other one.
+ * `pwa-tier-spec.md` §7.3 — the two kinds of push, and the rule about every
+ * other one.
  *
- * ## 🔑 Push is a delivery arm of the envelope, not a fourth unread model
+ * ## 🔑 Push is a delivery arm of a surface that already exists
  *
- * DM slice M2a settled *"one category, one surface, never both"* when the
- * message pings moved from the bell to the envelope. Push does not reopen
- * that: it delivers **the notification the envelope already owns** to a device
- * that is not currently looking at the site. The envelope remains the source
+ * Push does not invent notifications. It delivers one that a plugin has
+ * already recorded somewhere a member can see it, to a device that is not
+ * currently looking at the site. The plugin's own surface remains the source
  * of truth; this is a tap on the shoulder about it.
  *
- * So the trigger is Communities' own domain hook, and the shape of what it
- * carries is fixed here rather than at each call site:
+ * Two things reach a lock screen:
+ *
+ * 1. **A person wrote to you.** A plugin that stores conversations registers
+ *    the hook it fires through `register_conversation_source()` and answers,
+ *    from the hook's arguments, who the message was for, who sent it and
+ *    where tapping lands. Core composes the notification — the caller never
+ *    supplies a title or a body.
+ * 2. **The bell recorded one of `PUSHABLE`'s kinds** (P4).
  *
  * 🚨 **A name and a link. Never a message body.** A notification renders on a
  * lock screen — the least private surface a member owns, visible to anybody
- * holding the phone. `HOOK_DM_SENT` has carried ids and never the body since
- * M1 for exactly this reason, and push must not be the thing that undoes it.
+ * holding the phone. The hooks that announce a stored message carry ids and
+ * never the body, and push must not be the thing that undoes it. This is why
+ * a conversation source answers *who* and *where*, never *what*.
  *
  * ## 🚨 Marketing never pushes
  *
@@ -38,15 +44,10 @@ defined( 'ABSPATH' ) || exit;
  * that belongs to that member's relationship with their teacher. This is
  * declined the way `A.3` declines leaderboards — there is no filter here that
  * would let a plugin add a category, and adding one is a product decision
- * rather than a code change.
+ * rather than a code change. A conversation source adds a SOURCE of the one
+ * existing category (somebody wrote to you), not a category.
  */
 final class Notifier {
-
-	/** Communities' member-DM hook (ids only — the body never travels). */
-	private const HOOK_MEMBER_DM = 'gather_grove/communities/member_dm_message';
-
-	/** Communities' instructor-thread hook. */
-	private const HOOK_INSTRUCTOR = 'gather_grove/communities/instructor_thread_message';
 
 	/** Booking's bell, announcing that it recorded something (P4). */
 	private const HOOK_NOTIFIED = 'gather_grove/booking/notified';
@@ -101,9 +102,46 @@ final class Notifier {
 	}
 
 	public static function register_hooks(): void {
-		add_action( self::HOOK_MEMBER_DM, array( __CLASS__, 'on_member_dm' ), 10, 3 );
-		add_action( self::HOOK_INSTRUCTOR, array( __CLASS__, 'on_instructor_message' ), 10, 2 );
 		add_action( self::HOOK_NOTIFIED, array( __CLASS__, 'on_bell' ), 10, 4 );
+	}
+
+	/**
+	 * Register a hook that announces "one person wrote to another".
+	 *
+	 * ⚠ The hook carries ids only, so `$resolve` is the plugin answering what
+	 * core cannot: core does not read another plugin's tables (ADR 0012
+	 * Decision 2), and it does not need to — the plugin that stored the message
+	 * knows who it was for.
+	 *
+	 * `$resolve` receives the hook's arguments and returns
+	 * `array{recipient: int, sender: int, url?: string}`, or anything else to
+	 * stay silent. 🔑 **Only those three keys are read.** A resolver that
+	 * returns a `title` or a `body` is ignored on both: what a conversation
+	 * push says is fixed below, so no caller can put a message — or a
+	 * promotion — on a lock screen through this door.
+	 *
+	 * @param string   $hook          The action the plugin fires after storing a message.
+	 * @param callable $resolve       Maps the hook's arguments to recipient / sender / url.
+	 * @param int      $accepted_args How many of the hook's arguments `$resolve` takes.
+	 */
+	public static function register_conversation_source( string $hook, callable $resolve, int $accepted_args = 1 ): void {
+		add_action(
+			$hook,
+			static function ( ...$args ) use ( $resolve ): void {
+				$who = $resolve( ...$args );
+				if ( ! is_array( $who ) ) {
+					return;
+				}
+
+				self::conversation_message(
+					(int) ( $who['recipient'] ?? 0 ),
+					(int) ( $who['sender'] ?? 0 ),
+					isset( $who['url'] ) ? (string) $who['url'] : null
+				);
+			},
+			10,
+			max( 1, $accepted_args )
+		);
 	}
 
 	/**
@@ -115,9 +153,9 @@ final class Notifier {
 	 * here either. That property is the whole reason this rides the bell rather
 	 * than the events that feed it.
 	 *
-	 * ⚠ **No message kind reaches this.** M2a removed `channel.message` from
-	 * the bell entirely — messages push through the two hooks above — so there
-	 * is no path by which a DM could arrive twice.
+	 * ⚠ **No message kind reaches this.** Messages left the bell entirely —
+	 * they push through `register_conversation_source()` — so there is no path
+	 * by which one message could arrive twice.
 	 *
 	 * @param mixed $recipient
 	 * @param mixed $kind
@@ -149,39 +187,14 @@ final class Notifier {
 	}
 
 	/**
-	 * A member↔member DM was stored.
+	 * Somebody wrote to a member. One shape for every conversation source,
+	 * because a member does not experience them as different kinds of thing.
 	 *
-	 * ⚠ The hook carries ids only, so the recipient is resolved through a
-	 * filter Communities answers — core does not read another plugin's tables
-	 * (ADR 0012 Decision 2), and it does not need to: the plugin that stored
-	 * the message knows who it was for.
-	 *
-	 * @param mixed $thread_id
-	 * @param mixed $message_id
-	 * @param mixed $sender_id
+	 * @param int         $recipient Who the message was for.
+	 * @param int         $sender    Who wrote it.
+	 * @param string|null $url       Where tapping lands; null = the home page.
 	 */
-	public static function on_member_dm( $thread_id, $message_id = 0, $sender_id = 0 ): void {
-		$recipient = (int) apply_filters( 'gather_grove/push/dm_recipient', 0, (int) $thread_id, (int) $sender_id );
-
-		self::notify_about_message( $recipient, (int) $sender_id );
-	}
-
-	/**
-	 * @param mixed $thread_id
-	 * @param mixed $message_id
-	 */
-	public static function on_instructor_message( $thread_id, $message_id = 0 ): void {
-		$recipient = (int) apply_filters( 'gather_grove/push/thread_recipient', 0, (int) $thread_id );
-		$sender    = (int) apply_filters( 'gather_grove/push/thread_sender', 0, (int) $thread_id );
-
-		self::notify_about_message( $recipient, $sender );
-	}
-
-	/**
-	 * One shape for both, because a member does not experience them as two
-	 * kinds of thing.
-	 */
-	private static function notify_about_message( int $recipient, int $sender ): void {
+	public static function conversation_message( int $recipient, int $sender, ?string $url = null ): void {
 		if ( $recipient <= 0 || $recipient === $sender ) {
 			return;
 		}
@@ -197,7 +210,7 @@ final class Notifier {
 				// ⚠ Deliberately empty. The body would be the message, and a
 				// message does not belong on a lock screen.
 				'body'  => '',
-				'url'   => (string) apply_filters( 'gather_grove/push/messages_url', home_url( '/' ) ),
+				'url'   => null !== $url ? $url : home_url( '/' ),
 				// One notification per sender, replaced rather than stacked:
 				// five messages from one person is one thing to look at.
 				'tag'   => 'gg-message-' . $sender,

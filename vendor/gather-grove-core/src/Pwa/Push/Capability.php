@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * admin notice, not discovered at send time by a member who never got their
  * message."*
  *
- * ## 🚨 The spec's feared blocker turned out not to exist
+ * ## 🚨 The spec's feared obstacle turned out not to exist
  *
  * §7.2 named `gmp`/`bcmath` as the portability risk, because the PHP web-push
  * libraries carry their own elliptic-curve arithmetic and need one of them.
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * can serve HTTPS.
  *
  * So this check is much narrower than the spec expected, and the honest
- * conclusion is recorded there: the tier has no realistic hosting blocker.
+ * conclusion is recorded there: the tier has no realistic hosting obstacle.
  *
  * ⚠ It still checks, because "surely everyone has openssl" is exactly the
  * assumption that produces a member who never got their message and a studio

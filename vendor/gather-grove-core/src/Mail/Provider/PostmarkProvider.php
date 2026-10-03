@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 0.64.0 (Pulse 0.10.0)
  */
-final class PostmarkProvider implements Provider {
+final class PostmarkProvider implements Provider, KnowsSendingAccount {
 
 	public const ID = 'postmark';
 
@@ -116,6 +116,41 @@ final class PostmarkProvider implements Provider {
 		$parts = array_pad( explode( ':', trim( $api_key ), 2 ), 2, '' );
 
 		return array( trim( (string) $parts[0] ), trim( (string) $parts[1] ) );
+	}
+
+	/**
+	 * `server:<ID>` from `GET /server` — the ID, never the name. Two of one
+	 * studio's servers were both called "Inspire Roots", and a half-done switch
+	 * once read "verified" on the wrong one.
+	 */
+	public function sending_account( string $api_key ): string {
+		[ $server_token ] = $this->tokens( $api_key );
+
+		if ( '' === $server_token ) {
+			return '';
+		}
+
+		$response = $this->client->request(
+			'GET',
+			self::API . '/server',
+			array(),
+			array( 'X-Postmark-Server-Token' => $server_token )
+		);
+
+		$id = 200 === $response['status'] ? (string) ( $response['body']['ID'] ?? '' ) : '';
+
+		return '' === $id ? '' : 'server:' . $id;
+	}
+
+	/**
+	 * The Server token alone. The Account token opens the studio's whole
+	 * Postmark account and is used only to register and check a domain;
+	 * sending, streams and webhooks are all server-level.
+	 */
+	public function sending_key( string $api_key ): string {
+		[ $server_token ] = $this->tokens( $api_key );
+
+		return '' === $server_token ? trim( $api_key ) : $server_token;
 	}
 
 	/**

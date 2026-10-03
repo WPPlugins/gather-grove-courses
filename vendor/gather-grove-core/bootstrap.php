@@ -216,7 +216,7 @@ if ( function_exists( 'add_action' ) ) {
 	 *
 	 * 🚨 The worker NEVER caches an HTML document. A service worker cache is
 	 * shared by every profile on the device and survives logout, so a cached
-	 * room or DM thread is one member's private messages served to the next
+	 * room or private conversation is one member's private messages served to the next
 	 * person who opens the app.
 	 *
 	 * 🚨 This is the ONE thing in core that writes a rewrite rule -- a worker's

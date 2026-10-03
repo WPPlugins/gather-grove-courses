@@ -2,11 +2,11 @@
   'root' => 
   array (
     'name' => 'gather-grove/courses',
-    'pretty_version' => 'v1.40.2',
-    'version' => '1.40.2.0',
-    'reference' => '644bb5918727123c62f216989512d11bd3da8534',
+    'pretty_version' => 'dev-main',
+    'version' => 'dev-main',
+    'reference' => '11a8cdcd5a9b31d10f97f86734a6e5b8ac0c9cb7',
     'type' => 'wordpress-plugin',
-    'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.KSVgC8ODwW/gather-grove-courses/vendor/composer/../../',
+    'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.jiam8l8A26/gather-grove-courses/vendor/composer/../../',
     'aliases' => 
     array (
     ),
@@ -20,7 +20,7 @@
       'version' => '2.3.0.0',
       'reference' => '12fb2dfe5e16183de69e784a7b84046c43d97e8e',
       'type' => 'composer-plugin',
-      'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.KSVgC8ODwW/gather-grove-courses/vendor/composer/./installers',
+      'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.jiam8l8A26/gather-grove-courses/vendor/composer/./installers',
       'aliases' => 
       array (
       ),
@@ -28,11 +28,11 @@
     ),
     'gather-grove/courses' => 
     array (
-      'pretty_version' => 'v1.40.2',
-      'version' => '1.40.2.0',
-      'reference' => '644bb5918727123c62f216989512d11bd3da8534',
+      'pretty_version' => 'dev-main',
+      'version' => 'dev-main',
+      'reference' => '11a8cdcd5a9b31d10f97f86734a6e5b8ac0c9cb7',
       'type' => 'wordpress-plugin',
-      'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.KSVgC8ODwW/gather-grove-courses/vendor/composer/../../',
+      'install_path' => '/private/var/folders/_z/v6yvnpmx5mz91tk62d72jhyc0000gn/T/tmp.jiam8l8A26/gather-grove-courses/vendor/composer/../../',
       'aliases' => 
       array (
       ),

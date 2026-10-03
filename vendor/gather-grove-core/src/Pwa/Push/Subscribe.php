@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace GatherGrove\Core\Pwa\Push;
 
+use GatherGrove\Core\Core;
 use GatherGrove\Core\REST\Nonce;
 
 defined( 'ABSPATH' ) || exit;
@@ -45,8 +46,13 @@ final class Subscribe {
 	private function __construct() {
 	}
 
+	/** Script AND style handle for the control (0.71.1). */
+	public const HANDLE = 'gg-push-subscribe';
+
 	/**
-	 * The control, or '' when there is nothing to offer.
+	 * The control, or '' when there is nothing to offer — exactly what
+	 * {@see self::print_control()} prints. Prefer that: it is escaped at the
+	 * echo, which a caller echoing this string is not.
 	 *
 	 * ⚠ Renders for a signed-in member on a host that can actually send
 	 * ({@see Capability::can_offer()}) — **no subscribe UI at all rather than a
@@ -55,16 +61,59 @@ final class Subscribe {
 	 * again.
 	 */
 	public static function control_html(): string {
+		ob_start();
+		self::print_control();
+		$html = ob_get_clean();
+
+		return (string) $html;
+	}
+
+	/**
+	 * Print the control (0.71.1): markup through `wp_kses()`, then the
+	 * `gg-push-subscribe` stylesheet and script through `wp_print_styles()` /
+	 * `wp_print_scripts()`.
+	 *
+	 * 🚨 No hand-written `<script>` / `<style>` (wp.org Communities Round 1,
+	 * "use wp_enqueue commands"). The behaviour is
+	 * `assets/js/gg-push-subscribe.js`; the only thing that crosses from PHP
+	 * is the key, the route and the nonce, as one `window.ggPush = {…};` line
+	 * added before it with `wp_add_inline_script()`.
+	 *
+	 * Printed here rather than queued because the host is a standalone
+	 * document that prints no queue (a conversation page).
+	 */
+	public static function print_control(): void {
 		if ( ! is_user_logged_in() || ! Capability::can_offer() ) {
-			return '';
+			return;
 		}
 
-		$config = array(
-			'key'   => Keys::public_key(),
-			'url'   => rest_url( 'gather-grove/core/v1/push/subscription' ),
-			'nonce' => Nonce::for_output(),
-		);
+		echo wp_kses( self::markup(), self::CONTROL_HTML );
 
+		self::register_assets();
+		wp_print_styles( array( self::HANDLE ) );
+		wp_print_scripts( array( self::HANDLE ) );
+	}
+
+	/** What {@see self::print_control()} lets through `wp_kses()`. */
+	private const CONTROL_HTML = array(
+		'div'    => array(
+			'class'        => true,
+			'data-gg-push' => true,
+			'hidden'       => true,
+		),
+		'button' => array(
+			'type'            => true,
+			'class'           => true,
+			'data-gg-push-go' => true,
+		),
+		'span'   => array(
+			'class'             => true,
+			'data-gg-push-done' => true,
+			'hidden'            => true,
+		),
+	);
+
+	private static function markup(): string {
 		return '<div class="gg-push" data-gg-push hidden>'
 			. '<button type="button" class="gg-push__go" data-gg-push-go>'
 			. esc_html__( 'Get a nudge when someone writes to you', 'gather-grove-core' )
@@ -72,58 +121,40 @@ final class Subscribe {
 			. '<span class="gg-push__done" data-gg-push-done hidden>'
 			. esc_html__( 'Notifications are on for this device.', 'gather-grove-core' )
 			. '</span>'
-			. '</div>'
-			. '<script>window.ggPush = ' . wp_json_encode( $config ) . ';</script>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output for a script context.
-			. self::script()
-			. self::styles();
+			. '</div>';
 	}
 
-	/**
-	 * ⚠ Inline for the same reason the rest of the shell's behaviour is: this
-	 * renders on standalone documents that load no enqueued assets.
-	 */
-	private static function script(): string {
-		return '<script>(function(){'
-			. 'var box=document.querySelector("[data-gg-push]");'
-			. 'if(!box||!window.ggPush)return;'
-			// No service worker, no push. And on iOS in a browser tab
-			// `Notification` does not exist at all — the app must be installed
-			// first, which is what P1's prompt is for.
-			. 'if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return;'
-			// 🚨 A refusal is permanent. Nothing renders, ever again.
-			. 'if("denied"===Notification.permission)return;'
-			. 'var go=box.querySelector("[data-gg-push-go]"),done=box.querySelector("[data-gg-push-done]");'
-			. 'var b64=function(s){var p="=".repeat((4-s.length%4)%4);var r=(s+p).replace(/-/g,"+").replace(/_/g,"/");'
-			. 'var raw=window.atob(r);var out=new Uint8Array(raw.length);'
-			. 'for(var i=0;i<raw.length;i++){out[i]=raw.charCodeAt(i);}return out;};'
-			. 'var show=function(subscribed){box.hidden=false;if(go)go.hidden=subscribed;if(done)done.hidden=!subscribed;};'
-			. 'navigator.serviceWorker.ready.then(function(reg){'
-			. 'return reg.pushManager.getSubscription().then(function(existing){'
-			. 'show(!!existing);'
-			. 'if(!go)return;'
-			. 'go.addEventListener("click",function(){'
-			// The permission prompt MUST come from a gesture — this click.
-			. 'go.disabled=true;'
-			. 'reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(window.ggPush.key)})'
-			. '.then(function(sub){var j=sub.toJSON();'
-			. 'return fetch(window.ggPush.url,{method:"POST",credentials:"same-origin",'
-			. 'headers:{"Content-Type":"application/json","X-WP-Nonce":window.ggPush.nonce},'
-			. 'body:JSON.stringify({endpoint:sub.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})});})'
-			. '.then(function(){show(true);})'
-			. '.catch(function(){go.disabled=false;});'
-			. '});});})' 
-			. '.catch(function(){});'
-			. '})();</script>';
-	}
+	private static function register_assets(): void {
+		if ( ! wp_style_is( self::HANDLE, 'registered' ) ) {
+			wp_register_style(
+				self::HANDLE,
+				Core::asset_url( 'assets/css/gg-push-subscribe.css' ),
+				array(),
+				Core::VERSION
+			);
+		}
 
-	private static function styles(): string {
-		return '<style>'
-			. '.gg-push{margin:.75rem 0;font-size:.9rem;}'
-			. '.gg-push[hidden]{display:none;}'
-			. '.gg-push__go{border:0;border-radius:999px;padding:.45rem 1rem;font:inherit;font-weight:600;cursor:pointer;'
-			. 'background:var(--gg-color-primary-soft,#EEF4EC);color:var(--gg-color-primary,#254032);}'
-			. '.gg-push__go[disabled]{opacity:.6;cursor:default;}'
-			. '.gg-push__done{color:var(--gg-color-text-muted,#6b675f);}'
-			. '</style>';
+		if ( wp_script_is( self::HANDLE, 'registered' ) ) {
+			return;
+		}
+
+		wp_register_script(
+			self::HANDLE,
+			Core::asset_url( 'assets/js/gg-push-subscribe.js' ),
+			array(),
+			Core::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		$config = array(
+			'key'   => Keys::public_key(),
+			'url'   => esc_url_raw( rest_url( 'gather-grove/core/v1/push/subscription' ) ),
+			'nonce' => Nonce::for_output(),
+		);
+
+		wp_add_inline_script( self::HANDLE, 'window.ggPush = ' . wp_json_encode( $config ) . ';', 'before' );
 	}
 }

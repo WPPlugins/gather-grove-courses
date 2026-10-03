@@ -1,0 +1,85 @@
+/**
+ * Gather Grove — dashboard widget (wp-admin/index.php).
+ *
+ * The ONLY Gather Grove stylesheet that loads on the WordPress Dashboard.
+ * Every selector is scoped under the widget's own postbox
+ * (`#gg_admin_shell_dashboard`, DashboardWidget::WIDGET_ID), so nothing here
+ * can reach WordPress's own interface. No `:root`, no `body`, no tokens sheet
+ * (core 0.71.1, wp.org review): the studio accent arrives as an inline block
+ * scoped to the same id; without it the forest fallbacks below stand.
+ */
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__panel {
+	padding: 4px 0 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__panel:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__title {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__metrics {
+	display: grid;
+	grid-template-columns: repeat( 2, 1fr );
+	gap: 12px;
+	margin: 0;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__metric {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__value {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+#gg_admin_shell_dashboard a.gg-admin-shell-dashboard__value:hover,
+#gg_admin_shell_dashboard a.gg-admin-shell-dashboard__value:focus {
+	color: var( --gg-admin-accent, #254032 );
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__label {
+	font-size: 12px;
+	color: #646970;
+	margin-top: 2px;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__cta {
+	display: inline-block;
+	margin-top: 12px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var( --gg-admin-accent, #254032 );
+	text-decoration: none;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__cta:hover,
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__cta:focus {
+	text-decoration: underline;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__loading,
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__empty {
+	margin: 0;
+	color: #646970;
+}
+
+#gg_admin_shell_dashboard .gg-admin-shell-dashboard__loading--error {
+	color: #b32d2e;
+}

@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * ## 🚨 The rule this class exists to keep: never cache authenticated HTML
  *
  * A service worker cache is **shared by every profile on the device and
- * survives logout**. Caching a rendered room, a DM thread or the inbox means a
+ * survives logout**. Caching a rendered room or a private conversation means a
  * family iPad can show one member's private messages to the next person who
  * opens the app. That is not a performance trade-off; it is a data breach with
  * a loading-spinner benefit.
@@ -191,7 +191,7 @@ self.addEventListener( 'activate', function ( event ) {
  * 🚨 The whole policy, and the reason it is this short.
  *
  * A cache is shared by every profile on the device and survives logout, so an
- * HTML document — a room, a thread, an inbox — is NEVER cached. Static assets
+ * HTML document — a room, a thread, a conversation — is NEVER cached. Static assets
  * are, because they are identical for every member and contain nobody's words.
  */
 self.addEventListener( 'fetch', function ( event ) {

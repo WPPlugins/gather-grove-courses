@@ -96,10 +96,10 @@ final class ElementorGlobals {
 	 *
 	 * 🔑 The counterpart of {@see colors()}, and it exists for the same reason:
 	 * `inline_css()` emits `--e-global-typography-*` custom properties that
-	 * no inbox resolves, so "the Elementor global fonts do not work in the
+	 * no mail client resolves, so "the Elementor global fonts do not work in the
 	 * emails" was a report about a bridge that was CSS-only. This returns the
 	 * family a studio chose (`Playfair Display`, `Open Sans`) so an email
-	 * consumer can import it for the inboxes that load web fonts and pair it
+	 * consumer can import it for the mail clients that load web fonts and pair it
 	 * with a web-safe stack for the ones that do not.
 	 *
 	 * ⚠ A family name, not a stack. Elementor stores the bare name and the

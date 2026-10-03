@@ -1,93 +1,19 @@
 /**
- * Gather Grove Admin Shell — dashboard widget.
+ * Gather Grove Admin Shell — the shell's own admin pages.
  *
- * Standalone styles: this loads on wp-admin/index.php, where the plugin's
- * token sheet (gather-grove-admin.css) is not enqueued, so values are
- * self-contained. Forest (#254032) is the GG brand accent (matches the menu
- * icon, rule 70).
+ * Loads only on Gather Grove screens (Menu::enqueue_assets). The dashboard
+ * widget on wp-admin/index.php has its own scoped sheet,
+ * gg-dashboard-widget.css (core 0.71.1). Values are self-contained with
+ * fallbacks; Forest (#254032) is the GG brand accent (matches the menu icon,
+ * rule 70).
  */
-
-.gg-admin-shell-dashboard__panel {
-	padding: 4px 0 12px;
-	border-bottom: 1px solid #f0f0f1;
-}
-
-.gg-admin-shell-dashboard__panel:last-child {
-	border-bottom: 0;
-	padding-bottom: 0;
-}
-
-.gg-admin-shell-dashboard__title {
-	margin: 0 0 10px;
-	font-size: 13px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
-	color: #50575e;
-}
-
-.gg-admin-shell-dashboard__metrics {
-	display: grid;
-	grid-template-columns: repeat( 2, 1fr );
-	gap: 12px;
-	margin: 0;
-}
-
-.gg-admin-shell-dashboard__metric {
-	margin: 0;
-	display: flex;
-	flex-direction: column;
-}
-
-.gg-admin-shell-dashboard__value {
-	font-size: 22px;
-	font-weight: 600;
-	line-height: 1.2;
-	color: #1d2327;
-	text-decoration: none;
-}
-
-a.gg-admin-shell-dashboard__value:hover,
-a.gg-admin-shell-dashboard__value:focus {
-	color: var( --gg-admin-accent, #254032 );
-}
-
-.gg-admin-shell-dashboard__label {
-	font-size: 12px;
-	color: #646970;
-	margin-top: 2px;
-}
-
-.gg-admin-shell-dashboard__cta {
-	display: inline-block;
-	margin-top: 12px;
-	font-size: 13px;
-	font-weight: 600;
-	color: var( --gg-admin-accent, #254032 );
-	text-decoration: none;
-}
-
-.gg-admin-shell-dashboard__cta:hover,
-.gg-admin-shell-dashboard__cta:focus {
-	text-decoration: underline;
-}
-
-.gg-admin-shell-dashboard__loading,
-.gg-admin-shell-dashboard__empty {
-	margin: 0;
-	color: #646970;
-}
-
-.gg-admin-shell-dashboard__loading--error {
-	color: #b32d2e;
-}
 
 /* ----------------------------------------------------------------------------
  * Shell admin pages (Gather Grove → Dashboard / Integrations / Settings).
  *
  * These render under the `gather-grove` slug, where the plugin's token sheet
  * does not load (Admin::enqueue_assets gates on `gg-`), so styles here are
- * self-contained like the widget above. Forest #254032 is the GG brand accent.
+ * self-contained. Forest #254032 is the GG brand accent.
  * ------------------------------------------------------------------------- */
 
 .gg-shell-page__intro {
@@ -236,7 +162,8 @@ a.gg-shell-card__value:focus {
 /* ----------------------------------------------------------------------------
  * Branded CTAs. The shell's own card / tile call-to-action buttons render as
  * WordPress-native `.button` (default blue). Repaint ONLY our CTA classes to the
- * "leave a review" prompt) keep their native styling. Colours come from the
+ * studio brand — scoped tightly so third-party admin notices (e.g. another
+ * plugin's "leave a review" prompt) keep their native styling. Colours come from the
  * StyleBridge `:root` overrides when set, else fall back to GG forest.
  * ------------------------------------------------------------------------- */
 

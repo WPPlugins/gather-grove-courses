@@ -71,7 +71,10 @@ final class Receiver {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( self::class, 'receive' ),
-				'permission_callback' => array( self::class, 'may_receive' ),
+				// Signature-authenticated: the provider calls with the site's secret webhook token (WebhookToken::matches()); anything else is 403.
+				'permission_callback' => static function ( WP_REST_Request $request ) {
+					return self::may_receive( $request );
+				},
 				'args'                => array(
 					'provider' => array(
 						'required'          => true,

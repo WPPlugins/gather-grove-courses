@@ -73,12 +73,12 @@ final class Icons {
 
 		/*
 		 * The envelope. Held back unrendered until something was behind it —
-		 * which turned out to be DM slice **M2a** (Communities 1.39.0, the
-		 * unified inbox), not M3 as this comment used to say. Drawing it with
+		 * which turned out to be a conversations surface (Communities 1.39.0),
+		 * earlier than this comment used to say. Drawing it with
 		 * the set while it waited is exactly why switching it on was a one-line
 		 * change. The rule it was waiting on is unchanged: never a dead tab
 		 * (shell spec §2.7.3) — satisfied by the control being ABSENT where
-		 * there is no inbox, never by drawing a greyed one.
+		 * there is nothing behind it, never by drawing a greyed one.
 		 */
 		'messages' => '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
 

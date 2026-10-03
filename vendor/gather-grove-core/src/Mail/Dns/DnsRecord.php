@@ -40,7 +40,7 @@ final class DnsRecord {
 			'TXT',
 			$domain,
 			'v=spf1 include:' . $include_host . ' ~all',
-			__( 'Tells inboxes your provider may send for you. If you already have an SPF record, add only the include: part to it — do not replace it.', 'gather-grove-core' )
+			__( 'Tells receiving mail servers your provider may send for you. If you already have an SPF record, add only the include: part to it — do not replace it.', 'gather-grove-core' )
 		);
 	}
 

@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * {@see resolve()} merge that simple consumers (e.g. Forms) use to read the
  * same option a Booking studio already styled.
  *
+ * The COUPLED resolution — brand-inheritance
  * (`auto_color`/`auto_font`), Elementor globals, the runtime studio logo URL —
  * stays in Booking's `EmailSettings::get_styles()` adapter, which layers those
  * on top of this clean tier. Colours are flat hex (email clients can't resolve
@@ -96,7 +97,7 @@ final class Styles {
 		'header_layout'        => 'auto',
 		'header_align'         => 'center',
 		// A Google Fonts family name, or ''. When set, `Layout` imports it in
-		// the head for the inboxes that load web fonts (Apple Mail, iOS Mail)
+		// the head for the mail clients that load web fonts (Apple Mail, iOS Mail)
 		// and `font_family` is the web-safe stack the rest fall back to.
 		// ⚠ The family itself is NOT prepended to `font_family` here: the
 		// template does that, so a consumer that never heard of this key
@@ -107,7 +108,7 @@ final class Styles {
 		// 🔑 Two more literals that studios asked to move. `line-height:1.7`
 		// was hardcoded on the body cell; the gap between the `<p>` inside
 		// the body was hardcoded nowhere at all, which is worse — every
-		// inbox applied its own default and no two agreed. Naming it here is
+		// mail client applied its own default and no two agreed. Naming it here is
 		// what makes it a decision rather than an accident.
 		//
 		// ⚠ Line height is stored in HUNDREDTHS as an integer — 170 is 1.7.

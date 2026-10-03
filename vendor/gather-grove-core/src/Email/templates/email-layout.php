@@ -6,7 +6,7 @@
  *   string                    $content         Pre-rendered inner HTML (output via wp_kses_post()).
  *   array<string, string|int> $styles          Resolved style bag (see Email\Styles).
  *   string                    $subject         Subject line (<title>).
- *   string                    $preview_text    Inbox snippet; Layout::render defaults it to $subject.
+ *   string                    $preview_text    Mail-list snippet; Layout::render defaults it to $subject.
  *   string                    $studio_name     Studio name for header/footer.
  *   string                    $footer_fallback Caller's footer line when no custom footer_text.
  *   bool                      $hide_footer_note Drops that note entirely; the copyright line stays.
@@ -82,7 +82,7 @@ $locale = function_exists( 'get_locale' ) ? (string) get_locale() : 'en-US';
 	<meta name="supported-color-schemes" content="light">
 	<?php if ( '' !== $web_font_url ) : ?>
 		<?php
-		// 🔑 **A web font, for the inboxes that will load one.** Apple Mail, iOS
+		// 🔑 **A web font, for the mail clients that will load one.** Apple Mail, iOS
 		// Mail and a few Android clients fetch it; Gmail and Outlook do not and
 		// fall back to the web-safe stack that follows it in every `font-family`
 		// below. Both the `<link>` and the `@import` are needed — clients split
@@ -202,7 +202,7 @@ $locale = function_exists( 'get_locale' ) ? (string) get_locale() : 'en-US';
 </head>
 <body style="margin:0;padding:0;background-color:<?php echo esc_attr( $body_bg ); ?>;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;font-family:<?php echo esc_attr( $font_family ); ?>;">
 
-	<!-- Preview text: hidden in email client body, shown in inbox snippet -->
+	<!-- Preview text: hidden in email client body, shown in the mail-list snippet -->
 	<div style="display:none;max-height:0;overflow:hidden;color:<?php echo esc_attr( $body_bg ); ?>;font-size:1px;line-height:1px;">
 		<?php echo esc_html( $preview_text ); ?>
 		&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;

@@ -123,8 +123,8 @@ final class Menu {
 		// Folded `submenu`-placement modules (§8 item 5; R2). `top_level`
 		// modules keep their own menu and are skipped. Filter by the viewer's
 		// per-module capability and pass that cap to WP as a second layer.
-		
-		// (order 90) sits at the bottom of the group rather than wherever it
+		// Ordered by the module's `order` weight (default 50) so e.g. an Account
+		// page (order 90) sits at the bottom of the group rather than wherever it
 		// happened to register; PHP's stable sort keeps registration order for
 		// equal weights.
 		$folded = [];

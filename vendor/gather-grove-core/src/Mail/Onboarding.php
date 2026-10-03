@@ -93,6 +93,12 @@ final class Onboarding {
 			return $check;
 		}
 
+		// Read BEFORE the new key is stored: the old key is the only way to
+		// learn which account a connection made before #193 sends through.
+		$account     = $provider instanceof Provider\KnowsSendingAccount ? $provider->sending_account( $api_key ) : '';
+		$same        = $this->is_same_account( $provider_id, $provider, $account );
+		$was_routing = $this->connection->routes_all_mail();
+
 		if ( ! $this->connection->save_key( $provider_id, $api_key ) ) {
 			return array(
 				'ok'      => false,
@@ -100,17 +106,46 @@ final class Onboarding {
 			);
 		}
 
-		// A new key restarts the proof: whatever was verified was verified
-		// with the old one. The domain is kept so the studio does not retype it.
+		// 🔑 #193: a key for the SAME account changes nothing that setup
+		// proved — the domain, the sender, the streams and the webhooks all
+		// belong to the account, not to the key. Restarting setup here once
+		// switched a live site's routing off and sent every wp_mail() through
+		// the web server's own mail, because a studio removed a token it did
+		// not need. Keep the state; only the stored key changes.
+		if ( $same ) {
+			$this->connection->update(
+				array(
+					'sending_account' => $account,
+					'last_error'      => '',
+				)
+			);
+			$this->repair_webhooks();
+
+			return array(
+				'ok'      => true,
+				'message' => __( 'Saved. This key is for the same Postmark server, so nothing else changed — your domain and your site\'s email carry on exactly as before.', 'gather-grove-core' ),
+			);
+		}
+
+		// A key for a different account (or one we could not identify)
+		// restarts the proof: whatever was verified was verified for the old
+		// account. The domain is kept so the studio does not retype it.
 		$this->connection->update(
 			array(
-				'provider'    => $provider_id,
-				'state'       => Connection::STATE_KEY_SAVED,
-				'verified_at' => '',
-				'routing'     => false,
-				'last_error'  => '',
+				'provider'        => $provider_id,
+				'state'           => Connection::STATE_KEY_SAVED,
+				'verified_at'     => '',
+				'routing'         => false,
+				'last_error'      => '',
+				'sending_account' => $account,
 			)
 		);
+
+		// ⚠ Say it when this switched site email off. Silence here is how a
+		// studio finds out days later from a family whose receipt went to spam.
+		if ( $was_routing && $check['ok'] ) {
+			$check['message'] = trim( (string) $check['message'] . ' ' . __( 'This key is for a different Postmark server, so setup starts again. Until it is finished, your site\'s email goes out through your web server\'s own mail.', 'gather-grove-core' ) );
+		}
 
 		// 🔑 Webhooks are registered as soon as there is a key to do it with,
 		// so nobody ever adds one by hand. A failure here does not fail the
@@ -118,6 +153,101 @@ final class Onboarding {
 		$this->repair_webhooks();
 
 		return $check;
+	}
+
+	/**
+	 * Whether a newly pasted key reaches the account this connection already
+	 * set up (#193).
+	 *
+	 * Only matters once setup got past the key: before that there is nothing
+	 * to keep. An account we cannot identify (the provider could not be
+	 * asked, or does not implement `KnowsSendingAccount`) is treated as
+	 * different, which is today's safe behaviour.
+	 */
+	private function is_same_account( string $provider_id, Provider\Provider $provider, string $account ): bool {
+		if ( '' === $account
+			|| $this->connection->provider_id() !== $provider_id
+			|| ! in_array( $this->connection->state(), array( Connection::STATE_DOMAIN_PENDING, Connection::STATE_DOMAIN_VERIFIED, Connection::STATE_VERIFIED ), true )
+			|| ! $provider instanceof Provider\KnowsSendingAccount
+		) {
+			return false;
+		}
+
+		$known = (string) $this->connection->all()['sending_account'];
+
+		// A connection made before #193 never recorded its account: ask with
+		// the key it still holds.
+		if ( '' === $known ) {
+			$old = $this->connection->key();
+			if ( null === $old || '' === $old ) {
+				return false;
+			}
+			$known = $provider->sending_account( $old );
+		}
+
+		return '' !== $known && $known === $account;
+	}
+
+	/**
+	 * Stops storing credentials that only setup needed, once setup no longer
+	 * needs them (#193, Rob's suggestion).
+	 *
+	 * For Postmark that is the Account token: it opens the studio's whole
+	 * Postmark account, and nothing after the domain is verified uses it —
+	 * sending, streams and webhooks are server-level. Written straight to the
+	 * vault, NOT through `save_key()`, so nothing about the connection resets.
+	 *
+	 * @return bool Whether anything was removed.
+	 */
+	public function shed_setup_credentials(): bool {
+		$provider = $this->registry->for_connection( $this->connection );
+		$key      = $this->connection->key();
+
+		if ( ! $provider instanceof Provider\KnowsSendingAccount
+			|| null === $key
+			|| ! in_array( $this->connection->state(), array( Connection::STATE_DOMAIN_VERIFIED, Connection::STATE_VERIFIED ), true )
+		) {
+			return false;
+		}
+
+		$sending = $provider->sending_key( $key );
+
+		if ( $sending === $key || '' === $sending ) {
+			return false;
+		}
+
+		$changes = array( 'setup_key_shed_at' => gmdate( 'Y-m-d H:i:s' ) );
+
+		// Record the account while the full key is still in hand, so a later
+		// re-save can be recognised as the same server.
+		if ( '' === (string) $this->connection->all()['sending_account'] ) {
+			$changes['sending_account'] = $provider->sending_account( $key );
+		}
+
+		if ( ! $this->connection->save_key( $this->connection->provider_id(), $sending ) ) {
+			return false;
+		}
+
+		$this->connection->update( $changes );
+
+		return true;
+	}
+
+	/**
+	 * The one-time pass for connections verified before #193 existed: they
+	 * still hold the Account token from setup. Runs once per connection, so a
+	 * token a studio pastes again on purpose (to set up a new domain) is not
+	 * taken away before they use it.
+	 */
+	public function shed_legacy_setup_credentials(): bool {
+		if ( ! empty( $this->connection->all()['setup_key_reviewed'] ) ) {
+			return false;
+		}
+
+		$shed = $this->shed_setup_credentials();
+		$this->connection->update( array( 'setup_key_reviewed' => true ) );
+
+		return $shed;
 	}
 
 	/**
@@ -256,10 +386,28 @@ final class Onboarding {
 			);
 		}
 
+		// #193: once the setup-only token is gone, a re-check cannot be asked
+		// — and must not read as "not verified". The domain stays exactly as
+		// it was proved; the studio is told what a re-check would need.
+		if ( $provider instanceof Provider\KnowsSendingAccount
+			&& $provider->sending_key( $key ) === $key
+			&& in_array( $this->connection->state(), array( Connection::STATE_DOMAIN_VERIFIED, Connection::STATE_VERIFIED ), true )
+		) {
+			return array(
+				'ok'       => true,
+				'verified' => true,
+				'message'  => __( 'Your domain is verified. To have Postmark check it again, paste your key once more with your Account token after it.', 'gather-grove-core' ),
+			);
+		}
+
 		$result = $provider->check_domain( $key, $this->connection->domain() );
 
 		if ( $result['ok'] && $result['verified'] && in_array( $this->connection->state(), array( Connection::STATE_KEY_SAVED, Connection::STATE_DOMAIN_PENDING ), true ) ) {
 			$this->connection->update( array( 'state' => Connection::STATE_DOMAIN_VERIFIED ) );
+		}
+
+		if ( $result['ok'] && $result['verified'] ) {
+			$this->shed_setup_credentials();
 		}
 
 		return $result;
@@ -427,6 +575,9 @@ final class Onboarding {
 				'last_error'  => '',
 			)
 		);
+
+		// Setup is finished: nothing from here on needs the setup-only token.
+		$this->shed_setup_credentials();
 
 		return array(
 			'ok'       => true,

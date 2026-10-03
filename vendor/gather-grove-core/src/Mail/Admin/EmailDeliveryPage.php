@@ -67,7 +67,7 @@ final class EmailDeliveryPage {
 	private const STYLE_HANDLE = 'gg-email-delivery';
 
 	/** The admin-post actions this screen handles. */
-	private const ACTIONS = array( 'connect', 'disconnect', 'domain', 'check', 'from', 'test', 'repair', 'routing' );
+	private const ACTIONS = array( 'connect', 'replace', 'disconnect', 'domain', 'check', 'from', 'test', 'repair', 'routing' );
 
 	private static bool $hooked = false;
 
@@ -205,6 +205,14 @@ final class EmailDeliveryPage {
 				$result = $onboarding->save_key( $field( 'provider' ), $field( 'api_key' ) );
 				break;
 
+			case 'replace':
+				// #193: a new key for the connected provider, without
+				// disconnecting. save_key() keeps everything setup proved when
+				// the key reaches the same account; Disconnect + reconnect
+				// throws all of that away and switches site email off.
+				$result = $onboarding->save_key( ( new Connection() )->provider_id(), $field( 'api_key' ) );
+				break;
+
 			case 'disconnect':
 				$onboarding->disconnect();
 				$result = array(
@@ -261,9 +269,15 @@ final class EmailDeliveryPage {
 		$connection = new Connection();
 		$registry   = new ProviderRegistry();
 		$onboarding = new Onboarding( $connection, $registry );
-		$provider   = $registry->for_connection( $connection );
-		$state      = $connection->state();
-		$all        = $connection->all();
+
+		// #193: a connection verified before this existed still holds the
+		// setup-only Account token. Drop it once, here, where the studio
+		// will see the sentence saying so below.
+		$onboarding->shed_legacy_setup_credentials();
+
+		$provider = $registry->for_connection( $connection );
+		$state    = $connection->state();
+		$all      = $connection->all();
 
 		echo '<div class="gg-mail">';
 
@@ -312,6 +326,22 @@ final class EmailDeliveryPage {
 				),
 				esc_html( self::key_hint( $connection ) )
 			);
+
+			$shed = self::shed_note( $connection );
+			if ( '' !== $shed ) {
+				printf( '<p class="description">%s</p>', esc_html( $shed ) );
+			}
+
+			// Replacing a key in place keeps the domain, sender and routing
+			// when it is for the same account (#193).
+			echo '<details class="gg-mail__replace"><summary>' . esc_html__( 'Replace key', 'gather-grove-core' ) . '</summary>';
+			self::form_open( 'replace' );
+			printf( '<p><label for="gg-mail-replace-key">%s</label><br />', esc_html__( 'New key', 'gather-grove-core' ) );
+			echo '<input type="password" id="gg-mail-replace-key" name="api_key" class="regular-text code" autocomplete="off" spellcheck="false" required /></p>';
+			printf( '<p class="description">%s</p>', esc_html__( 'A key for the same Postmark server changes nothing else — your domain and site email carry on. A key for a different server starts setup again.', 'gather-grove-core' ) );
+			self::form_close( __( 'Save new key', 'gather-grove-core' ), 'secondary' );
+			echo '</details>';
+
 			self::form_open( 'disconnect' );
 			self::form_close( __( 'Disconnect', 'gather-grove-core' ), 'secondary gg-mail__danger' );
 		}
@@ -620,6 +650,20 @@ final class EmailDeliveryPage {
 	/**
 	 * The masked key for display. Never the key itself.
 	 */
+	/**
+	 * One line under the key once the setup-only token is no longer stored, so
+	 * a studio who later needs it is not left wondering where it went.
+	 */
+	private static function shed_note( Connection $connection ): string {
+		$key = (string) $connection->key();
+
+		if ( '' === (string) ( $connection->all()['setup_key_shed_at'] ?? '' ) || str_contains( $key, ':' ) ) {
+			return '';
+		}
+
+		return __( 'Your domain is set up, so Gather Grove no longer keeps your Postmark Account token — it opens your whole Postmark account and sending does not need it. You will only need it again to set up a different domain.', 'gather-grove-core' );
+	}
+
 	private static function key_hint( Connection $connection ): string {
 		$key = (string) $connection->key();
 

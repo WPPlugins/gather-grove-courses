@@ -44,7 +44,7 @@ final class Layout {
 	 * } $context {
 	 *     @type string $subject          Subject line (used in <title>, and in the preview text
 	 *                                    when no `preview_text` is given). Default ''.
-	 *     @type string $preview_text     The inbox snippet, when it should differ from the subject.
+	 *     @type string $preview_text     The mail-list snippet, when it should differ from the subject.
 	 *                                    Empty falls back to `$subject` — see the note below.
 	 *     @type string $studio_name      Studio name for the header/footer. Default get_bloginfo('name').
 	 *     @type string $before_card_html Markup rendered ABOVE the card, outside the email itself.
@@ -82,7 +82,7 @@ final class Layout {
 		$footer_fallback  = (string) ( $context['footer_fallback'] ?? '' );
 		$hide_footer_note = (bool) ( $context['hide_footer_note'] ?? false );
 
-		// 🚨 **The subject was being shown to the reader twice.** The inbox
+		// 🚨 **The subject was being shown to the reader twice.** The preview
 		// snippet is the line under the subject in a mail list, and this
 		// template had always filled it with the subject itself — so every
 		// email spent its second line repeating its first.
@@ -97,7 +97,7 @@ final class Layout {
 		// A blank snippet is not neutral — mail clients fill the space with
 		// whatever text comes first in the body, which here is the studio's
 		// own header markup. Repeating the subject is a poor snippet; leaking
-		// layout scaffolding into the inbox is a worse one.
+		// layout scaffolding into the mail list is a worse one.
 		$preview_text = (string) ( $context['preview_text'] ?? '' );
 		if ( '' === trim( $preview_text ) ) {
 			$preview_text = $subject;

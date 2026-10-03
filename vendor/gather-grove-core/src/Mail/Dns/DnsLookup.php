@@ -12,7 +12,7 @@ namespace GatherGrove\Core\Mail\Dns;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The fifth seam in this plugin, after history, cohorts, households and provider
+ * The fifth seam in this plugin, after history, groups, households and provider
  * HTTP — and it exists for the same reason: a test must not depend on the
  * outside world answering.
  *

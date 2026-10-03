@@ -19,15 +19,15 @@ defined( 'ABSPATH' ) || exit;
  * ## 🔑 Queued, never sent inline
  *
  * A member with four devices means four HTTPS round trips to Google, and
- * doing that inside `POST /dms/{id}/messages` makes sending a message as slow
+ * doing that inside the request that stores a message makes sending it as slow
  * as the slowest push service. The domain hook enqueues; Action Scheduler
  * sends. ⚠ It also means a push failure can never fail the message — the
  * message is already stored by the time anything here runs.
  *
  * ## 🚨 The payload carries a NAME, never a message
  *
- * *"Ada sent you a message"* and a URL. Not the body — the same rule
- * `HOOK_DM_SENT` has followed since M1, and it matters more here: a
+ * *"Ada sent you a message"* and a URL. Not the body — the same rule the
+ * hooks that announce a message follow, and it matters more here: a
  * notification renders on a lock screen, which is the least private surface a
  * member owns.
  */
