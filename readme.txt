@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.40.3
+Stable tag: 1.46.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,12 +51,13 @@ Everything listed above is free, and stays free. The free plugin has no locked f
 
 **Gather Grove Courses Professional** is a separate plugin, available from gathergrove.io, for studios that run cohorts and assessments. It adds:
 
-* Quizzes with five question types, automatic grading and an essay grading queue
+* Quizzes with seven question types, including listening and ABX questions with a blind mode, automatic grading and an essay grading queue
 * Completion certificates with public verification links
 * Cohorts, with a roster you manage from the course builder
 * Drip release by calendar, enrollment date or live-class attendance
 * Live-class attendance that completes the matching lesson, with Gather Grove Booking
 * The full set of Elementor widgets, including Course Catalog, Curriculum and Progress Ring
+* Interactive lesson blocks: flashcards, a hotspot image, a before-and-after compare and step-by-step guides, with each student's progress saved to their account
 
 Compare every feature at [gathergrove.io/docs/pricing](https://gathergrove.io/docs/pricing/).
 
@@ -127,6 +128,26 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.46.0 =
+* The video and audio player now lives in the shared Gather Grove core, so every Gather Grove plugin and any page can use it. Put a video or audio file on any page with [gather_grove_video url="…"] or [gather_grove_audio url="…"]. Lessons play exactly as before: speed, keyboard controls, resume where you left off and "watch to the end" all work as they did.
+* Updated the shared Gather Grove core to 0.74.0. See /docs/courses/the-lesson-player/.
+
+= 1.45.0 =
+* New: the builder measures the loudness of each clip in a listening or ABX question and warns when the clips differ by more than 0.5 LU, so nobody can pick "the louder one". It never changes your audio.
+* New: an interactive block now has a live Preview under its settings in the course builder, which updates as you edit.
+* Updated the shared Gather Grove core to 0.73.0, which adds an Interactive block for the block editor and an Interactive widget for Elementor, so the same activities work on any page. See /docs/courses/interactive-blocks/.
+
+= 1.44.0 =
+
+= 1.43.0 =
+* Updated the shared Gather Grove core to 0.72.0.
+
+= 1.42.0 =
+* New: every way to buy a course now offers a promo code. With Gather Grove Booking's matching update, the link in the "you're approved" email and any button you built with the "Course: Enrol URL" dynamic tag open a short "Review and pay" page first, where the buyer can enter a code, use their studio credit or a gift card, or pick a payment plan. The Enroll / Buy buttons that show the "Have a promo code?" box still go straight to payment. Without Booking's update, nothing changes.
+
+= 1.41.0 =
+* New: buyers can use a promo code on a course. With Gather Grove Booking's matching update, a small "Have a promo code?" link now appears under the Enroll / Buy button on the course page, the Enroll/Buy widget and each Course Catalog card. The buyer types the code, presses Apply, and sees the old price crossed out with the new total before they pay. If a code doesn't work, the reason shows right there. Codes don't apply to payment plans, which hasn't changed. Without Booking's update, nothing on your pages changes.
 
 = 1.40.3 =
 * The WordPress Dashboard widget's styles now apply only inside the widget, and the app install prompt, push notification button and offline page now load their scripts and styles the standard WordPress way.

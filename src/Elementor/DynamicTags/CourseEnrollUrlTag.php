@@ -59,11 +59,14 @@ final class CourseEnrollUrlTag extends \Elementor\Core\DynamicTags\Tag {
 		}
 
 		/** This filter is documented at its canonical site in PlayerView::render_enroll_cta(). */
+		// A bare URL with no slot beside it, so the answerer can send it to
+		// a page that still offers a code (Booking's review-and-pay page).
 		$url = (string) apply_filters(
 			'gather_grove/courses/enroll_url',
 			'',
 			(int) $course->ID,
-			CourseTagHelper::current_member_id()
+			CourseTagHelper::current_member_id(),
+			\GatherGrove\Courses\Support\EnrollCtaSlot::SURFACE_LINK
 		);
 
 		if ( '' !== $url ) {

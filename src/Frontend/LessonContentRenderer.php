@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Frontend;
 
+use GatherGrove\Core\Interactive\Renderer as InteractiveRenderer;
+use GatherGrove\Core\Player\Renderer as PlayerRenderer;
+use GatherGrove\Core\Interactive\StateContext;
+use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\LessonContentMigration;
 use GatherGrove\Courses\Lessons\LessonContentSanitizer;
 use GatherGrove\Courses\Lessons\WatchGate;
@@ -106,16 +110,17 @@ final class LessonContentRenderer {
 		$data = is_array( $block['data'] ?? null ) ? $block['data'] : array();
 
 		return match ( (string) ( $block['type'] ?? '' ) ) {
-			'text'      => $this->render_text_block( $data ),
-			'video'     => $this->render_video( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
-			'audio'     => $this->render_audio( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
-			'file'      => $this->render_file( $data ),
-			'gallery'   => $this->render_gallery( is_array( $data['images'] ?? null ) ? $data['images'] : array() ),
-			'materials' => $this->render_materials_list( is_array( $data['items'] ?? null ) ? $data['items'] : array() ),
-			'form'      => $this->render_form( $data, $context ),
-			'spacer'    => $this->render_spacer( $data ),
-			'divider'   => $this->render_divider( $data ),
-			default     => '',
+			'text'        => $this->render_text_block( $data ),
+			'video'       => $this->render_video( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
+			'audio'       => $this->render_audio( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
+			'file'        => $this->render_file( $data ),
+			'gallery'     => $this->render_gallery( is_array( $data['images'] ?? null ) ? $data['images'] : array() ),
+			'materials'   => $this->render_materials_list( is_array( $data['items'] ?? null ) ? $data['items'] : array() ),
+			'form'        => $this->render_form( $data, $context ),
+			'interactive' => $this->render_interactive( $data, (string) ( $block['id'] ?? '' ), $context ),
+			'spacer'      => $this->render_spacer( $data ),
+			'divider'     => $this->render_divider( $data ),
+			default       => '',
 		};
 	}
 
@@ -376,32 +381,11 @@ final class LessonContentRenderer {
 			return '';
 		}
 
-		// A trackable URL (a direct media file no provider claims — {@see
-		// WatchGate}) always gets our element, so the one rule that decides
-		// "gated" also decides what renders: a gated block can never end up as an
-		// iframe that cannot report coverage. It also spares every direct-file
-		// render the oEmbed *discovery* request wp_oembed_get() would make.
-		if ( ! WatchGate::is_trackable_url( $url ) ) {
-			$embed = wp_oembed_get( $url );
-			if ( is_string( $embed ) && '' !== $embed ) {
-				// Provider HTML is not on the auto-escaped list; keep the iframe, drop any script.
-				return '<div class="' . esc_attr( $wrapper_class . ' gg-courses-embed' ) . '">' . wp_kses( $embed, Kses::embed() ) . '</div>';
-			}
-		}
-
-		$attributes = array(
-			'class'         => 'gg-courses-media gg-courses-media--' . $media_type,
-			'src'           => $url,
-			'preload'       => 'metadata',
-			'data-gg-media' => $media_type,
-		);
-
-		if ( 'video' === $media_type && '' !== $poster ) {
-			$poster = $this->sanitizer->url( $poster );
-			if ( '' !== $poster ) {
-				$attributes['poster'] = $poster;
-			}
-		}
+		// The element itself is core's (`Player\Renderer`, 0.74.0): the same
+		// markup this method used to build, now shared with every plugin and
+		// page. A lesson adds what only a lesson has: the block and lesson ids
+		// that key the resume position, and the watch threshold.
+		$attributes = array();
 		if ( '' !== $block_id ) {
 			$attributes['data-gg-block'] = $block_id;
 		}
@@ -412,26 +396,15 @@ final class LessonContentRenderer {
 			$attributes['data-gg-watch-percent'] = (string) $watch_percent;
 		}
 
-		$html = '<' . $media_type;
-		foreach ( $attributes as $name => $value ) {
-			$html .= ' ' . $name . '="' . ( ( 'src' === $name || 'poster' === $name ) ? esc_url( $value ) : esc_attr( $value ) ) . '"';
-		}
-
-		// `controls` is the no-JS floor (D3). `playsinline` keeps iOS from
-		// hijacking inline video into its own fullscreen player on first play —
-		// harmless elsewhere, and meaningless on audio, so video only.
-		$html .= ' controls';
-		if ( 'video' === $media_type ) {
-			$html .= ' playsinline';
-		}
-
-		// Last resort for a browser that cannot play the element at all: the file
-		// itself, as a link. Same role WordPress's shortcode fallback served.
-		$html .= '>'
-			. '<a href="' . esc_url( $url ) . '" rel="noopener">' . esc_html__( 'Download this file', 'gather-grove-courses' ) . '</a>'
-			. '</' . $media_type . '>';
-
-		return '<div class="' . esc_attr( $wrapper_class ) . '">' . $html . '</div>';
+		return PlayerRenderer::render(
+			$url,
+			$media_type,
+			array(
+				'wrapper_class' => $wrapper_class,
+				'poster'        => 'video' === $media_type && '' !== $poster ? $this->sanitizer->url( $poster ) : '',
+				'attributes'    => $attributes,
+			)
+		);
 	}
 
 	/**
@@ -497,6 +470,56 @@ final class LessonContentRenderer {
 		}
 
 		return '<div class="gg-courses-lesson__form">' . $html . '</div>';
+	}
+
+	/**
+	 * Interactive block — a live widget from core's Interactive registry
+	 * (`courses-interactive-and-listening-spec-draft.md` §1.4), rendered by
+	 * core's `Interactive\Renderer`, which escapes everything it emits (the
+	 * config travels in an attribute, never a script tag). Like a form, the
+	 * result is not passed through `wp_kses_post`, which would strip the
+	 * `data-gg-*` mount the runtime needs; no author string reaches it
+	 * unescaped.
+	 *
+	 * Progress inside the widget is saved per member under the context
+	 * `lesson:{lesson id}:{block id}` (spec §6.1). `completes_lesson` is
+	 * honoured only when {@see InteractiveGate} says the block gates, the same
+	 * rule the player and the progress route read.
+	 *
+	 * Where the block isn't available on this site it renders nothing for
+	 * members.
+	 *
+	 * @param array<string, mixed>                  $data     The block's `data`.
+	 * @param string                                $block_id The block id.
+	 * @param array{lesson_id?:int, course_id?:int} $context  Placement identifiers.
+	 */
+	private function render_interactive( array $data, string $block_id, array $context = array() ): string {
+		$widget = is_string( $data['widget'] ?? null ) ? $data['widget'] : '';
+		if ( '' === $widget || ! class_exists( InteractiveRenderer::class ) ) {
+			return '';
+		}
+
+		if ( ! InteractiveGate::available() ) {
+			$notice = '';
+			
+			return $notice;
+		}
+
+		$lesson_id = absint( $context['lesson_id'] ?? 0 );
+		$state     = $lesson_id > 0 && '' !== $block_id ? StateContext::build( 'lesson', $lesson_id, $block_id ) : '';
+
+		return InteractiveRenderer::render(
+			$widget,
+			is_array( $data['config'] ?? null ) ? $data['config'] : array(),
+			array(
+				'context'  => $state,
+				'block'    => $block_id,
+				'complete' => InteractiveGate::is_gated( $data ),
+				'caption'  => is_string( $data['caption'] ?? null ) ? $data['caption'] : '',
+				'notice'   => current_user_can( 'gg_manage_courses' ),
+				'surface'  => 'lesson',
+			)
+		);
 	}
 
 	/**

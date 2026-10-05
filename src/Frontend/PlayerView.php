@@ -16,9 +16,11 @@ use GatherGrove\Courses\Gating\ApplicationGate;
 use GatherGrove\Courses\Gating\Availability;
 use GatherGrove\Courses\Gating\LessonGate;
 use GatherGrove\Courses\Lessons\LessonRepository;
+use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\WatchGate;
 use GatherGrove\Courses\Progress\ProgressRepository;
 use GatherGrove\Courses\Progress\WatchStateRepository;
+use GatherGrove\Courses\Support\EnrollCtaSlot;
 use GatherGrove\Courses\Support\MemberContext;
 use GatherGrove\Courses\Support\Sanitizer;
 use GatherGrove\Courses\Support\Dates;
@@ -641,17 +643,39 @@ final class PlayerView {
 			: WatchGate::gated_block_ids( $lesson['content_json'] ?? null );
 		$gated     = array() !== $gated_ids;
 
+		// Interactive blocks that must signal completion first (InteractiveGate,
+		// spec §1.6). Never on a live lesson, for the same reason as the watch
+		// gate. The page claims them as the widgets finish (player.js); a
+		// widget that restores finished progress claims again on load.
+		$interactive_ids = 1 === (int) $lesson['live_session_required']
+			? array()
+			: InteractiveGate::gated_block_ids( $lesson['content_json'] ?? null );
+
 		$attributes = ' data-gather-grove-courses-complete data-lesson-id="' . esc_attr( (string) $lesson['id'] ) . '"';
 		$hint       = '';
+		$disabled   = false;
 		if ( $gated && $this->all_satisfied( $gated_ids, $watch_state ) ) {
 			// Already watched, here or elsewhere: the button starts enabled and
 			// carries the claim, exactly as media.js leaves it after a release.
 			$attributes .= ' data-gg-media-blocks="' . esc_attr( (string) wp_json_encode( $gated_ids ) ) . '"';
 		} elseif ( $gated ) {
-			$attributes .= ' disabled data-gg-watch-gated="1"';
+			$disabled    = true;
+			$attributes .= ' data-gg-watch-gated="1"';
 			$hint        = '<p class="gg-courses-lesson__watch-hint">'
 				. esc_html__( 'Watch to the end to mark this complete.', 'gather-grove-courses' )
 				. '</p>';
+		}
+
+		if ( array() !== $interactive_ids ) {
+			$disabled    = true;
+			$attributes .= ' data-gg-interactive-gated="' . esc_attr( (string) wp_json_encode( $interactive_ids ) ) . '"';
+			$hint       .= '<p class="gg-courses-lesson__interactive-hint">'
+				. esc_html__( 'Finish the activity above to mark this complete.', 'gather-grove-courses' )
+				. '</p>';
+		}
+
+		if ( $disabled ) {
+			$attributes .= ' disabled';
 		}
 
 		return '<div class="gg-courses-lesson__actions">'
@@ -813,8 +837,14 @@ final class PlayerView {
 		 * @param string $url       Checkout URL ('' = no button).
 		 * @param int    $course_id The course (gg_course post ID).
 		 * @param int    $member_id The viewing Member (0 = anonymous).
+		 * @param string $surface   Who is asking (unreleased): a Buy / Enroll
+		 *                          button that calls EnrollCtaSlot beside it
+		 *                          ('player' | 'enroll_button' | 'catalog'),
+		 *                          or 'link' for a bare URL with no slot (the
+		 *                          dynamic tag, the approval email). Optional
+		 *                          for answerers; '' from older callers.
 		 */
-		$url = (string) apply_filters( 'gather_grove/courses/enroll_url', '', $course_id, $member_id );
+		$url = (string) apply_filters( 'gather_grove/courses/enroll_url', '', $course_id, $member_id, EnrollCtaSlot::SURFACE_PLAYER );
 
 		$notice = '<p class="gg-courses-locked__notice">' . esc_html( sprintf( /* translators: 1: the studio's word for a lesson, 2: its word for a course (both lowercase). */ __( 'Enroll to unlock every %1$s in this %2$s.', 'gather-grove-courses' ), Wording::lower( 'lesson' ), Wording::lower( 'course' ) ) ) . '</p>';
 		if ( '' === $url ) {
@@ -832,6 +862,7 @@ final class PlayerView {
 
 		return '<div class="gg-courses-locked__cta">' . $notice
 			. '<a class="gg-courses-button gg-courses-button--enroll" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'
+			. EnrollCtaSlot::render( $course_id, $member_id, $url, EnrollCtaSlot::SURFACE_PLAYER )
 			. '</div>';
 	}
 

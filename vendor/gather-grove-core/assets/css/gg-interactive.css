@@ -1,0 +1,432 @@
+/**
+ * Interactive widgets — the frame and the four built-ins (core 0.72.0).
+ *
+ * GG tokens only. Each var() carries the Grove default as its fallback
+ * because a widget can sit on a plain page where no Gather Grove stylesheet
+ * has defined the tokens yet; with tokens present (every GG surface, and any
+ * page the studio's brand reaches) the studio's own values win.
+ */
+
+.gg-interactive {
+	margin: var(--gg-space-6, 1.5rem) 0;
+	padding: 0;
+	font-family: var(--gg-type-body, inherit);
+	color: var(--gg-color-text, #2c2a26);
+	max-width: 100%;
+}
+
+.gg-interactive__mount {
+	min-height: 2rem;
+}
+
+.gg-interactive__caption,
+.gg-interactive__hint,
+.gg-interactive__fallback {
+	margin-top: var(--gg-space-2, 0.5rem);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	color: var(--gg-color-text-muted, #6b665e);
+}
+
+.gg-interactive-notice {
+	padding: var(--gg-space-3, 0.75rem) var(--gg-space-4, 1rem);
+	border: 1px dashed var(--gg-color-border-strong, #b9b2a6);
+	border-radius: var(--gg-radius-md, 8px);
+	color: var(--gg-color-text-muted, #6b665e);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+}
+
+.gg-interactive__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Buttons: class-scoped and complete, so a theme's bare `button` reset can't
+   strip them (see the Elementor sweep: a theme reset beats single-class rules
+   that only set some properties). */
+.gg-interactive .gg-interactive__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: var(--gg-space-2, 0.5rem) var(--gg-space-4, 1rem);
+	border: 1px solid var(--gg-color-border-strong, #b9b2a6);
+	border-radius: var(--gg-radius-md, 8px);
+	background: var(--gg-color-surface, #fff);
+	color: var(--gg-color-text, #2c2a26);
+	font: inherit;
+	font-weight: var(--gg-type-weight-medium, 500);
+	line-height: 1.2;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+}
+
+.gg-interactive .gg-interactive__button--primary {
+	border-color: var(--gg-color-primary, #254032);
+	background: var(--gg-color-primary, #254032);
+	color: var(--gg-color-text-inverse, #fff);
+}
+
+.gg-interactive .gg-interactive__button:hover:not(:disabled) {
+	border-color: var(--gg-color-primary-strong, #1e3429);
+}
+
+.gg-interactive .gg-interactive__button--primary:hover:not(:disabled) {
+	background: var(--gg-color-primary-strong, #1e3429);
+}
+
+.gg-interactive .gg-interactive__button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.gg-interactive button:focus-visible,
+.gg-interactive input:focus-visible,
+.gg-interactive [tabindex]:focus-visible {
+	outline: 2px solid var(--gg-color-focus, #2563eb);
+	outline-offset: 2px;
+}
+
+.gg-interactive img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* ── Flashcards ─────────────────────────────────────────────────── */
+
+.gg-flashcards {
+	display: grid;
+	gap: var(--gg-space-3, 0.75rem);
+	justify-items: center;
+}
+
+.gg-flashcards__progress {
+	margin: 0;
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	color: var(--gg-color-text-muted, #6b665e);
+}
+
+.gg-flashcards__card {
+	width: 100%;
+	max-width: 32rem;
+	min-height: 12rem;
+	display: grid;
+	place-items: center;
+	padding: var(--gg-space-6, 1.5rem);
+	border: 1px solid var(--gg-color-border, #e2ddd3);
+	border-radius: var(--gg-radius-lg, 12px);
+	background: var(--gg-color-surface-raised, #fff);
+	box-shadow: var(--gg-shadow-md, 0 2px 8px rgba(0, 0, 0, 0.08));
+	text-align: center;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.gg-flashcards__card.is-flipped {
+	background: var(--gg-color-primary-soft, #e8efe5);
+}
+
+.gg-flashcards__front {
+	margin: 0;
+	font-family: var(--gg-type-heading, inherit);
+	font-size: var(--gg-type-size-xl, 1.25rem);
+	font-weight: var(--gg-type-weight-bold, 700);
+}
+
+.gg-flashcards__image {
+	max-height: 10rem;
+	margin: 0 auto var(--gg-space-3, 0.75rem);
+	border-radius: var(--gg-radius-md, 8px);
+}
+
+.gg-flashcards__back > :first-child {
+	margin-top: 0;
+}
+
+.gg-flashcards__back > :last-child {
+	margin-bottom: 0;
+}
+
+.gg-flashcards__rate,
+.gg-flashcards__done {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-2, 0.5rem);
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+
+.gg-flashcards__rate[hidden],
+.gg-flashcards__done[hidden],
+.gg-flashcards [hidden] {
+	display: none;
+}
+
+.gg-flashcards__done p {
+	width: 100%;
+	margin: 0;
+}
+
+/* ── Hotspots ───────────────────────────────────────────────────── */
+
+.gg-hotspots__progress {
+	margin: 0 0 var(--gg-space-2, 0.5rem);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	color: var(--gg-color-text-muted, #6b665e);
+}
+
+.gg-hotspots__stage {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+}
+
+.gg-hotspots__image {
+	border-radius: var(--gg-radius-md, 8px);
+}
+
+.gg-interactive .gg-hotspots__point,
+.gg-interactive .gg-hotspots__point[type="button"] {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	width: 2rem;
+	height: 2rem;
+	min-width: 0;
+	padding: 0;
+	border: 2px solid var(--gg-color-surface, #fff);
+	border-radius: 50%;
+	background: var(--gg-color-primary, #254032);
+	color: var(--gg-color-text-inverse, #fff);
+	font: inherit;
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	font-weight: var(--gg-type-weight-bold, 700);
+	line-height: 1;
+	box-shadow: var(--gg-shadow-md, 0 2px 8px rgba(0, 0, 0, 0.25));
+	margin: 0;
+	min-height: 0;
+	cursor: pointer;
+}
+
+/* A larger tap target than the dot itself, for fingers. */
+.gg-interactive .gg-hotspots__point::before {
+	content: "";
+	position: absolute;
+	inset: -0.5rem;
+}
+
+.gg-interactive .gg-hotspots__point.is-opened {
+	background: var(--gg-color-secondary, #8eb18c);
+}
+
+.gg-interactive .gg-hotspots__point.is-current {
+	background: var(--gg-color-accent, #c4a484);
+	color: var(--gg-color-text, #2c2a26);
+}
+
+.gg-hotspots__panel {
+	margin-top: var(--gg-space-3, 0.75rem);
+	padding: var(--gg-space-4, 1rem);
+	border: 1px solid var(--gg-color-border, #e2ddd3);
+	border-radius: var(--gg-radius-md, 8px);
+	background: var(--gg-color-surface-raised, #fff);
+}
+
+.gg-hotspots__panel[hidden] {
+	display: none;
+}
+
+.gg-hotspots__title {
+	margin: 0 0 var(--gg-space-2, 0.5rem);
+	font-family: var(--gg-type-heading, inherit);
+}
+
+/* ── Compare ────────────────────────────────────────────────────── */
+
+.gg-compare__stage {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--gg-radius-md, 8px);
+	touch-action: pan-y;
+	user-select: none;
+	cursor: ew-resize;
+}
+
+.gg-compare__clip {
+	position: absolute;
+	inset: 0;
+}
+
+.gg-compare__clip .gg-compare__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.gg-compare__handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	transform: translateX(-50%);
+	background: var(--gg-color-surface, #fff);
+	box-shadow: var(--gg-shadow-sm, 0 0 4px rgba(0, 0, 0, 0.3));
+	pointer-events: none;
+}
+
+.gg-compare__tag {
+	position: absolute;
+	top: var(--gg-space-2, 0.5rem);
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-overlay, rgba(0, 0, 0, 0.55));
+	color: var(--gg-color-text-inverse, #fff);
+	font-size: var(--gg-type-size-xs, 0.75rem);
+	pointer-events: none;
+}
+
+.gg-compare__tag--a {
+	left: var(--gg-space-2, 0.5rem);
+}
+
+.gg-compare__tag--b {
+	right: var(--gg-space-2, 0.5rem);
+}
+
+.gg-compare__range {
+	width: 100%;
+	margin-top: var(--gg-space-2, 0.5rem);
+	accent-color: var(--gg-color-primary, #254032);
+}
+
+.gg-compare__controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-3, 0.75rem);
+	align-items: center;
+}
+
+.gg-compare__sides {
+	display: inline-flex;
+	border: 1px solid var(--gg-color-border-strong, #b9b2a6);
+	border-radius: var(--gg-radius-pill, 999px);
+	overflow: hidden;
+}
+
+.gg-interactive .gg-compare__side,
+.gg-interactive .gg-compare__side[type="button"] {
+	min-height: 44px;
+	padding: 0 var(--gg-space-4, 1rem);
+	border: 0;
+	border-radius: 0;
+	background: var(--gg-color-surface, #fff);
+	color: var(--gg-color-text, #2c2a26);
+	font: inherit;
+	cursor: pointer;
+}
+
+.gg-interactive .gg-compare__side[aria-pressed="true"] {
+	background: var(--gg-color-primary, #254032);
+	color: var(--gg-color-text-inverse, #fff);
+}
+
+.gg-compare__bar {
+	height: 4px;
+	margin-top: var(--gg-space-3, 0.75rem);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-border, #e2ddd3);
+	overflow: hidden;
+}
+
+.gg-compare__fill {
+	height: 100%;
+	width: 0;
+	background: var(--gg-color-primary, #254032);
+}
+
+/* ── Steps ──────────────────────────────────────────────────────── */
+
+.gg-steps {
+	padding: var(--gg-space-4, 1rem);
+	border: 1px solid var(--gg-color-border, #e2ddd3);
+	border-radius: var(--gg-radius-lg, 12px);
+	background: var(--gg-color-surface-raised, #fff);
+}
+
+.gg-steps__counter {
+	margin: 0 0 var(--gg-space-2, 0.5rem);
+	font-size: var(--gg-type-size-sm, 0.875rem);
+	color: var(--gg-color-text-muted, #6b665e);
+}
+
+.gg-steps__title {
+	margin: 0 0 var(--gg-space-2, 0.5rem);
+	font-family: var(--gg-type-heading, inherit);
+}
+
+.gg-steps__image {
+	margin-bottom: var(--gg-space-3, 0.75rem);
+	border-radius: var(--gg-radius-md, 8px);
+}
+
+.gg-steps__nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--gg-space-2, 0.5rem);
+	margin-top: var(--gg-space-4, 1rem);
+}
+
+.gg-steps__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.125rem;
+}
+
+.gg-interactive .gg-steps__dot,
+.gg-interactive .gg-steps__dot[type="button"]:hover,
+.gg-interactive .gg-steps__dot[type="button"]:focus,
+.gg-interactive .gg-steps__dot[type="button"] {
+	width: 24px;
+	height: 24px;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: none;
+	cursor: pointer;
+	position: relative;
+}
+
+.gg-interactive .gg-steps__dot::after {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border-radius: 50%;
+	background: var(--gg-color-border-strong, #b9b2a6);
+}
+
+.gg-interactive .gg-steps__dot.is-seen::after {
+	background: var(--gg-color-secondary, #8eb18c);
+}
+
+.gg-interactive .gg-steps__dot[aria-current="step"]::after {
+	inset: 6px;
+	background: var(--gg-color-primary, #254032);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.gg-flashcards__card {
+		transition: background-color var(--gg-duration-base, 200ms) var(--gg-ease-out, ease-out);
+	}
+}

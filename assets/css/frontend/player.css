@@ -705,7 +705,8 @@
  * quiet on purpose: it is explaining why a control is off, not selling a
  * feature, and it disappears the moment the lesson completes itself.
  */
-.gg-courses-lesson__watch-hint {
+.gg-courses-lesson__watch-hint,
+.gg-courses-lesson__interactive-hint {
 	margin: var(--gg-space-2) 0 0;
 	font-size: var(--gg-type-size-sm);
 	color: var(--gg-color-text-muted);

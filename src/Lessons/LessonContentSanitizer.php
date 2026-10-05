@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Lessons;
 
+use GatherGrove\Core\Interactive\Config as InteractiveConfig;
+use GatherGrove\Core\Interactive\WidgetRegistry;
 use GatherGrove\Courses\Support\Sanitizer;
 
 /**
@@ -35,6 +37,7 @@ use GatherGrove\Courses\Support\Sanitizer;
  *   gallery   — { images: [ { url, alt } ] }              (core/gallery)
  *   materials — { items: [ { url, label } ], in_resources? } (core/file list)
  *   form      — { form_uuid, completes_lesson }           (GG Forms embed)
+ *   interactive — { widget, config, caption?, completes_lesson? } (gather-grove/interactive)
  *   spacer    — { size: 'sm'|'md'|'lg'|'xl' }             (core/spacer)
  *   divider   — { style: 'line'|'dots'|'short' }          (core/separator)
  *
@@ -185,16 +188,17 @@ final class LessonContentSanitizer {
 		$data = is_array( $block['data'] ?? null ) ? $block['data'] : array();
 
 		$clean = match ( $type ) {
-			'text'      => $this->sanitize_text_data( $data ),
-			'video'     => $this->sanitize_media_data( $data, true ),
-			'audio'     => $this->sanitize_media_data( $data, false ),
-			'file'      => $this->sanitize_file_data( $data ),
-			'gallery'   => $this->sanitize_gallery_data( $data ),
-			'materials' => $this->sanitize_materials_data( $data ),
-			'form'      => $this->sanitize_form_data( $data ),
-			'spacer'    => $this->sanitize_spacer_data( $data ),
-			'divider'   => $this->sanitize_divider_data( $data ),
-			default     => null,
+			'text'        => $this->sanitize_text_data( $data ),
+			'video'       => $this->sanitize_media_data( $data, true ),
+			'audio'       => $this->sanitize_media_data( $data, false ),
+			'file'        => $this->sanitize_file_data( $data ),
+			'gallery'     => $this->sanitize_gallery_data( $data ),
+			'materials'   => $this->sanitize_materials_data( $data ),
+			'form'        => $this->sanitize_form_data( $data ),
+			'interactive' => $this->sanitize_interactive_data( $data ),
+			'spacer'      => $this->sanitize_spacer_data( $data ),
+			'divider'     => $this->sanitize_divider_data( $data ),
+			default       => null,
 		};
 
 		if ( null === $clean ) {
@@ -481,6 +485,64 @@ final class LessonContentSanitizer {
 			'form_uuid'        => $uuid,
 			'completes_lesson' => (bool) ( $data['completes_lesson'] ?? false ),
 		);
+	}
+
+	/**
+	 * Interactive block: `{ widget, config, caption?, completes_lesson? }` — a
+	 * live widget from core's Interactive registry
+	 * (`courses-interactive-and-listening-spec-draft.md` §1.2).
+	 *
+	 * - `widget` must be a well-formed slug or the block is dropped.
+	 * - `config` goes through core's `Interactive\Config::sanitize()`: checked
+	 *   against the widget's own option schema when it is registered, shape
+	 *   and size rules only when it is not (its plugin deactivated), so
+	 *   reactivating restores the block intact. Over the 32 KB cap → dropped
+	 *   whole, never truncated into something the author didn't write.
+	 * - `completes_lesson` is a literal `true` or absent (the `in_resources`
+	 *   convention), and dropped when the registered widget can't signal
+	 *   completion. Kept as stored while the widget is unregistered;
+	 *   {@see InteractiveGate} treats that as ungated anyway.
+	 *
+	 * Kept whatever this site's build offers, so a block survives a downgrade
+	 * and comes back on an upgrade; the renderer decides what shows.
+	 *
+	 * @param array<string, mixed> $data
+	 * @return array<string, mixed>|null
+	 */
+	private function sanitize_interactive_data( array $data ): ?array {
+		if ( ! class_exists( InteractiveConfig::class ) ) {
+			return null;
+		}
+
+		$widget = is_scalar( $data['widget'] ?? null ) ? strtolower( trim( (string) $data['widget'] ) ) : '';
+		if ( ! InteractiveConfig::valid_slug( $widget ) ) {
+			return null;
+		}
+
+		$config = InteractiveConfig::sanitize( $widget, $data['config'] ?? array() );
+		if ( null === $config ) {
+			return null;
+		}
+
+		// An empty config is an empty JSON object, not an empty list.
+		$clean = array(
+			'widget' => $widget,
+			'config' => array() === $config ? new \stdClass() : $config,
+		);
+
+		$caption = is_scalar( $data['caption'] ?? null ) ? mb_substr( $this->sanitizer->text( (string) $data['caption'] ), 0, 300 ) : '';
+		if ( '' !== $caption ) {
+			$clean['caption'] = $caption;
+		}
+
+		if ( self::is_on( $data['completes_lesson'] ?? null ) ) {
+			$registered = WidgetRegistry::get( $widget );
+			if ( null === $registered || ! empty( $registered['can_complete'] ) ) {
+				$clean['completes_lesson'] = true;
+			}
+		}
+
+		return $clean;
 	}
 
 	/**

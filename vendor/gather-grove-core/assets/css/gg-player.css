@@ -1,29 +1,30 @@
 /**
- * Gather Grove Courses — native media control strip (frontend).
+ * The Gather Grove media player (core 0.74.0, moved from Courses' media.css,
+ * courses-interactive spec Part 3).
  *
- * The chrome for the `<video>`/`<audio>` elements the lesson renderer emits for
- * direct-URL media. Token-driven throughout (assets/css/tokens/tokens.css) so it
- * inherits the studio brand cascade rather than sitting in the room looking like
- * someone else's player — which is half the reason this component exists at all.
- * Class prefix `.gg-courses-` per ecosystem-conventions §4.
+ * The chrome for the `<video>`/`<audio>` elements `Player\Renderer` emits for
+ * direct-URL media, on a lesson, a page, a Communities post or an Elementor
+ * widget. Token-driven throughout, so it takes on the studio's brand.
  *
- * Nothing here styles a provider embed. YouTube and Vimeo render inside an
- * iframe we cannot reach into and do not try to.
+ * The class names keep their `gg-courses-` prefix: studios' saved Elementor
+ * styles target them, and renaming would quietly undo those.
  *
- * **The strip only exists once media.js has mounted.** Before that (and forever,
- * if the script never runs) the element shows the browser's own controls, which
- * these rules leave completely alone.
+ * Nothing here styles a provider embed's insides; YouTube and Vimeo render in
+ * an iframe we cannot reach into.
  *
- * Accessibility floor, not decoration: focus rings are never removed — only
- * replaced with the token ring — and every animation is dropped under
- * prefers-reduced-motion.
+ * **The strip only exists once gg-player.js has mounted.** Before that (and
+ * forever, if the script never runs) the element shows the browser's own
+ * controls, which these rules leave alone.
+ *
+ * Accessibility floor: focus rings are never removed, only replaced with the
+ * token ring, and every animation is dropped under prefers-reduced-motion.
  */
 
 /* ── The un-mounted element ──────────────────────────────────────────── */
 
 /*
  * Applies whether or not the script ever runs, so native-controls playback is
- * still sized correctly on a page where media.js failed to load.
+ * still sized correctly on a page where gg-player.js failed to load.
  */
 .gg-courses-media {
 	display: block;
@@ -77,7 +78,7 @@
 }
 
 /*
- * The error state (media.js hands control back on a dead source): the strip is
+ * The error state (gg-player.js hands control back on a dead source): the strip is
  * hidden and the element's own controls return, so nothing here should style a
  * player that is no longer ours.
  */
@@ -159,7 +160,7 @@
 
 /*
  * Buffered-ahead bar. Sits behind the range input, painted from the
- * --gg-courses-buffered percentage media.js sets. Purely informational, so it
+ * --gg-courses-buffered percentage gg-player.js sets. Purely informational, so it
  * is not in the tab order and carries no semantics.
  */
 .gg-courses-media-player__buffered {
@@ -466,4 +467,29 @@
 	.gg-courses-media-player__speed-choice {
 		transition: none;
 	}
+}
+
+
+/* ── Provider embeds and plain elements (from Courses' player.css) ───── */
+
+/* Responsive 16:9 wrapper for oEmbed iframes. */
+.gg-courses-embed {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+}
+
+.gg-courses-embed iframe,
+.gg-courses-embed video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	border-radius: var(--gg-radius-md, 8px);
+}
+
+.gg-player-media video,
+.gg-player-media audio {
+	width: 100%;
 }

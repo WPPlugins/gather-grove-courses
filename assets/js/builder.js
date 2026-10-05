@@ -21,6 +21,13 @@
 
 	var cfg = window.gatherGroveCoursesBuilder || {};
 	var i18n = cfg.i18n || {};
+
+	// The interactive block's fields live in builder-interactive.js, which
+	// loads first where the block is available and defines this hook. Where it
+	// is absent an interactive block still shows, read-only, and saves exactly
+	// the data it was loaded with — so nothing is lost on a site that can't
+	// edit it.
+	var IA = window.ggCoursesBuilderInteractive || null;
 	var mount = document.getElementById( 'gg-courses-builder-app' );
 	if ( ! mount || ! cfg.restBase ) {
 		return;
@@ -1276,6 +1283,7 @@
 			file: i18n.typeFile,
 			materials: i18n.materials,
 			form: i18n.typeForm,
+			interactive: ( IA && IA.label ) || i18n.typeInteractive,
 			spacer: i18n.typeSpacer,
 			divider: i18n.typeDivider
 		};
@@ -1291,7 +1299,13 @@
 		} );
 
 		var typeSelect = el( 'select', { id: 'gg-add-block-type' } );
-		[ [ 'text', i18n.typeText ], [ 'video', i18n.typeVideo ], [ 'audio', i18n.typeAudio ], [ 'gallery', i18n.typeGallery ], [ 'file', i18n.typeFile ], [ 'materials', i18n.materials ], [ 'form', i18n.typeForm ], [ 'spacer', i18n.typeSpacer ], [ 'divider', i18n.typeDivider ] ].forEach( function ( opt ) {
+		var addTypes = [ [ 'text', i18n.typeText ], [ 'video', i18n.typeVideo ], [ 'audio', i18n.typeAudio ], [ 'gallery', i18n.typeGallery ], [ 'file', i18n.typeFile ], [ 'materials', i18n.materials ], [ 'form', i18n.typeForm ] ];
+		// Offered only when a widget is registered (spec §1.1: no widget, no menu item).
+		if ( IA && IA.available() ) {
+			addTypes.push( [ 'interactive', IA.label ] );
+		}
+		addTypes.push( [ 'spacer', i18n.typeSpacer ], [ 'divider', i18n.typeDivider ] );
+		addTypes.forEach( function ( opt ) {
 			typeSelect.appendChild( el( 'option', { value: opt[ 0 ], text: opt[ 1 ] } ) );
 		} );
 
@@ -1377,6 +1391,8 @@
 				return [ materialsBlockFields( block ), inResourcesField( block ) ];
 			case 'form':
 				return formBlockFields( data );
+			case 'interactive':
+				return IA ? IA.fields( block, { el: el, field: field } ) : [ el( 'p', { class: 'gg-courses-builder__field-help', text: i18n.blockKept } ) ];
 			case 'spacer':
 				return [ choiceField( i18n.spacerSize, 'gg-courses-builder__block-spacer-size', [ [ 'sm', i18n.sizeSmall ], [ 'md', i18n.sizeMedium ], [ 'lg', i18n.sizeLarge ], [ 'xl', i18n.sizeXLarge ] ], data.size || 'md', i18n.spacerHelp ) ];
 			case 'divider':
@@ -1593,6 +1609,13 @@
 		} else if ( type === 'divider' ) {
 			var styleEl = card.querySelector( '.gg-courses-builder__block-divider-style' );
 			block.data = { style: styleEl ? styleEl.value : 'line' };
+		} else if ( type === 'interactive' && IA ) {
+			block.data = IA.collect( card );
+		} else {
+			// A block this builder can't edit (an interactive block where the
+			// block isn't available): save it exactly as it was loaded.
+			var kept = findBlock( block.id );
+			block.data = kept && kept.data ? kept.data : {};
 		}
 
 		// Only written when ticked — absent is "off" (see inResourcesField).
@@ -1785,6 +1808,9 @@
 		}
 		if ( type === 'divider' ) {
 			return { style: 'line' };
+		}
+		if ( type === 'interactive' ) {
+			return IA ? IA.defaultData() : {};
 		}
 		if ( type === 'video' || type === 'audio' ) {
 			// New media is UNGATED. The watch gate is per-block opt-in (D6): a
@@ -2153,6 +2179,10 @@
 			return;
 		}
 		var action = target.getAttribute( 'data-action' );
+		if ( IA && 0 === action.indexOf( 'ia-' ) ) {
+			IA.action( action, target );
+			return;
+		}
 		var moduleId = parseInt( target.getAttribute( 'data-module-id' ), 10 );
 		var lessonId = parseInt( target.getAttribute( 'data-lesson-id' ), 10 );
 
@@ -2194,7 +2224,10 @@
 			return;
 		}
 		var changeAction = event.target.getAttribute( 'data-action' );
-		if ( 'block-format' === changeAction ) {
+		if ( 'ia-widget' === changeAction ) {
+			// A different widget means a different settings form.
+			changeBlockFormat();
+		} else if ( 'block-format' === changeAction ) {
 			changeBlockFormat();
 		} else if ( 'authoring-format' === changeAction ) {
 			changeAuthoringFormat( event.target.value );

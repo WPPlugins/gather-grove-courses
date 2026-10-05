@@ -523,12 +523,14 @@ final class StyleBridge {
 		// 🔑 RESET the substrate rather than merely withholding it.
 		//
 		// Withholding stops US leaking, but it cannot undo a leak someone else
-		// already caused, and on a real site someone has: Companion's
-		// TokensEnqueue inlines the full front-end palette on EVERY wp-admin
-		// screen (`admin_enqueue_scripts`, unscoped), so `--gg-color-text` is
-		// already cream at `:root` before any of our screens render. A consumer
-		// that reads that token then still paints cream on WP's light chrome
-		// even though this class was careful.
+		// already caused, and on real sites someone did: Companion's
+		// TokensEnqueue inlined the full front-end palette on EVERY wp-admin
+		// screen until 1.0.3 (`admin_enqueue_scripts`, unscoped), so
+		// `--gg-color-text` was already cream at `:root` before any of our
+		// screens rendered. Companion now loads it on its own screens only,
+		// but a site can still run an older copy — or another plugin can do
+		// the same — and a consumer reading that token would paint cream on
+		// WP's light chrome even though this class was careful.
 		//
 		// Re-pointing the same names at WP's own admin values makes this
 		// emission corrective instead of merely polite: any GG component

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Lessons;
 
+use GatherGrove\Core\Player\MediaUrl;
+
 /**
  * Whether a video/audio block gates lesson completion — decided ONCE, here, and
  * read by every party that has an opinion about it:
@@ -33,7 +35,9 @@ namespace GatherGrove\Courses\Lessons;
  * threshold is in range AND its URL is trackable — and the server trust boundary
  * reads the same rule the renderer does.
  *
- * **Trackable = a direct media file that no oEmbed provider claims.** Both
+ * **Trackable = a direct media file that no oEmbed provider claims.** The
+ * check itself lives in core (`Player\MediaUrl`, 0.74.0) since the player
+ * moved there; the renderer that decides what plays asks the same class. Both
  * checks are local — no network. The provider check is WordPress's own provider
  * list with discovery OFF (a pure regex match); the extension check is what
  * catches the URLs oEmbed *discovery* would turn into an iframe (Wistia, Loom,
@@ -44,41 +48,12 @@ namespace GatherGrove\Courses\Lessons;
 final class WatchGate {
 
 	/**
-	 * File extensions our element can play. Merged with WordPress's own
-	 * (filterable) video/audio extension lists when they are available.
-	 */
-	private const MEDIA_EXTENSIONS = array(
-		'mp4',
-		'm4v',
-		'webm',
-		'ogv',
-		'mov',
-		'mp3',
-		'm4a',
-		'm4b',
-		'aac',
-		'oga',
-		'ogg',
-		'opus',
-		'wav',
-		'flac',
-	);
-
-	/**
 	 * Every extension a URL may end in and still count as a direct media file.
 	 *
 	 * @return list<string>
 	 */
 	public static function media_extensions(): array {
-		$extensions = self::MEDIA_EXTENSIONS;
-		if ( function_exists( 'wp_get_video_extensions' ) ) {
-			$extensions = array_merge( $extensions, (array) wp_get_video_extensions() );
-		}
-		if ( function_exists( 'wp_get_audio_extensions' ) ) {
-			$extensions = array_merge( $extensions, (array) wp_get_audio_extensions() );
-		}
-
-		return array_values( array_unique( array_map( 'strtolower', array_map( 'strval', $extensions ) ) ) );
+		return MediaUrl::media_extensions();
 	}
 
 	/**
@@ -86,22 +61,7 @@ final class WatchGate {
 	 * `media.js` can measure coverage on.
 	 */
 	public static function is_trackable_url( string $url ): bool {
-		$url = trim( $url );
-		if ( '' === $url ) {
-			return false;
-		}
-
-		$path = wp_parse_url( $url, PHP_URL_PATH );
-		if ( ! is_string( $path ) || '' === $path ) {
-			return false;
-		}
-
-		$extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-		if ( '' === $extension || ! in_array( $extension, self::media_extensions(), true ) ) {
-			return false;
-		}
-
-		return ! self::is_provider_url( $url );
+		return MediaUrl::is_direct( $url );
 	}
 
 	/**
@@ -109,16 +69,7 @@ final class WatchGate {
 	 * this is a regex match against WordPress's provider list, never a request.
 	 */
 	public static function is_provider_url( string $url ): bool {
-		if ( ! function_exists( '_wp_oembed_get_object' ) ) {
-			return false;
-		}
-
-		$oembed = _wp_oembed_get_object();
-		if ( ! is_object( $oembed ) || ! method_exists( $oembed, 'get_provider' ) ) {
-			return false;
-		}
-
-		return false !== $oembed->get_provider( $url, array( 'discover' => false ) );
+		return MediaUrl::is_provider( $url );
 	}
 
 	/**

@@ -16,6 +16,7 @@ use GatherGrove\Courses\Enrollment\AccessPolicy;
 use GatherGrove\Courses\Frontend\PlayerView;
 use GatherGrove\Courses\Gating\LessonGate;
 use GatherGrove\Courses\Lessons\LessonRepository;
+use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\WatchGate;
 use GatherGrove\Courses\Progress\CompletionService;
 use GatherGrove\Courses\Progress\ProgressRepository;
@@ -116,19 +117,27 @@ final class ProgressController {
 				// escalates to gg_manage_enrollments when acting on another Member.
 				'permission_callback' => fn () => $this->auth->require_capability_and_nonce( 'gg_view_own_progress' ),
 				'args'                => array(
-					'lesson_id'    => array(
+					'lesson_id'                  => array(
 						'required'          => true,
 						'sanitize_callback' => 'absint',
 						'validate_callback' => static fn ( $v ): bool => is_numeric( $v ) && (int) $v > 0,
 					),
-					'member_id'    => array(
+					'member_id'                  => array(
 						'required'          => false,
 						'sanitize_callback' => 'absint',
 					),
 					// The media blocks the client claims to have watched through.
 					// A CLAIM, not an authorization: the handler re-reads the
 					// lesson and decides for itself what it means.
-					'media_blocks' => array(
+					'media_blocks'               => array(
+						'required' => false,
+						'type'     => 'array',
+						'items'    => array( 'type' => 'string' ),
+					),
+					// Interactive blocks the client says the member finished
+					// (spec §1.6). Same posture: a claim, re-checked against
+					// the lesson's own content.
+					'claimed_interactive_blocks' => array(
 						'required' => false,
 						'type'     => 'array',
 						'items'    => array( 'type' => 'string' ),
@@ -203,6 +212,14 @@ final class ProgressController {
 			// lesson's own content gates it behind watching (D6/D12).
 			if ( ! $this->access->can_complete( $member_id, $course_id ) ) {
 				return $this->errors->forbidden( __( 'You are not enrolled in this course.', 'gather-grove-courses' ) );
+			}
+
+			// Every interactive block that gates (InteractiveGate) must be
+			// claimed, whatever the media gate says. A nudge like the watch
+			// claim, not anti-cheat: courses that need proof use a quiz.
+			$interactive = InteractiveGate::gated_block_ids( $lesson['content_json'] ?? null );
+			if ( array() !== array_diff( $interactive, $this->claimed_block_ids( $request, 'claimed_interactive_blocks' ) ) ) {
+				return $this->errors->forbidden( __( 'Finish the activity to mark this complete.', 'gather-grove-courses' ) );
 			}
 
 			$gated = $this->gated_media_blocks( $lesson );
@@ -296,7 +313,17 @@ final class ProgressController {
 	 * @return list<string>
 	 */
 	private function claimed_media_blocks( WP_REST_Request $request ): array {
-		$claimed = $request['media_blocks'] ?? array();
+		return $this->claimed_block_ids( $request, 'media_blocks' );
+	}
+
+	/**
+	 * A list of block ids from one request parameter, sanitized to the
+	 * alphabet the sanitizer constrains block ids to.
+	 *
+	 * @return list<string>
+	 */
+	private function claimed_block_ids( WP_REST_Request $request, string $param ): array {
+		$claimed = $request[ $param ] ?? array();
 		if ( ! is_array( $claimed ) ) {
 			return array();
 		}

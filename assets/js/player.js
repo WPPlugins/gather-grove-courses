@@ -61,6 +61,64 @@
 	} );
 
 	/**
+	 * Interactive blocks (courses-interactive spec §1.6).
+	 *
+	 * PlayerView renders the button disabled with `data-gg-interactive-gated`
+	 * naming every block that must finish first. Each widget announces itself
+	 * with `gg:interactive:complete` (core's runtime fires it once per block,
+	 * and again on a later visit when the widget restores finished progress).
+	 * When the last one arrives the gate opens — unless a watch gate still
+	 * holds it, which media.js lifts. The click then carries the claim.
+	 */
+	var interactiveDone = {};
+
+	function interactiveGated( button ) {
+		try {
+			var ids = JSON.parse( button.getAttribute( 'data-gg-interactive-gated' ) || '[]' );
+			return Array.isArray( ids ) ? ids : [];
+		} catch ( e ) {
+			return [];
+		}
+	}
+
+	function claimInteractive( block ) {
+		var button = document.querySelector( '[data-gather-grove-courses-complete][data-gg-interactive-gated]' );
+		if ( ! button || ! block ) {
+			return;
+		}
+		var gated = interactiveGated( button );
+		if ( gated.indexOf( block ) === -1 ) {
+			return;
+		}
+		interactiveDone[ block ] = true;
+
+		var open = gated.every( function ( id ) {
+			return interactiveDone[ id ];
+		} );
+		if ( ! open ) {
+			return;
+		}
+
+		button.removeAttribute( 'data-gg-interactive-gated' );
+		if ( ! button.hasAttribute( 'data-gg-watch-gated' ) ) {
+			button.disabled = false;
+		}
+		var hint = document.querySelector( '.gg-courses-lesson__interactive-hint' );
+		if ( hint ) {
+			hint.remove();
+		}
+	}
+
+	document.addEventListener( 'gg:interactive:complete', function ( event ) {
+		claimInteractive( event.detail && event.detail.block );
+	} );
+
+	// A widget that finished before this script loaded marked its figure.
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-gg-interactive][data-gg-completed]' ), function ( figure ) {
+		claimInteractive( figure.getAttribute( 'data-gg-block' ) );
+	} );
+
+	/**
 	 * POST the completion and update the UI on success.
 	 *
 	 * @param {HTMLButtonElement} button The clicked mark-complete button.
@@ -88,6 +146,12 @@
 				// Malformed: send the completion without a claim and let the server
 				// answer, rather than throwing inside a click handler.
 			}
+		}
+
+		// Interactive blocks the member finished on this page (see below).
+		var finished = Object.keys( interactiveDone );
+		if ( finished.length ) {
+			payload.claimed_interactive_blocks = finished;
 		}
 
 		fetch( cfg.restUrl, {

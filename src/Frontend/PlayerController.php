@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Frontend;
 
+use GatherGrove\Core\Player\Assets as CorePlayerAssets;
+
 use GatherGrove\Courses\PostTypes\CoursePostType;
 use GatherGrove\Core\REST\Nonce;
 
@@ -43,14 +45,6 @@ final class PlayerController {
 	private const MEDIA_HANDLE      = 'gather-grove-courses-media';
 	private const DISCUSSION_HANDLE = 'gather-grove-courses-discussion';
 
-	/**
-	 * Playback rates offered in the speed menu.
-	 *
-	 * Filterable via {@see self::RATES_FILTER}. The set is deliberately short —
-	 * a menu of fifteen rates is a worse control than a menu of six — and centred
-	 * on 1 so the default is always in the middle of the list.
-	 */
-	private const DEFAULT_RATES = array( 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 );
 
 	/**
 	 * Filter: the playback rates the speed menu offers.
@@ -69,6 +63,7 @@ final class PlayerController {
 		add_filter( 'query_vars', array( $this, 'register_query_var' ) );
 		add_filter( 'the_content', array( $this, 'render_into_content' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_filter( CorePlayerAssets::RATES_FILTER, array( self::class, 'bridge_rates_filter' ) );
 	}
 
 	/**
@@ -165,17 +160,23 @@ final class PlayerController {
 		// small, and a conditional enqueue would have to duplicate the renderer's
 		// oembed-vs-direct decision to get it right. The script no-ops on a page
 		// with nothing to mount.
-		wp_enqueue_style(
-			self::MEDIA_HANDLE,
-			GATHER_GROVE_COURSES_URL . 'assets/css/frontend/media.css',
-			array( self::HANDLE ),
-			GATHER_GROVE_COURSES_VERSION
-		);
+		//
+		// The player itself is core's since 0.74.0 (`gg-player`); this handle
+		// keeps its name as an alias that depends on it, so a theme or page
+		// that enqueued it still gets exactly one copy. The script is the
+		// lesson layer: resume position, account sync, watch gate.
+		CorePlayerAssets::register();
+		// Registered with no file of its own (an alias): wp_enqueue_style()
+		// only registers a handle when it is given a source.
+		if ( ! wp_style_is( self::MEDIA_HANDLE, 'registered' ) ) {
+			wp_register_style( self::MEDIA_HANDLE, false, array( CorePlayerAssets::HANDLE, self::HANDLE ), GATHER_GROVE_COURSES_VERSION );
+		}
+		wp_enqueue_style( self::MEDIA_HANDLE );
 
 		wp_enqueue_script(
 			self::MEDIA_HANDLE,
 			GATHER_GROVE_COURSES_URL . 'assets/js/media.js',
-			array(),
+			array( CorePlayerAssets::HANDLE ),
 			GATHER_GROVE_COURSES_VERSION,
 			true
 		);
@@ -232,7 +233,7 @@ final class PlayerController {
 	 */
 	public static function media_config(): array {
 		return array(
-			'rates' => self::playback_rates(),
+			'rates' => CorePlayerAssets::rates(),
 			'i18n'  => array(
 				'play'           => __( 'Play', 'gather-grove-courses' ),
 				'pause'          => __( 'Pause', 'gather-grove-courses' ),
@@ -248,41 +249,19 @@ final class PlayerController {
 	}
 
 	/**
-	 * The playback rates the speed menu offers, after the filter.
+	 * Courses' own rates filter keeps working now that the speed menu is
+	 * core's: it feeds `gather_grove/player/rates`, where core sanitizes the
+	 * result (numeric, 0.25–4, unique, ascending, never empty).
 	 *
-	 * Sanitized rather than trusted: a filter returning a string, a zero, or a
-	 * negative would reach `playbackRate` as-is and either throw or silently stop
-	 * playback. Values are clamped to what browsers actually honor (0.25–4;
-	 * outside that range Chrome and Safari mute or refuse), de-duplicated, and
-	 * sorted, so the menu is always ascending regardless of what order a filter
-	 * hands back. An empty result falls back to the default set — a speed menu
-	 * with nothing in it is a broken control, not a configured one.
-	 *
-	 * @return list<float>
+	 * @param mixed $rates
+	 * @return mixed
 	 */
-	private static function playback_rates(): array {
+	public static function bridge_rates_filter( $rates ) {
 		/**
-		 * The playback rates offered in the lesson player's speed menu.
+		 * The playback rates offered in the player's speed menu.
 		 *
 		 * @param list<float> $rates Ascending rates; 1.0 is normal speed.
 		 */
-		$filtered = apply_filters( self::RATES_FILTER, self::DEFAULT_RATES );
-
-		$rates = array();
-		foreach ( (array) $filtered as $rate ) {
-			if ( ! is_numeric( $rate ) ) {
-				continue;
-			}
-
-			$rate = round( (float) $rate, 2 );
-			if ( $rate >= 0.25 && $rate <= 4.0 ) {
-				$rates[] = $rate;
-			}
-		}
-
-		$rates = array_values( array_unique( $rates, SORT_REGULAR ) );
-		sort( $rates );
-
-		return array() !== $rates ? $rates : self::DEFAULT_RATES;
+		return apply_filters( self::RATES_FILTER, $rates );
 	}
 }

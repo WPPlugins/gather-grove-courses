@@ -273,4 +273,24 @@ if ( function_exists( 'add_action' ) ) {
 	 * announces untagged sends and failures, so every email has a record.
 	 */
 	\GatherGrove\Core\Messages\WordPressMail::register_hooks();
+
+	/*
+	 * Interactive widgets (0.72.0, courses-interactive spec Part 1): the
+	 * registry plugins fill on `gather_grove/interactive/register`, the
+	 * `[gather_grove_interactive]` shortcode, the per-member progress route
+	 * and its privacy exporter/eraser, and the four built-in widgets. Wired
+	 * from the winning copy only, so a widget registers once however many
+	 * plugins vendor core. Tier-neutral; nothing loads on a page that renders
+	 * no widget, and the progress table is created on first write.
+	 */
+	\GatherGrove\Core\Interactive\Interactive::register_hooks();
+
+	/*
+	 * The media player (0.74.0, courses-interactive spec Part 3), moved from
+	 * Courses so any plugin or page gets it: the renderer, gg-player.js/css,
+	 * the [gather_grove_video] / [gather_grove_audio] shortcodes, and the
+	 * Elementor Video/Audio Player widgets (registered only when a plugin
+	 * turns them on). Tier-neutral; nothing loads where no media renders.
+	 */
+	\GatherGrove\Core\Player\Player::register_hooks();
 }

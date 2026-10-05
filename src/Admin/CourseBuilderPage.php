@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Admin;
 
+use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\LessonContentSanitizer;
 use GatherGrove\Courses\Lessons\WatchGate;
 use GatherGrove\Courses\PostTypes\CoursePostType;
@@ -234,10 +235,13 @@ final class CourseBuilderPage {
 		wp_enqueue_media();
 		wp_enqueue_editor();
 
+		$deps = array();
+		
+
 		wp_enqueue_script(
 			self::HANDLE,
 			GATHER_GROVE_COURSES_URL . 'assets/js/builder.js',
-			array(),
+			$deps,
 			GATHER_GROVE_COURSES_VERSION,
 			true
 		);
@@ -276,6 +280,7 @@ final class CourseBuilderPage {
 				// The server's per-lesson block cap, so "Add block" stops
 				// exactly where a save would start truncating.
 				'blocksMax'            => LessonContentSanitizer::BLOCKS_MAX,
+				'listeningMaxBytes'    => $this->listening_max_bytes(),
 				'i18n'                 => $this->strings(),
 			)
 		);
@@ -328,6 +333,8 @@ final class CourseBuilderPage {
 			'confirmBlock'            => __( 'Remove this block?', 'gather-grove-courses' ),
 			'noBlocks'                => __( 'No content yet. Add a block below — text, video, audio, gallery, file, materials, or form — and arrange them in any order.', 'gather-grove-courses' ),
 			'typeForm'                => __( 'Form', 'gather-grove-courses' ),
+			'typeInteractive'         => __( 'Interactive', 'gather-grove-courses' ),
+			'blockKept'               => __( 'This block can\'t be edited on this site. It is kept exactly as it is.', 'gather-grove-courses' ),
 			'formSelect'              => __( 'Form', 'gather-grove-courses' ),
 			'formChoose'              => __( '— Choose a form —', 'gather-grove-courses' ),
 			'formNone'                => __( 'No forms available. Create one in Gather Grove Forms first.', 'gather-grove-courses' ),
@@ -449,5 +456,16 @@ final class CourseBuilderPage {
 		
 
 		return $strings;
+	}
+
+	/**
+	 * The largest listening clip a question will keep, in bytes, so the
+	 * builder can warn before a save drops it. 0 where quizzes aren't offered.
+	 */
+	private function listening_max_bytes(): int {
+		$bytes = 0;
+		
+
+		return $bytes;
 	}
 }

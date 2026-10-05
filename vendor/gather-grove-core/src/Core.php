@@ -975,8 +975,55 @@ final class Core {
 	 *         gate `tooling/check-free-vocabulary.php` (CI + unit suite; same
 	 *         terms as Communities' gate; the one provider-contract directory
 	 *         is excluded because every --org build deletes it).
+	 * 0.71.2: tooling only, no runtime change. `tooling/check-raw-tags.php`
+	 *         reads a plugin's own exceptions from
+	 *         `bin/wporg/raw-tags-allowed.txt` (`path | reason`, reason
+	 *         required; a line whose file no longer carries a tag fails), so
+	 *         a plugin with one genuine non-page document (Companion's PDF
+	 *         stylesheet) can run the gate in CI. StyleBridge's admin-reset
+	 *         comment now says Companion scoped its palette in 1.0.3.
+	 * 0.72.0: NEW payload `Interactive` (courses-interactive spec Part 1,
+	 *         P1a + P1b). Live, scripted widgets authors pick and configure
+	 *         and never paste: `WidgetRegistry` (filled on
+	 *         `gather_grove/interactive/register`; handles, never code),
+	 *         `OptionSchema` + `Config` (number/select/bool/text/html/note/
+	 *         list/attachment/items, 32 KB cap), `Renderer` (config in a
+	 *         `data-gg-config` attribute, never a script tag; media resolved
+	 *         server-side), the `gg-interactive` runtime (`window
+	 *         .ggInteractive`: define, one shared AudioContext, tokens,
+	 *         complete, state), the `[gather_grove_interactive]` shortcode,
+	 *         and a per-member progress store (`StateStore`, table
+	 *         `gg_core_widget_state` created on first write; `StateRest`
+	 *         `gather-grove/core/v1/widget-state` with HMAC-signed contexts;
+	 *         privacy exporter + eraser). Four built-in widgets:
+	 *         `gg/flashcards`, `gg/hotspots`, `gg/compare`, `gg/steps`.
+	 *         Tier-neutral; nothing loads on a page with no widget. Additive.
+	 * 0.73.0: Interactive P3 surfaces (spec §7.2). The Elementor widget
+	 *         **Interactive** (`gg_interactive`, in the `gather-grove`
+	 *         category, with controls generated from each widget's options
+	 *         via `ControlMap`), the block-editor block
+	 *         `gather-grove/interactive` (server-rendered, with a settings
+	 *         form generated from the schema and a live canvas preview, no
+	 *         build step), `PreviewRest` (`POST interactive/preview`,
+	 *         `edit_posts`), `Assets::enqueue_all()` for editing surfaces,
+	 *         `Renderer::allowed_html()` for `wp_kses` echoes, and the runtime
+	 *         mounting widgets on Elementor's `element_ready`. Additive.
+	 * 0.74.0: NEW payload `Player` (courses-interactive spec Part 3): the
+	 *         audio and video player moved out of Courses so any plugin or
+	 *         page gets it. `Player\Renderer` (Courses' render_embed, same
+	 *         markup), `MediaUrl` (direct file vs provider), `gg-player.js`
+	 *         and `gg-player.css` (the control strip, speed, keyboard,
+	 *         fullscreen, rate preference; it announces `gg:player:mount` so
+	 *         a host can layer its own behaviour, as Courses does for
+	 *         lessons), `[gather_grove_video]` / `[gather_grove_audio]`, and
+	 *         the Elementor Video Player / Audio Player widgets under their
+	 *         Courses names and control ids, registered only while
+	 *         `gather_grove/player/elementor_widgets` is true. The
+	 *         interactive runtime now also mounts widgets inserted after the
+	 *         first scan (a MutationObserver; Elementor's init is a jQuery
+	 *         event `addEventListener` never hears). Additive.
 	 */
-	public const VERSION = '0.71.1';
+	public const VERSION = '0.74.0';
 
 	/**
 	 * Whether boot() has already announced readiness.

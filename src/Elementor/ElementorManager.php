@@ -30,7 +30,6 @@ use GatherGrove\Courses\Elementor\DynamicTags\CourseUrlTag;
 use GatherGrove\Courses\Elementor\DynamicTags\CourseEnrollUrlTag;
 use GatherGrove\Courses\Elementor\DynamicTags\CourseImageTag;
 use GatherGrove\Courses\Frontend\FrontendAssets;
-use GatherGrove\Courses\Frontend\PlayerController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -72,17 +71,8 @@ final class ElementorManager {
 
 
 	/**
-	 * The native media player's stylesheet + script handles, shared with
-	 * {@see \GatherGrove\Courses\Frontend\PlayerController}.
-	 *
-	 * ⚠ Deliberately the SAME handles the player uses. On a course page that also
-	 * carries a media widget, `wp_enqueue_*` is idempotent per handle, so the
-	 * files load once and the control strip mounts once. A second handle pointing
-	 * at the same file would load it twice and mount twice.
+	 * @param StyleBridge      $style_bridge The studio brand cascade.
 	 */
-	public const MEDIA_STYLE_HANDLE  = 'gather-grove-courses-media';
-	public const MEDIA_SCRIPT_HANDLE = 'gather-grove-courses-media';
-
 	public function __construct(
 		private readonly StyleBridge $style_bridge,
 	) {}
@@ -100,7 +90,8 @@ final class ElementorManager {
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 		add_action( 'elementor/dynamic_tags/register', array( $this, 'register_dynamic_tags' ) );
 		add_action( 'elementor/frontend/after_register_styles', array( $this, 'register_styles' ) );
-		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'register_scripts' ) );
+
+		
 	}
 
 	/**
@@ -232,47 +223,5 @@ final class ElementorManager {
 		}
 
 		
-
-		// The media-player widgets. PlayerController only enqueues these on a
-		// singular gg_course, so on a landing page they would not exist at all —
-		// registering them here is what lets the widgets declare them and pull
-		// them in on the pages that actually use one.
-		if ( ! wp_style_is( self::MEDIA_STYLE_HANDLE, 'registered' ) ) {
-			wp_register_style(
-				self::MEDIA_STYLE_HANDLE,
-				GATHER_GROVE_COURSES_URL . 'assets/css/frontend/media.css',
-				array( FrontendAssets::TOKENS_HANDLE, self::PLAYER_STYLE_HANDLE ),
-				GATHER_GROVE_COURSES_VERSION
-			);
-		}
-	}
-
-	/**
-	 * Register the media player's script for the media widgets to declare.
-	 *
-	 * Its own hook rather than riding along with {@see self::register_styles()}:
-	 * a method named for styles quietly registering a script is the kind of thing
-	 * that gets moved or dropped by someone tidying up.
-	 *
-	 * As with the stylesheet, this is a *register*, not an enqueue — the widget's
-	 * `get_script_depends()` pulls it in on pages that actually use one.
-	 */
-	public function register_scripts(): void {
-		if ( wp_script_is( self::MEDIA_SCRIPT_HANDLE, 'registered' ) ) {
-			return;
-		}
-
-		wp_register_script(
-			self::MEDIA_SCRIPT_HANDLE,
-			GATHER_GROVE_COURSES_URL . 'assets/js/media.js',
-			array(),
-			GATHER_GROVE_COURSES_VERSION,
-			true
-		);
-
-		// The same config the lesson player ships, from the same builder — a
-		// widget offering different playback rates than the player would be a bug
-		// nobody would think to look for in the Elementor layer.
-		wp_localize_script( self::MEDIA_SCRIPT_HANDLE, 'gatherGroveCoursesMedia', PlayerController::media_config() );
 	}
 }

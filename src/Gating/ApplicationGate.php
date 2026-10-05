@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace GatherGrove\Courses\Gating;
 
 use GatherGrove\Courses\PostTypes\CoursePostType;
+use GatherGrove\Courses\Support\EnrollCtaSlot;
 use GatherGrove\Courses\Support\MemberContext;
 
 /**
@@ -378,7 +379,9 @@ final class ApplicationGate {
 		$member_id = $this->members->member_id_for_user( (int) ( $identity['user_id'] ?? 0 ) );
 
 		/** This filter is documented at its canonical site in PlayerView::render_enroll_cta(). */
-		$checkout = (string) apply_filters( 'gather_grove/courses/enroll_url', '', $course_id, $member_id );
+		// A link in an email: no slot beside it, so say so (the answerer
+		// sends it to a page that still offers a code).
+		$checkout = (string) apply_filters( 'gather_grove/courses/enroll_url', '', $course_id, $member_id, EnrollCtaSlot::SURFACE_LINK );
 		if ( '' !== $checkout ) {
 			return $checkout;
 		}
