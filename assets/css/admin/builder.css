@@ -544,6 +544,25 @@
 	width: 100%;
 }
 
+/* Enrolled | Removed */
+.gg-courses-builder__members-views {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gg-space-2);
+	margin: 0 0 var(--gg-space-3);
+}
+
+.gg-courses-builder__members-views .button.is-active {
+	font-weight: var(--gg-type-weight-bold);
+	border-color: currentColor;
+}
+
+.gg-courses-builder__member-removed {
+	color: var(--gg-color-text-muted);
+	font-size: 0.875em;
+}
+
+
 /* ── Resource Library (course-wide sections) ──────────────────────── */
 
 .gg-courses-builder__resources-intro {

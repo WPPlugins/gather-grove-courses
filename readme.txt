@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.46.0
+Stable tag: 1.47.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,10 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.47.0 =
+* New: the course builder's Members panel has a Removed list. It shows everyone taken out of a course, by hand or by a refund, and a Restore button brings them back with their progress.
+* New: Gather Grove Courses → Members opens each course's Members panel without the rest of the builder. Staff whose role can manage enrollments but not edit courses land there, so they can manage people without access to lessons or settings.
 
 = 1.46.0 =
 * The video and audio player now lives in the shared Gather Grove core, so every Gather Grove plugin and any page can use it. Put a video or audio file on any page with [gather_grove_video url="…"] or [gather_grove_audio url="…"]. Lessons play exactly as before: speed, keyboard controls, resume where you left off and "watch to the end" all work as they did.

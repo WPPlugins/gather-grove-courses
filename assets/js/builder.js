@@ -35,12 +35,16 @@
 
 	// `members` is the course's member list (the Members panel): null until
 	// loaded, and it stays null when the viewer lacks gg_manage_enrollments —
-	// the panel is then not drawn at all.
+	// the panel is then not drawn at all. `removed` is the panel's Removed
+	// view, loaded the first time it is opened; `membersView` says which of
+	// the two is showing.
 	var state = {
 		modules: [],
 		resources: null,
 		selectedLessonId: null,
-		members: null
+		members: null,
+		removed: null,
+		membersView: 'active'
 	};
 
 	// ── REST ──────────────────────────────────────────────────────────
@@ -509,7 +513,10 @@
 	// blur / toggle, bound once at boot). Replacing a region loses no handlers. If a
 	// direct listener is ever bound inside a region renderer, this stops being
 	// true.
-	var REGIONS = [ 'members', 'resources', 'outline', 'editor' ];
+	//
+	// The members-only screen (an enrollments-only role, `Menu::SLUG_MEMBERS`)
+	// has one region: the Members panel. Nothing else is drawn or loaded.
+	var REGIONS = cfg.membersOnly ? [ 'members' ] : [ 'members', 'resources', 'outline', 'editor' ];
 
 	var regionNodes = { members: null, resources: null, outline: null, editor: null };
 
@@ -530,6 +537,13 @@
 	}
 
 	function paintAll() {
+		if ( cfg.membersOnly ) {
+			mount.innerHTML = '';
+			regionNodes.members = buildRegion( 'members' );
+			mount.appendChild( regionNodes.members );
+			return;
+		}
+
 		teardownEditors();
 		mount.innerHTML = '';
 
@@ -670,6 +684,24 @@
 			return el( 'div', { class: 'gg-courses-builder__members is-empty' } );
 		}
 
+		var showingRemoved = 'removed' === state.membersView;
+
+		// Enrolled | Removed. aria-pressed toggle buttons, not tabs: the two
+		// views share one list area and nothing else changes.
+		var views = el( 'div', { class: 'gg-courses-builder__members-views', role: 'group', 'aria-label': i18n.membersTitle }, [
+			el( 'button', { type: 'button', class: 'button' + ( showingRemoved ? '' : ' is-active' ), 'data-action': 'members-view', 'data-view': 'active', 'aria-pressed': showingRemoved ? 'false' : 'true', text: i18n.membersViewActive + ' (' + state.members.length + ')' } ),
+			el( 'button', { type: 'button', class: 'button' + ( showingRemoved ? ' is-active' : '' ), 'data-action': 'members-view', 'data-view': 'removed', 'aria-pressed': showingRemoved ? 'true' : 'false', text: i18n.membersViewRemoved + ( null === state.removed ? '' : ' (' + state.removed.length + ')' ) } )
+		] );
+
+		var node = panel( 'members', 'gg-courses-builder__members', i18n.membersTitle, state.members.length, [ views ].concat( showingRemoved ? renderRemovedMembers() : renderActiveMembers() ) );
+		if ( cfg.membersOnly ) {
+			// The panel is the whole screen here; never start it closed.
+			node.open = true;
+		}
+		return node;
+	}
+
+	function renderActiveMembers() {
 		var rows = state.members.map( function ( m ) {
 			return el( 'li', { class: 'gg-courses-builder__member' }, [
 				el( 'span', { class: 'gg-courses-builder__member-name', text: m.name } ),
@@ -678,7 +710,7 @@
 			] );
 		} );
 
-		return panel( 'members', 'gg-courses-builder__members', i18n.membersTitle, state.members.length, [
+		return [
 			el( 'p', { class: 'gg-courses-builder__members-intro', text: i18n.membersIntro } ),
 			rows.length
 				? el( 'ul', { class: 'gg-courses-builder__member-list' }, rows )
@@ -688,8 +720,38 @@
 				el( 'input', { type: 'search', id: 'gg-member-search', 'data-action': 'member-search', placeholder: i18n.searchPeople, autocomplete: 'off' } ),
 				el( 'ul', { class: 'gg-courses-builder__member-results', 'aria-live': 'polite' } )
 			] )
-		] );
+		];
 	}
+
+	function renderRemovedMembers() {
+		if ( null === state.removed ) {
+			return [ el( 'p', { class: 'gg-courses-builder__loading', text: '…' } ) ];
+		}
+
+		var rows = state.removed.map( function ( m ) {
+			return el( 'li', { class: 'gg-courses-builder__member is-removed' }, [
+				el( 'span', { class: 'gg-courses-builder__member-name', text: m.name } ),
+				el( 'span', { class: 'gg-courses-builder__member-email', text: m.email || '' } ),
+				m.removed_at ? el( 'span', { class: 'gg-courses-builder__member-removed', text: ( i18n.removedOn || '%s' ).replace( '%s', formatDate( m.removed_at ) ) } ) : null,
+				el( 'button', { type: 'button', class: 'button', 'data-action': 'restore-course-member', 'data-enrollment-id': m.id, text: i18n.restoreMember } )
+			] );
+		} );
+
+		return [
+			el( 'p', { class: 'gg-courses-builder__members-intro', text: i18n.removedIntro } ),
+			rows.length
+				? el( 'ul', { class: 'gg-courses-builder__member-list' }, rows )
+				: el( 'p', { class: 'gg-courses-builder__empty', text: i18n.noRemoved } )
+		];
+	}
+
+	// A UTC MySQL datetime as the viewer's local date. Falls back to the raw
+	// date part where the browser cannot parse it.
+	function formatDate( mysql ) {
+		var date = new Date( String( mysql ).replace( ' ', 'T' ) + 'Z' );
+		return isNaN( date.getTime() ) ? String( mysql ).slice( 0, 10 ) : date.toLocaleDateString();
+	}
+
 
 	function loadMembers() {
 		if ( ! cfg.canManageEnrollments ) {
@@ -701,6 +763,24 @@
 		} ).catch( function () {
 			state.members = null;
 		} );
+	}
+
+	function loadRemoved() {
+		if ( ! cfg.canManageEnrollments ) {
+			return Promise.resolve();
+		}
+		return api( 'GET', '/courses/' + cfg.courseId + '/members?status=removed' ).then( function ( r ) {
+			state.removed = r.members || [];
+			render( [ 'members' ] );
+		} ).catch( notifyError );
+	}
+
+	function showMembersView( view ) {
+		state.membersView = 'removed' === view ? 'removed' : 'active';
+		render( [ 'members' ] );
+		if ( 'removed' === state.membersView ) {
+			loadRemoved();
+		}
 	}
 
 	var memberSearchTimer = null;
@@ -750,7 +830,8 @@
 	}
 
 	function addCourseMember( userId ) {
-		api( 'POST', '/courses/' + cfg.courseId + '/members', { user_id: userId } ).then( function () {
+		var body = { user_id: userId };
+		api( 'POST', '/courses/' + cfg.courseId + '/members', body ).then( function () {
 			return loadMembers();
 		} ).catch( notifyError );
 	}
@@ -760,7 +841,15 @@
 			return;
 		}
 		api( 'DELETE', '/courses/' + cfg.courseId + '/members/' + enrollmentId ).then( function () {
+			// The Removed view is stale now; it reloads when next opened.
+			state.removed = null;
 			return loadMembers();
+		} ).catch( notifyError );
+	}
+
+	function restoreCourseMember( enrollmentId ) {
+		api( 'POST', '/courses/' + cfg.courseId + '/members/' + enrollmentId + '/restore', {} ).then( function () {
+			return Promise.all( [ loadMembers(), loadRemoved() ] );
 		} ).catch( notifyError );
 	}
 
@@ -2199,6 +2288,8 @@
 			case 'move-lesson-down': moveLesson( moduleId, lessonId, 1 ); break;
 			case 'add-course-member': addCourseMember( parseInt( target.getAttribute( 'data-user-id' ), 10 ) ); break;
 			case 'remove-course-member': removeCourseMember( parseInt( target.getAttribute( 'data-enrollment-id' ), 10 ) ); break;
+			case 'restore-course-member': restoreCourseMember( parseInt( target.getAttribute( 'data-enrollment-id' ), 10 ) ); break;
+			case 'members-view': showMembersView( target.getAttribute( 'data-view' ) ); break;
 			case 'add-block': addBlock(); break;
 			case 'remove-block': removeBlock( target.getAttribute( 'data-block-id' ) ); break;
 			case 'move-block-up': moveBlock( target.getAttribute( 'data-block-id' ), -1 ); break;
@@ -2268,6 +2359,18 @@
 	}, true );
 
 	// ── Boot ─────────────────────────────────────────────────────────────
+
+	// Members-only: one request, one region. None of the authoring routes
+	// below are called — the viewer could not open them.
+	if ( cfg.membersOnly ) {
+		paintAll();
+		loadMembers().then( function () {
+			if ( null === state.members ) {
+				mount.innerHTML = '<p class="gg-courses-builder__empty">' + ( i18n.error || 'Error' ) + '</p>';
+			}
+		} );
+		return;
+	}
 
 	var requests = [ api( 'GET', '/courses/' + cfg.courseId + '/builder' ) ];
 

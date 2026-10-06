@@ -803,7 +803,7 @@ final class Plugin {
 				=> new REST\MembersController(
 					$c->get( 'enrollments.repository' ),
 					$c->get( 'enrollment.service' ),
-					$c->get( 'support.member_context' )
+					$c->get( 'support.member_context' ),
 				)
 		);
 		$this->set(

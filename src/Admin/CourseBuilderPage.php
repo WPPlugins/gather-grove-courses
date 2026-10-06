@@ -57,6 +57,58 @@ final class CourseBuilderPage {
 	}
 
 	/**
+	 * The Members-only screen (`Menu::SLUG_MEMBERS`) for a role that may
+	 * manage enrollments but not courses. The same two views as the builder —
+	 * a course list, then one course — but the course view is the Members
+	 * panel alone: no outline, no lesson editor, no course settings or
+	 * preview links, and none of the authoring REST routes it could not call
+	 * anyway.
+	 */
+	public function render_members_page(): void {
+		if ( ! current_user_can( 'gg_manage_enrollments' ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage enrollments.', 'gather-grove-courses' ) );
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view selector (which course's members to show); no state change.
+		$course_id = isset( $_GET['course'] ) ? absint( wp_unslash( $_GET['course'] ) ) : 0;
+
+		if ( $course_id > 0 && CoursePostType::POST_TYPE === get_post_type( $course_id ) ) {
+			$this->render_members_only( $course_id );
+			return;
+		}
+
+		$this->render_picker( true );
+	}
+
+	/**
+	 * One course's Members panel on its own — a mount builder.js hydrates in
+	 * its members-only mode.
+	 */
+	private function render_members_only( int $course_id ): void {
+		$this->enqueue_style();
+		$this->enqueue_members_only_assets( $course_id );
+
+		echo '<div class="wrap gg-admin gg-courses-builder gg-courses-builder--members-only">';
+		echo '<h1 class="wp-heading-inline">' . esc_html( get_the_title( $course_id ) ) . '</h1>';
+		echo '<a href="' . esc_url( $this->members_page_url() ) . '" class="page-title-action">'
+			. esc_html__( 'All Courses', 'gather-grove-courses' ) . '</a>';
+		echo '<hr class="wp-header-end" />';
+
+		echo '<div id="gg-courses-builder-app" class="gg-courses-builder__app" data-course-id="' . esc_attr( (string) $course_id ) . '">';
+		echo '<p class="gg-courses-builder__loading">' . esc_html__( 'Loading members…', 'gather-grove-courses' ) . '</p>';
+		echo '</div>';
+
+		echo '</div>';
+	}
+
+	/**
+	 * The Members-only screen's base URL.
+	 */
+	private function members_page_url(): string {
+		return add_query_arg( 'page', Menu::SLUG_MEMBERS, admin_url( 'admin.php' ) );
+	}
+
+	/**
 	 * The builder shell — a mount point hydrated by builder.js.
 	 */
 	private function render_builder( int $course_id ): void {
@@ -101,7 +153,7 @@ final class CourseBuilderPage {
 	/**
 	 * The course picker — the studio's courses with edit links + an add button.
 	 */
-	private function render_picker(): void {
+	private function render_picker( bool $members_only = false ): void {
 		// The picker is the FIRST thing an author sees on this menu page, and it
 		// needs the same stylesheet as the builder — without it the list renders
 		// as unstyled inline text, with the title, status and button running
@@ -121,9 +173,20 @@ final class CourseBuilderPage {
 
 		echo '<div class="wrap gg-admin gg-courses-builder">';
 		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Courses', 'gather-grove-courses' ) . '</h1>';
-		echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . CoursePostType::POST_TYPE ) ) . '" class="page-title-action">'
-			. esc_html__( 'Add New Course', 'gather-grove-courses' ) . '</a>';
+		if ( ! $members_only ) {
+			echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . CoursePostType::POST_TYPE ) ) . '" class="page-title-action">'
+				. esc_html__( 'Add New Course', 'gather-grove-courses' ) . '</a>';
+		}
 		echo '<hr class="wp-header-end" />';
+
+		if ( $members_only && array() === $courses ) {
+			Ui::empty_state(
+				__( 'No courses yet', 'gather-grove-courses' ),
+				__( 'Once a course has been created, you can add and remove its members here.', 'gather-grove-courses' )
+			);
+			echo '</div>';
+			return;
+		}
 
 		if ( array() === $courses ) {
 			Ui::empty_state(
@@ -141,7 +204,9 @@ final class CourseBuilderPage {
 
 		Ui::card_open(
 			__( 'Your courses', 'gather-grove-courses' ),
-			__( 'Most recently edited first. Open one to build its modules and lessons.', 'gather-grove-courses' ),
+			$members_only
+				? __( 'Most recently edited first. Open one to see, add, remove or restore its members.', 'gather-grove-courses' )
+				: __( 'Most recently edited first. Open one to build its modules and lessons.', 'gather-grove-courses' ),
 			'',
 			'gg-card--table'
 		);
@@ -157,7 +222,7 @@ final class CourseBuilderPage {
 		foreach ( $courses as $course ) {
 			$edit_url = add_query_arg(
 				array(
-					'page'   => 'gather-grove-courses',
+					'page'   => $members_only ? Menu::SLUG_MEMBERS : 'gather-grove-courses',
 					'course' => $course->ID,
 				),
 				admin_url( 'admin.php' )
@@ -171,7 +236,9 @@ final class CourseBuilderPage {
 			Ui::badge( $this->status_label( $course ), $this->status_tone( $course ) );
 			echo '</td>';
 
-			echo '<td><a class="button" href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Build', 'gather-grove-courses' ) . '</a></td>';
+			echo '<td><a class="button" href="' . esc_url( $edit_url ) . '">'
+				. ( $members_only ? esc_html( Wording::plural( 'member' ) ) : esc_html__( 'Build', 'gather-grove-courses' ) )
+				. '</a></td>';
 
 			echo '</tr>';
 		}
@@ -281,6 +348,34 @@ final class CourseBuilderPage {
 				// exactly where a save would start truncating.
 				'blocksMax'            => LessonContentSanitizer::BLOCKS_MAX,
 				'listeningMaxBytes'    => $this->listening_max_bytes(),
+				'i18n'                 => $this->strings(),
+			)
+		);
+	}
+
+	/**
+	 * Enqueue builder.js in its members-only mode: the Members panel and nothing
+	 * else. No media frame, no editor, no interactive or loudness scripts —
+	 * there is no lesson to author — and only the config that panel reads.
+	 */
+	private function enqueue_members_only_assets( int $course_id ): void {
+		wp_enqueue_script(
+			self::HANDLE,
+			GATHER_GROVE_COURSES_URL . 'assets/js/builder.js',
+			array(),
+			GATHER_GROVE_COURSES_VERSION,
+			true
+		);
+
+		wp_localize_script(
+			self::HANDLE,
+			'gatherGroveCoursesBuilder',
+			array(
+				'restBase'             => esc_url_raw( rest_url( 'gather-grove/courses/v1' ) ),
+				'nonce'                => wp_create_nonce( 'wp_rest' ),
+				'courseId'             => $course_id,
+				'membersOnly'          => true,
+				'canManageEnrollments' => true,
 				'i18n'                 => $this->strings(),
 			)
 		);
@@ -451,6 +546,13 @@ final class CourseBuilderPage {
 			'addToCourse'             => __( 'Add', 'gather-grove-courses' ),
 			'removeMember'            => __( 'Remove', 'gather-grove-courses' ),
 			'confirmRemoveMember'     => __( 'Remove this person from the course? Their progress is kept.', 'gather-grove-courses' ),
+			'membersViewActive'       => __( 'Enrolled', 'gather-grove-courses' ),
+			'membersViewRemoved'      => __( 'Removed', 'gather-grove-courses' ),
+			'removedIntro'            => __( 'People removed from this course, by hand or by a refund. Restore brings them back with their progress.', 'gather-grove-courses' ),
+			'noRemoved'               => __( 'Nobody has been removed.', 'gather-grove-courses' ),
+			/* translators: %s: the date the person was removed. */
+			'removedOn'               => __( 'Removed %s', 'gather-grove-courses' ),
+			'restoreMember'           => __( 'Restore', 'gather-grove-courses' ),
 		);
 
 		

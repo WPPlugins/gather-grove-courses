@@ -231,6 +231,34 @@ final class EnrollmentRepository {
 	}
 
 	/**
+	 * Every enrollment in a course that is no longer active — the Members
+	 * panel's "Removed" view: people removed by hand or by a refund, whose row
+	 * (and progress) is kept so they can be restored. Most recently removed
+	 * first; `removed_at` is the row's last status change.
+	 *
+	 * @return list<array{id:int, member_id:int, cohort_id:?int, enrollment_source:string, created_at:string, removed_at:string}>
+	 */
+	public function list_removed_for_course( int $course_id ): array {
+		$wpdb = $this->wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Repository read; table from a constructor-set property; values parameterized.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, member_id, cohort_id, enrollment_source, created_at, updated_at FROM %i WHERE course_id = %d AND status <> %s ORDER BY updated_at DESC, id DESC', $this->table, $course_id, 'active' ), ARRAY_A );
+
+		$out = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = array(
+				'id'                => (int) $row['id'],
+				'member_id'         => (int) $row['member_id'],
+				'cohort_id'         => null === $row['cohort_id'] ? null : (int) $row['cohort_id'],
+				'enrollment_source' => (string) $row['enrollment_source'],
+				'created_at'        => (string) $row['created_at'],
+				'removed_at'        => (string) $row['updated_at'],
+			);
+		}
+
+		return $out;
+	}
+
+	/**
 	 * Move an enrollment into a cohort, or out of every cohort (null ⇒
 	 * self-paced). A pure column write: Progress rows are the completion ledger
 	 * and are never touched by a move; the gate re-reads the new cohort's drip

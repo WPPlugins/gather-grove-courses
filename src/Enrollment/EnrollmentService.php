@@ -36,9 +36,10 @@ final class EnrollmentService {
 	public const SOURCE_SELF_ENROLL = 'self_enroll';
 	public const SOURCE_MANUAL      = 'manual';
 
-	public const CREATED  = 'created';
-	public const EXISTING = 'existing';
-	public const FAILED   = 'failed';
+	public const CREATED   = 'created';
+	public const EXISTING  = 'existing';
+	public const FAILED    = 'failed';
+	public const NOT_FOUND = 'not_found';
 
 	public function __construct(
 		private readonly EnrollmentRepository $enrollments,
@@ -102,6 +103,42 @@ final class EnrollmentService {
 			'status'        => self::CREATED,
 			'enrollment_id' => $enrollment_id,
 		);
+	}
+
+	/**
+	 * Restore a removed (cancelled) enrollment — the Members panel's Restore.
+	 *
+	 * Exactly the re-add path: {@see self::enroll()} with source `manual`,
+	 * which revives this same row through
+	 * {@see EnrollmentRepository::reactivate()} (the unique key allows one row
+	 * per member and course) and fires `enrollment_created` and the
+	 * `course.enrolled` activity. A cancel never touches Progress rows, so the
+	 * member picks up where they left off.
+	 *
+	 * @param int      $enrollment_id The cancelled enrollment row.
+	 * @param int|null $cohort_id     The cohort to restore them into; the
+	 *                                caller decides whether their old one
+	 *                                still applies. Null ⇒ no cohort.
+	 * @return array{status:string, enrollment_id:int} `created` when restored,
+	 *                                                 `existing` when it was already active.
+	 */
+	public function restore( int $enrollment_id, ?int $cohort_id = null ): array {
+		$row = $this->enrollments->find( $enrollment_id );
+		if ( null === $row ) {
+			return array(
+				'status'        => self::NOT_FOUND,
+				'enrollment_id' => 0,
+			);
+		}
+
+		if ( 'active' === $row['status'] ) {
+			return array(
+				'status'        => self::EXISTING,
+				'enrollment_id' => $row['id'],
+			);
+		}
+
+		return $this->enroll( $row['member_id'], $row['course_id'], self::SOURCE_MANUAL, $cohort_id );
 	}
 
 	/**

@@ -28,6 +28,7 @@ final class Menu {
 	public const SLUG_ALL      = 'gather-grove-courses';
 	public const SLUG_SETTINGS = 'gather-grove-courses-settings';
 	public const SLUG_IMPORT   = 'gather-grove-courses-import';
+	public const SLUG_MEMBERS  = 'gather-grove-courses-members';
 
 	public const HANDLE_TOKENS = 'gather-grove-courses-tokens';
 	public const HANDLE_ADMIN  = 'gather-grove-courses-admin';
@@ -240,6 +241,23 @@ final class Menu {
 			'gg_manage_courses',
 			self::SLUG_ALL,
 			array( $this->builder_page, 'render' )
+		);
+
+		// Course members, for anyone who may manage enrollments: a course list
+		// that opens each course's Members panel and nothing else. Staff also
+		// have that panel in the builder; this is the quick way to it. For a
+		// role holding `gg_manage_enrollments` without `gg_manage_courses` it
+		// is the only way in — the menu above and the builder both need the
+		// courses capability — and WordPress then points the top-level item
+		// here, because it is the first submenu they can open. Staff keep
+		// "All Courses" as the top-level target: it is registered first.
+		add_submenu_page(
+			self::SLUG_TOP,
+			__( 'Course members', 'gather-grove-courses' ),
+			__( 'Members', 'gather-grove-courses' ),
+			'gg_manage_enrollments',
+			self::SLUG_MEMBERS,
+			array( $this->builder_page, 'render_members_page' )
 		);
 
 		
