@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gather Grove Courses 1.47.0\n"
+"Project-Id-Version: Gather Grove Courses 1.48.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gather-grove-courses\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-06T06:13:41+00:00\n"
+"POT-Creation-Date: 2026-10-14T04:18:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gather-grove-courses\n"
@@ -2180,6 +2180,120 @@ msgstr ""
 
 #: src/Preview/PreviewAccess.php:210
 msgid "Nothing you do here is recorded as progress."
+msgstr ""
+
+#: src/Privacy/MemberMergeFootprint.php:152
+msgid "Merge the other way round so they stay with the account you keep."
+msgstr ""
+
+#: src/Privacy/MemberMergeFootprint.php:154
+msgid "Both accounts have course records and Courses can’t combine them, so these two can’t be merged."
+msgstr ""
+
+#: src/Privacy/MemberMergeFootprint.php:156
+msgid "Courses can’t move them to another account, so this one can’t be merged away."
+msgstr ""
+
+#: src/Privacy/MemberMergeFootprint.php:263
+msgid "The duplicate account"
+msgstr ""
+
+#. translators: %s: the duplicate account's display name.
+#: src/Privacy/MemberMergeFootprint.php:267
+#, php-format
+msgid "%s (duplicate)"
+msgstr ""
+
+#. translators: %s: "Josh Smith (duplicate)".
+#: src/Privacy/MemberMergeFootprint.php:276
+#, php-format
+msgid "Courses could not check what %s holds."
+msgstr ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of courses.
+#: src/Privacy/MemberMergeFootprint.php:282
+#, php-format
+msgid "%1$s is enrolled in %2$d course (counting any removed enrollment)."
+msgid_plural "%1$s is enrolled in %2$d courses (counting any removed enrollments)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of cohorts.
+#: src/Privacy/MemberMergeFootprint.php:285
+#, php-format
+msgid "%1$s has a place in %2$d cohort."
+msgid_plural "%1$s has places in %2$d cohorts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of lessons.
+#: src/Privacy/MemberMergeFootprint.php:288
+#, php-format
+msgid "%1$s has progress on %2$d lesson."
+msgid_plural "%1$s has progress on %2$d lessons."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of quiz attempts.
+#: src/Privacy/MemberMergeFootprint.php:291
+#, php-format
+msgid "%1$s has %2$d quiz attempt."
+msgid_plural "%1$s has %2$d quiz attempts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of certificates.
+#: src/Privacy/MemberMergeFootprint.php:294
+#, php-format
+msgid "%1$s holds %2$d certificate."
+msgid_plural "%1$s holds %2$d certificates."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of all-access grants.
+#: src/Privacy/MemberMergeFootprint.php:297
+#, php-format
+msgid "%1$s has %2$d all-access library grant."
+msgid_plural "%1$s has %2$d all-access library grants."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of lesson notes.
+#: src/Privacy/MemberMergeFootprint.php:300
+#, php-format
+msgid "%1$s has written %2$d lesson note."
+msgid_plural "%1$s has written %2$d lesson notes."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of videos or recordings.
+#: src/Privacy/MemberMergeFootprint.php:303
+#, php-format
+msgid "%1$s has saved watch progress on %2$d video or recording."
+msgid_plural "%1$s has saved watch progress on %2$d videos or recordings."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of applications.
+#: src/Privacy/MemberMergeFootprint.php:306
+#, php-format
+msgid "%1$s has %2$d approved course application waiting for its enrollment."
+msgid_plural "%1$s has %2$d approved course applications waiting for their enrollments."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of courses.
+#: src/Privacy/MemberMergeFootprint.php:309
+#, php-format
+msgid "%1$s is the instructor of %2$d course."
+msgid_plural "%1$s is the instructor of %2$d courses."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: "Josh Smith (duplicate)".
+#: src/Privacy/MemberMergeFootprint.php:313
+#, php-format
+msgid "%s has course records."
 msgstr ""
 
 #: src/Privacy/WatchStatePersonalData.php:58

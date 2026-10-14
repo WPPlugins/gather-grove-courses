@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.47.0
+Stable tag: 1.48.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,18 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.48.2 =
+* Maintenance: the merge check's count of courses a member teaches no longer asks WordPress to skip query filters. No visible change.
+
+= 1.48.1 =
+* Fix: members whose only role is Gather Grove Client (the role Gather Grove Booking gives the clients it creates or imports) could open their lessons but not mark them complete, submit a quiz, save their place in a video or write a lesson note. They now can. Gather Grove Instructors can too, in courses they are enrolled in. Existing sites are fixed by the update itself, and if Booking is installed after Courses its roles are picked up straight away.
+
+= 1.48.0 =
+* New: when Gather Grove Pulse is asked to merge two member accounts, Courses says whether the account that would be deleted has anything in Courses: enrollments, cohort places, lesson progress, quiz attempts, certificates, all-access library access, lesson notes, saved watch progress, an approved application, or a course they teach. If it does, the merge is stopped, and when the other account has nothing in Courses, Pulse suggests merging the other way round so nothing is lost. Courses never moves or changes anything when asked.
+
+= 1.47.1 =
+* Maintenance: updated a bundled library.
 
 = 1.47.0 =
 * New: the course builder's Members panel has a Removed list. It shows everyone taken out of a course, by hand or by a refund, and a Restore button brings them back with their progress.

@@ -148,19 +148,46 @@ final class Plugin {
 	 * ⚠ Keyed on `GATHER_GROVE_COURSES_VERSION`, so it runs once per version bump.
 	 * `add_cap()` is idempotent, so the cost is a few no-ops on the first
 	 * request after an update and one autoloaded-option compare thereafter.
+	 *
+	 * 🔑 **The stamp also names the granted roles that existed** (1.48.1),
+	 * e.g. `1.48.1|administrator,subscriber,gg_client`. A version-only stamp
+	 * missed a role created AFTER the grant ran: install Courses, then
+	 * Booking, and `gg_client` exists with no `gg_view_own_progress` until the
+	 * next Courses release — every Booking-created client 403s on Mark
+	 * complete. Now a new role changes the stamp and is granted on the next
+	 * request. `Activator::present_roles()` reads the already-loaded role
+	 * registry, so the hot path is still one option compare and no query.
+	 * A pre-1.48.1 stamp (a bare version) never matches, so the first request
+	 * after this update re-grants — which is how existing sites get
+	 * `gg_client` covered.
 	 */
 	private function maybe_refresh_capabilities(): void {
-		$version = defined( 'GATHER_GROVE_COURSES_VERSION' ) ? (string) GATHER_GROVE_COURSES_VERSION : '';
-		if ( '' === $version ) {
+		$stamp = self::capability_stamp();
+		if ( '' === $stamp ) {
 			return;
 		}
 
-		if ( (string) get_option( self::CAPS_VERSION_OPTION, '' ) === $version ) {
+		if ( (string) get_option( self::CAPS_VERSION_OPTION, '' ) === $stamp ) {
 			return;
 		}
 
 		Activator::register_capabilities();
-		update_option( self::CAPS_VERSION_OPTION, $version, false );
+		// Autoloaded: it is read on every request (as Communities does).
+		update_option( self::CAPS_VERSION_OPTION, $stamp, true );
+	}
+
+	/**
+	 * The value `maybe_refresh_capabilities()` compares and stores: the plugin
+	 * version plus the granted roles present on this site. Empty when the
+	 * version constant is missing (nothing to key on).
+	 */
+	public static function capability_stamp(): string {
+		$version = defined( 'GATHER_GROVE_COURSES_VERSION' ) ? (string) GATHER_GROVE_COURSES_VERSION : '';
+		if ( '' === $version ) {
+			return '';
+		}
+
+		return $version . '|' . implode( ',', Activator::present_roles() );
 	}
 
 	/**
@@ -267,6 +294,15 @@ final class Plugin {
 					$c->get( 'progress.watch_state' ),
 					$c->get( 'support.member_context' )
 				)
+		);
+		// The member-merge footprint contract: asked before another plugin
+		// deletes a duplicate account, says what course records it holds.
+		$this->set(
+			'privacy.merge_footprint',
+			static function ( self $c ): Privacy\MemberMergeFootprint {
+				global $wpdb;
+				return new Privacy\MemberMergeFootprint( $wpdb, $c->get( 'support.member_context' ) );
+			}
 		);
 		$this->set(
 			'cohorts.repository',
@@ -1047,6 +1083,11 @@ final class Plugin {
 		// Personal-data export + erase for watch state (D13): the one new kind
 		// of per-member record that release added, so it arrives with its way out.
 		$this->get( 'privacy.watch_state' )->register_hooks();
+
+		// Answers `gather_grove/member/merge_blockers` (and declares itself on
+		// `merge_responders`), so a merge never deletes an account that still
+		// holds course records. Read-only.
+		$this->get( 'privacy.merge_footprint' )->register_hooks();
 
 		// Elementor widget set (ADR 0008). init() is a no-op unless Elementor is
 		// loaded, so wiring it unconditionally is safe and keeps boot order plain.

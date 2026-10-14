@@ -44,14 +44,49 @@ final class Activator {
 	);
 
 	/**
-	 * Capabilities granted to the subscriber role by default.
+	 * Capabilities granted to the member roles (MEMBER_ROLES).
 	 *
 	 * Members read their own progress; everything else is admin-gated.
 	 *
 	 * @var list<string>
 	 */
-	private const SUBSCRIBER_CAPABILITIES = array(
+	private const MEMBER_CAPABILITIES = array(
 		'gg_view_own_progress',
+	);
+
+	/**
+	 * Roles that receive MEMBER_CAPABILITIES — the people who take courses.
+	 *
+	 * 🚨 `subscriber` used to be the only entry, and on a Booking-powered site
+	 * that misses the learners. Booking's client import (`ClientWriter`) and its
+	 * Clients screen create users whose ONLY role is `gg_client`; without
+	 * `gg_view_own_progress` every one of them got a 403 from Mark complete,
+	 * quiz submit, watch-state saves and lesson reflections — the lesson
+	 * rendered, and nothing they did in it stuck. (Inspire Roots: 58 such
+	 * users, 2026-10.) Same shape, same fix as Communities' MEMBER_ROLES.
+	 *
+	 * `gg_instructor` (the ROLE) is here too, as in Communities: an instructor
+	 * may also be a learner in someone else's course. The capability is only
+	 * the route gate — every write still checks `AccessPolicy::can_complete()`,
+	 * which is learner access only, so a course's own teacher still writes no
+	 * Progress there (see `Enrollment\TeachingAccess`).
+	 *
+	 * ⚠ None of this is the staff set: `gg_client` / `gg_instructor` must never
+	 * reach STAFF_ROLES (`StaffRolesTest`).
+	 *
+	 * If Booking has not created a role yet, `get_role()` returns null and it is
+	 * skipped; `Plugin::maybe_refresh_capabilities()` stamps which of these
+	 * roles existed, so a role Booking creates later is granted on the next
+	 * request rather than at the next Courses release.
+	 *
+	 * @since 1.48.1 `gg_client`, `gg_instructor`.
+	 *
+	 * @var list<string>
+	 */
+	public const MEMBER_ROLES = array(
+		'subscriber',
+		'gg_client',
+		'gg_instructor',
 	);
 
 	/**
@@ -143,7 +178,7 @@ final class Activator {
 	}
 
 	/**
-	 * Grant plugin capabilities to the studio's staff roles and to subscribers.
+	 * Grant plugin capabilities to the studio's staff roles and its member roles.
 	 *
 	 * Idempotent — `add_cap()` is a no-op if the capability is already granted.
 	 */
@@ -158,12 +193,35 @@ final class Activator {
 			}
 		}
 
-		$subscriber = get_role( 'subscriber' );
-		if ( null !== $subscriber ) {
-			foreach ( self::SUBSCRIBER_CAPABILITIES as $cap ) {
-				$subscriber->add_cap( $cap );
+		foreach ( self::MEMBER_ROLES as $role_slug ) {
+			$role = get_role( $role_slug );
+			if ( null === $role ) {
+				continue;
+			}
+			foreach ( self::MEMBER_CAPABILITIES as $cap ) {
+				$role->add_cap( $cap );
 			}
 		}
+	}
+
+	/**
+	 * The granted roles that exist on this site right now, in a stable order.
+	 *
+	 * Part of the capability stamp (`Plugin::maybe_refresh_capabilities()`), so
+	 * a role that appears after the last grant — Booking activated after
+	 * Courses, or its factory reset re-creating `gg_client` — is noticed. Reads
+	 * the already-loaded `wp_roles()` registry; no query.
+	 *
+	 * @return list<string>
+	 */
+	public static function present_roles(): array {
+		$present = array();
+		foreach ( array_merge( self::STAFF_ROLES, self::MEMBER_ROLES ) as $role_slug ) {
+			if ( null !== get_role( $role_slug ) ) {
+				$present[] = $role_slug;
+			}
+		}
+		return $present;
 	}
 
 	/**
