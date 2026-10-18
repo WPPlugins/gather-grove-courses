@@ -16,7 +16,7 @@ namespace GatherGrove\Courses\Enrollment;
  * per-course enrollment rows.
  *
  * Reads the {@see LibraryGrantRepository} projection (materialized from
- * `product_purchased`, cleared on `product_refunded`), so the answer is a single
+ * `product_purchased`, cleared on `product/access_ended` / `product_refunded`), so the answer is a single
  * indexed lookup and never touches Booking's product storage.
  *
  * Filter-friendly: if an earlier resolver already granted access, this respects

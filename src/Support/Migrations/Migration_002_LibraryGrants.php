@@ -20,7 +20,8 @@ use GatherGrove\Courses\Support\MigrationInterface;
  * Products. Courses can't query Booking's product storage (decoupling), so it
  * projects the grant from the `access_matrix` it already receives on the
  * `gather_grove/product_purchased` event (ADR 0003 §2 — depend on the JSON
- * contract, never the storage) and clears it on `gather_grove/product_refunded`.
+ * contract, never the storage) and clears it when the purchase's access ends
+ * (`gather_grove/product/access_ended`; `product_refunded` on older Booking).
  * This table is that projection; `AccessPolicy` / `LibraryService` read it via
  * the `gather_grove/courses/member_has_library_access` resolver.
  *

@@ -34,7 +34,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The `gg_course_refund_policy` field here is the one that closes the loop with
  * {@see \GatherGrove\Courses\Enrollment\RefundListener}, which reads exactly this
- * meta to decide revoke / purge on `gather_grove/product_refunded`.
+ * meta to decide revoke / purge when a purchase's access ends
+ * (`gather_grove/product/access_ended`; `product_refunded` on older Booking).
  *
  * **Prerequisites are table-backed (ADR 0009).** They are stored in
  * `wp_gg_courses_prerequisites` via {@see PrerequisiteRepository} — the same table

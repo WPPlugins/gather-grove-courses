@@ -87,6 +87,45 @@ final class EnrollmentRepository {
 	}
 
 	/**
+	 * The active rows among these enrollment ids — the enrollments a purchase
+	 * granted, as RefundListener reads them back from their grant rows.
+	 *
+	 * @param list<int> $enrollment_ids
+	 * @return list<array{id:int, member_id:int, course_id:int, product_id:int}>
+	 */
+	public function active_by_ids( array $enrollment_ids ): array {
+		$enrollment_ids = array_values( array_unique( array_filter( array_map( 'intval', $enrollment_ids ), static fn ( int $id ): bool => $id > 0 ) ) );
+		if ( array() === $enrollment_ids ) {
+			return array();
+		}
+
+		$wpdb = $this->wpdb;
+
+		// The IN list is built inline from array_fill() so the wp.org scanner
+		// (which ignores annotations) can see it is placeholders only.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Repository read; table from a constructor-set property; values parameterized.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT id, member_id, course_id, product_id FROM %i WHERE status = %s AND id IN (' . implode( ', ', array_fill( 0, count( $enrollment_ids ), '%d' ) ) . ') ORDER BY id ASC',
+				array_merge( array( $this->table, 'active' ), $enrollment_ids )
+			),
+			ARRAY_A
+		);
+
+		$out = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = array(
+				'id'         => (int) $row['id'],
+				'member_id'  => (int) $row['member_id'],
+				'course_id'  => (int) $row['course_id'],
+				'product_id' => (int) $row['product_id'],
+			);
+		}
+
+		return $out;
+	}
+
+	/**
 	 * The Members actively enrolled in a cohort — the spawn-time roster snapshot
 	 * Communities reads through {@see \GatherGrove\Courses\PublicApi\Cohorts} when
 	 * it provisions a cohort Space (core ADR 0012 open decision 2: a one-shot

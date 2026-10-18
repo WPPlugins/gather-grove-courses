@@ -271,6 +271,22 @@ final class Plugin {
 				return new Enrollment\LibraryGrantRepository( $wpdb );
 			}
 		);
+		// Which Booking purchase granted which enrollment (access & money B3).
+		$this->set(
+			'enrollment.grant_repository',
+			static function (): Enrollment\EnrollmentGrantRepository {
+				global $wpdb;
+				return new Enrollment\EnrollmentGrantRepository( $wpdb );
+			}
+		);
+		// Guarded reads of Booking's purchase rows — tables, never Booking code.
+		$this->set(
+			'bridge.booking_purchases',
+			static function (): Bridge\BookingPurchases {
+				global $wpdb;
+				return new Bridge\BookingPurchases( $wpdb );
+			}
+		);
 		$this->set(
 			'progress.repository',
 			static function (): Progress\ProgressRepository {
@@ -376,7 +392,10 @@ final class Plugin {
 					$c->get( 'enrollment.service' ),
 					$c->get( 'support.logger' ),
 					$c->get( 'library.grant_repository' ),
-					$c->get( 'cohorts.repository' )
+					$c->get( 'cohorts.repository' ),
+					$c->get( 'enrollment.grant_repository' ),
+					$c->get( 'bridge.booking_purchases' ),
+					$c->get( 'support.member_context' )
 				)
 		);
 		// Every enrollment path — purchases, approved applications, open (self)
@@ -408,7 +427,10 @@ final class Plugin {
 					$c->get( 'enrollments.repository' ),
 					$c->get( 'progress.repository' ),
 					$c->get( 'support.logger' ),
-					$c->get( 'library.grant_repository' )
+					$c->get( 'library.grant_repository' ),
+					$c->get( 'enrollment.grant_repository' ),
+					$c->get( 'bridge.booking_purchases' ),
+					$c->get( 'support.member_context' )
 				)
 		);
 		$this->set(

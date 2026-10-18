@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.48.3
+Stable tag: 1.48.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.48.4 =
+* Fix: a member who bought the same course pack twice and had one of them refunded lost the course, even though the other purchase was still paid for. Now, when a purchase is refunded, cancelled or expires, Courses takes back only what that purchase gave, and only once nothing else the member holds still includes the course — another purchase of the same pack, or a different pack that includes it. Your course's refund setting (remove access and keep progress, remove access and progress, or keep access) still decides what happens when it does. All-access purchases work the same way. Needs Gather Grove Booking 1.249.0 or later; with an older Booking, refunds work as before.
 
 = 1.48.3 =
 * Updated: the shared Gather Grove core to 0.81.0. On a copy of your site — a staging or local copy, or the site moved to a new address — Gather Grove's scheduled jobs (emails, syncs, renewals) wait until you confirm in wp-admin that it is the live site, so a copy never does the live site's work twice. If the site's security keys change, a notice lists what to reconnect.

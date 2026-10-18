@@ -228,7 +228,7 @@ final class CoursePostType {
 				$common,
 				array(
 					'type'              => 'string',
-					'description'       => __( 'On product_refunded: revoke_keep_progress (default), revoke_all, or keep_access.', 'gather-grove-courses' ),
+					'description'       => __( 'When a purchase that granted this course ends (refund, cancel, expiry): revoke_keep_progress (default), revoke_all, or keep_access.', 'gather-grove-courses' ),
 					'sanitize_callback' => array( $this, 'sanitize_refund_policy' ),
 				)
 			)

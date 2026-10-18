@@ -89,6 +89,7 @@ final class Uninstaller {
 			$wpdb->prefix . 'gg_courses_quiz_attempts',
 			$wpdb->prefix . 'gg_courses_certificates',
 			$wpdb->prefix . 'gg_courses_watch_state',
+			$wpdb->prefix . 'gg_courses_enrollment_grants',
 		);
 
 		foreach ( $tables as $table ) {
