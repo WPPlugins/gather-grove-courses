@@ -1,0 +1,512 @@
+/**
+ * The Reports hub (core 0.76.0, ADR 0018).
+ *
+ * Reads core design tokens, each with its tokens.css default as a fallback,
+ * so the hub keeps its shape on a host page that never loaded tokens.css
+ * (the gg-player 0.74.1 lesson). Every colour is a local --gg-reports-*
+ * variable set once here, so the dark scheme is one block, and gg-chart.js
+ * reads the same variables for its lines.
+ *
+ * Schemes: light (default), dark, or auto (follows the OS), chosen with
+ * the `gather_grove/reports/color_scheme` filter → [data-theme] on .gg-reports.
+ */
+
+.gg-reports {
+	--gg-reports-surface: var(--gg-color-surface, #ffffff);
+	--gg-reports-surface-alt: var(--gg-color-neutral-soft, #f0eee8);
+	--gg-reports-text: var(--gg-color-text, #2c2a26);
+	--gg-reports-muted: var(--gg-color-text-muted, #6b675f);
+	--gg-reports-border: var(--gg-color-border, #e8e3d8);
+	--gg-reports-grid: rgba(28, 26, 22, 0.08);
+	--gg-reports-primary: var(--gg-color-primary, #254032);
+	--gg-reports-link: var(--gg-color-primary-strong, #1e3429);
+	--gg-reports-good: var(--gg-color-success, #4a7c4a);
+	--gg-reports-bad: var(--gg-color-error, #b04646);
+	--gg-reports-tip-bg: #fefaf7;
+	--gg-reports-tip-text: #254032;
+	--gg-reports-tip-edge: #8eb18c;
+	--gg-reports-series-2: var(--gg-color-secondary, #8eb18c);
+	--gg-reports-series-3: var(--gg-color-accent, #c4a484);
+	--gg-reports-series-4: var(--gg-color-info, #527591);
+	--gg-reports-series-5: var(--gg-color-gold, #c68e17);
+	--gg-reports-series-6: var(--gg-color-rose, #d8a7b1);
+	--gg-reports-radius: var(--gg-radius-md, 8px);
+	--gg-reports-shadow: var(--gg-shadow-sm, 0 1px 2px rgba(28, 26, 22, 0.05));
+
+	color: var(--gg-reports-text);
+	max-width: 1280px;
+}
+
+.gg-reports[data-theme="dark"] {
+	--gg-reports-surface: #1f2421;
+	--gg-reports-surface-alt: #262c28;
+	--gg-reports-text: #ece8df;
+	--gg-reports-muted: #a9a59b;
+	--gg-reports-border: #38403b;
+	--gg-reports-grid: rgba(236, 232, 223, 0.1);
+	--gg-reports-primary: #8eb18c;
+	--gg-reports-link: #b6d3b3;
+	--gg-reports-good: #8fc28f;
+	--gg-reports-bad: #e59a9a;
+	--gg-reports-tip-bg: #2b322d;
+	--gg-reports-tip-text: #ece8df;
+	--gg-reports-series-2: #c4a484;
+	--gg-reports-series-3: #8fb4d1;
+	--gg-reports-series-4: #e0b65a;
+	--gg-reports-series-5: #d8a7b1;
+	--gg-reports-series-6: #a9a59b;
+	--gg-reports-chart-primary: #8eb18c;
+	/* WordPress's own chrome on the page (tabs, buttons, headings) reads
+	   admin-chrome.css's --gg-admin-* variables; redefining them here is
+	   what turns those dark too, without out-specifying a single rule. */
+	--gg-admin-surface: #1f2421;
+	--gg-admin-surface-raised: #262c28;
+	--gg-admin-background: #262c28;
+	--gg-admin-text: #ece8df;
+	--gg-admin-text-muted: #a9a59b;
+	--gg-admin-border: #38403b;
+	--gg-admin-accent: #8eb18c;
+	--gg-admin-accent-strong: #b6d3b3;
+	--gg-admin-on-accent: #171b19;
+	background: #171b19;
+	padding: 16px;
+	border-radius: var(--gg-reports-radius);
+}
+
+@media (prefers-color-scheme: dark) {
+	.gg-reports[data-theme="auto"] {
+		--gg-reports-surface: #1f2421;
+		--gg-reports-surface-alt: #262c28;
+		--gg-reports-text: #ece8df;
+		--gg-reports-muted: #a9a59b;
+		--gg-reports-border: #38403b;
+		--gg-reports-grid: rgba(236, 232, 223, 0.1);
+		--gg-reports-primary: #8eb18c;
+		--gg-reports-link: #b6d3b3;
+		--gg-reports-good: #8fc28f;
+		--gg-reports-bad: #e59a9a;
+		--gg-reports-tip-bg: #2b322d;
+		--gg-reports-tip-text: #ece8df;
+		--gg-reports-series-2: #c4a484;
+		--gg-reports-series-3: #8fb4d1;
+		--gg-reports-series-4: #e0b65a;
+		--gg-reports-series-5: #d8a7b1;
+		--gg-reports-series-6: #a9a59b;
+		--gg-reports-chart-primary: #8eb18c;
+		/* WordPress's own chrome on the page (tabs, buttons, headings) reads
+		   admin-chrome.css's --gg-admin-* variables; redefining them here is
+		   what turns those dark too, without out-specifying a single rule. */
+		--gg-admin-surface: #1f2421;
+		--gg-admin-surface-raised: #262c28;
+		--gg-admin-background: #262c28;
+		--gg-admin-text: #ece8df;
+		--gg-admin-text-muted: #a9a59b;
+		--gg-admin-border: #38403b;
+		--gg-admin-accent: #8eb18c;
+		--gg-admin-accent-strong: #b6d3b3;
+		--gg-admin-on-accent: #171b19;
+		background: #171b19;
+		padding: 16px;
+		border-radius: var(--gg-reports-radius);
+	}
+}
+
+.wrap.gg-reports > h1 {
+	color: var(--gg-reports-text);
+}
+
+.wrap.gg-reports a:not(.button):not(.nav-tab) {
+	color: var(--gg-reports-link);
+}
+
+/* Anything the script hides stays hidden, whatever display a class gives it. */
+.gg-reports [hidden] {
+	display: none !important;
+}
+
+/* ── Context + range bars ─────────────────────────────────────────── */
+
+.gg-reports-location,
+.gg-reports-range {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 12px 0;
+}
+
+.gg-reports-location {
+	padding: 8px 12px;
+	background: var(--gg-reports-surface-alt);
+	border-radius: var(--gg-reports-radius);
+	font-weight: 600;
+}
+
+.gg-reports-range__custom {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.gg-reports-range__custom[hidden] {
+	display: none;
+}
+
+.gg-reports-range__label {
+	font-weight: 600;
+}
+
+.gg-reports-range__prior {
+	color: var(--gg-reports-muted);
+	font-weight: 400;
+}
+
+.gg-reports-groups {
+	margin-bottom: 8px;
+}
+
+.gg-reports-question {
+	color: var(--gg-reports-muted);
+	margin: 12px 0 16px;
+}
+
+.gg-reports-back {
+	margin: 16px 0 8px;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────── */
+
+.gg-reports-sections {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+	gap: 16px;
+}
+
+.gg-reports-sections--focus {
+	grid-template-columns: 1fr;
+}
+
+.gg-reports-section {
+	background: var(--gg-reports-surface);
+	border: 1px solid var(--gg-reports-border);
+	border-radius: var(--gg-reports-radius);
+	box-shadow: var(--gg-reports-shadow);
+	padding: 16px 20px;
+	min-width: 0;
+}
+
+.gg-reports-section--table,
+.gg-reports-section--list {
+	grid-column: 1 / -1;
+}
+
+.gg-reports-section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 12px;
+}
+
+.gg-reports-section__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--gg-reports-text);
+	position: relative;
+}
+
+.gg-reports-section__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.gg-reports-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.gg-reports-loading {
+	color: var(--gg-reports-muted);
+	margin: 24px 0;
+}
+
+.gg-reports-section__body.is-loading {
+	min-height: 120px;
+}
+
+/* ── Metrics ──────────────────────────────────────────────────────── */
+
+.gg-reports-metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.gg-reports-metric {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	position: relative;
+}
+
+.gg-reports-metric__group {
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	color: var(--gg-reports-muted);
+}
+
+.gg-reports-metric__label {
+	color: var(--gg-reports-muted);
+	font-size: 13px;
+}
+
+.gg-reports-metric__value {
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--gg-reports-text);
+	text-decoration: none;
+	font-variant-numeric: tabular-nums;
+}
+
+a.gg-reports-metric__value:hover,
+a.gg-reports-metric__value:focus {
+	color: var(--gg-reports-link);
+	text-decoration: underline;
+}
+
+.gg-reports-metric__empty {
+	color: var(--gg-reports-muted);
+	font-size: 14px;
+	line-height: 1.4;
+	padding-top: 6px;
+}
+
+.gg-reports-delta {
+	font-size: 12px;
+	color: var(--gg-reports-muted);
+}
+
+.gg-reports-delta--good {
+	color: var(--gg-reports-good);
+}
+
+.gg-reports-delta--bad {
+	color: var(--gg-reports-bad);
+}
+
+.gg-reports-headlines {
+	background: var(--gg-reports-surface);
+	border: 1px solid var(--gg-reports-border);
+	border-radius: var(--gg-reports-radius);
+	box-shadow: var(--gg-reports-shadow);
+	padding: 16px 20px;
+	margin-bottom: 16px;
+}
+
+.gg-reports-metrics--headline .gg-reports-metric__value {
+	font-size: 30px;
+}
+
+/* ── Charts ───────────────────────────────────────────────────────── */
+
+.gg-reports-chart {
+	position: relative;
+	height: 260px;
+}
+
+.gg-reports-chart canvas {
+	max-width: 100%;
+}
+
+/* ── Tables + lists ───────────────────────────────────────────────── */
+
+.gg-reports-table-wrap {
+	overflow-x: auto;
+}
+
+.gg-reports .gg-reports-table {
+	border-color: var(--gg-reports-border);
+	background: var(--gg-reports-surface);
+	color: var(--gg-reports-text);
+}
+
+.gg-reports .gg-reports-table th,
+.gg-reports .gg-reports-table td {
+	color: var(--gg-reports-text);
+}
+
+.gg-reports[data-theme="dark"] .gg-reports-table.striped > tbody > :nth-child(odd) {
+	background: var(--gg-reports-surface-alt);
+}
+
+.wrap.gg-reports .gg-reports-table th a {
+	color: var(--gg-reports-link);
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+.gg-reports .gg-reports-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.gg-reports-more,
+.gg-reports-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0 0;
+}
+
+.gg-reports-pagination__count {
+	color: var(--gg-reports-muted);
+	margin-right: auto;
+}
+
+/* ── Empty states, notes, notices (catalog §9.2) ──────────────────── */
+
+.gg-reports-empty {
+	color: var(--gg-reports-muted);
+	margin: 24px 0;
+	text-align: center;
+}
+
+.gg-reports-empty--error {
+	color: var(--gg-reports-muted);
+}
+
+.gg-reports-note {
+	color: var(--gg-reports-muted);
+	font-size: 12px;
+	margin: 12px 0 0;
+}
+
+.gg-reports-welcome,
+.gg-reports-locked {
+	background: var(--gg-reports-surface-alt);
+	border-radius: var(--gg-reports-radius);
+	padding: 16px 20px;
+}
+
+.gg-reports-welcome p,
+.gg-reports-locked p {
+	margin: 0 0 6px;
+}
+
+/* ── Tooltips (catalog §9.1) ──────────────────────────────────────── */
+
+.gg-reports-help {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin-left: 4px;
+	padding: 0;
+	border: 1px solid var(--gg-reports-border);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--gg-reports-muted);
+	font-size: 11px;
+	line-height: 1;
+	vertical-align: middle;
+	cursor: help;
+}
+
+.gg-reports-help:focus-visible {
+	outline: 2px solid var(--gg-reports-primary);
+	outline-offset: 2px;
+}
+
+.gg-reports-help-wrap {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+/* The tooltip opens ABOVE its "?" (0.76.2): a metric's value sits right
+   under its label, and a tooltip that dropped downward covered the number
+   it explains. `is-end` (set by gg-reports.js when the tip would leave the
+   viewport) anchors it to the right edge instead of the left. */
+.gg-reports-tip {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: -4px;
+	z-index: 20;
+	display: block;
+	width: max-content;
+	max-width: min(300px, 80vw);
+	padding: 10px 12px;
+	background: var(--gg-reports-tip-bg);
+	color: var(--gg-reports-tip-text);
+	border-left: 4px solid var(--gg-reports-tip-edge);
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba(28, 26, 22, 0.12);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.45;
+	letter-spacing: normal;
+	text-align: left;
+	white-space: normal;
+}
+
+.gg-reports-tip.is-end {
+	left: auto;
+	right: -4px;
+}
+
+.gg-reports-tip[hidden] {
+	display: none;
+}
+
+/* Hover and keyboard focus show it on desktop; a click or tap toggles it. */
+.gg-reports .gg-reports-help:hover + .gg-reports-tip[hidden],
+.gg-reports .gg-reports-help:focus-visible + .gg-reports-tip[hidden] {
+	display: block !important;
+}
+
+/* ── Phone width ──────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+	.gg-reports-section,
+	.gg-reports-headlines {
+		padding: 12px 14px;
+	}
+
+	.gg-reports-metric__value,
+	.gg-reports-metrics--headline .gg-reports-metric__value {
+		font-size: 22px;
+	}
+
+	.gg-reports-chart {
+		height: 220px;
+	}
+
+	.gg-reports-range__label {
+		flex-basis: 100%;
+	}
+}
+
+/* ── Row actions (0.76.2) ─────────────────────────────────────────── */
+
+.gg-reports .gg-reports-actions {
+	white-space: nowrap;
+	text-align: right;
+}
+
+.gg-reports .gg-reports-actions .gg-reports-action + .gg-reports-action {
+	margin-left: 4px;
+}

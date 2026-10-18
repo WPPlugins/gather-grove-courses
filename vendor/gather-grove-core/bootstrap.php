@@ -249,6 +249,15 @@ if ( function_exists( 'add_action' ) ) {
 	\GatherGrove\Core\Mail\Webhooks\Receiver::register_hooks();
 
 	/*
+	 * Team (0.77.0, team-and-roles spec T1+T2): gg_manage_team for
+	 * administrator + gg_admin, and the Team screen's writes. The menu entry
+	 * itself is added by Admin\Shell\Menu (core chrome) or, with no Gather
+	 * Grove parent, under Users.
+	 */
+	\GatherGrove\Core\Admin\Team\Capability::register_hooks();
+	\GatherGrove\Core\Admin\Team\Page::register_hooks();
+
+	/*
 	 * ADR 0017 step 4: the router. Every wp_mail() through the studio's own
 	 * provider -- but only once the connection is verified AND the studio has
 	 * switched routing on (both off on every site today). Until then it
@@ -275,6 +284,15 @@ if ( function_exists( 'add_action' ) ) {
 	\GatherGrove\Core\Messages\WordPressMail::register_hooks();
 
 	/*
+	 * Member email change (0.79.0, docs/member-email-change-spec.md): the
+	 * bridge that turns ANY login-email change (wp-admin Users, a plugin's
+	 * own wp_update_user()) into `gather_grove/member/email_changed`, so
+	 * every plugin's copy of the address can follow it. Changes made through
+	 * Identity\EmailChange::apply() fire the event themselves.
+	 */
+	\GatherGrove\Core\Identity\EmailChange::register_hooks();
+
+	/*
 	 * Interactive widgets (0.72.0, courses-interactive spec Part 1): the
 	 * registry plugins fill on `gather_grove/interactive/register`, the
 	 * `[gather_grove_interactive]` shortcode, the per-member progress route
@@ -293,4 +311,26 @@ if ( function_exists( 'add_action' ) ) {
 	 * turns them on). Tier-neutral; nothing loads where no media renders.
 	 */
 	\GatherGrove\Core\Player\Player::register_hooks();
+
+	/*
+	 * The Reports hub frame (0.76.0, ADR 0018 phase 2): `gg_view_reports` for
+	 * site managers, the section REST routes, CSV export, the cache flush
+	 * hook and the hub's assets. The page itself joins the Gather Grove menu
+	 * from Admin\Shell\Menu::build() once a module declares
+	 * `report_sections`; a plugin without the parent menu hosts
+	 * Reports\Hub::render() in its own. Free in every build.
+	 */
+	\GatherGrove\Core\Reports\Reports::register_hooks();
+
+	/*
+	 * Site identity (0.81.0, docs/site-identity-spec-draft.md D1). The key
+	 * canary (did wp-config.php's keys change?), copy mode (is this the live
+	 * site?) and the cron gate that holds every suite job on a suspected copy.
+	 * Wired from the winning copy only, so ONE gate and ONE notice however
+	 * many plugins vendor core — and a site is protected as soon as any one
+	 * active plugin carries this version. No plugin has to change.
+	 */
+	\GatherGrove\Core\Site\KeyCanary::register_hooks();
+	\GatherGrove\Core\Site\CronGate::register_hooks();
+	\GatherGrove\Core\Site\Notices::register_hooks();
 }

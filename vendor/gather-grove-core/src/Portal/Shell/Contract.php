@@ -210,10 +210,33 @@ final class Contract {
 	/** Booking calls this side "instructor"; Communities scopes My Students to it. */
 	public const ROLE_INSTRUCTOR = 'instructor';
 
+	/**
+	 * Studio staff who do not teach — the people who run the front desk
+	 * (core 0.78.0, Booking's Front Desk spec §7 Phase 3).
+	 *
+	 * 🔑 **Still one hat per viewer, and a teacher keeps theirs.** The host
+	 * answers {@see self::FILTER_VIEWER_ROLE} with the MOST specific hat:
+	 * instructor beats staff beats member. So a teacher who also works the desk
+	 * stays `instructor` and keeps every instructor-scoped section; a section
+	 * for desk work is gated on the capability its destination checks, not on
+	 * this value, which is how that person sees both.
+	 *
+	 * What `staff` buys is a hat for the desk-only person: they stop being
+	 * indistinguishable from a client, and a sibling that wants a staff-only
+	 * section has a value to ask for (`in_array( $role, [ ROLE_INSTRUCTOR,
+	 * ROLE_STAFF ] )` for "anyone on the team").
+	 *
+	 * ⚠ Nothing in core or the suite scopes a section to `=== member`, so a
+	 * desk person who is also a client keeps every member section. Keep it that
+	 * way: member sections are for everybody logged in.
+	 */
+	public const ROLE_STAFF = 'staff';
+
 	/** @var list<string> */
 	public const VALID_ROLES = [
 		self::ROLE_MEMBER,
 		self::ROLE_INSTRUCTOR,
+		self::ROLE_STAFF,
 	];
 
 	/**

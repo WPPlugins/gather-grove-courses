@@ -114,6 +114,47 @@ final class Contract {
 		return (string) $value;
 	}
 
+	/**
+	 * Calls a module's `dashboard_panel` callback (contract §4.3) and returns
+	 * its panel array — never what it printed.
+	 *
+	 * 🚨 The contract has the callback RETURN `{title, metrics, cta}`. Two
+	 * modules (Communities < 1.77.1, Pulse < 0.77.1) echoed HTML and returned
+	 * void instead, and nothing raised: the cast below made their panel an
+	 * empty array, the WordPress Dashboard widget got an empty card, the
+	 * echo leaked into the `gather-grove/admin/v1/dashboard` JSON body, and
+	 * the Gather Grove Dashboard page printed it outside any card.
+	 *
+	 * So the call is buffered. Anything printed is discarded — in a REST
+	 * response it would corrupt the JSON, and on the Dashboard page it lands
+	 * outside the card layout — and reported once through `_doing_it_wrong()`,
+	 * naming the module, so the mistake shows in a debug log instead of only
+	 * as a blank card.
+	 *
+	 * @param string   $id       The module id, for the notice.
+	 * @param callable $callback The module's dashboard_panel callback.
+	 * @return array<string, mixed>
+	 */
+	public static function call_dashboard_panel( string $id, callable $callback ): array {
+		ob_start();
+
+		try {
+			$panel = call_user_func( $callback );
+		} finally {
+			$printed = (string) ob_get_clean();
+		}
+
+		if ( '' !== trim( $printed ) && function_exists( '_doing_it_wrong' ) ) {
+			_doing_it_wrong(
+				esc_html( 'dashboard_panel (' . $id . ')' ),
+				esc_html( 'A dashboard_panel callback must return its {title, metrics, cta} array, not print HTML. The printed output was discarded. See admin-shell-contract.md §4.3.' ),
+				'0.75.1'
+			);
+		}
+
+		return is_array( $panel ) ? $panel : array();
+	}
+
 	/** Suppress instantiation — constants only. */
 	private function __construct() {}
 }

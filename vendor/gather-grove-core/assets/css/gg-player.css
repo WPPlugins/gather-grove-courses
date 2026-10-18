@@ -30,12 +30,12 @@
 	display: block;
 	width: 100%;
 	max-width: 100%;
-	border-radius: var(--gg-radius-md);
+	border-radius: var(--gg-radius-md, 8px);
 	background: var(--gg-color-neutral, #000);
 }
 
 .gg-courses-media--audio {
-	border-radius: var(--gg-radius-pill);
+	border-radius: var(--gg-radius-pill, 999px);
 	background: transparent;
 }
 
@@ -44,16 +44,16 @@
 .gg-courses-media-player {
 	display: flex;
 	flex-direction: column;
-	gap: var(--gg-space-2);
-	font-family: var(--gg-type-body);
-	color: var(--gg-color-text);
+	gap: var(--gg-space-2, 0.5rem);
+	font-family: var(--gg-type-body, 'Montserrat')), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-ser);
+	color: var(--gg-color-text, #2c2a26);
 }
 
 .gg-courses-media-player__stage {
 	position: relative;
 	display: flex;
 	overflow: hidden;
-	border-radius: var(--gg-radius-md);
+	border-radius: var(--gg-radius-md, 8px);
 	background: var(--gg-color-neutral, #000);
 	line-height: 0;
 }
@@ -68,8 +68,8 @@
  * surface treatment the video stage gets from its own black box.
  */
 .gg-courses-media-player--audio .gg-courses-media-player__controls {
-	background: var(--gg-color-surface-raised);
-	border: 1px solid var(--gg-color-border);
+	background: var(--gg-color-surface-raised, #ffffff);
+	border: 1px solid var(--gg-color-border, #e8e3d8);
 }
 
 /* The element is still in the DOM as the audio source; it just has no UI. */
@@ -91,11 +91,11 @@
 .gg-courses-media-player__controls {
 	display: flex;
 	align-items: center;
-	gap: var(--gg-space-2);
-	padding: var(--gg-space-2) var(--gg-space-3);
-	border-radius: var(--gg-radius-md);
-	background: var(--gg-color-surface);
-	font-size: var(--gg-type-size-sm);
+	gap: var(--gg-space-2, 0.5rem);
+	padding: var(--gg-space-2, 0.5rem) var(--gg-space-3, 0.75rem);
+	border-radius: var(--gg-radius-md, 8px);
+	background: var(--gg-color-surface, #ffffff);
+	font-size: var(--gg-type-size-sm, 0.875rem);
 }
 
 /*
@@ -119,32 +119,32 @@
 	height: 2.25rem;
 	padding: 0;
 	border: 0;
-	border-radius: var(--gg-radius-pill);
+	border-radius: var(--gg-radius-pill, 999px);
 	background: transparent;
-	color: var(--gg-color-text);
+	color: var(--gg-color-text, #2c2a26);
 	cursor: pointer;
-	transition: background-color var(--gg-duration-fast) var(--gg-ease-out),
-		color var(--gg-duration-fast) var(--gg-ease-out);
+	transition: background-color var(--gg-duration-fast, 150ms) var(--gg-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+		color var(--gg-duration-fast, 150ms) var(--gg-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__button:hover {
-	background: var(--gg-color-primary-soft);
-	color: var(--gg-color-primary-strong);
+	background: var(--gg-color-primary-soft, color-mix(in srgb, var(--gg-color-primary, #254032) 10%, #fff));
+	color: var(--gg-color-primary-strong, color-mix(in srgb, var(--gg-color-primary, #254032) 82%, #000));
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__button:focus-visible {
 	outline: none;
-	box-shadow: var(--gg-shadow-focus);
+	box-shadow: var(--gg-shadow-focus, 0 0 0 3px var(--gg-color-focus-ring, rgba(74, 124, 74, 0.35)));
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__play {
-	background: var(--gg-color-primary);
-	color: var(--gg-color-text-inverse);
+	background: var(--gg-color-primary, #254032);
+	color: var(--gg-color-text-inverse, #fefaf7);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__play:hover {
-	background: var(--gg-color-primary-strong);
-	color: var(--gg-color-text-inverse);
+	background: var(--gg-color-primary-strong, color-mix(in srgb, var(--gg-color-primary, #254032) 82%, #000));
+	color: var(--gg-color-text-inverse, #fefaf7);
 }
 
 /* ── Scrubber ────────────────────────────────────────────────────────── */
@@ -170,11 +170,11 @@
 	inset-inline: 0;
 	z-index: 0;
 	height: 4px;
-	border-radius: var(--gg-radius-pill);
+	border-radius: var(--gg-radius-pill, 999px);
 	background: linear-gradient(
 		to right,
-		var(--gg-color-border-strong) calc(var(--gg-courses-buffered) * 1%),
-		var(--gg-color-border) 0
+		var(--gg-color-border-strong, #c9c3b4) calc(var(--gg-courses-buffered) * 1%),
+		var(--gg-color-border, #e8e3d8) 0
 	);
 	pointer-events: none;
 }
@@ -223,36 +223,36 @@
  */
 .gg-courses-media-player__controls .gg-courses-media-player__seek::-webkit-slider-runnable-track {
 	height: 4px;
-	border-radius: var(--gg-radius-pill);
+	border-radius: var(--gg-radius-pill, 999px);
 	background: linear-gradient(
 		to right,
-		var(--gg-color-primary) calc(var(--gg-courses-seek) * 1%),
+		var(--gg-color-primary, #254032) calc(var(--gg-courses-seek) * 1%),
 		transparent 0
 	);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__volume::-webkit-slider-runnable-track {
 	height: 4px;
-	border-radius: var(--gg-radius-pill);
+	border-radius: var(--gg-radius-pill, 999px);
 	background: linear-gradient(
 		to right,
-		var(--gg-color-primary) calc(var(--gg-courses-seek) * 1%),
-		var(--gg-color-border) 0
+		var(--gg-color-primary, #254032) calc(var(--gg-courses-seek) * 1%),
+		var(--gg-color-border, #e8e3d8) 0
 	);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-track,
 .gg-courses-media-player__controls .gg-courses-media-player__volume::-moz-range-track {
 	height: 4px;
-	border-radius: var(--gg-radius-pill);
-	background: var(--gg-color-border);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-border, #e8e3d8);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-progress,
 .gg-courses-media-player__controls .gg-courses-media-player__volume::-moz-range-progress {
 	height: 4px;
-	border-radius: var(--gg-radius-pill);
-	background: var(--gg-color-primary);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-primary, #254032);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek::-webkit-slider-thumb,
@@ -263,8 +263,8 @@
 	height: 0.875rem;
 	margin-top: -0.25rem;
 	border: 0;
-	border-radius: var(--gg-radius-pill);
-	background: var(--gg-color-primary);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-primary, #254032);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek::-moz-range-thumb,
@@ -272,15 +272,15 @@
 	width: 0.875rem;
 	height: 0.875rem;
 	border: 0;
-	border-radius: var(--gg-radius-pill);
-	background: var(--gg-color-primary);
+	border-radius: var(--gg-radius-pill, 999px);
+	background: var(--gg-color-primary, #254032);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek:focus-visible,
 .gg-courses-media-player__controls .gg-courses-media-player__volume:focus-visible {
 	outline: none;
-	box-shadow: var(--gg-shadow-focus);
-	border-radius: var(--gg-radius-pill);
+	box-shadow: var(--gg-shadow-focus, 0 0 0 3px var(--gg-color-focus-ring, rgba(74, 124, 74, 0.35)));
+	border-radius: var(--gg-radius-pill, 999px);
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__seek[disabled] {
@@ -292,9 +292,9 @@
 
 .gg-courses-media-player__time {
 	flex: none;
-	font-family: var(--gg-type-mono);
-	font-size: var(--gg-type-size-xs);
-	color: var(--gg-color-text-muted);
+	font-family: var(--gg-type-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+	font-size: var(--gg-type-size-xs, 0.75rem);
+	color: var(--gg-color-text-muted, #6b675f);
 	/* Tabular figures stop the strip twitching as the seconds tick over. */
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
@@ -310,26 +310,26 @@
 .gg-courses-media-player__controls .gg-courses-media-player__speed-toggle {
 	width: auto;
 	min-width: 2.75rem;
-	padding-inline: var(--gg-space-2);
-	font-family: var(--gg-type-label);
-	font-size: var(--gg-type-size-xs);
-	font-weight: var(--gg-type-weight-medium);
-	letter-spacing: var(--gg-type-tracking-wide);
+	padding-inline: var(--gg-space-2, 0.5rem);
+	font-family: var(--gg-type-label, 'Kollektif'), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-seri);
+	font-size: var(--gg-type-size-xs, 0.75rem);
+	font-weight: var(--gg-type-weight-medium, 500);
+	letter-spacing: var(--gg-type-tracking-wide, 0.04em);
 }
 
 .gg-courses-media-player__speed-list {
 	position: absolute;
-	bottom: calc(100% + var(--gg-space-2));
+	bottom: calc(100% + var(--gg-space-2, 0.5rem));
 	inset-inline-end: 0;
-	z-index: var(--gg-z-elevated);
+	z-index: var(--gg-z-elevated, 10);
 	min-width: 5rem;
 	margin: 0;
-	padding: var(--gg-space-1);
+	padding: var(--gg-space-1, 0.25rem);
 	list-style: none;
-	border: 1px solid var(--gg-color-border);
-	border-radius: var(--gg-radius-md);
-	background: var(--gg-color-surface-raised);
-	box-shadow: var(--gg-shadow-md);
+	border: 1px solid var(--gg-color-border, #e8e3d8);
+	border-radius: var(--gg-radius-md, 8px);
+	background: var(--gg-color-surface-raised, #ffffff);
+	box-shadow: var(--gg-shadow-md, 0 4px 12px rgba(28, 26, 22, 0.08));
 }
 
 .gg-courses-media-player__speed-item {
@@ -340,30 +340,30 @@
 .gg-courses-media-player__controls .gg-courses-media-player__speed-choice {
 	display: block;
 	width: 100%;
-	padding: var(--gg-space-1) var(--gg-space-2);
+	padding: var(--gg-space-1, 0.25rem) var(--gg-space-2, 0.5rem);
 	border: 0;
-	border-radius: var(--gg-radius-sm);
+	border-radius: var(--gg-radius-sm, 4px);
 	background: transparent;
-	color: var(--gg-color-text);
-	font-family: var(--gg-type-body);
-	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text, #2c2a26);
+	font-family: var(--gg-type-body, 'Montserrat')), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-ser);
+	font-size: var(--gg-type-size-sm, 0.875rem);
 	text-align: start;
 	cursor: pointer;
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__speed-choice:hover {
-	background: var(--gg-color-primary-soft);
-	color: var(--gg-color-primary-strong);
+	background: var(--gg-color-primary-soft, color-mix(in srgb, var(--gg-color-primary, #254032) 10%, #fff));
+	color: var(--gg-color-primary-strong, color-mix(in srgb, var(--gg-color-primary, #254032) 82%, #000));
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__speed-choice:focus-visible {
 	outline: none;
-	box-shadow: var(--gg-shadow-focus);
+	box-shadow: var(--gg-shadow-focus, 0 0 0 3px var(--gg-color-focus-ring, rgba(74, 124, 74, 0.35)));
 }
 
 .gg-courses-media-player__controls .gg-courses-media-player__speed-choice[aria-checked='true'] {
-	font-weight: var(--gg-type-weight-bold);
-	color: var(--gg-color-primary-strong);
+	font-weight: var(--gg-type-weight-bold, 600);
+	color: var(--gg-color-primary-strong, color-mix(in srgb, var(--gg-color-primary, #254032) 82%, #000));
 }
 
 /* ── Fullscreen ──────────────────────────────────────────────────────── */
@@ -432,12 +432,12 @@
 
 .gg-courses-media-widget__empty {
 	margin: 0;
-	padding: var(--gg-space-5);
-	border: 1px dashed var(--gg-color-border);
-	border-radius: var(--gg-radius-md);
-	color: var(--gg-color-text-muted);
-	font-family: var(--gg-type-body);
-	font-size: var(--gg-type-size-sm);
+	padding: var(--gg-space-5, 1.5rem);
+	border: 1px dashed var(--gg-color-border, #e8e3d8);
+	border-radius: var(--gg-radius-md, 8px);
+	color: var(--gg-color-text-muted, #6b675f);
+	font-family: var(--gg-type-body, 'Montserrat')), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-ser);
+	font-size: var(--gg-type-size-sm, 0.875rem);
 	text-align: center;
 }
 
@@ -455,8 +455,8 @@
 	}
 
 	.gg-courses-media-player__controls {
-		gap: var(--gg-space-1);
-		padding-inline: var(--gg-space-2);
+		gap: var(--gg-space-1, 0.25rem);
+		padding-inline: var(--gg-space-2, 0.5rem);
 	}
 }
 

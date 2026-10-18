@@ -110,6 +110,24 @@ final class Menu {
 			[ DashboardShellPage::class, 'render' ]
 		);
 
+		// Reports (0.76.0, ADR 0018 point 5) — right after Dashboard, and only
+		// when a module declares report_sections and the viewer may open it.
+		\GatherGrove\Core\Reports\Hub::add_to_parent( $registry, $add_submenu, $can );
+
+		// Team (team-and-roles spec T1+T2, 0.77.0) — core chrome, never a
+		// registered module (§10 Q1). Only when a sibling declares roles; its
+		// own capability, gg_manage_team.
+		if ( [] !== \GatherGrove\Core\Admin\Team\RoleRegistry::assignable() && $can( \GatherGrove\Core\Admin\Team\Capability::CAP ) ) {
+			$add_submenu(
+				self::PARENT_SLUG,
+				__( 'Team', 'gather-grove-core' ),
+				__( 'Team', 'gather-grove-core' ),
+				\GatherGrove\Core\Admin\Team\Capability::CAP,
+				\GatherGrove\Core\Admin\Team\Page::SLUG,
+				[ \GatherGrove\Core\Admin\Team\Page::class, 'render' ]
+			);
+		}
+
 		// Integrations — one tile per registered module (§8 item 4).
 		$add_submenu(
 			self::PARENT_SLUG,

@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.48.2
+Stable tag: 1.48.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.48.3 =
+* Updated: the shared Gather Grove core to 0.81.0. On a copy of your site — a staging or local copy, or the site moved to a new address — Gather Grove's scheduled jobs (emails, syncs, renewals) wait until you confirm in wp-admin that it is the live site, so a copy never does the live site's work twice. If the site's security keys change, a notice lists what to reconnect.
 
 = 1.48.2 =
 * Maintenance: the merge check's count of courses a member teaches no longer asks WordPress to skip query filters. No visible change.

@@ -79,7 +79,11 @@ defined( 'ABSPATH' ) || exit;
  * - `stream`: 'transactional' | 'marketing' — the purpose that picked the
  *   provider's stream (the `X-GG-Purpose` header, or the Router's resolved
  *   purpose on the provider rail);
- * - `sent_at`: UTC `Y-m-d H:i:s`.
+ * - `sent_at`: UTC `Y-m-d H:i:s`;
+ * - `channel`: always 'email' (core 0.75.0 — the same field
+ *   {@see MessageRegistry::ACTION_DELIVERY} carries for the other channels);
+ * - `send_group`: the tag's `X-GG-Message-Group` — one id for every channel
+ *   of one send — or '' (core 0.75.0; always '' when untagged).
  *
  * ACTION_SENT_UNTAGGED: `( array $sent )`, the same shape (`user_id` 0,
  * `ref` ''). ACTION_FAILED: `( string $key, array $failed )` — `$key` is ''
@@ -153,6 +157,7 @@ final class SentTracker {
 			'provider_message_id' => '',
 			'stream'              => 'marketing' === strtolower( $split['purpose'] ) ? 'marketing' : 'transactional',
 			'sent_at'             => gmdate( 'Y-m-d H:i:s' ),
+			'send_group'          => $tagged ? (string) ( $tag['group'] ?? '' ) : '',
 		);
 
 		return $atts;
@@ -301,6 +306,8 @@ final class SentTracker {
 			'provider_message_id' => $stash['provider_message_id'],
 			'stream'              => $stash['stream'],
 			'sent_at'             => $stash['sent_at'],
+			'channel'             => MessageRegistry::CHANNEL_EMAIL,
+			'send_group'          => (string) ( $stash['send_group'] ?? '' ),
 		);
 	}
 
@@ -449,6 +456,9 @@ final class SentTracker {
 				break;
 			case strtolower( MessageRegistry::HEADER_TEST ):
 				$tag['test'] = in_array( strtolower( $value ), array( '1', 'true', 'yes' ), true );
+				break;
+			case strtolower( MessageRegistry::HEADER_GROUP ):
+				$tag['group'] = MessageRegistry::clean_group( $value );
 				break;
 		}
 	}

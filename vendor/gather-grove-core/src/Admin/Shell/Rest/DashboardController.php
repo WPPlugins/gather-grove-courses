@@ -21,6 +21,7 @@ declare( strict_types=1 );
 
 namespace GatherGrove\Core\Admin\Shell\Rest;
 
+use GatherGrove\Core\Admin\Shell\Contract;
 use GatherGrove\Core\Admin\Shell\Registry;
 
 defined( 'ABSPATH' ) || exit;
@@ -117,7 +118,7 @@ final class DashboardController {
 			return $cached;
 		}
 
-		$panel       = self::sanitize_panel( (array) call_user_func( $callback ) );
+		$panel       = self::sanitize_panel( Contract::call_dashboard_panel( $id, $callback ) );
 		$panel['id'] = $id;
 
 		set_transient( $key, $panel, self::PANEL_TTL );

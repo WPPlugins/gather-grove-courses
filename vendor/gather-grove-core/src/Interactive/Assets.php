@@ -74,7 +74,7 @@ final class Assets {
 			'loggedIn' => is_user_logged_in(),
 			'i18n'     => self::strings(),
 		);
-		wp_add_inline_script( self::RUNTIME, 'window.ggInteractiveConfig = ' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( self::RUNTIME, 'window.ggInteractiveConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 
 		foreach ( self::BUILTIN_SCRIPTS as $slug => $file ) {
 			wp_register_script(

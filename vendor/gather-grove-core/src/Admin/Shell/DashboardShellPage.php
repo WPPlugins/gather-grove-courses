@@ -70,7 +70,7 @@ final class DashboardShellPage {
 	private static function collect_panels( Registry $registry ): array {
 		$panels = [];
 
-		foreach ( $registry->all() as $module ) {
+		foreach ( $registry->all() as $id => $module ) {
 			$capability = (string) ( $module['capability'] ?? '' );
 			$visible    = '' === $capability ? is_user_logged_in() : current_user_can( $capability );
 			if ( ! $visible ) {
@@ -82,7 +82,7 @@ final class DashboardShellPage {
 				continue;
 			}
 
-			$panel = (array) call_user_func( $callback );
+			$panel = Contract::call_dashboard_panel( (string) $id, $callback );
 			if ( ! empty( $panel ) ) {
 				$panels[] = $panel;
 			}

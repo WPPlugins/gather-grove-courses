@@ -195,6 +195,9 @@ final class Registry {
 			'rest_namespace'    => $module['rest_namespace']    ?? null,
 			'description'       => $module['description']       ?? null,
 			'attention'         => is_callable( $module['attention'] ?? null ) ? $module['attention'] : null,
+			// 0.76.0, ADR 0018: the module's report sections. Kept, never
+			// called here — Reports\Sections calls it lazily (§3, §4.4).
+			'report_sections'   => is_callable( $module['report_sections'] ?? null ) ? $module['report_sections'] : null,
 		];
 	}
 }

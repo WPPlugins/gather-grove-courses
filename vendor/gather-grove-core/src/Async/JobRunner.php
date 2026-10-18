@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace GatherGrove\Core\Async;
 
+use GatherGrove\Core\Site\CronGate;
 use GatherGrove\Core\Support\Logger;
 
 defined( 'ABSPATH' ) || exit;
@@ -349,6 +350,10 @@ final class JobRunner {
 					$received = func_get_args();
 					$first    = $received[0] ?? null;
 
+					if ( self::hold( $hook, $first ) ) {
+						return;
+					}
+
 					if ( is_array( $first ) && ! empty( $first[ self::ENVELOPE_FLAG ] ) ) {
 						self::dispatch( $hook, $first );
 						return;
@@ -360,6 +365,47 @@ final class JobRunner {
 				PHP_INT_MAX
 			);
 		}
+	}
+
+	/**
+	 * Whether `$hook` has a handler registered through {@see register()}.
+	 *
+	 * @param string $hook The action hook.
+	 * @return bool
+	 */
+	public static function is_registered( string $hook ): bool {
+		return isset( self::$registry[ $hook ] );
+	}
+
+	/**
+	 * Copy mode (site identity §3.3, core 0.81.0): on a suspected copy a
+	 * registered handler does not run. A single (enveloped) job is
+	 * re-scheduled one hour out with its attempt counter intact; a recurring
+	 * job is simply skipped, because its own schedule brings it back.
+	 *
+	 * Normally {@see CronGate::hold_action()} has already held the action
+	 * before Action Scheduler fires the hook; this is the same rule for a
+	 * handler reached any other way.
+	 *
+	 * @param string $hook  The action hook.
+	 * @param mixed  $first The first argument the hook fired with.
+	 * @return bool True when the handler must not run.
+	 */
+	private static function hold( string $hook, $first ): bool {
+		if ( ! CronGate::holds( $hook, true ) ) {
+			return false;
+		}
+
+		if ( is_array( $first ) && ! empty( $first[ self::ENVELOPE_FLAG ] ) && function_exists( 'as_schedule_single_action' ) ) {
+			as_schedule_single_action(
+				time() + CronGate::HOLD_DELAY,
+				$hook,
+				array( $first ),
+				(string) ( self::$registry[ $hook ]['group'] ?? '' )
+			);
+		}
+
+		return true;
 	}
 
 	/**

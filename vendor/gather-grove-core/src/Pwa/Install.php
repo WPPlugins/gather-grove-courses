@@ -194,7 +194,7 @@ final class Install {
 			'scope' => esc_url_raw( home_url( '/' ) ),
 		);
 
-		wp_add_inline_script( self::WORKER_HANDLE, 'window.ggPwaWorker = ' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( self::WORKER_HANDLE, 'window.ggPwaWorker = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 
 		return true;
 	}

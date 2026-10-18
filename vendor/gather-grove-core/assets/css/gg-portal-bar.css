@@ -1,0 +1,12 @@
+/* Gather Grove portal section strip (GatherGrove\Core\Portal\Shell\Bar), registered as gg-portal-bar. */
+.gg-portal-shell { min-width: 0; }
+.gg-portal-shell__tabs { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.gg-portal-shell__tabs::-webkit-scrollbar { display: none; }
+.gg-portal-shell__tab { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; padding: 0.4rem 0.75rem; border-radius: 999px; font-weight: 600; color: var(--gg-color-text-muted, var(--gg-color-text-light, #8EB18C)); }
+.gg-portal-shell__tab:hover { background: var(--gg-color-background, #FEFAF7); color: var(--gg-color-text, #254032); text-decoration: none !important; }
+.gg-portal-shell__tab.is-here { background: var(--gg-color-primary, #254032); color: var(--gg-color-text-inverse, #FEFAF7); }
+.gg-portal-shell__tab-icon { flex: none; }
+.gg-portal-shell__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gg-color-primary, #254032); flex: none; }
+@media (max-width: 48em) {
+	.gg-portal-shell__tab { padding: 0.5rem 0.9rem; min-height: 2.75rem; box-sizing: border-box; align-items: center; background: var(--gg-color-background, #FEFAF7); }
+}

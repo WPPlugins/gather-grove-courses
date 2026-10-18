@@ -182,9 +182,10 @@ final class NavMenu {
 	/**
 	 * Sections that can be placed, for the admin picker.
 	 *
-	 * Resolved for **both roles and merged**, because the studio placing the
+	 * Resolved for **every role and merged**, because the studio placing the
 	 * menu is not necessarily the audience for it — an owner who does not teach
-	 * should still be able to put "My Classes" in a menu for the people who do.
+	 * should still be able to put "My Classes" in a menu for the people who do,
+	 * and "Front Desk" in one for the people at the desk (0.78.0).
 	 *
 	 * @return list<array<string, mixed>>
 	 */
@@ -195,7 +196,7 @@ final class NavMenu {
 		}
 
 		$merged = [];
-		foreach ( [ Contract::ROLE_MEMBER, Contract::ROLE_INSTRUCTOR ] as $role ) {
+		foreach ( Contract::VALID_ROLES as $role ) {
 			foreach ( Sections::for_surface( Contract::SURFACE_BAR, [], [ 'viewer_id' => $viewer_id, 'role' => $role ] ) as $section ) {
 				$merged[ (string) $section['id'] ] ??= $section;
 			}

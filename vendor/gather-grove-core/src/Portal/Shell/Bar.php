@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace GatherGrove\Core\Portal\Shell;
 
+use GatherGrove\Core\Core;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -51,6 +53,15 @@ final class Bar {
 	 * the next consumer cannot keep.
 	 */
 	public const CLASS_BASE = 'gg-portal-shell';
+
+	/**
+	 * Style handle for `assets/css/gg-portal-bar.css` — the strip's CSS as a
+	 * real file, so a host enqueues it instead of passing {@see styles()} to
+	 * `wp_add_inline_style()` (wp.org Communities Round 2 flagged generated
+	 * CSS there as unescaped output). The file and {@see styles()} are pinned
+	 * equal by BarTest.
+	 */
+	public const STYLE_HANDLE = 'gg-portal-bar';
 
 	/**
 	 * Static renderer — never instantiated.
@@ -133,6 +144,21 @@ final class Bar {
 	}
 
 	/**
+	 * Register `gg-portal-bar` from the winning core copy. Idempotent.
+	 *
+	 * @param array<int, string> $deps Handles the strip's CSS must follow
+	 *                                 (the host's tokens), so the cascade
+	 *                                 order holds.
+	 */
+	public static function register_style( array $deps = array() ): string {
+		if ( ! wp_style_is( self::STYLE_HANDLE, 'registered' ) ) {
+			wp_register_style( self::STYLE_HANDLE, Core::asset_url( 'assets/css/gg-portal-bar.css' ), $deps, Core::VERSION );
+		}
+
+		return self::STYLE_HANDLE;
+	}
+
+	/**
 	 * The strip's CSS, promoted verbatim from Communities 1.19.0 so the
 	 * rendering does not change on the way here — a promotion that also
 	 * restyles is two changes wearing one commit.
@@ -151,6 +177,10 @@ final class Bar {
 	 * mobile bar, which is the one thing a promotion must not do. A host
 	 * wanting a different breakpoint overrides the rule; it does not get a
 	 * different default.
+	 *
+	 * Kept for hosts built against core < 0.76.1; new code enqueues
+	 * {@see STYLE_HANDLE} instead. Edit this and `assets/css/gg-portal-bar.css`
+	 * together — BarTest fails when they differ.
 	 */
 	public static function styles(): string {
 		$base = self::CLASS_BASE;

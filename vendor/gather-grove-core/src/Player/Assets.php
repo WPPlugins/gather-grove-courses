@@ -35,7 +35,7 @@ final class Assets {
 
 		wp_register_style( self::HANDLE, Core::asset_url( 'assets/css/gg-player.css' ), array(), Core::VERSION );
 		wp_register_script( self::HANDLE, Core::asset_url( 'assets/js/gg-player.js' ), array(), Core::VERSION, true );
-		wp_add_inline_script( self::HANDLE, 'window.ggPlayerConfig = ' . wp_json_encode( self::config() ) . ';', 'before' );
+		wp_add_inline_script( self::HANDLE, 'window.ggPlayerConfig = ' . wp_json_encode( self::config(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	public static function enqueue(): void {

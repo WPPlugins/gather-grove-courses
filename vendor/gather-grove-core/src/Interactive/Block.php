@@ -139,7 +139,7 @@ final class Block {
 	 */
 	public static function enqueue_editor_config(): void {
 		if ( wp_script_is( self::EDITOR_SCRIPT, 'registered' ) ) {
-			wp_add_inline_script( self::EDITOR_SCRIPT, 'window.ggInteractiveBlock = ' . wp_json_encode( self::editor_config() ) . ';', 'before' );
+			wp_add_inline_script( self::EDITOR_SCRIPT, 'window.ggInteractiveBlock = ' . wp_json_encode( self::editor_config(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 		}
 	}
 

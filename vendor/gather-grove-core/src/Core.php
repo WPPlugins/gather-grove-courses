@@ -1022,8 +1022,156 @@ final class Core {
 	 *         interactive runtime now also mounts widgets inserted after the
 	 *         first scan (a MutationObserver; Elementor's init is a jQuery
 	 *         event `addEventListener` never hears). Additive.
+	 * 0.74.1: `gg-player.css` gives every design token it reads a fallback
+	 *         (tokens.css's own defaults), so the player keeps its round
+	 *         buttons and spacing on a surface that never loads tokens.css.
+	 *         Found on a Communities space page: --gg-radius-pill was
+	 *         undefined and the control strip went square. Not loading
+	 *         tokens.css from the player on purpose: a later copy at :root
+	 *         could override a plugin's studio-brand variables. CSS only.
+	 * 0.75.0: Every channel of a send has a record (bundle-handshakes §2.16
+	 *         step 10). `MessageRegistry::report_delivery()` fires the new
+	 *         `ACTION_DELIVERY` (`gather_grove/messages/delivery`) for what
+	 *         `wp_mail()` never sees — an account notice written / read /
+	 *         dismissed, a channel deliberately skipped and why (`SKIP_*`
+	 *         slugs), a future SMS. `tag()` takes a `group`
+	 *         (`new_send_group()`, header `X-GG-Message-Group`, stripped like
+	 *         the rest) and `SentTracker` announces it as `send_group` on
+	 *         ACTION_SENT / ACTION_FAILED, which also gain `channel` ('email'),
+	 *         so a log can fold an email and its account notice into one
+	 *         row. Additive: new keys at the end of the payload.
+	 * 0.75.1: the Admin Shell buffers every `dashboard_panel` call
+	 *         (`Contract::call_dashboard_panel()`, used by the REST feed and
+	 *         the Dashboard page). A callback that prints instead of
+	 *         returning its array no longer leaks HTML into the widget's JSON
+	 *         or onto the Dashboard page; the output is discarded and reported
+	 *         through `_doing_it_wrong()`. Defensive only — Communities 1.77.1
+	 *         and Pulse 0.77.1 fix the two modules that printed.
+	 * 0.76.0: NEW payload `Reports` — the Reports hub frame (ADR 0018 phase
+	 *         2, `reports-hub-spec-draft.md`). Core owns the frame; each
+	 *         plugin owns its numbers. A module adds an optional
+	 *         `report_sections` callable to its shell registration (lazy,
+	 *         like `dashboard_panel`); `Reports\Sections` validates each
+	 *         section against contract 1 and logs and drops a bad one.
+	 *         `Query` (immutable, UTC bounds) over `DateRange` (Booking's 12
+	 *         presets, named comparison periods, DST-safe day arithmetic),
+	 *         `LocationContext` (switcher from two locations), per-section
+	 *         `Cache` (5 minutes, query-hash keyed, `per_viewer` never cached,
+	 *         `gather_grove/reports/flush`), `Rest` (`gather-grove/core/v1/
+	 *         reports/groups` + `/sections/{id}`), `Export` (CSV via
+	 *         admin-post through `Csv`, Booking's formula guard moved here),
+	 *         `gg_view_reports` granted to `manage_options`, and the hub page
+	 *         `page=gg-reports` — Gather Grove → Reports after Dashboard when
+	 *         the parent renders and a module declares sections, or hosted by
+	 *         a plugin through `Hub::render( [ 'module' => … ] )`. Chart.js
+	 *         4.5.1 moves from Booking to `assets/js/vendor/` behind the
+	 *         `gg-chart` wrapper; `gg-reports` loads below-the-fold sections
+	 *         single-flight. Free in every build. Additive.
+	 * 0.76.1: wp.org Communities Round 2. Every `window.x = {json};` inline
+	 *         config encodes with `JSON_HEX_TAG | JSON_HEX_AMP`, so a value
+	 *         holding a closing script tag cannot end the script block
+	 *         (Player, Interactive, PWA worker, Push, Reports). NEW
+	 *         `Portal\Shell\Bar::STYLE_HANDLE` + `register_style()`: the
+	 *         strip's CSS as `assets/css/gg-portal-bar.css`, so a host enqueues
+	 *         a file instead of passing generated CSS to
+	 *         `wp_add_inline_style()`. `Bar::styles()` stays for older hosts.
+	 *         Additive.
+	 * 0.76.2: Reports hub polish. The metric "?" tooltip opens ABOVE its
+	 *         button, in its own `gg-reports-help-wrap`, and flips to anchor
+	 *         on its right edge near the viewport's edge; it used to drop
+	 *         down over the value it explains. A metric with no value shows
+	 *         one calm line (its new optional `empty` text, else "Nothing in
+	 *         this range") instead of an em-dash value with a second em-dash
+	 *         delta under it. Two more optional, additive keys: a metric item's
+	 *         `compare => false` (a count "as of today" has no comparison
+	 *         period, so no delta line) and a string `day_zero` (the section's
+	 *         own welcome sentence). Contract 1 unchanged. Fixes a fatal on
+	 *         Gather Grove → Reports: WordPress calls a page callback with
+	 *         `''`, and `Hub::render()` typed its argument `array`. And on a
+	 *         site with plain permalinks every lazily loaded section 404'd:
+	 *         `gg-reports.js` appended `?range=…` to a `rest_url()` that
+	 *         already carries `?rest_route=`; it joins with `&` now.
+	 *         Also additive: list `row_actions` (a callable run at render,
+	 *         per-action capability, escaped buttons or links) with row
+	 *         `meta`; table/list `export_order` and row `csv` (a cell's CSV value when
+	 *         the screen shows a formatted one); and a delta never draws a
+	 *         lone em-dash — nothing to compare draws no line, an unchanged
+	 *         value reads "Same as April", a zero baseline "No earlier data".
+	 * 0.77.0: Team (team-and-roles spec T1+T2). NEW `Admin\Team\`: Gather
+	 *         Grove → Team lists everyone holding a staff role, each with
+	 *         role CHECKBOXES diffed into add_role()/remove_role() (never
+	 *         set_role(); other plugins' roles shown read-only and never
+	 *         touched), plus "Add a team member" for an existing account.
+	 *         Roles come from the new `gather_grove/team/assignable_roles`
+	 *         filter; one that can administer the site is never offered. A
+	 *         site administrator's row is read-only; the last person who can
+	 *         manage the team keeps it; every change fires
+	 *         `gather_grove/activity` kind `team.role_changed` (passive). NEW
+	 *         capability `gg_manage_team` for administrator + gg_admin,
+	 *         granted once per role the first time it exists. With no Gather
+	 *         Grove parent menu (one plugin) Team sits under Users. Additive.
+	 * 0.78.0: `Portal\Shell\Contract::ROLE_STAFF` (`staff`) — a third viewer
+	 *         hat for studio staff who do not teach (Booking's Front Desk).
+	 *         The host still answers ONE hat, most specific first: instructor
+	 *         beats staff beats member, so a teacher at the desk keeps every
+	 *         instructor section. `VALID_ROLES` gains it (Sections::role() and
+	 *         Tabs::for_role() accept it); the nav-menu picker now merges
+	 *         every valid role, so "Front Desk" can be placed in a menu.
+	 *         Additive: nothing scopes a section to `=== member`.
+	 * 0.80.0: `Identity\AccountKind` — ONE answer to "is this account staff?"
+	 *         (`of()` → member | staff | site_admin, `is_staff()`, `is_member()`,
+	 *         pure `classify()`). Folds the suite's four disagreeing rules into
+	 *         one: manage_options → site_admin; any STAFF_CAPS or STAFF_ROLES
+	 *         (every Gather Grove role but Client) → staff; any capability not
+	 *         registered through `gather_grove/member/member_capabilities` →
+	 *         staff (fail-closed); the existing `gather_grove/member/is_staff_account`
+	 *         filter can only add staff. `WpAccountDirectory::is_staff()` (the
+	 *         email-change guard) now asks it. Member lifecycle spec §3.6.
+	 *         And `Identity\Names`: `split()` a typed name (first word / the
+	 *         rest; "Last, First" with a comma), `display()` a name that is
+	 *         never an email ("New member" when there is none),
+	 *         `search_user_ids()` over first name, last name, "First Last" and
+	 *         "Last, First" (spec §3.7). Additive.
+	 * 0.79.0: `Identity\EmailChange` — ONE path for a member's login-email
+	 *         change and ONE event for every plugin
+	 *         (docs/member-email-change-spec.md, phase 1). `apply( $user_id,
+	 *         $new, [actor_role, source, notify] )` validates (format, taken,
+	 *         a staff account is never changed by a member or the desk,
+	 *         filter `gather_grove/member/email_change_allowed` for a plugin's
+	 *         own records), saves the account WITHOUT WordPress's own notice,
+	 *         writes one `gg_core_email_changes` audit row (lazy table), sends
+	 *         `Identity\EmailChangeNotice` to the OLD and the NEW address
+	 *         (security mail; studio name + styles via the `gather_grove/member/email_change_studio_name` / `_styles` filters; tagged `wordpress.email_changed` /
+	 *         `wordpress.email_changed_new`, never registered, so never
+	 *         switched off; styles via `gather_grove/member/email_change_styles`),
+	 *         (`notify => EmailChange::NOTIFY_NEW_ONLY` skips the old address — a typo fix, where it may be a stranger's), then fires `gather_grove/member/email_changed` ( $user_id, $old,
+	 *         $new, $context ) once. A bridge on `profile_update` fires the same
+	 *         event for any change made another way (wp-admin, a direct
+	 *         wp_update_user()). Before this, nothing told the suite's copies
+	 *         of an address that it changed — Stripe receipts went to the old
+	 *         address (Booking 1.246.1). Additive.
+	 * 0.81.0: Site identity, D1 (docs/site-identity-spec-draft.md). NEW
+	 *         `Site\KeyCanary`: one HMAC fingerprint per wp-config.php key
+	 *         and salt (never the value; wp_salt() when a constant is
+	 *         undefined), baseline on first check, checked on admin_init and
+	 *         at every cron run; a change fires `gather_grove/site/keys_changed`
+	 *         once per new set and shows a non-dismissible notice listing the
+	 *         `gather_grove/site/key_dependents` rows until the keys match
+	 *         again or "I've reconnected everything". NEW `Site\Identity`:
+	 *         the canonical address (raw `home` option, normalized), copy mode
+	 *         (a new address, or a staging/development/local environment,
+	 *         without a person's "live"; `GATHER_GROVE_SITE_LIVE` overrides),
+	 *         `gather_grove/site/copy_detected` + ONE admin email per entry,
+	 *         `gather_grove/site/url_changed` on "This is the live site now".
+	 *         NEW `Site\CronGate`: in copy mode due `gather_grove*` / `gg_*`
+	 *         cron events are dropped from `pre_get_ready_cron_jobs` (they stay
+	 *         scheduled) and claimed Action Scheduler suite actions are
+	 *         re-scheduled and cancelled before they run;
+	 *         `gather_grove/site/paused_hooks` / `always_run_hooks` adjust the
+	 *         list. `Async\JobRunner` handlers are held too
+	 *         (`JobRunner::is_registered()` is new). Additive on a live site.
 	 */
-	public const VERSION = '0.74.0';
+	public const VERSION = '0.81.0';
 
 	/**
 	 * Whether boot() has already announced readiness.

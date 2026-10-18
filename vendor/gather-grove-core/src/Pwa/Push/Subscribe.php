@@ -155,6 +155,6 @@ final class Subscribe {
 			'nonce' => Nonce::for_output(),
 		);
 
-		wp_add_inline_script( self::HANDLE, 'window.ggPush = ' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( self::HANDLE, 'window.ggPush = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 }

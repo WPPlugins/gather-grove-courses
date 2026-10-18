@@ -105,6 +105,8 @@ final class MessageRegistry {
 	 * `$sent` = `{to: list<string>, cc: list<string>, user_id:int, ref:string,
 	 * subject:string, provider:string, provider_message_id:string,
 	 * stream:string, sent_at:string}` (see SentTracker). core 0.69.0.
+	 * Since 0.75.0 `$sent` also carries `channel` ('email') and `send_group`
+	 * (the tag's {@see HEADER_GROUP}, '' when the sender gave none).
 	 */
 	public const ACTION_SENT = 'gather_grove/messages/sent';
 
@@ -125,6 +127,70 @@ final class MessageRegistry {
 	 */
 	public const ACTION_FAILED = 'gather_grove/messages/failed';
 
+	/**
+	 * Action: `( string $key, array $delivery )` — one delivery attempt on a
+	 * channel that is NOT an email through wp_mail(), or an email that was
+	 * deliberately not sent: an account notice written (the bell on the
+	 * person's account page — Booking's "In-account"), a
+	 * channel skipped and why, an account notice later read or dismissed, an
+	 * SMS sent. Fired by {@see report_delivery()}, never by core itself.
+	 * `$key` is '' when the reporter cannot name the message (a read of a row
+	 * it no longer knows the key of). `$delivery` = `{channel: 'email'|'account'|'sms',
+	 * status: 'written'|'skipped'|'read'|'dismissed'|'sent'|'failed',
+	 * reason: string, user_id: int, email: string, ref: string, subject: string,
+	 * send_group: string, item_id: int, plugin: string, occurred_at: string}`
+	 * (see {@see report_delivery()}). core 0.75.0.
+	 */
+	public const ACTION_DELIVERY = 'gather_grove/messages/delivery';
+
+	/** Channel: an email through wp_mail(). core 0.75.0. */
+	public const CHANNEL_EMAIL = 'email';
+
+	/** Channel: a notice on the person's account page on the site (Booking's "In-account"). core 0.75.0. */
+	public const CHANNEL_ACCOUNT = 'account';
+
+	/** Channel: a text message. Reserved; nothing sends one yet. core 0.75.0. */
+	public const CHANNEL_SMS = 'sms';
+
+	/** Delivery status: an account notice was written. core 0.75.0. */
+	public const DELIVERY_WRITTEN = 'written';
+
+	/** Delivery status: the channel was deliberately not used (see `reason`). core 0.75.0. */
+	public const DELIVERY_SKIPPED = 'skipped';
+
+	/** Delivery status: the person read an account notice written earlier. core 0.75.0. */
+	public const DELIVERY_READ = 'read';
+
+	/** Delivery status: the person dismissed an account notice written earlier. core 0.75.0. */
+	public const DELIVERY_DISMISSED = 'dismissed';
+
+	/** Delivery status: a non-email channel's message left (SMS). core 0.75.0. */
+	public const DELIVERY_SENT = 'sent';
+
+	/** Delivery status: a non-email channel's message did not leave (SMS). core 0.75.0. */
+	public const DELIVERY_FAILED = 'failed';
+
+	/** Skip reason: the person switched this message (or its category) off for the channel. core 0.75.0. */
+	public const SKIP_CLIENT_PREFERENCE_OFF = 'client_preference_off';
+
+	/** Skip reason: a staff member chose "don't tell the client" for this action. core 0.75.0. */
+	public const SKIP_STAFF_CHOSE_SILENT = 'staff_chose_silent';
+
+	/** Skip reason: the studio locked the channel off for this kind of message. core 0.75.0. */
+	public const SKIP_STUDIO_LOCK = 'studio_lock';
+
+	/** Skip reason: the studio's default for the channel is off and the person never chose. core 0.75.0. */
+	public const SKIP_STUDIO_DEFAULT_OFF = 'studio_default_off';
+
+	/** Skip reason: a marketing message to someone without marketing consent. core 0.75.0. */
+	public const SKIP_NO_CONSENT = 'no_consent';
+
+	/** Skip reason: the channel needs a site account or a phone number (SMS) the person does not have. core 0.75.0. */
+	public const SKIP_NO_ACCOUNT = 'no_account';
+
+	/** Skip reason: the address cannot receive mail (empty, invalid, or an RFC-reserved domain). core 0.75.0. */
+	public const SKIP_UNDELIVERABLE = 'undeliverable_address';
+
 	/** Header: the message key. Set by {@see tag()}; stripped before any send. core 0.69.0. */
 	public const HEADER_MESSAGE = 'X-GG-Message';
 
@@ -136,6 +202,16 @@ final class MessageRegistry {
 
 	/** Header: present on a test send, which is never announced. core 0.69.0. */
 	public const HEADER_TEST = 'X-GG-Message-Test';
+
+	/**
+	 * Header: the send group — one id the sender gives every channel of ONE
+	 * send (the email and its account-notice copy), so a log can show them as one
+	 * row. Announced as `send_group` on ACTION_SENT / ACTION_FAILED. core 0.75.0.
+	 */
+	public const HEADER_GROUP = 'X-GG-Message-Group';
+
+	/** The longest send group id. A UUID is 36 characters. core 0.75.0. */
+	public const GROUP_MAX = 40;
 
 	/** The shape every message key must have: `<plugin>.<id>`, lowercase. */
 	public const KEY_PATTERN = '/^[a-z0-9_-]+\.[a-z0-9_.-]+$/';
@@ -517,7 +593,11 @@ final class MessageRegistry {
 	 *                                  e.g. `booking:1234`; [A-Za-z0-9:_.#/-],
 	 *                                  at most 60 chars), `test` (bool — a test
 	 *                                  send: stripped like the rest, never
-	 *                                  announced).
+	 *                                  announced), `group` (string — the send
+	 *                                  group from {@see new_send_group()}, the
+	 *                                  same id the sender passes to
+	 *                                  {@see report_delivery()} for this send's
+	 *                                  other channels; core 0.75.0).
 	 * @return list<string> `Name: value` lines.
 	 */
 	public static function tag( string $key, array $ctx = array() ): array {
@@ -538,7 +618,113 @@ final class MessageRegistry {
 		if ( ! empty( $ctx['test'] ) ) {
 			$lines[] = self::HEADER_TEST . ': 1';
 		}
+		$group = self::clean_group( $ctx['group'] ?? '' );
+		if ( '' !== $group ) {
+			$lines[] = self::HEADER_GROUP . ': ' . $group;
+		}
 		return $lines;
+	}
+
+	/**
+	 * A fresh send group id: one per send, shared by every channel of it
+	 * (the email's {@see tag()} and each {@see report_delivery()}). core 0.75.0.
+	 */
+	public static function new_send_group(): string {
+		if ( function_exists( 'wp_generate_uuid4' ) ) {
+			return (string) wp_generate_uuid4();
+		}
+		return bin2hex( random_bytes( 16 ) );
+	}
+
+	/**
+	 * A send group id, safe for a header and a VARCHAR(40) column:
+	 * `[A-Za-z0-9-]`, at most {@see GROUP_MAX} characters. core 0.75.0.
+	 *
+	 * @param mixed $group Raw id.
+	 */
+	public static function clean_group( $group ): string {
+		if ( ! is_string( $group ) ) {
+			return '';
+		}
+		return substr( (string) preg_replace( '/[^A-Za-z0-9-]/', '', $group ), 0, self::GROUP_MAX );
+	}
+
+	/**
+	 * Report one delivery attempt that core cannot see for itself — anything
+	 * but an email that went through wp_mail() (that one is announced by
+	 * {@see SentTracker} on ACTION_SENT / ACTION_FAILED, with the same
+	 * `send_group` when the sender put it in {@see tag()}). core 0.75.0.
+	 *
+	 * What a reporter files, per send:
+	 * - the email deliberately NOT sent → `channel` email, `status` skipped,
+	 *   `reason` (one of the SKIP_* slugs, or the reporter's own slug);
+	 * - an account notice written → `channel` account, `status` written,
+	 *   `item_id` the reporter's row id; a copy not written → skipped + reason;
+	 * - later, that notice read or dismissed → `status` read / dismissed with
+	 *   the same `item_id` (and the `plugin` that wrote it) — the listener
+	 *   stamps the row it already has; `send_group` is not needed.
+	 *
+	 * Fires {@see ACTION_DELIVERY} with a normalised payload. Ignored (with
+	 * `_doing_it_wrong()`) when the channel or status is unknown, or for an
+	 * email whose status is not `skipped` — an email that was attempted has
+	 * exactly one announcement, core's. A malformed `$key` is reported as ''.
+	 * Without a listener this is a no-op; it stores nothing.
+	 *
+	 * @param string               $key      Message key (`booking.reminder`), or ''.
+	 * @param array<string, mixed> $delivery `channel`, `status` (required);
+	 *                                       optional `reason` (slug ≤ 60),
+	 *                                       `user_id`, `email`, `ref`, `subject`,
+	 *                                       `send_group`, `item_id`, `plugin`
+	 *                                       (default: the key's prefix),
+	 *                                       `occurred_at` (UTC `Y-m-d H:i:s`;
+	 *                                       default now).
+	 */
+	public static function report_delivery( string $key, array $delivery ): void {
+		$channel = is_string( $delivery['channel'] ?? null ) ? strtolower( trim( $delivery['channel'] ) ) : '';
+		$status  = is_string( $delivery['status'] ?? null ) ? strtolower( trim( $delivery['status'] ) ) : '';
+
+		if ( ! in_array( $channel, array( self::CHANNEL_EMAIL, self::CHANNEL_ACCOUNT, self::CHANNEL_SMS ), true ) ) {
+			self::wrong( __METHOD__, sprintf( 'Unknown delivery channel "%s".', $channel ) );
+			return;
+		}
+		if ( ! in_array( $status, array( self::DELIVERY_WRITTEN, self::DELIVERY_SKIPPED, self::DELIVERY_READ, self::DELIVERY_DISMISSED, self::DELIVERY_SENT, self::DELIVERY_FAILED ), true ) ) {
+			self::wrong( __METHOD__, sprintf( 'Unknown delivery status "%s".', $status ) );
+			return;
+		}
+		if ( self::CHANNEL_EMAIL === $channel && self::DELIVERY_SKIPPED !== $status ) {
+			self::wrong( __METHOD__, 'An email that was attempted is announced by core; report only a skipped one.' );
+			return;
+		}
+
+		$key    = self::valid_key( $key ) ? $key : '';
+		$plugin = is_string( $delivery['plugin'] ?? null ) ? strtolower( trim( $delivery['plugin'] ) ) : '';
+		$plugin = (string) preg_replace( '/[^a-z0-9_-]/', '', $plugin );
+		if ( '' === $plugin && '' !== $key ) {
+			$plugin = (string) strstr( $key, '.', true );
+		}
+
+		$reason = is_string( $delivery['reason'] ?? null ) ? strtolower( trim( $delivery['reason'] ) ) : '';
+		$reason = substr( (string) preg_replace( '/[^a-z0-9_:.-]/', '', $reason ), 0, 60 );
+
+		$at = is_string( $delivery['occurred_at'] ?? null ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $delivery['occurred_at'] )
+			? $delivery['occurred_at']
+			: gmdate( 'Y-m-d H:i:s' );
+
+		$payload = array(
+			'channel'     => $channel,
+			'status'      => $status,
+			'reason'      => $reason,
+			'user_id'     => is_numeric( $delivery['user_id'] ?? null ) ? max( 0, (int) $delivery['user_id'] ) : 0,
+			'email'       => is_string( $delivery['email'] ?? null ) ? self::normalise_email( $delivery['email'] ) : '',
+			'ref'         => SentTracker::clean_ref( $delivery['ref'] ?? '' ),
+			'subject'     => is_scalar( $delivery['subject'] ?? null ) ? trim( (string) $delivery['subject'] ) : '',
+			'send_group'  => self::clean_group( $delivery['send_group'] ?? '' ),
+			'item_id'     => is_numeric( $delivery['item_id'] ?? null ) ? max( 0, (int) $delivery['item_id'] ) : 0,
+			'plugin'      => substr( $plugin, 0, 40 ),
+			'occurred_at' => $at,
+		);
+
+		do_action( self::ACTION_DELIVERY, $key, $payload );
 	}
 
 	/**
