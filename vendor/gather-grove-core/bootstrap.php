@@ -52,6 +52,20 @@ spl_autoload_register(
 		// backslash is not a trade worth making.
 		if ( is_file( $file ) ) {
 			require_once $file;
+			return;
+		}
+
+		// Not in this copy: a wp.org build deleted its folder. Load it from a
+		// sibling plugin's copy instead of fataling the site (0.89.0, see
+		// Support\SiblingCopies). Never for SiblingCopies itself.
+		if ( 'Support\\SiblingCopies' !== $relative && is_file( __DIR__ . '/src/Support/SiblingCopies.php' ) ) {
+			$sibling = \GatherGrove\Core\Support\SiblingCopies::locate(
+				$relative,
+				\GatherGrove\Core\Support\SiblingCopies::roots()
+			);
+			if ( null !== $sibling ) {
+				require_once $sibling;
+			}
 		}
 	},
 	true,  // Throw on registration failure.

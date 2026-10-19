@@ -1280,8 +1280,17 @@ final class Core {
 	 *         Core's own rows: push-notification devices and a pending
 	 *         re-subscribe link. The suppression list is never erased (Q7).
 	 *         Additive.
+	 * 0.89.0: a wp.org build's copy can win without taking the site down.
+	 *         Those builds delete some folders from their copy of core; when
+	 *         such a copy was the highest offered, any sibling plugin needing
+	 *         a deleted class fataled (HVIA, 2026-10-19: Notion Sync 0.54.0's
+	 *         copy, 0.86.0, out-versioned the others). The bootstrap
+	 *         autoloader now loads a class missing from the winning copy from
+	 *         a sibling plugin's copy that has it (NEW
+	 *         `Support\SiblingCopies`; safe because core is append-only).
+	 *         Additive.
 	 */
-	public const VERSION = '0.88.0';
+	public const VERSION = '0.89.0';
 
 	/**
 	 * Whether boot() has already announced readiness.
