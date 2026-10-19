@@ -11,6 +11,7 @@ namespace GatherGrove\Core\Reports;
 
 use GatherGrove\Core\Brand\Admin\BrandSettingsPage;
 use GatherGrove\Core\Core;
+use GatherGrove\Core\I18n\Translations;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,7 +69,8 @@ final class Assets {
 
 		if ( ! wp_script_is( self::HUB_HANDLE, 'registered' ) ) {
 			wp_register_style( self::HUB_HANDLE, Core::asset_url( 'assets/admin/css/gg-reports.css' ), array(), Core::VERSION );
-			wp_register_script( self::HUB_HANDLE, Core::asset_url( 'assets/admin/js/gg-reports.js' ), array( self::CHART_HANDLE ), Core::VERSION, true );
+			wp_register_script( self::HUB_HANDLE, Core::asset_url( 'assets/admin/js/gg-reports.js' ), array( self::CHART_HANDLE, 'wp-i18n' ), Core::VERSION, true );
+			Translations::script( self::HUB_HANDLE );
 			wp_add_inline_script( self::HUB_HANDLE, 'window.ggReportsConfig = ' . wp_json_encode( self::hub_config(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 
 			$color = self::chart_color();

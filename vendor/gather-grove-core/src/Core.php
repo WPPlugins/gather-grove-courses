@@ -1170,8 +1170,37 @@ final class Core {
 	 *         `gather_grove/site/paused_hooks` / `always_run_hooks` adjust the
 	 *         list. `Async\JobRunner` handlers are held too
 	 *         (`JobRunner::is_registered()` is new). Additive on a live site.
+	 * 0.82.0: `Identity\MemberDeletion` — deleting a member, phase A4 of the
+	 *         member lifecycle spec (§3.2). A "before you delete" check for
+	 *         every Gather Grove delete button (`CHECK_FILTER`, entries in
+	 *         the member-merge check's shape: plugin, code, message, plus
+	 *         `severity` block | warn; `hard()` keeps the blocks).
+	 *         `gather_grove/member/deleting( $user_id, $context )` fires on
+	 *         `delete_user` / `wpmu_delete_user` at priority 5, the account
+	 *         still readable, and core snapshots email, display name, first
+	 *         and last name; `gather_grove/member/deleted( $user_id, $snapshot,
+	 *         $context )` fires on `deleted_user`. Context: actor_id, reason
+	 *         (admin_delete | merge | erase | plugin — `expect()` / `delete()`
+	 *         declare it; `gather_grove/member/merged` marks a merge),
+	 *         reassign_to, scope (account | site | network). wp-admin's
+	 *         delete-confirmation screen (`delete_user_form`) lists every
+	 *         entry as a warning and still lets the delete happen (spec §9
+	 *         Q1 (a)). Removing a member from one site of a network fires
+	 *         nothing. Additive.
+	 * 0.83.0: core is translatable. `I18n\Translations` loads the
+	 *         `gather-grove-core` domain on `init`:1 from the WINNING copy's
+	 *         `languages/` (`load_textdomain()`, not `load_plugin_textdomain()`:
+	 *         core is a library with no wp.org project, so no language pack
+	 *         will ever exist for it) — after a file in
+	 *         `wp-content/languages/plugins/`, and never over a domain already
+	 *         loaded. Ships `languages/gather-grove-core.pot` (gated by
+	 *         check-conventions against this VERSION), Italian (`it_IT` .po/.mo
+	 *         + script JSON), `bin/generate-pot.sh` and `bin/make-json.sh`.
+	 *         `gg-reports` and `gg-interactive-block` declare `wp-i18n` and get
+	 *         `wp_set_script_translations()`. bin/vendor-core.sh now copies
+	 *         `languages/`. Additive; English sites see no change.
 	 */
-	public const VERSION = '0.81.0';
+	public const VERSION = '0.83.0';
 
 	/**
 	 * Whether boot() has already announced readiness.

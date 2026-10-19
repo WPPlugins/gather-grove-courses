@@ -1,0 +1,2884 @@
+# Italian (it_IT) translation of Gather Grove Core.
+# Copyright (C) Gather Grove. This file is distributed under the GPL-2.0-or-later license.
+# Glossary: informal "tu" on member-facing screens and emails, neutral on admin screens.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gather Grove Core 0.83.0\n"
+"Report-Msgid-Bugs-To: https://github.com/GTurtle108/gather-grove-core/issues\n"
+"POT-Creation-Date: 2026-10-18T18:02:01+00:00\n"
+"PO-Revision-Date: 2026-10-18T18:02:01+00:00\n"
+"Last-Translator: Gather Grove <https://gathergrove.io>\n"
+"Language-Team: Italiano\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: gather-grove-core\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/Admin/Shell/DashboardShellPage.php:40
+#: src/Admin/Shell/DashboardWidget.php:54 src/Admin/Shell/Menu.php:94
+#: src/Admin/Shell/Menu.php:95 src/Admin/Shell/Menu.php:243
+#: src/Admin/Shell/Menu.php:244 src/Brand/Swatches.php:130
+#: src/Interactive/BuiltinWidgets.php:31 src/Interactive/Interactive.php:60
+#: src/Portal/Shell/MemberSurfaceMeta.php:89 src/Portal/Shell/NavMenu.php:86
+#: src/Portal/Shell/NavMenu.php:157
+msgid "Gather Grove"
+msgstr "Gather Grove"
+
+#: src/Admin/Shell/DashboardShellPage.php:43
+msgid "An at-a-glance view across your Gather Grove plugins."
+msgstr "Una panoramica dei tuoi plugin Gather Grove."
+
+#: src/Admin/Shell/DashboardShellPage.php:49
+#: src/Admin/Shell/DashboardWidget.php:117
+msgid "No studio activity to show yet."
+msgstr "Ancora nessuna attività dello studio da mostrare."
+
+#: src/Admin/Shell/DashboardWidget.php:66 src/Reports/Assets.php:114
+#: src/Reports/Renderer.php:148
+msgid "Loading…"
+msgstr "Caricamento…"
+
+#: src/Admin/Shell/DashboardWidget.php:118
+msgid "Could not load dashboard data."
+msgstr "Impossibile caricare i dati della bacheca."
+
+#: src/Admin/Shell/IntegrationsPage.php:33 src/Admin/Shell/Menu.php:134
+#: src/Admin/Shell/Menu.php:135
+msgid "Integrations"
+msgstr "Integrazioni"
+
+#: src/Admin/Shell/IntegrationsPage.php:36
+msgid "Gather Grove plugins active on this site."
+msgstr "Plugin Gather Grove attivi su questo sito."
+
+#: src/Admin/Shell/IntegrationsPage.php:65
+#: src/Brand/Admin/BrandSettingsPage.php:921
+msgid "Active"
+msgstr "Attivo"
+
+#. translators: %s: plugin version number.
+#: src/Admin/Shell/IntegrationsPage.php:77
+#, php-format
+msgid "Version %s"
+msgstr "Versione %s"
+
+#: src/Admin/Shell/IntegrationsPage.php:90 src/Admin/Shell/Menu.php:182
+#: src/Admin/Shell/Menu.php:183 src/Interactive/Block.php:110
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/Admin/Shell/Menu.php:106 src/Admin/Shell/Menu.php:107
+msgid "Dashboard"
+msgstr "Bacheca"
+
+#: src/Admin/Shell/Menu.php:123 src/Admin/Shell/Menu.php:124
+#: src/Admin/Team/Page.php:79 src/Reports/Groups.php:101
+msgid "Team"
+msgstr "Team"
+
+#: src/Admin/Shell/SettingsPage.php:36
+msgid "Gather Grove Settings"
+msgstr "Impostazioni di Gather Grove"
+
+#: src/Admin/Shell/SettingsPage.php:41
+msgid "No plugin settings are available to you yet."
+msgstr "Non hai ancora accesso a nessuna impostazione dei plugin."
+
+#: src/Admin/Shell/SettingsPage.php:55
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: src/Admin/Shell/SettingsPage.php:110
+msgid "Unknown settings tab."
+msgstr "Scheda delle impostazioni sconosciuta."
+
+#: src/Admin/Shell/SettingsPage.php:117
+msgid "You are not allowed to change these settings."
+msgstr "Non hai i permessi per modificare queste impostazioni."
+
+#: src/Admin/Team/Page.php:56 src/Admin/Team/Page.php:57
+msgid "Gather Grove Team"
+msgstr "Team di Gather Grove"
+
+#: src/Admin/Team/Page.php:72 src/Admin/Team/Page.php:230
+#: src/Admin/Team/Page.php:242
+msgid "You do not have permission to manage the team."
+msgstr "Non hai i permessi per gestire il team."
+
+#: src/Admin/Team/Page.php:82
+msgid "Who on your staff can do what. Tick the roles each person should have — someone can hold several (an instructor who also works the front desk). Roles from other plugins are shown but never changed here."
+msgstr "Chi nel tuo staff può fare cosa. Seleziona i ruoli che ogni persona deve avere: una persona può averne più di uno (un insegnante che lavora anche alla reception). I ruoli di altri plugin vengono mostrati ma qui non vengono mai modificati."
+
+#: src/Admin/Team/Page.php:88
+msgid "No Gather Grove plugin that defines staff roles is active."
+msgstr "Non è attivo nessun plugin Gather Grove che definisca ruoli per lo staff."
+
+#: src/Admin/Team/Page.php:103
+msgid "Person"
+msgstr "Persona"
+
+#: src/Admin/Team/Page.php:104
+msgid "Roles"
+msgstr "Ruoli"
+
+#: src/Admin/Team/Page.php:105
+msgid "Can do"
+msgstr "Può"
+
+#: src/Admin/Team/Page.php:112
+msgid "No one holds a staff role yet. Add someone above."
+msgstr "Nessuno ha ancora un ruolo nello staff. Aggiungi qualcuno qui sopra."
+
+#: src/Admin/Team/Page.php:136
+msgid "Profile"
+msgstr "Profilo"
+
+#. translators: %s: person's name
+#: src/Admin/Team/Page.php:148
+#, php-format
+msgid "Roles for %s"
+msgstr "Ruoli di %s"
+
+#: src/Admin/Team/Page.php:162
+msgid "Also:"
+msgstr "Inoltre:"
+
+#: src/Admin/Team/Page.php:167
+msgid "Save"
+msgstr "Salva"
+
+#: src/Admin/Team/Page.php:171
+msgid "Site administrator — change their roles in WordPress."
+msgstr "Amministratore del sito: modifica i suoi ruoli in WordPress."
+
+#: src/Admin/Team/Page.php:173
+msgid "Edit user"
+msgstr "Modifica utente"
+
+#: src/Admin/Team/Page.php:188
+msgid "Add a team member"
+msgstr "Aggiungi un membro del team"
+
+#: src/Admin/Team/Page.php:189
+msgid "For someone who already has an account here — a member who starts working the desk, say. New to the site? Add them under Users → Add New first."
+msgstr "Per chi ha già un account su questo sito: per esempio un iscritto che inizia a lavorare alla reception. È nuovo sul sito? Aggiungilo prima da Utenti → Aggiungi nuovo."
+
+#: src/Admin/Team/Page.php:193
+msgid "Their email"
+msgstr "La sua email"
+
+#: src/Admin/Team/Page.php:195
+msgid "Role"
+msgstr "Ruolo"
+
+#: src/Admin/Team/Page.php:203 src/Interactive/Block.php:112
+msgid "Add"
+msgstr "Aggiungi"
+
+#: src/Admin/Team/Page.php:212
+msgid "Roles saved."
+msgstr "Ruoli salvati."
+
+#: src/Admin/Team/Page.php:213
+msgid "Added to the team."
+msgstr "Aggiunto al team."
+
+#: src/Admin/Team/Page.php:214
+msgid "Nothing changed."
+msgstr "Nessuna modifica."
+
+#: src/Admin/Team/Page.php:215
+msgid "No account uses that email. Add them under Users → Add New first."
+msgstr "Nessun account usa questa email. Aggiungilo prima da Utenti → Aggiungi nuovo."
+
+#: src/Admin/Team/Page.php:216
+msgid "That person is a site administrator — change their roles in WordPress."
+msgstr "Questa persona è un amministratore del sito: modifica i suoi ruoli in WordPress."
+
+#: src/Admin/Team/Page.php:217
+msgid "That would leave nobody who can manage the team. Give someone else that role first."
+msgstr "Così non resterebbe nessuno in grado di gestire il team. Assegna prima questo ruolo a qualcun altro."
+
+#: src/Admin/Team/Page.php:218
+msgid "That role can’t be given here."
+msgstr "Questo ruolo non può essere assegnato qui."
+
+#: src/Admin/Team/Page.php:219
+msgid "That person no longer exists."
+msgstr "Questa persona non esiste più."
+
+#: src/Brand/Admin/BrandSettingsPage.php:240
+msgid "Brand"
+msgstr "Brand"
+
+#: src/Brand/Admin/BrandSettingsPage.php:246
+msgid "Your studio name, logo, colors and fonts, shared by every Gather Grove plugin."
+msgstr "Il nome, il logo, i colori e i font del tuo studio, condivisi da tutti i plugin Gather Grove."
+
+#: src/Brand/Admin/BrandSettingsPage.php:365
+msgid "Creating your brand Variables…"
+msgstr "Creazione delle Variabili del brand…"
+
+#: src/Brand/Admin/BrandSettingsPage.php:366
+msgid "Applying palette…"
+msgstr "Applicazione della palette…"
+
+#: src/Brand/Admin/BrandSettingsPage.php:367
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+#: src/Brand/Admin/BrandSettingsPage.php:368
+msgid "Re-syncing from your site…"
+msgstr "Nuova sincronizzazione dal tuo sito…"
+
+#: src/Brand/Admin/BrandSettingsPage.php:369
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+#: src/Brand/Admin/BrandSettingsPage.php:370
+msgid "Apply this palette as your brand? It replaces your current brand colors (you can fine-tune afterward)."
+msgstr "Applicare questa palette come brand? Sostituisce i colori attuali del brand (potrai rifinirli in seguito)."
+
+#: src/Brand/Admin/BrandSettingsPage.php:371
+msgid "Replace your brand Variables with the current values from your Elementor site globals? Any overrides below are kept."
+msgstr "Sostituire le Variabili del brand con i valori attuali dei globali Elementor del sito? Le personalizzazioni qui sotto vengono mantenute."
+
+#. translators: %s: the color value that was copied to the clipboard.
+#: src/Brand/Admin/BrandSettingsPage.php:373
+#, php-format
+msgid "Copied %s to your clipboard"
+msgstr "%s copiato negli appunti"
+
+#: src/Brand/Admin/BrandSettingsPage.php:374
+msgid "Couldn’t copy — press Ctrl/Cmd-C to copy the highlighted value."
+msgstr "Impossibile copiare: premi Ctrl/Cmd-C per copiare il valore evidenziato."
+
+#: src/Brand/Admin/BrandSettingsPage.php:375
+msgid "Select studio logo"
+msgstr "Seleziona il logo dello studio"
+
+#: src/Brand/Admin/BrandSettingsPage.php:376
+msgid "Use this image"
+msgstr "Usa questa immagine"
+
+#: src/Brand/Admin/BrandSettingsPage.php:392
+msgid "Primary"
+msgstr "Primario"
+
+#: src/Brand/Admin/BrandSettingsPage.php:392
+msgid "Main brand color — buttons, focused borders, link colors."
+msgstr "Colore principale del brand: pulsanti, bordi attivi, colore dei link."
+
+#: src/Brand/Admin/BrandSettingsPage.php:393
+msgid "Secondary"
+msgstr "Secondario"
+
+#: src/Brand/Admin/BrandSettingsPage.php:393
+msgid "Secondary brand color — soft fills, accent rules, and the hover/active state of primary."
+msgstr "Colore secondario del brand: riempimenti tenui, linee di accento e lo stato hover/attivo del colore principale."
+
+#: src/Brand/Admin/BrandSettingsPage.php:394
+msgid "Accent"
+msgstr "Accento"
+
+#: src/Brand/Admin/BrandSettingsPage.php:394
+msgid "Highlight color — badges, callouts, alternate emphasis."
+msgstr "Colore di evidenziazione: badge, riquadri, enfasi alternativa."
+
+#: src/Brand/Admin/BrandSettingsPage.php:395
+#: src/Elementor/Kit/ButtonControls.php:317
+#: src/Elementor/Kit/ButtonControls.php:372
+#: src/Elementor/Kit/ButtonControls.php:426
+#: src/Elementor/Kit/ButtonControls.php:495
+#: src/Elementor/Kit/FieldControls.php:149
+#: src/Elementor/Kit/IconButtonControls.php:187
+#: src/Elementor/Kit/IconButtonControls.php:236
+msgid "Background"
+msgstr "Sfondo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:395
+msgid "Widget surface background (cards, form wrappers)."
+msgstr "Sfondo delle superfici dei widget (schede, contenitori dei moduli)."
+
+#: src/Brand/Admin/BrandSettingsPage.php:396
+#: src/Interactive/BuiltinWidgets.php:203
+msgid "Text"
+msgstr "Testo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:396
+msgid "Default body text."
+msgstr "Testo predefinito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:397
+msgid "Text (Light)"
+msgstr "Testo (chiaro)"
+
+#: src/Brand/Admin/BrandSettingsPage.php:397
+msgid "Muted text — captions, metadata, helper copy."
+msgstr "Testo attenuato: didascalie, metadati, testi di aiuto."
+
+#: src/Brand/Admin/BrandSettingsPage.php:398
+msgid "Border"
+msgstr "Bordo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:398
+msgid "Card edges, form input outlines, dividers."
+msgstr "Bordi delle schede, contorni dei campi dei moduli, divisori."
+
+#: src/Brand/Admin/BrandSettingsPage.php:399
+msgid "Success"
+msgstr "Successo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:399
+msgid "Confirmation notices, verified badges, \"good\" states."
+msgstr "Avvisi di conferma, badge di verifica, stati \"positivi\"."
+
+#: src/Brand/Admin/BrandSettingsPage.php:400
+msgid "Error"
+msgstr "Errore"
+
+#: src/Brand/Admin/BrandSettingsPage.php:400
+msgid "Form errors, cancellation notices, destructive actions."
+msgstr "Errori dei moduli, avvisi di cancellazione, azioni distruttive."
+
+#: src/Brand/Admin/BrandSettingsPage.php:401
+msgid "Warning"
+msgstr "Avviso"
+
+#: src/Brand/Admin/BrandSettingsPage.php:401
+msgid "Capacity warnings, pending states, attention prompts."
+msgstr "Avvisi sui posti disponibili, stati in attesa, richiami all'attenzione."
+
+#: src/Brand/Admin/BrandSettingsPage.php:402
+msgid "Body Font"
+msgstr "Font del testo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:402
+msgid "CSS font-family stack for body copy. Quote multi-word names (\"Open Sans\", sans-serif)."
+msgstr "Elenco CSS font-family per il testo. Metti tra virgolette i nomi composti da più parole (\"Open Sans\", sans-serif)."
+
+#: src/Brand/Admin/BrandSettingsPage.php:403
+msgid "Heading Font"
+msgstr "Font dei titoli"
+
+#: src/Brand/Admin/BrandSettingsPage.php:403
+msgid "CSS font-family stack for headings."
+msgstr "Elenco CSS font-family per i titoli."
+
+#: src/Brand/Admin/BrandSettingsPage.php:610
+msgid "Brand Variables created."
+msgstr "Variabili del brand create."
+
+#: src/Brand/Admin/BrandSettingsPage.php:644
+msgid "Brand Variables saved."
+msgstr "Variabili del brand salvate."
+
+#: src/Brand/Admin/BrandSettingsPage.php:658
+msgid "Re-synced from your site."
+msgstr "Sincronizzato di nuovo dal tuo sito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:674
+msgid "Unknown palette."
+msgstr "Palette sconosciuta."
+
+#: src/Brand/Admin/BrandSettingsPage.php:696
+msgid "Palette applied."
+msgstr "Palette applicata."
+
+#: src/Brand/Admin/BrandSettingsPage.php:709
+msgid "You do not have permission to do this."
+msgstr "Non hai i permessi per farlo."
+
+#: src/Brand/Admin/BrandSettingsPage.php:714
+msgid "Elementor 4 Variables are not available."
+msgstr "Le Variabili di Elementor 4 non sono disponibili."
+
+#: src/Brand/Admin/BrandSettingsPage.php:737
+msgid "Brand saved."
+msgstr "Brand salvato."
+
+#: src/Brand/Admin/BrandSettingsPage.php:750
+msgid "Save brand"
+msgstr "Salva brand"
+
+#: src/Brand/Admin/BrandSettingsPage.php:766
+msgid "Studio identity"
+msgstr "Identità dello studio"
+
+#: src/Brand/Admin/BrandSettingsPage.php:770
+msgid "Brand color reference"
+msgstr "Riferimento dei colori del brand"
+
+#: src/Brand/Admin/BrandSettingsPage.php:777
+msgid "Overrides for Gather Grove plugins"
+msgstr "Personalizzazioni per i plugin Gather Grove"
+
+#: src/Brand/Admin/BrandSettingsPage.php:785
+msgid "Colors"
+msgstr "Colori"
+
+#: src/Brand/Admin/BrandSettingsPage.php:789
+#: src/Elementor/Kit/FieldControls.php:138
+msgid "Typography"
+msgstr "Tipografia"
+
+#: src/Brand/Admin/BrandSettingsPage.php:793
+msgid "Advanced colors"
+msgstr "Colori avanzati"
+
+#: src/Brand/Admin/BrandSettingsPage.php:806
+msgid "Studio name"
+msgstr "Nome dello studio"
+
+#: src/Brand/Admin/BrandSettingsPage.php:807
+msgid "Studio logo"
+msgstr "Logo dello studio"
+
+#: src/Brand/Admin/BrandSettingsPage.php:867
+msgid "Brand colors and fonts below are saved as Gather Grove overrides. Activate Elementor 4 (with Variables) to also sync them as site-wide Variables you can reuse across your whole site."
+msgstr "I colori e i font del brand qui sotto vengono salvati come personalizzazioni di Gather Grove. Attiva Elementor 4 (con le Variabili) per sincronizzarli anche come Variabili riutilizzabili in tutto il sito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:879
+msgid "Brand for Gather Grove"
+msgstr "Brand per Gather Grove"
+
+#: src/Brand/Admin/BrandSettingsPage.php:880
+msgid "Your Gather Grove plugins share one brand. Pick a starting palette below — or adopt your site’s existing brand. Either way you can fine-tune every color and font afterward."
+msgstr "I tuoi plugin Gather Grove condividono un unico brand. Scegli una palette di partenza qui sotto, oppure adotta il brand già presente sul tuo sito. In entrambi i casi potrai rifinire ogni colore e font in seguito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:883
+msgid "✨ Adopt my site brand"
+msgstr "✨ Adotta il brand del mio sito"
+
+#: src/Brand/Admin/BrandSettingsPage.php:884
+msgid "Uses your existing Elementor global colors and fonts as the starting point instead of a palette."
+msgstr "Usa come punto di partenza i colori e i font globali di Elementor già presenti, invece di una palette."
+
+#: src/Brand/Admin/BrandSettingsPage.php:905
+msgid "Color theme"
+msgstr "Tema di colori"
+
+#: src/Brand/Admin/BrandSettingsPage.php:906
+msgid "Apply a ready-made Gather Grove palette as your brand starting point. Picking one sets your brand colors; you can still fine-tune any field afterward."
+msgstr "Applica una palette Gather Grove pronta come punto di partenza del brand. Sceglierne una imposta i colori del brand; potrai comunque rifinire ogni campo in seguito."
+
+#. translators: %s: palette name, e.g. "Stone".
+#: src/Brand/Admin/BrandSettingsPage.php:935
+#, php-format
+msgid "Based on the %s palette (customized — your brand colors no longer match the palette exactly)."
+msgstr "Basato sulla palette %s (personalizzata: i colori del brand non corrispondono più esattamente alla palette)."
+
+#: src/Brand/Admin/BrandSettingsPage.php:952
+msgid "Brand Variables"
+msgstr "Variabili del brand"
+
+#: src/Brand/Admin/BrandSettingsPage.php:957
+msgid "synced to Elementor — click to edit"
+msgstr "sincronizzate con Elementor: fai clic per modificare"
+
+#: src/Brand/Admin/BrandSettingsPage.php:960
+msgid "Your brand lives in Elementor 4 Variables — these drive colors and fonts across every Gather Grove plugin. Edit a value and save, or re-pull from your site’s Elementor globals."
+msgstr "Il tuo brand vive nelle Variabili di Elementor 4: definiscono colori e font in tutti i plugin Gather Grove. Modifica un valore e salva, oppure riprendili dai globali Elementor del sito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:961
+msgid "Re-sync from site"
+msgstr "Sincronizza di nuovo dal sito"
+
+#: src/Brand/Admin/BrandSettingsPage.php:988
+msgid "Save brand Variables"
+msgstr "Salva le Variabili del brand"
+
+#: src/Brand/Admin/BrandSettingsPage.php:997
+msgid "Your studio name and logo appear in emails, invoices, reports and anywhere else Gather Grove shows your studio."
+msgstr "Il nome e il logo dello studio compaiono nelle email, nelle fatture, nei report e ovunque Gather Grove mostri il tuo studio."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1002
+msgid "Set your brand colors. Blank fields fall through to your Elementor global colors (when Elementor is active) and then to the Gather Grove defaults. Each placeholder shows the current default."
+msgstr "Imposta i colori del brand. I campi vuoti usano i colori globali di Elementor (se Elementor è attivo) e poi i valori predefiniti di Gather Grove. Ogni segnaposto mostra il valore predefinito attuale."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1007
+msgid "Optional studio-wide font overrides. Leave blank to inherit your Elementor typography globals. Use a full CSS font-family stack with multi-word names quoted, e.g. \"Open Sans\", sans-serif."
+msgstr "Personalizzazioni facoltative dei font per tutto lo studio. Lascia vuoto per ereditare la tipografia globale di Elementor. Usa un elenco CSS font-family completo, con i nomi composti tra virgolette, ad es. \"Open Sans\", sans-serif."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1012
+msgid "Semantic UI colors. Most studios never need to change these — they default to readable success / error / warning conventions. Blank = use the default."
+msgstr "Colori semantici dell'interfaccia. La maggior parte degli studi non deve mai modificarli: per impostazione predefinita seguono convenzioni leggibili per successo / errore / avviso. Vuoto = valore predefinito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1018
+msgid "Optional — most studios never need these. Leave a field blank to use your brand Variable above (its placeholder shows the value you’ll get). Fill one only to pin a color or font for Gather Grove plugins that differs from your site brand."
+msgstr "Facoltativo: alla maggior parte degli studi non servono. Lascia un campo vuoto per usare la Variabile del brand qui sopra (il segnaposto mostra il valore che otterrai). Compilane uno solo per fissare, per i plugin Gather Grove, un colore o un font diverso dal brand del sito."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1021
+msgid "Optional. Set up your brand above first. Fill a field here only to pin a color or font for Gather Grove plugins — leave them blank otherwise."
+msgstr "Facoltativo. Imposta prima il brand qui sopra. Compila un campo qui solo per fissare un colore o un font per i plugin Gather Grove; altrimenti lasciali vuoti."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1029
+msgid "Your brand colors currently in use, resolved through your overrides, Variables, and defaults. Click any swatch to copy its hex code."
+msgstr "I colori del brand attualmente in uso, ricavati da personalizzazioni, Variabili e valori predefiniti. Fai clic su un campione per copiarne il codice esadecimale."
+
+#. translators: %s: hex color code.
+#: src/Brand/Admin/BrandSettingsPage.php:1045
+#, php-format
+msgid "Copy %s"
+msgstr "Copia %s"
+
+#: src/Brand/Admin/BrandSettingsPage.php:1111
+msgid "inherit"
+msgstr "eredita"
+
+#: src/Brand/Admin/BrandSettingsPage.php:1134
+msgid "Your studio or business name. Leave blank to fall back to your WordPress site title."
+msgstr "Il nome del tuo studio o della tua attività. Lascia vuoto per usare il titolo del sito WordPress."
+
+#: src/Brand/Admin/BrandSettingsPage.php:1153
+msgid "Select logo"
+msgstr "Seleziona logo"
+
+#: src/Brand/Admin/BrandSettingsPage.php:1154 src/Interactive/Block.php:113
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/Brand/Admin/BrandSettingsPage.php:1155
+msgid "Used in email headers, invoices and report exports. Recommended max height: 80px."
+msgstr "Usato nelle intestazioni delle email, nelle fatture e nelle esportazioni dei report. Altezza massima consigliata: 80px."
+
+#: src/Brand/Swatches.php:49
+msgid "Forest green"
+msgstr "Verde foresta"
+
+#: src/Brand/Swatches.php:50
+msgid "Deep forest"
+msgstr "Foresta profonda"
+
+#: src/Brand/Swatches.php:51
+msgid "Sage"
+msgstr "Salvia"
+
+#: src/Brand/Swatches.php:52
+msgid "Warm sand"
+msgstr "Sabbia calda"
+
+#: src/Brand/Swatches.php:53
+msgid "Terracotta"
+msgstr "Terracotta"
+
+#: src/Brand/Swatches.php:54
+msgid "Bark brown"
+msgstr "Marrone corteccia"
+
+#: src/Brand/Swatches.php:55
+msgid "Slate blue"
+msgstr "Blu ardesia"
+
+#: src/Brand/Swatches.php:56
+msgid "Deep slate"
+msgstr "Ardesia profonda"
+
+#: src/Brand/Swatches.php:57
+msgid "Lavender"
+msgstr "Lavanda"
+
+#: src/Brand/Swatches.php:58
+msgid "Amber"
+msgstr "Ambra"
+
+#: src/Brand/Swatches.php:59
+msgid "Saffron"
+msgstr "Zafferano"
+
+#: src/Brand/Swatches.php:60
+msgid "Teal moss"
+msgstr "Muschio verde acqua"
+
+#. translators: 1: palette name (Grove, Stone…), 2: which colour of it.
+#: src/Brand/Swatches.php:85
+#, php-format
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: src/Brand/Swatches.php:125
+msgid "Your site"
+msgstr "Il tuo sito"
+
+#: src/Brand/Swatches.php:135
+msgid "Earth tones"
+msgstr "Toni della terra"
+
+#: src/Brand/Swatches.php:232
+msgid "More colours"
+msgstr "Altri colori"
+
+#: src/Brand/Swatches.php:271
+msgid "secondary"
+msgstr "secondario"
+
+#: src/Brand/Swatches.php:273
+msgid "accent"
+msgstr "accento"
+
+#: src/Brand/Swatches.php:275
+msgid "primary"
+msgstr "primario"
+
+#: src/Elementor/Kit/ButtonControls.php:147
+#: src/Elementor/Kit/EditorPreviewControls.php:147
+msgid "Selected"
+msgstr "Selezionato"
+
+#: src/Elementor/Kit/ButtonControls.php:235
+#: src/Elementor/Kit/FieldControls.php:168
+#: src/Elementor/Kit/IconButtonControls.php:150
+#: src/Elementor/Kit/ImageControls.php:302
+msgid "Border Radius"
+msgstr "Raggio bordo"
+
+#: src/Elementor/Kit/ButtonControls.php:247
+#: src/Elementor/Kit/FieldControls.php:177
+#: src/Elementor/Kit/IconButtonControls.php:162
+msgid "Padding"
+msgstr "Spaziatura interna"
+
+#: src/Elementor/Kit/ButtonControls.php:266
+#: src/Elementor/Kit/ButtonControls.php:359
+#: src/Elementor/Kit/EditorPreviewControls.php:150
+#: src/Elementor/Kit/IconButtonControls.php:174
+msgid "Normal"
+msgstr "Normale"
+
+#: src/Elementor/Kit/ButtonControls.php:270
+#: src/Elementor/Kit/ButtonControls.php:309
+#: src/Elementor/Kit/ButtonControls.php:364
+#: src/Elementor/Kit/ButtonControls.php:418
+#: src/Elementor/Kit/ButtonControls.php:487
+#: src/Elementor/Kit/FieldControls.php:143
+msgid "Text Color"
+msgstr "Colore testo"
+
+#: src/Elementor/Kit/ButtonControls.php:289
+#: src/Elementor/Kit/ButtonControls.php:336
+#: src/Elementor/Kit/ButtonControls.php:395
+#: src/Elementor/Kit/ButtonControls.php:448
+#: src/Elementor/Kit/ButtonControls.php:514
+#: src/Elementor/Kit/FieldControls.php:161
+#: src/Elementor/Kit/IconButtonControls.php:205
+#: src/Elementor/Kit/IconButtonControls.php:255
+msgid "Border Color"
+msgstr "Colore bordo"
+
+#: src/Elementor/Kit/ButtonControls.php:305
+#: src/Elementor/Kit/ButtonControls.php:413
+#: src/Elementor/Kit/EditorPreviewControls.php:145
+#: src/Elementor/Kit/IconButtonControls.php:223
+msgid "Hover"
+msgstr "Al passaggio del mouse"
+
+#: src/Elementor/Kit/ButtonControls.php:464
+#: src/Elementor/Kit/FieldControls.php:227
+#: src/Elementor/Kit/IconButtonControls.php:271
+msgid "Transition Duration"
+msgstr "Durata della transizione"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:69
+msgid "Preview in editor"
+msgstr "Anteprima nell'editor"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:72
+msgid "Sample data"
+msgstr "Dati di esempio"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:73
+msgid "Real data"
+msgstr "Dati reali"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:78
+msgid "Sample data shows a styleable placeholder. Real data renders your studio's actual content in the editor canvas. No effect on the live page."
+msgstr "I dati di esempio mostrano un segnaposto personalizzabile. I dati reali mostrano nel canvas dell'editor i contenuti effettivi del tuo studio. Nessun effetto sulla pagina pubblicata."
+
+#: src/Elementor/Kit/EditorPreviewControls.php:85
+msgid "Preview state"
+msgstr "Stato dell'anteprima"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:89
+msgid "Which sample state to show while styling. No effect on the live page."
+msgstr "Quale stato di esempio mostrare durante la personalizzazione. Nessun effetto sulla pagina pubblicata."
+
+#: src/Elementor/Kit/EditorPreviewControls.php:146
+msgid "Focus"
+msgstr "Focus"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:158
+msgid "Preview: Interactive State"
+msgstr "Anteprima: stato interattivo"
+
+#: src/Elementor/Kit/EditorPreviewControls.php:162
+msgid "Editor only — force the hover / focus / selected look so you can style it without interacting. No effect on the live page."
+msgstr "Solo nell'editor: forza l'aspetto hover / focus / selezionato per personalizzarlo senza interagire. Nessun effetto sulla pagina pubblicata."
+
+#: src/Elementor/Kit/FieldControls.php:187
+msgid "Placeholder Color"
+msgstr "Colore del segnaposto"
+
+#: src/Elementor/Kit/FieldControls.php:195
+msgid "Field Focus State"
+msgstr "Stato focus del campo"
+
+#: src/Elementor/Kit/FieldControls.php:209
+msgid "Focus Border Color"
+msgstr "Colore del bordo in focus"
+
+#: src/Elementor/Kit/FieldControls.php:215
+msgid "Focus Background"
+msgstr "Sfondo in focus"
+
+#: src/Elementor/Kit/FieldControls.php:221
+msgid "Focus Box Shadow"
+msgstr "Ombra in focus"
+
+#: src/Elementor/Kit/FilterControls.php:72
+msgid "Label Typography"
+msgstr "Tipografia etichette"
+
+#: src/Elementor/Kit/FilterControls.php:80
+msgid "Label Color"
+msgstr "Colore etichetta"
+
+#: src/Elementor/Kit/FilterControls.php:93
+msgid "Field Typography"
+msgstr "Tipografia campi"
+
+#: src/Elementor/Kit/FilterControls.php:101
+msgid "Field Text Color"
+msgstr "Colore testo campi"
+
+#: src/Elementor/Kit/FilterControls.php:112
+msgid "Field Background"
+msgstr "Sfondo campi"
+
+#: src/Elementor/Kit/FilterControls.php:131
+msgid "Field Border Radius"
+msgstr "Raggio bordo campi"
+
+#: src/Elementor/Kit/GridControls.php:127
+msgid "Columns"
+msgstr "Colonne"
+
+#: src/Elementor/Kit/GridControls.php:128
+#: src/Elementor/Kit/LayoutControls.php:167
+msgid "Auto"
+msgstr "Automatico"
+
+#: src/Elementor/Kit/GridControls.php:129
+msgid "Card Width"
+msgstr "Larghezza della scheda"
+
+#: src/Elementor/Kit/IconButtonControls.php:133
+msgid "Icon Size"
+msgstr "Dimensione icona"
+
+#: src/Elementor/Kit/IconButtonControls.php:179
+#: src/Elementor/Kit/IconButtonControls.php:228
+msgid "Icon Color"
+msgstr "Colore dell'icona"
+
+#: src/Elementor/Kit/ImageControls.php:135
+msgid "Image Source"
+msgstr "Origine immagine"
+
+#: src/Elementor/Kit/ImageControls.php:149
+msgid "Aspect Ratio"
+msgstr "Proporzioni"
+
+#: src/Elementor/Kit/ImageControls.php:152
+msgid "1:1 (Square)"
+msgstr "1:1 (quadrato)"
+
+#: src/Elementor/Kit/ImageControls.php:153
+msgid "4:3"
+msgstr "4:3"
+
+#: src/Elementor/Kit/ImageControls.php:154
+msgid "16:9"
+msgstr "16:9"
+
+#: src/Elementor/Kit/ImageControls.php:155
+msgid "3:2"
+msgstr "3:2"
+
+#: src/Elementor/Kit/ImageControls.php:156
+msgid "21:9"
+msgstr "21:9"
+
+#: src/Elementor/Kit/ImageControls.php:157
+msgid "Custom"
+msgstr "Personalizzato"
+
+#: src/Elementor/Kit/ImageControls.php:177
+msgid "Size"
+msgstr "Dimensione"
+
+#: src/Elementor/Kit/ImageControls.php:194
+msgid "Custom Height"
+msgstr "Altezza personalizzata"
+
+#: src/Elementor/Kit/ImageControls.php:213
+#: src/Elementor/Kit/LayoutControls.php:126
+msgid "Alignment"
+msgstr "Allineamento"
+
+#: src/Elementor/Kit/ImageControls.php:216
+#: src/Elementor/Kit/LayoutControls.php:206
+msgid "Left"
+msgstr "Sinistra"
+
+#: src/Elementor/Kit/ImageControls.php:217
+#: src/Elementor/Kit/ImageControls.php:286
+#: src/Elementor/Kit/LayoutControls.php:207
+msgid "Center"
+msgstr "Centro"
+
+#: src/Elementor/Kit/ImageControls.php:218
+#: src/Elementor/Kit/LayoutControls.php:208
+msgid "Right"
+msgstr "Destra"
+
+#: src/Elementor/Kit/ImageControls.php:244
+msgid "Image Padding"
+msgstr "Spaziatura interna dell'immagine"
+
+#: src/Elementor/Kit/ImageControls.php:247
+msgid "Insets the image from the card edges. Leave at 0 for a full-bleed image."
+msgstr "Distanzia l'immagine dai bordi della scheda. Lascia 0 per un'immagine a tutta larghezza."
+
+#: src/Elementor/Kit/ImageControls.php:260
+msgid "Object Fit"
+msgstr "Adattamento oggetto"
+
+#: src/Elementor/Kit/ImageControls.php:263
+msgid "Cover"
+msgstr "Riempi"
+
+#: src/Elementor/Kit/ImageControls.php:264
+msgid "Contain"
+msgstr "Contieni"
+
+#: src/Elementor/Kit/ImageControls.php:265
+msgid "Fill"
+msgstr "Riempimento"
+
+#: src/Elementor/Kit/ImageControls.php:266
+msgid "None"
+msgstr "Nessuno"
+
+#: src/Elementor/Kit/ImageControls.php:267
+msgid "Scale Down"
+msgstr "Riduci"
+
+#: src/Elementor/Kit/ImageControls.php:279
+msgid "Image Focus"
+msgstr "Punto focale dell'immagine"
+
+#: src/Elementor/Kit/ImageControls.php:282
+msgid "Top Left"
+msgstr "In alto a sinistra"
+
+#: src/Elementor/Kit/ImageControls.php:283
+msgid "Top Center"
+msgstr "In alto al centro"
+
+#: src/Elementor/Kit/ImageControls.php:284
+msgid "Top Right"
+msgstr "In alto a destra"
+
+#: src/Elementor/Kit/ImageControls.php:285
+msgid "Center Left"
+msgstr "Al centro a sinistra"
+
+#: src/Elementor/Kit/ImageControls.php:287
+msgid "Center Right"
+msgstr "Al centro a destra"
+
+#: src/Elementor/Kit/ImageControls.php:288
+msgid "Bottom Left"
+msgstr "In basso a sinistra"
+
+#: src/Elementor/Kit/ImageControls.php:289
+msgid "Bottom Center"
+msgstr "In basso al centro"
+
+#: src/Elementor/Kit/ImageControls.php:290
+msgid "Bottom Right"
+msgstr "In basso a destra"
+
+#: src/Elementor/Kit/LayoutControls.php:64
+msgid "Element Alignment"
+msgstr "Allineamento dell'elemento"
+
+#: src/Elementor/Kit/LayoutControls.php:89
+msgid "Max Width"
+msgstr "Larghezza massima"
+
+#: src/Elementor/Kit/LayoutControls.php:101
+msgid "Caps the widget width. Leave empty to use the default for this widget type. Tip: a widget can't grow wider than its Elementor container — use % or widen the container for full-bleed."
+msgstr "Limita la larghezza del widget. Lascia vuoto per usare il valore predefinito per questo tipo di widget. Suggerimento: un widget non può essere più largo del suo contenitore Elementor; usa % o allarga il contenitore per la larghezza piena."
+
+#: src/Elementor/Kit/LayoutControls.php:130
+msgid "Positions the whole widget in its column when it is narrower than the available width."
+msgstr "Posiziona l'intero widget nella sua colonna quando è più stretto dello spazio disponibile."
+
+#: src/Elementor/Kit/LayoutControls.php:164
+msgid "Width"
+msgstr "Larghezza"
+
+#: src/Elementor/Kit/LayoutControls.php:168
+msgid "Full Width"
+msgstr "Larghezza piena"
+
+#: src/Elementor/Kit/LayoutControls.php:211
+msgid "Spread"
+msgstr "Distribuito"
+
+#: src/Elementor/Kit/PaletteControls.php:63
+msgid "Inherit (page / studio brand)"
+msgstr "Eredita (pagina / brand dello studio)"
+
+#: src/Elementor/Kit/PaletteControls.php:64
+msgid "Gather Grove default"
+msgstr "Predefinito di Gather Grove"
+
+#: src/Elementor/Kit/PaletteControls.php:73
+msgid "Palette"
+msgstr "Palette"
+
+#: src/Elementor/Kit/PaletteControls.php:78 src/Player/MediaPlayerWidget.php:91
+msgid "Inherit the page brand, use the Gather Grove default, or apply a named palette to this widget."
+msgstr "Eredita il brand della pagina, usa il predefinito di Gather Grove oppure applica a questo widget una palette con nome."
+
+#: src/Elementor/Kit/SessionMetaControls.php:55
+msgid "Date"
+msgstr "Data"
+
+#: src/Elementor/Kit/SessionMetaControls.php:56
+msgid "Time"
+msgstr "Orario"
+
+#: src/Elementor/Kit/SessionMetaControls.php:57
+msgid "Duration"
+msgstr "Durata"
+
+#: src/Elementor/Kit/TabControls.php:58
+msgid "Tab Bar Underline Color"
+msgstr "Colore della sottolineatura della barra delle schede"
+
+#: src/Elementor/Kit/TabControls.php:68
+msgid "Tab Bar Underline Width"
+msgstr "Spessore della sottolineatura della barra delle schede"
+
+#: src/Elementor/Kit/TabControls.php:80
+msgid "Tab Bar Gap"
+msgstr "Distanza della barra delle schede"
+
+#: src/Elementor/Kit/TabControls.php:81
+msgid "Space between the tabs and the underline bar. Positive values push the underline below the tabs; negative values pull it up to run through them."
+msgstr "Spazio tra le schede e la barra di sottolineatura. I valori positivi spostano la sottolineatura sotto le schede; i valori negativi la alzano fino ad attraversarle."
+
+#: src/Elementor/Kit/TabControls.php:93
+msgid "Tab Gap"
+msgstr "Spazio tra le schede"
+
+#: src/Elementor/Kit/TabControls.php:105
+msgid "Space Below Tab Bar"
+msgstr "Spazio sotto la barra delle schede"
+
+#: src/Elementor/Kit/TabControls.php:119
+msgid "Tab Typography"
+msgstr "Tipografia delle schede"
+
+#: src/Elementor/Kit/TabControls.php:129
+msgid "Tab Side Padding"
+msgstr "Spaziatura laterale delle schede"
+
+#: src/Elementor/Kit/TabControls.php:141
+msgid "Tab Top Padding"
+msgstr "Spaziatura superiore delle schede"
+
+#: src/Elementor/Kit/TabControls.php:153
+msgid "Tab Bottom Padding"
+msgstr "Spaziatura inferiore delle schede"
+
+#: src/Elementor/Kit/TabControls.php:154
+msgid "Controls the space between the tab text and the underline."
+msgstr "Controlla lo spazio tra il testo della scheda e la sottolineatura."
+
+#: src/Elementor/Kit/TabControls.php:168
+msgid "Tab Text Color"
+msgstr "Colore del testo delle schede"
+
+#: src/Elementor/Kit/TabControls.php:178
+msgid "Tab Hover Color"
+msgstr "Colore delle schede al passaggio del mouse"
+
+#: src/Elementor/Kit/TabControls.php:190
+msgid "Active Tab Indicator"
+msgstr "Indicatore della scheda attiva"
+
+#: src/Elementor/Kit/TabControls.php:199
+msgid "Active Tab Text Color"
+msgstr "Colore del testo della scheda attiva"
+
+#: src/Elementor/Kit/TabControls.php:209
+msgid "Active Indicator Color"
+msgstr "Colore dell'indicatore attivo"
+
+#: src/Elementor/Kit/TabControls.php:219
+msgid "Active Indicator Width"
+msgstr "Spessore dell'indicatore attivo"
+
+#: src/Elementor/Kit/TabControls.php:230
+msgid "Active Tab Background"
+msgstr "Sfondo della scheda attiva"
+
+#: src/Email/MarketingFooter.php:155
+msgid "A physical mailing address for marketing email"
+msgstr "Un indirizzo postale fisico per le email di marketing"
+
+#: src/Email/MarketingFooter.php:247
+msgid "You are receiving this because you have an account here. Class reminders and booking confirmations are separate and will keep arriving."
+msgstr "Ricevi questo messaggio perché hai un account qui. I promemoria delle lezioni e le conferme di prenotazione sono separati e continueranno ad arrivare."
+
+#: src/Email/MarketingFooter.php:250
+msgid "You are receiving this because you have an account here. Account and purchase emails are separate and will keep arriving."
+msgstr "Ricevi questo messaggio perché hai un account qui. Le email relative all'account e agli acquisti sono separate e continueranno ad arrivare."
+
+#: src/Email/MarketingFooter.php:340
+msgid "This message is missing its required sender address or unsubscribe link. Configure them before sending marketing email."
+msgstr "In questo messaggio mancano l'indirizzo del mittente o il link per annullare l'iscrizione, entrambi obbligatori. Configurali prima di inviare email di marketing."
+
+#: src/Email/MarketingFooter.php:396
+msgid "Unsubscribe"
+msgstr "Annulla iscrizione"
+
+#. translators: %s: studio name
+#: src/Email/templates/email-layout.php:360
+#, php-format
+msgid "You are receiving this email from %s."
+msgstr "Ricevi questa email da %s."
+
+#: src/Identity/EmailChange.php:128
+msgid "That account doesn’t exist."
+msgstr "Questo account non esiste."
+
+#: src/Identity/EmailChange.php:133
+msgid "That email address doesn’t look right."
+msgstr "Quell'indirizzo email non sembra corretto."
+
+#: src/Identity/EmailChange.php:152
+msgid "This is a staff account. Staff details are changed in wp-admin."
+msgstr "Questo è un account dello staff. I dati dello staff si modificano in wp-admin."
+
+#: src/Identity/EmailChange.php:157
+msgid "Someone else already uses that email address."
+msgstr "Quell'indirizzo email è già usato da qualcun altro."
+
+#: src/Identity/EmailChange.php:172
+msgid "That email address can’t be used for this account."
+msgstr "Questo indirizzo email non può essere usato per questo account."
+
+#: src/Identity/EmailChange.php:190
+msgid "The email address couldn’t be saved. Please try again."
+msgstr "Non è stato possibile salvare l'indirizzo email. Riprova."
+
+#: src/Identity/EmailChange.php:214
+msgid "Email address updated."
+msgstr "Indirizzo email aggiornato."
+
+#. translators: 1: studio name, 2: new email address
+#: src/Identity/EmailChangeNotice.php:53
+#, php-format
+msgid "%1$s updated the email address on your account to %2$s. From now on, sign in and reset your password with the new address."
+msgstr "%1$s ha aggiornato l'indirizzo email del tuo account in %2$s. D'ora in poi usa il nuovo indirizzo per accedere e per reimpostare la password."
+
+#. translators: 1: studio name, 2: new email address
+#: src/Identity/EmailChangeNotice.php:59
+#, php-format
+msgid "The email address on your %1$s account was changed to %2$s. From now on, sign in and reset your password with the new address."
+msgstr "L'indirizzo email del tuo account %1$s è stato cambiato in %2$s. D'ora in poi usa il nuovo indirizzo per accedere e per reimpostare la password."
+
+#: src/Identity/EmailChangeNotice.php:68
+msgid "Your email address was changed"
+msgstr "Il tuo indirizzo email è stato cambiato"
+
+#: src/Identity/EmailChangeNotice.php:69
+msgid "If you didn’t ask for this, please contact the studio straight away."
+msgstr "Se non l'hai richiesto tu, contatta subito lo studio."
+
+#: src/Identity/EmailChangeNotice.php:77
+msgid "This is now the email on your account"
+msgstr "Questa è ora l'email del tuo account"
+
+#. translators: %s: studio name
+#: src/Identity/EmailChangeNotice.php:81
+#, php-format
+msgid "This address is now the email on your %s account. Use it to sign in and to reset your password."
+msgstr "Questo indirizzo è ora l'email del tuo account %s. Usalo per accedere e per reimpostare la password."
+
+#: src/Identity/EmailChangeNotice.php:84
+msgid "If this isn’t you, please let the studio know."
+msgstr "Se non sei tu, avvisa lo studio."
+
+#: src/Identity/MemberDeletion.php:469
+msgid "Before you delete"
+msgstr "Prima di eliminare"
+
+#: src/Identity/MemberDeletion.php:470
+msgid "Gather Grove found things that deleting will end or lose. Deleting still goes ahead when you confirm."
+msgstr "Gather Grove ha trovato elementi che l'eliminazione chiuderà o farà perdere. L'eliminazione avverrà comunque quando confermi."
+
+#. translators: %d: user ID
+#: src/Identity/MemberDeletion.php:487
+#, php-format
+msgid "User #%d"
+msgstr "Utente n. %d"
+
+#: src/Identity/Names.php:82
+msgid "New member"
+msgstr "Nuovo iscritto"
+
+#: src/Interactive/Assets.php:101
+msgid "Log in to save your progress."
+msgstr "Accedi per salvare i tuoi progressi."
+
+#: src/Interactive/Assets.php:102
+msgid "Flip card"
+msgstr "Gira la carta"
+
+#: src/Interactive/Assets.php:103
+msgid "Got it"
+msgstr "Ho capito"
+
+#: src/Interactive/Assets.php:104
+msgid "Again"
+msgstr "Ancora"
+
+#: src/Interactive/Assets.php:105
+msgid "Start over"
+msgstr "Ricomincia"
+
+#. translators: 1: cards still to learn, 2: cards in the deck.
+#: src/Interactive/Assets.php:107
+#, php-format
+msgid "%1$d of %2$d left"
+msgstr "%1$d rimaste su %2$d"
+
+#: src/Interactive/Assets.php:108
+msgid "Every card done. Nice work."
+msgstr "Hai completato tutte le carte. Ottimo lavoro."
+
+#: src/Interactive/Assets.php:109 src/Interactive/BuiltinWidgets.php:49
+msgid "Front"
+msgstr "Fronte"
+
+#: src/Interactive/Assets.php:110 src/Interactive/Assets.php:124
+#: src/Interactive/BuiltinWidgets.php:54
+msgid "Back"
+msgstr "Indietro"
+
+#. translators: %d: the point's number.
+#: src/Interactive/Assets.php:112
+#, php-format
+msgid "Point %d"
+msgstr "Punto %d"
+
+#: src/Interactive/Assets.php:113
+msgid "Close"
+msgstr "Chiudi"
+
+#. translators: 1: points opened, 2: points in the image.
+#: src/Interactive/Assets.php:115
+#, php-format
+msgid "%1$d of %2$d opened"
+msgstr "%1$d di %2$d aperti"
+
+#: src/Interactive/Assets.php:116 src/Interactive/BuiltinWidgets.php:149
+msgid "Before"
+msgstr "Prima"
+
+#: src/Interactive/Assets.php:117 src/Interactive/BuiltinWidgets.php:154
+msgid "After"
+msgstr "Dopo"
+
+#: src/Interactive/Assets.php:118
+msgid "Drag to compare"
+msgstr "Trascina per confrontare"
+
+#: src/Interactive/Assets.php:119 src/Player/Assets.php:56
+msgid "Play"
+msgstr "Riproduci"
+
+#: src/Interactive/Assets.php:120 src/Player/Assets.php:57
+msgid "Pause"
+msgstr "Pausa"
+
+#. translators: %s: the clip's label, e.g. "Before".
+#: src/Interactive/Assets.php:122
+#, php-format
+msgid "Listen to %s"
+msgstr "Ascolta %s"
+
+#: src/Interactive/Assets.php:123 src/Reports/Renderer.php:596
+msgid "Next"
+msgstr "Avanti"
+
+#. translators: 1: this step's number, 2: how many steps.
+#: src/Interactive/Assets.php:126
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr "Passaggio %1$d di %2$d"
+
+#: src/Interactive/Block.php:67 src/Interactive/Block.php:105
+#: src/Interactive/ElementorWidget.php:42
+#: src/Interactive/ElementorWidget.php:97 assets/js/gg-interactive-block.js:353
+msgid "Interactive"
+msgstr "Interattivo"
+
+#: src/Interactive/Block.php:106
+msgid "A live activity: flashcards, a hotspot image, a before-and-after compare, step-by-step, and more."
+msgstr "Un'attività interattiva: flashcard, un'immagine con punti, un confronto prima/dopo, istruzioni passo passo e altro ancora."
+
+#: src/Interactive/Block.php:107 src/Interactive/ElementorWidget.php:108
+#: src/Interactive/StateStore.php:276
+msgid "Widget"
+msgstr "Widget"
+
+#: src/Interactive/Block.php:108 src/Interactive/ElementorWidget.php:100
+msgid "Choose a widget…"
+msgstr "Scegli un widget…"
+
+#: src/Interactive/Block.php:109
+msgid "No interactive widgets are available on this site yet."
+msgstr "Su questo sito non sono ancora disponibili widget interattivi."
+
+#: src/Interactive/Block.php:111 src/Interactive/ElementorWidget.php:129
+msgid "Caption"
+msgstr "Didascalia"
+
+#: src/Interactive/Block.php:114
+msgid "Move up"
+msgstr "Sposta su"
+
+#: src/Interactive/Block.php:115
+msgid "Move down"
+msgstr "Sposta giù"
+
+#. translators: %d: the row's number.
+#: src/Interactive/Block.php:117
+#, php-format
+msgid "Item %d"
+msgstr "Elemento %d"
+
+#: src/Interactive/Block.php:118
+msgid "Choose image"
+msgstr "Scegli immagine"
+
+#: src/Interactive/Block.php:119
+msgid "Choose audio"
+msgstr "Scegli audio"
+
+#: src/Interactive/Block.php:120
+msgid "Replace"
+msgstr "Sostituisci"
+
+#: src/Interactive/Block.php:121 src/Interactive/ElementorWidget.php:206
+msgid "Separate items with commas."
+msgstr "Separa gli elementi con delle virgole."
+
+#: src/Interactive/Block.php:122
+msgid "Loading preview…"
+msgstr "Caricamento dell'anteprima…"
+
+#: src/Interactive/Block.php:123
+msgid "The preview could not load. The block still saves."
+msgstr "Impossibile caricare l'anteprima. Il blocco viene comunque salvato."
+
+#: src/Interactive/BuiltinWidgets.php:36
+msgid "Flashcards"
+msgstr "Flashcard"
+
+#: src/Interactive/BuiltinWidgets.php:37
+msgid "Flip cards and rate yourself; the ones marked \"again\" come back."
+msgstr "Gira le carte e valutati: quelle segnate con \"ancora\" ritornano."
+
+#: src/Interactive/BuiltinWidgets.php:43
+msgid "Cards"
+msgstr "Carte"
+
+#: src/Interactive/BuiltinWidgets.php:60 src/Interactive/BuiltinWidgets.php:209
+msgid "Image (optional)"
+msgstr "Immagine (facoltativa)"
+
+#: src/Interactive/BuiltinWidgets.php:66
+msgid "Shuffle the deck"
+msgstr "Mescola il mazzo"
+
+#: src/Interactive/BuiltinWidgets.php:72
+msgid "A set of flashcards. Enable JavaScript to use them."
+msgstr "Un mazzo di flashcard. Attiva JavaScript per usarle."
+
+#: src/Interactive/BuiltinWidgets.php:79
+msgid "Hotspots"
+msgstr "Punti interattivi"
+
+#: src/Interactive/BuiltinWidgets.php:80
+msgid "An image with numbered points; tap one to read its note."
+msgstr "Un'immagine con punti numerati: toccane uno per leggerne la nota."
+
+#: src/Interactive/BuiltinWidgets.php:87
+msgid "Image"
+msgstr "Immagine"
+
+#: src/Interactive/BuiltinWidgets.php:91
+msgid "Points"
+msgstr "Punti"
+
+#: src/Interactive/BuiltinWidgets.php:97
+msgid "Across, in percent"
+msgstr "In orizzontale, in percentuale"
+
+#: src/Interactive/BuiltinWidgets.php:105
+msgid "Down, in percent"
+msgstr "In verticale, in percentuale"
+
+#: src/Interactive/BuiltinWidgets.php:113
+#: src/Interactive/BuiltinWidgets.php:199
+msgid "Title"
+msgstr "Titolo"
+
+#: src/Interactive/BuiltinWidgets.php:117
+msgid "Note"
+msgstr "Nota"
+
+#: src/Interactive/BuiltinWidgets.php:125
+msgid "An image with notes on its parts. Enable JavaScript to explore it."
+msgstr "Un'immagine con note sulle sue parti. Attiva JavaScript per esplorarla."
+
+#: src/Interactive/BuiltinWidgets.php:132
+#: src/Interactive/BuiltinWidgets.php:139
+msgid "Compare"
+msgstr "Confronto"
+
+#: src/Interactive/BuiltinWidgets.php:133
+msgid "Before and after: drag between two images, or switch between two audio clips in sync."
+msgstr "Prima e dopo: trascina tra due immagini, oppure passa da una clip audio all'altra in sincronia."
+
+#: src/Interactive/BuiltinWidgets.php:141
+msgid "Two images"
+msgstr "Due immagini"
+
+#: src/Interactive/BuiltinWidgets.php:142
+msgid "Two audio clips"
+msgstr "Due clip audio"
+
+#: src/Interactive/BuiltinWidgets.php:148
+msgid "First label"
+msgstr "Prima etichetta"
+
+#: src/Interactive/BuiltinWidgets.php:153
+msgid "Second label"
+msgstr "Seconda etichetta"
+
+#: src/Interactive/BuiltinWidgets.php:159
+msgid "First image"
+msgstr "Prima immagine"
+
+#: src/Interactive/BuiltinWidgets.php:164
+msgid "Second image"
+msgstr "Seconda immagine"
+
+#: src/Interactive/BuiltinWidgets.php:169
+msgid "First clip"
+msgstr "Prima clip"
+
+#: src/Interactive/BuiltinWidgets.php:174
+msgid "Second clip"
+msgstr "Seconda clip"
+
+#: src/Interactive/BuiltinWidgets.php:179
+msgid "A before-and-after comparison. Enable JavaScript to use it."
+msgstr "Un confronto prima/dopo. Attiva JavaScript per usarlo."
+
+#: src/Interactive/BuiltinWidgets.php:186
+#: src/Interactive/BuiltinWidgets.php:193
+msgid "Steps"
+msgstr "Passaggi"
+
+#: src/Interactive/BuiltinWidgets.php:187
+msgid "One step at a time, with next and back: a routine, a recipe, a setup."
+msgstr "Un passaggio alla volta, con avanti e indietro: una routine, una ricetta, una configurazione."
+
+#: src/Interactive/BuiltinWidgets.php:216
+msgid "A step-by-step guide. Enable JavaScript to step through it."
+msgstr "Una guida passo passo. Attiva JavaScript per seguirla."
+
+#: src/Interactive/PreviewRest.php:75
+msgid "That is not a widget name."
+msgstr "Questo non è il nome di un widget."
+
+#: src/Interactive/PreviewRest.php:80
+msgid "These settings are too large to save."
+msgstr "Queste impostazioni sono troppo grandi per essere salvate."
+
+#: src/Interactive/Renderer.php:174
+msgid "This page uses an interactive widget from a plugin that isn't active."
+msgstr "Questa pagina usa un widget interattivo di un plugin che non è attivo."
+
+#: src/Interactive/StateRest.php:118
+msgid "Progress must be an object."
+msgstr "I progressi devono essere un oggetto."
+
+#: src/Interactive/StateRest.php:122
+msgid "That progress is too large to save."
+msgstr "Questi progressi sono troppo grandi per essere salvati."
+
+#: src/Interactive/StateStore.php:215 src/Interactive/StateStore.php:228
+msgid "Gather Grove interactive progress"
+msgstr "Progressi interattivi di Gather Grove"
+
+#: src/Interactive/StateStore.php:268
+msgid "Interactive progress"
+msgstr "Progressi interattivi"
+
+#: src/Interactive/StateStore.php:272
+msgid "Where"
+msgstr "Dove"
+
+#: src/Interactive/StateStore.php:280
+msgid "Progress"
+msgstr "Avanzamento"
+
+#: src/Interactive/StateStore.php:284
+msgid "Updated"
+msgstr "Aggiornato"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:98
+msgid "Email delivery"
+msgstr "Invio delle email"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:105
+msgid "Send your site's email through your own email provider, with delivery and bounce reports."
+msgstr "Invia le email del sito tramite il tuo provider email, con report di consegna e di mancato recapito."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:174
+msgid "Unknown action."
+msgstr "Azione sconosciuta."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:180
+msgid "You are not allowed to change the site's email delivery."
+msgstr "Non hai i permessi per modificare l'invio delle email del sito."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:220
+msgid "Disconnected. Your site sends email the way it did before."
+msgstr "Disconnesso. Il sito invia le email come faceva prima."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:246 src/Mail/Onboarding.php:286
+#: src/Mail/Onboarding.php:520
+msgid "Connect a provider first."
+msgstr "Collega prima un provider."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:248
+msgid "Delivery reports are set up on every stream."
+msgstr "I report di consegna sono configurati su tutti gli stream."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:290 src/Mail/Onboarding.php:76
+msgid "This site cannot store a sending key safely — it needs the OpenSSL extension and a security key in wp-config.php. Ask your host."
+msgstr "Questo sito non può conservare in modo sicuro una chiave di invio: servono l’estensione OpenSSL e una chiave di sicurezza in wp-config.php. Chiedi al tuo hosting."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:296
+msgid "1. Connect your email provider"
+msgstr "1. Collega il tuo provider email"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:299
+msgid "Your site sends through your own provider account: your key, your bill, your sending reputation. Gather Grove never sees your mail."
+msgstr "Il sito invia tramite il tuo account presso il provider: la tua chiave, la tua fattura, la tua reputazione di invio. Gather Grove non vede mai le tue email."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:306
+msgid "Create a Postmark account"
+msgstr "Crea un account Postmark"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:311
+msgid "Postmark key"
+msgstr "Chiave Postmark"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:316
+msgid "Connect"
+msgstr "Collega"
+
+#. translators: %s: provider name, e.g. Postmark.
+#: src/Mail/Admin/EmailDeliveryPage.php:323
+#, php-format
+msgid "Connected to %s. Key:"
+msgstr "Collegato a %s. Chiave:"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:337
+msgid "Replace key"
+msgstr "Sostituisci chiave"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:339
+msgid "New key"
+msgstr "Nuova chiave"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:341
+msgid "A key for the same Postmark server changes nothing else — your domain and site email carry on. A key for a different server starts setup again."
+msgstr "Una chiave per lo stesso server Postmark non cambia nient'altro: il dominio e le email del sito continuano come prima. Una chiave per un server diverso fa ripartire la configurazione."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:342
+msgid "Save new key"
+msgstr "Salva nuova chiave"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:346
+msgid "Disconnect"
+msgstr "Disconnetti"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:356
+msgid "2. Your sending domain"
+msgstr "2. Il tuo dominio di invio"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:358
+msgid "Domain"
+msgstr "Dominio"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:364
+msgid "Set up domain"
+msgstr "Configura dominio"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:364
+msgid "Set up again"
+msgstr "Configura di nuovo"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:371
+msgid "Check with Postmark"
+msgstr "Verifica con Postmark"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:373
+#: src/Mail/Provider/PostmarkProvider.php:397
+msgid "Postmark has verified your domain."
+msgstr "Postmark ha verificato il tuo dominio."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:379
+msgid "3. Who your email comes from"
+msgstr "3. Da chi arrivano le tue email"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:381
+msgid "Name"
+msgstr "Nome"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:383
+msgid "Address"
+msgstr "Indirizzo"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:385
+msgid "Use a real mailbox someone reads, on your sending domain. Replies go there."
+msgstr "Usa una casella reale che qualcuno legge, sul tuo dominio di invio. Le risposte arriveranno lì."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:386
+msgid "Save sender"
+msgstr "Salva mittente"
+
+#. translators: 1: an email address, 2: a domain.
+#: src/Mail/Admin/EmailDeliveryPage.php:393
+#, php-format
+msgid "%1$s is not on %2$s, so Postmark will refuse to send from it. Use an address on your sending domain."
+msgstr "%1$s non appartiene a %2$s, quindi Postmark rifiuterà di inviare da questo indirizzo. Usa un indirizzo sul tuo dominio di invio."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:403
+msgid "4. Send a test"
+msgstr "4. Invia una prova"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:405
+msgid "Send it to an address outside your domain, like a personal Gmail. That is the one that proves your members will get their email."
+msgstr "Inviala a un indirizzo esterno al tuo dominio, per esempio un Gmail personale. È questa la prova che i tuoi iscritti riceveranno le email."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:409
+msgid "Send test"
+msgstr "Invia prova"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:411
+msgid "Available once Postmark has verified your domain and your sender is on it."
+msgstr "Disponibile quando Postmark avrà verificato il tuo dominio e il mittente sarà su quel dominio."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:416
+msgid "Delivery reports"
+msgstr "Report di consegna"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:419
+msgid "Repair"
+msgstr "Ripara"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:423
+msgid "Send all your site's email through Postmark"
+msgstr "Invia tutte le email del sito tramite Postmark"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:453
+msgid "Ready"
+msgstr "Pronto"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:453
+msgid "Not connected"
+msgstr "Non collegato"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:453
+msgid "Setting up"
+msgstr "Configurazione in corso"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:471
+msgid "Add these records where your domain's DNS is managed (often your domain registrar or Cloudflare). Each row says whether it is live yet."
+msgstr "Aggiungi questi record dove viene gestito il DNS del tuo dominio (spesso il registrar del dominio o Cloudflare). Ogni riga indica se è già attivo."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:473
+msgid "Type"
+msgstr "Tipo"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:473
+msgid "Host"
+msgstr "Host"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:473
+msgid "Value"
+msgstr "Valore"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:473
+msgid "What it does"
+msgstr "A cosa serve"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:473
+msgid "Live?"
+msgstr "Attivo?"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:487
+msgid "Live"
+msgstr "Attivo"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:487
+msgid "Not yet"
+msgstr "Non ancora"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:494
+msgid "On Cloudflare, set the CNAME record to \"DNS only\" (grey cloud). Proxied, it cannot work."
+msgstr "Su Cloudflare, imposta il record CNAME su \"DNS only\" (nuvola grigia). Con il proxy attivo non può funzionare."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:505
+msgid "Not set up yet. Choose Repair to set them up now."
+msgstr "Non ancora configurati. Scegli Ripara per configurarli ora."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:510
+msgid "Transactional (receipts, reminders, password resets)"
+msgstr "Transazionali (ricevute, promemoria, reimpostazioni della password)"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:511
+msgid "Broadcasts (newsletters)"
+msgstr "Invii massivi (newsletter)"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:524
+msgid "Reporting"
+msgstr "Report attivi"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:524
+msgid "Not reporting"
+msgstr "Report non attivi"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:538
+msgid "On. Every email your site sends — booking confirmations, receipts, password resets, forms — goes through Postmark."
+msgstr "Attivo. Ogni email inviata dal sito (conferme di prenotazione, ricevute, reimpostazioni della password, moduli) passa da Postmark."
+
+#. translators: %s: plugin name(s).
+#: src/Mail/Admin/EmailDeliveryPage.php:546
+#, php-format
+msgid "%s is still active but no longer sends your mail. You can deactivate it."
+msgstr "%s è ancora attivo ma non invia più le tue email. Puoi disattivarlo."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:555
+msgid "Turn off"
+msgstr "Disattiva"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:563
+msgid "Today your site's own emails (bookings, receipts, password resets, forms) are sent by your web server."
+msgstr "Oggi le email del sito (prenotazioni, ricevute, reimpostazioni della password, moduli) vengono inviate dal tuo server web."
+
+#. translators: %s: plugin name(s), e.g. FluentSMTP.
+#: src/Mail/Admin/EmailDeliveryPage.php:566
+#, php-format
+msgid "Today your site's emails are sent by %s."
+msgstr "Oggi le email del sito vengono inviate da %s."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:573
+msgid "Available once setup is finished."
+msgstr "Disponibile al termine della configurazione."
+
+#. translators: %s: plugin name(s).
+#: src/Mail/Admin/EmailDeliveryPage.php:583
+#, php-format
+msgid "Deactivate %s first: it replaces WordPress's email function, so nothing else can send the site's mail while it is active."
+msgstr "Disattiva prima %s: sostituisce la funzione email di WordPress, quindi finché è attivo nient'altro può inviare le email del sito."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:584
+msgid "the other email plugin"
+msgstr "l'altro plugin email"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:593
+msgid "Send all site email through Postmark"
+msgstr "Invia tutte le email del sito tramite Postmark"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:630
+msgid "Last report: none yet. One arrives a few seconds after the first email on this stream."
+msgstr "Ultimo report: ancora nessuno. Ne arriva uno pochi secondi dopo la prima email su questo stream."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:634
+msgid "Delivered"
+msgstr "Consegna"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:635
+msgid "Opened"
+msgstr "Apertura"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:636
+msgid "Clicked"
+msgstr "Clic"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:637
+msgid "Bounced"
+msgstr "Mancato recapito"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:638
+msgid "Spam complaint"
+msgstr "Segnalazione di spam"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:639
+msgid "Unsubscribed"
+msgstr "Annullamento iscrizione"
+
+#. translators: 1: an event such as "Delivered", 2: a time span such as "3 minutes".
+#: src/Mail/Admin/EmailDeliveryPage.php:644
+#, php-format
+msgid "Last report: %1$s, %2$s ago"
+msgstr "Ultimo report: %1$s, %2$s fa"
+
+#: src/Mail/Admin/EmailDeliveryPage.php:664
+msgid "Your domain is set up, so Gather Grove no longer keeps your Postmark Account token — it opens your whole Postmark account and sending does not need it. You will only need it again to set up a different domain."
+msgstr "Il tuo dominio è configurato, quindi Gather Grove non conserva più il token dell'account Postmark: dà accesso all'intero account Postmark e non serve per inviare. Ti servirà di nuovo solo per configurare un dominio diverso."
+
+#: src/Mail/Admin/EmailDeliveryPage.php:670
+msgid "account token"
+msgstr "token dell'account"
+
+#: src/Mail/Connection.php:387
+msgid "Connected, but your sending domain is not set up yet."
+msgstr "Collegato, ma il tuo dominio di invio non è ancora configurato."
+
+#: src/Mail/Connection.php:389
+msgid "Waiting for your DNS records to go live. This usually takes a few minutes."
+msgstr "In attesa che i tuoi record DNS diventino attivi. Di solito richiede pochi minuti."
+
+#: src/Mail/Connection.php:391
+msgid "Your domain is verified. One test email left to prove the whole path works."
+msgstr "Il tuo dominio è verificato. Manca un’email di prova per dimostrare che l’intero percorso funziona."
+
+#: src/Mail/Connection.php:393
+msgid "Ready to send."
+msgstr "Pronto per inviare."
+
+#: src/Mail/Connection.php:395
+msgid "No sending provider connected yet."
+msgstr "Nessun provider di invio ancora collegato."
+
+#: src/Mail/Dns/DnsRecord.php:43
+msgid "Tells receiving mail servers your provider may send for you. If you already have an SPF record, add only the include: part to it — do not replace it."
+msgstr "Indica ai server di posta destinatari che il tuo provider può inviare per tuo conto. Se hai già un record SPF, aggiungi solo la parte include:, senza sostituirlo."
+
+#. translators: %s: the provider's own reason.
+#: src/Mail/Health.php:45
+#, php-format
+msgid "An email from your site was refused: %s"
+msgstr "Un'email del sito è stata rifiutata: %s"
+
+#: src/Mail/Health.php:51
+msgid "Your site sent email more than 30 minutes ago and Postmark has not reported back on it. Delivery reports may not be reaching your site. Open Email delivery and choose Repair."
+msgstr "Il sito ha inviato email più di 30 minuti fa e Postmark non ha ancora inviato alcun report. I report di consegna potrebbero non arrivare al sito. Apri Invio delle email e scegli Ripara."
+
+#. translators: %s: a message stream name, e.g. "outbound".
+#: src/Mail/Health.php:61
+#, php-format
+msgid "Delivery reports are not coming in for the %s stream. Open Email delivery and choose Repair."
+msgstr "Non arrivano report di consegna per lo stream %s. Apri Invio delle email e scegli Ripara."
+
+#: src/Mail/MailerDetector.php:108
+msgid "another plugin"
+msgstr "un altro plugin"
+
+#: src/Mail/Onboarding.php:85
+msgid "That is not a provider this version of Gather Grove can set up."
+msgstr "Questo provider non può essere configurato da questa versione di Gather Grove."
+
+#: src/Mail/Onboarding.php:105
+msgid "The key was accepted but could not be saved."
+msgstr "La chiave è stata accettata ma non è stato possibile salvarla."
+
+#: src/Mail/Onboarding.php:126
+msgid "Saved. This key is for the same Postmark server, so nothing else changed — your domain and your site's email carry on exactly as before."
+msgstr "Salvato. Questa chiave è per lo stesso server Postmark, quindi non è cambiato nient'altro: il dominio e le email del sito continuano esattamente come prima."
+
+#: src/Mail/Onboarding.php:147
+msgid "This key is for a different Postmark server, so setup starts again. Until it is finished, your site's email goes out through your web server's own mail."
+msgstr "Questa chiave è per un server Postmark diverso, quindi la configurazione riparte. Finché non è completata, le email del sito escono tramite il sistema di posta del tuo server web."
+
+#: src/Mail/Onboarding.php:287
+msgid "The saved key could not be read. Paste it again."
+msgstr "Impossibile leggere la chiave salvata. Incollala di nuovo."
+
+#: src/Mail/Onboarding.php:345
+msgid "Enter the domain your email should come from, like example.com."
+msgstr "Inserisci il dominio da cui dovrebbero provenire le tue email, ad esempio example.com."
+
+#: src/Mail/Onboarding.php:349
+msgid "That looks like an email address. Enter just the domain — the part after the @."
+msgstr "Sembra un indirizzo email. Inserisci solo il dominio: la parte dopo la @."
+
+#: src/Mail/Onboarding.php:353
+msgid "That is not a domain name."
+msgstr "Questo non è un nome di dominio."
+
+#. translators: %s: the domain the operator typed.
+#: src/Mail/Onboarding.php:360
+#, php-format
+msgid "“%s” is a local development address, so no email can ever be delivered from it. Use the real domain your studio sends from — the same one your website is on when it is live."
+msgstr "“%s” è un indirizzo di sviluppo locale, quindi nessuna email potrà mai essere consegnata da lì. Usa il dominio reale da cui invia il tuo studio: lo stesso su cui si trova il tuo sito quando è online."
+
+#: src/Mail/Onboarding.php:385
+msgid "Register a sending domain first."
+msgstr "Registra prima un dominio di invio."
+
+#: src/Mail/Onboarding.php:399
+msgid "Your domain is verified. To have Postmark check it again, paste your key once more with your Account token after it."
+msgstr "Il tuo dominio è verificato. Perché Postmark lo verifichi di nuovo, incolla ancora la chiave seguita dal token dell'account."
+
+#: src/Mail/Onboarding.php:457 src/Mail/Onboarding.php:509
+msgid "That is not an email address."
+msgstr "Questo non è un indirizzo email."
+
+#: src/Mail/Onboarding.php:476
+msgid "Saved. Send one more test, since the address changed."
+msgstr "Salvato. Invia un altro test, dato che l’indirizzo è cambiato."
+
+#: src/Mail/Onboarding.php:482
+msgid "Saved."
+msgstr "Salvato."
+
+#: src/Mail/Onboarding.php:529
+msgid "Your Gather Grove email setup works"
+msgstr "La configurazione email di Gather Grove funziona"
+
+#: src/Mail/Onboarding.php:530
+msgid "If you are reading this, your site can send email through your own provider. Nothing else to do."
+msgstr "Se stai leggendo questo messaggio, il sito può inviare email tramite il tuo provider. Non devi fare nient'altro."
+
+#. translators: %s: the provider's own explanation of the refusal.
+#: src/Mail/Onboarding.php:541
+#, php-format
+msgid "The test email was not accepted. %s"
+msgstr "L’email di prova non è stata accettata. %s"
+
+#: src/Mail/Onboarding.php:542
+msgid "The provider did not say why."
+msgstr "Il provider non ha indicato il motivo."
+
+#. translators: 1: the address the test went to, 2: the sending domain.
+#: src/Mail/Onboarding.php:564
+#, php-format
+msgid "Sent, and %1$s is on %2$s — so that proves your records are right, but not that your account can reach anyone else. Providers often let a new account email its own domain while it is still waiting to be approved. Send one more to an address somewhere else, like a personal Gmail: that is the one that proves your members will get their email."
+msgstr "Inviata, e %1$s è su %2$s: questo prova che i record sono corretti, ma non che il tuo account possa raggiungere chiunque altro. I provider spesso permettono a un account nuovo di scrivere al proprio dominio mentre è ancora in attesa di approvazione. Inviane un'altra a un indirizzo diverso, per esempio un Gmail personale: è questa la prova che i tuoi iscritti riceveranno le email."
+
+#. translators: %s: an email address.
+#: src/Mail/Onboarding.php:587
+#, php-format
+msgid "Sent. Check %s — if it arrived, your email is ready."
+msgstr "Inviata. Controlla %s: se è arrivata, le tue email sono pronte."
+
+#: src/Mail/Onboarding.php:650
+msgid "Site email is back to being sent the way it was before."
+msgstr "Le email del sito vengono di nuovo inviate come prima."
+
+#: src/Mail/Onboarding.php:657
+msgid "Finish setup first: a test email has to reach an address outside your domain."
+msgstr "Completa prima la configurazione: un'email di prova deve raggiungere un indirizzo esterno al tuo dominio."
+
+#. translators: %s: plugin name(s), e.g. "FluentSMTP".
+#: src/Mail/Onboarding.php:668
+#, php-format
+msgid "%s is handling your site's email in a way that cannot be shared. Deactivate it first, then switch this on."
+msgstr "%s gestisce le email del sito in un modo che non può essere condiviso. Disattivalo prima, poi attiva questa opzione."
+
+#: src/Mail/Onboarding.php:669
+msgid "Another plugin"
+msgstr "Un altro plugin"
+
+#: src/Mail/Onboarding.php:681
+msgid "All your site's email now goes through your provider."
+msgstr "Tutte le email del sito ora passano dal tuo provider."
+
+#. translators: %s: plugin name(s), e.g. "FluentSMTP".
+#: src/Mail/Onboarding.php:684
+#, php-format
+msgid "All your site's email now goes through your provider. %s is no longer needed for sending; you can deactivate it."
+msgstr "Tutte le email del sito ora passano dal tuo provider. %s non serve più per l'invio; puoi disattivarlo."
+
+#: src/Mail/Provider/PostmarkProvider.php:95
+msgid "The one we recommend. Setup is simple, delivery is excellent, and the free tier covers a small studio. Around $15/month once you outgrow it."
+msgstr "Quello che consigliamo. La configurazione è semplice, la consegna è eccellente e il piano gratuito basta per un piccolo studio. Circa 15 $/mese quando lo superi."
+
+#: src/Mail/Provider/PostmarkProvider.php:99
+msgid "Recommended — simplest setup, free to start"
+msgstr "Consigliato: configurazione più semplice, gratuito per iniziare"
+
+#: src/Mail/Provider/PostmarkProvider.php:107
+msgid "Your Server token, from Postmark under Servers → API Tokens. To let Gather Grove set your domain up for you, add your Account token after it separated by a colon — find it under Account → API Tokens."
+msgstr "Il tuo Server token, in Postmark sotto Servers → API Tokens. Per permettere a Gather Grove di configurare il dominio per te, aggiungi dopo di esso l'Account token, separato da due punti: lo trovi sotto Account → API Tokens."
+
+#: src/Mail/Provider/PostmarkProvider.php:161
+msgid "Setting your domain up automatically needs your Postmark Account token as well. Paste your key again as server-token:account-token — the Account token is under Account → API Tokens."
+msgstr "Per configurare automaticamente il dominio serve anche il tuo Account token di Postmark. Incolla di nuovo la chiave come server-token:account-token: l’Account token si trova in Account → API Tokens."
+
+#. translators: %s: the provider's own explanation.
+#: src/Mail/Provider/PostmarkProvider.php:199
+#, php-format
+msgid "The Server token works, but Postmark did not accept the second one. The Account token is a different value, under Account → API Tokens. Postmark said: %s"
+msgstr "Il Server token funziona, ma Postmark non ha accettato il secondo. L’Account token è un valore diverso, in Account → API Tokens. Postmark ha risposto: %s"
+
+#: src/Mail/Provider/PostmarkProvider.php:209
+msgid "Connected to Postmark. Gather Grove can set your sending domain up for you."
+msgstr "Collegato a Postmark. Gather Grove può configurare il dominio di invio per te."
+
+#: src/Mail/Provider/PostmarkProvider.php:210
+msgid "Connected to Postmark. Add your Account token too if you would like Gather Grove to set your domain up for you."
+msgstr "Collegato a Postmark. Aggiungi anche l'Account token se vuoi che Gather Grove configuri il dominio per te."
+
+#: src/Mail/Provider/PostmarkProvider.php:218
+msgid "Postmark did not accept that token. Make sure it is a Server token from Servers → API Tokens, not the Account token."
+msgstr "Postmark non ha accettato quel token. Assicurati che sia un Server token da Servers → API Tokens, non l’Account token."
+
+#: src/Mail/Provider/PostmarkProvider.php:287
+msgid "Domain registered with Postmark."
+msgstr "Dominio registrato su Postmark."
+
+#: src/Mail/Provider/PostmarkProvider.php:398
+msgid "Postmark checked your DNS and is still missing something. The table above shows which record it cannot see."
+msgstr "Postmark ha controllato il tuo DNS e manca ancora qualcosa. La tabella qui sopra mostra quale record non riesce a vedere."
+
+#: src/Mail/Provider/PostmarkProvider.php:405
+msgid "Postmark does not have this domain registered yet."
+msgstr "Postmark non ha ancora registrato questo dominio."
+
+#: src/Mail/Provider/PostmarkProvider.php:580
+msgid "This is not something you have set up wrongly: new Postmark accounts wait for approval before they can send to anyone outside your own domain. Ask Postmark to approve your account — it is a short form in their dashboard, and they usually answer the same day. Until they do, your studio cannot email its members."
+msgstr "Non è un errore di configurazione da parte tua: i nuovi account Postmark attendono l’approvazione prima di poter inviare a chiunque al di fuori del tuo dominio. Chiedi a Postmark di approvare il tuo account: è un breve modulo nella loro dashboard e di solito rispondono in giornata. Finché non lo fanno, il tuo studio non può inviare email ai suoi iscritti."
+
+#: src/Mail/Provider/PostmarkProvider.php:624
+msgid "Signs your emails so they are provably from you. This is a NEW record — if you already have other _domainkey records, from Google or Zoho or anyone else, leave them exactly as they are. Unlike SPF, every sender gets its own and they work side by side."
+msgstr "Firma le tue email in modo che sia dimostrabile che provengono da te. Questo è un record NUOVO: se hai già altri record _domainkey, di Google, Zoho o chiunque altro, lasciali esattamente come sono. A differenza di SPF, ogni mittente ha il proprio e funzionano fianco a fianco."
+
+#: src/Mail/Provider/PostmarkProvider.php:633
+msgid "Makes bounces come back to you, and stops \"via postmarkapp.com\" appearing next to your name."
+msgstr "Fa tornare a te i mancati recapiti ed evita che accanto al tuo nome compaia \"via postmarkapp.com\"."
+
+#. translators: %s: an HTTP error message.
+#: src/Mail/Provider/PostmarkProvider.php:647
+#: src/Mail/Webhooks/PostmarkWebhooks.php:278
+#, php-format
+msgid "Could not reach Postmark: %s"
+msgstr "Impossibile raggiungere Postmark: %s"
+
+#. translators: %s: the provider's own error message.
+#: src/Mail/Provider/PostmarkProvider.php:657
+#: src/Mail/Webhooks/PostmarkWebhooks.php:288
+#, php-format
+msgid "Postmark said: %s"
+msgstr "Postmark ha risposto: %s"
+
+#. translators: %d: an HTTP status code.
+#: src/Mail/Provider/PostmarkProvider.php:662
+#: src/Mail/Webhooks/PostmarkWebhooks.php:293
+#, php-format
+msgid "Postmark returned HTTP %d."
+msgstr "Postmark ha restituito HTTP %d."
+
+#. translators: %s: a file name.
+#: src/Mail/Router.php:367
+#, php-format
+msgid "The attachment %s could not be read, so the email was not sent."
+msgstr "Non è stato possibile leggere l'allegato %s, quindi l'email non è stata inviata."
+
+#: src/Mail/Router.php:391
+msgid "The email provider did not accept the message."
+msgstr "Il provider email non ha accettato il messaggio."
+
+#: src/Mail/Webhooks/PostmarkWebhooks.php:193
+msgid "The webhook is there but out of date, for example after the secret in its address was changed."
+msgstr "Il webhook esiste ma non è aggiornato, per esempio dopo che è stato cambiato il segreto nel suo indirizzo."
+
+#: src/Mail/Webhooks/PostmarkWebhooks.php:200
+msgid "Postmark is not reporting deliveries and bounces on this stream yet."
+msgstr "Postmark non segnala ancora consegne e mancati recapiti su questo stream."
+
+#: src/Mail/Webhooks/Receiver.php:116
+msgid "Not permitted."
+msgstr "Non consentito."
+
+#: src/Messages/SentTracker.php:247
+msgid "Another mail plugin handled this email and reported that it failed."
+msgstr "Un altro plugin di posta ha gestito questa email e ha segnalato che l'invio non è riuscito."
+
+#: src/Messages/SentTracker.php:283
+msgid "The email could not be sent."
+msgstr "Impossibile inviare l’email."
+
+#: src/Messages/WordPressMail.php:100
+msgid "Password reset"
+msgstr "Reimpostazione password"
+
+#: src/Messages/WordPressMail.php:101
+msgid "New account details"
+msgstr "Dati del nuovo account"
+
+#: src/Messages/WordPressMail.php:102
+msgid "Password changed"
+msgstr "Password cambiata"
+
+#: src/Messages/WordPressMail.php:103
+msgid "Email address changed"
+msgstr "Indirizzo email cambiato"
+
+#: src/Messages/WordPressMail.php:105
+msgid "Email address changed (to the new address)"
+msgstr "Indirizzo email cambiato (al nuovo indirizzo)"
+
+#: src/Messages/WordPressMail.php:106
+msgid "New user registered (to staff)"
+msgstr "Nuovo utente registrato (allo staff)"
+
+#: src/Messages/WordPressMail.php:107
+msgid "Password changed (to staff)"
+msgstr "Password cambiata (allo staff)"
+
+#: src/Messages/WordPressMail.php:108
+msgid "Site admin email changed"
+msgstr "Email dell'amministratore del sito cambiata"
+
+#: src/Messages/WordPressMail.php:109
+msgid "WordPress update notice"
+msgstr "Avviso di aggiornamento di WordPress"
+
+#: src/Messages/WordPressMail.php:110
+msgid "Plugin and theme update notice"
+msgstr "Avviso di aggiornamento di plugin e temi"
+
+#: src/Messages/WordPressMail.php:111
+msgid "Site error (recovery mode)"
+msgstr "Errore del sito (modalità di ripristino)"
+
+#: src/Messages/WordPressMail.php:112
+msgid "Privacy request confirmation"
+msgstr "Conferma della richiesta privacy"
+
+#: src/Messages/WordPressMail.php:113
+msgid "Privacy request confirmed (to staff)"
+msgstr "Richiesta privacy confermata (allo staff)"
+
+#: src/Messages/WordPressMail.php:114
+msgid "Personal data export ready"
+msgstr "Esportazione dei dati personali pronta"
+
+#: src/Messages/WordPressMail.php:115
+msgid "Personal data erased"
+msgstr "Dati personali cancellati"
+
+#: src/Messages/WordPressMail.php:116
+msgid "New comment"
+msgstr "Nuovo commento"
+
+#: src/Messages/WordPressMail.php:117
+msgid "Comment awaiting moderation"
+msgstr "Commento in attesa di moderazione"
+
+#: src/Player/Assets.php:58
+msgid "Seek"
+msgstr "Posizione di riproduzione"
+
+#: src/Player/Assets.php:59
+msgid "Mute"
+msgstr "Disattiva audio"
+
+#: src/Player/Assets.php:60
+msgid "Unmute"
+msgstr "Riattiva audio"
+
+#: src/Player/Assets.php:61
+msgid "Volume"
+msgstr "Volume"
+
+#: src/Player/Assets.php:62
+msgid "Playback speed"
+msgstr "Velocità di riproduzione"
+
+#: src/Player/Assets.php:63
+msgid "Full screen"
+msgstr "Schermo intero"
+
+#: src/Player/Assets.php:64
+msgid "Exit full screen"
+msgstr "Esci da schermo intero"
+
+#: src/Player/AudioPlayerWidget.php:24
+msgid "Audio Player"
+msgstr "Lettore audio"
+
+#: src/Player/MediaPlayerWidget.php:74
+msgid "Media"
+msgstr "Media"
+
+#: src/Player/MediaPlayerWidget.php:82
+msgid "File or URL"
+msgstr "File o URL"
+
+#: src/Player/MediaPlayerWidget.php:85
+msgid "Choose a file from your media library, or paste a direct link to one. YouTube and Vimeo links work too, but they play in that service's own player: the Gather Grove controls, including playback speed, only apply to files you host yourself."
+msgstr "Scegli un file dalla libreria media oppure incolla un link diretto a un file. Funzionano anche i link di YouTube e Vimeo, ma vengono riprodotti nel player del servizio: i controlli di Gather Grove, inclusa la velocità di riproduzione, valgono solo per i file che ospiti tu."
+
+#: src/Player/MediaPlayerWidget.php:124
+msgid "Choose a file to play."
+msgstr "Scegli un file da riprodurre."
+
+#: src/Player/Renderer.php:99
+msgid "Download this file"
+msgstr "Scarica questo file"
+
+#: src/Player/VideoPlayerWidget.php:24
+msgid "Video Player"
+msgstr "Lettore video"
+
+#: src/Portal/Shell/Bar.php:98
+msgid "Sections"
+msgstr "Sezioni"
+
+#: src/Portal/Shell/Bar.php:139
+msgid "Unread"
+msgstr "Non letti"
+
+#: src/Portal/Shell/MemberSurfaceMeta.php:108
+msgid "This page is part of the members' area"
+msgstr "Questa pagina fa parte dell'area iscritti"
+
+#: src/Portal/Shell/MemberSurfaceMeta.php:112
+msgid "Tick this for a page you built yourself that members use once they are signed in — an account page, a members' hub, a page holding a Gather Grove widget. Gather Grove already knows about the pages it created; this is how you tell it about yours."
+msgstr "Seleziona questa opzione per una pagina creata da te che gli iscritti usano dopo aver effettuato l'accesso: una pagina dell'account, un'area iscritti, una pagina con un widget Gather Grove. Gather Grove conosce già le pagine che ha creato; così gli fai conoscere le tue."
+
+#: src/Portal/Shell/MemberSurfaceMeta.php:116
+msgid "It changes nothing for signed-out visitors, and nothing on your ordinary pages."
+msgstr "Non cambia nulla per i visitatori non connessi, né per le tue pagine normali."
+
+#: src/Portal/Shell/NavMenu.php:107
+msgid "No Gather Grove sections are available yet. A section appears here once the page it points at has been set."
+msgstr "Non ci sono ancora sezioni Gather Grove disponibili. Una sezione compare qui quando la pagina a cui rimanda è stata impostata."
+
+#: src/Portal/Shell/NavMenu.php:138
+msgid "Add to Menu"
+msgstr "Aggiungi al menu"
+
+#: src/Portal/Shell/Switcher.php:123
+msgid "Nothing here yet."
+msgstr "Ancora niente qui."
+
+#: src/Portal/Shell/Switcher.php:124
+msgid "Filter…"
+msgstr "Filtra…"
+
+#: src/Portal/Shell/Switcher.php:126
+msgid "Browse all →"
+msgstr "Vedi tutto →"
+
+#. translators: %s: the studio's short name.
+#: src/Pwa/Install.php:319
+#, php-format
+msgid "Add %s to your home screen — it opens full screen, like an app."
+msgstr "Aggiungi %s alla schermata Home: si apre a schermo intero, come un'app."
+
+#: src/Pwa/Install.php:327
+msgid "Add to home screen"
+msgstr "Aggiungi alla schermata Home"
+
+#: src/Pwa/Install.php:336
+msgid "On iPhone: tap the Share button below, then “Add to Home Screen”."
+msgstr "Su iPhone: tocca il pulsante Condividi qui sotto, poi “Aggiungi alla schermata Home”."
+
+#: src/Pwa/Install.php:339
+msgid "Not now"
+msgstr "Non ora"
+
+#: src/Pwa/Offline.php:109
+msgid "You’re offline"
+msgstr "Sei offline"
+
+#: src/Pwa/Offline.php:166
+msgid "This page needs a connection. Everything will be here when you’re back."
+msgstr "Questa pagina ha bisogno di una connessione. Troverai tutto qui quando sarai di nuovo online."
+
+#: src/Pwa/Offline.php:167 src/Reports/Assets.php:116
+#: assets/admin/js/gg-reports.js:230
+msgid "Try again"
+msgstr "Riprova"
+
+#: src/Pwa/Push/Notifier.php:203
+msgid "Someone"
+msgstr "Qualcuno"
+
+#. translators: %s: the sender's display name.
+#: src/Pwa/Push/Notifier.php:209
+#, php-format
+msgid "%s sent you a message"
+msgstr "%s ti ha inviato un messaggio"
+
+#: src/Pwa/Push/Subscribe.php:119
+msgid "Get a nudge when someone writes to you"
+msgstr "Ricevi un avviso quando qualcuno ti scrive"
+
+#: src/Pwa/Push/Subscribe.php:122
+msgid "Notifications are on for this device."
+msgstr "Le notifiche sono attive su questo dispositivo."
+
+#: src/Reports/Assets.php:99
+msgid "Comparison"
+msgstr "Confronto"
+
+#: src/Reports/Assets.php:115 src/Reports/Renderer.php:174
+#: assets/admin/js/gg-reports.js:225
+msgid "This report could not load. Try again in a moment."
+msgstr "Non è stato possibile caricare questo report. Riprova tra un momento."
+
+#: src/Reports/DateRange.php:219
+msgid "Today"
+msgstr "Oggi"
+
+#: src/Reports/DateRange.php:220
+msgid "This week"
+msgstr "Questa settimana"
+
+#: src/Reports/DateRange.php:221
+msgid "This month"
+msgstr "Questo mese"
+
+#: src/Reports/DateRange.php:222
+msgid "This quarter"
+msgstr "Questo trimestre"
+
+#: src/Reports/DateRange.php:223
+msgid "This year"
+msgstr "Quest'anno"
+
+#: src/Reports/DateRange.php:224
+msgid "Last 30 days"
+msgstr "Ultimi 30 giorni"
+
+#: src/Reports/DateRange.php:225
+msgid "Last 90 days"
+msgstr "Ultimi 90 giorni"
+
+#: src/Reports/DateRange.php:226
+msgid "Last 365 days"
+msgstr "Ultimi 365 giorni"
+
+#. translators: %s: a full month name, e.g. "Last September".
+#: src/Reports/DateRange.php:228
+#, php-format
+msgid "Last %s"
+msgstr "%s scorso"
+
+#: src/Reports/DateRange.php:231
+msgid "Custom range"
+msgstr "Intervallo personalizzato"
+
+#: src/Reports/DateRange.php:247
+msgid "yesterday"
+msgstr "ieri"
+
+#: src/Reports/DateRange.php:249
+msgid "last week"
+msgstr "la settimana scorsa"
+
+#. translators: %d: a number of days, e.g. "the previous 30 days".
+#: src/Reports/DateRange.php:264
+#, php-format
+msgid "the previous %d days"
+msgstr "i %d giorni precedenti"
+
+#: src/Reports/DateRange.php:285
+msgid "the previous period"
+msgstr "il periodo precedente"
+
+#. translators: 1: start date, 2: end date.
+#: src/Reports/DateRange.php:301
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#. translators: 1: a quarter number 1-4, 2: a year.
+#: src/Reports/DateRange.php:423
+#, php-format
+msgid "Q%1$d %2$d"
+msgstr "T%1$d %2$d"
+
+#: src/Reports/Export.php:94
+msgid "You are not allowed to export reports."
+msgstr "Non hai i permessi per esportare i report."
+
+#: src/Reports/Export.php:102
+msgid "That report cannot be exported."
+msgstr "Questo report non può essere esportato."
+
+#: src/Reports/Export.php:149
+msgid "Metric"
+msgstr "Metrica"
+
+#: src/Reports/Export.php:159 src/Reports/Renderer.php:382
+msgid "Period"
+msgstr "Periodo"
+
+#. translators: %s: the comparison period, e.g. "April".
+#: src/Reports/Format.php:162
+#, php-format
+msgid "Same as %s"
+msgstr "Come %s"
+
+#. translators: %s: a number of percentage points, e.g. "4" in "4 pts".
+#: src/Reports/Format.php:183
+#, php-format
+msgid "%s pts"
+msgstr "%s punti"
+
+#: src/Reports/Format.php:193
+msgid "No earlier data"
+msgstr "Nessun dato precedente"
+
+#. translators: 1: an arrow, ↑ or ↓, 2: the size of the change, e.g. "18%", 3: the comparison period, e.g. "April".
+#: src/Reports/Format.php:212
+#, php-format
+msgid "%1$s %2$s vs %3$s"
+msgstr "%1$s %2$s rispetto a %3$s"
+
+#. translators: %s: a number of millions, e.g. "1.2" in "1.2M".
+#: src/Reports/Format.php:268
+#, php-format
+msgid "%sM"
+msgstr "%s Mln"
+
+#. translators: %s: a number of thousands, e.g. "12.4" in "12.4K".
+#: src/Reports/Format.php:273
+#, php-format
+msgid "%sK"
+msgstr "%s mila"
+
+#. translators: %s: a number of minutes.
+#: src/Reports/Format.php:285
+#, php-format
+msgid "%s min"
+msgstr "%s min"
+
+#. translators: %s: a number of hours.
+#: src/Reports/Format.php:292
+#, php-format
+msgid "%s h"
+msgstr "%s h"
+
+#. translators: 1: a number of hours, 2: a number of minutes.
+#: src/Reports/Format.php:295
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s h %2$s min"
+
+#. translators: %s: a number of days.
+#: src/Reports/Format.php:299
+#, php-format
+msgid "%s days"
+msgstr "%s giorni"
+
+#: src/Reports/Groups.php:80
+msgid "Overview"
+msgstr "Panoramica"
+
+#: src/Reports/Groups.php:82
+msgid "Money"
+msgstr "Incassi"
+
+#: src/Reports/Groups.php:84
+msgid "Clients & members"
+msgstr "Clienti e iscritti"
+
+#. translators: %s: the studio's plural word for classes, e.g. "Sessions".
+#: src/Reports/Groups.php:89
+#, php-format
+msgid "%s & appointments"
+msgstr "%s e appuntamenti"
+
+#: src/Reports/Groups.php:93
+msgid "Classes & appointments"
+msgstr "Lezioni e appuntamenti"
+
+#: src/Reports/Groups.php:95
+msgid "Courses"
+msgstr "Corsi"
+
+#: src/Reports/Groups.php:97
+msgid "Community"
+msgstr "Community"
+
+#: src/Reports/Groups.php:99
+msgid "Marketing"
+msgstr "Marketing"
+
+#: src/Reports/Groups.php:115
+msgid "How are we doing, at a glance?"
+msgstr "Come stiamo andando, a colpo d'occhio?"
+
+#: src/Reports/Groups.php:117
+msgid "What came in, what is owed, what went back?"
+msgstr "Cosa è entrato, cosa è dovuto, cosa è stato restituito?"
+
+#: src/Reports/Groups.php:119
+msgid "Who are our people, and are they staying?"
+msgstr "Chi sono le nostre persone, e restano?"
+
+#: src/Reports/Groups.php:121
+msgid "Are classes filling, and do people show up?"
+msgstr "Le lezioni si riempiono, e le persone si presentano?"
+
+#: src/Reports/Groups.php:123
+msgid "Are people enrolling, progressing and finishing?"
+msgstr "Le persone si iscrivono, progrediscono e completano?"
+
+#: src/Reports/Groups.php:125
+msgid "Is the community alive?"
+msgstr "La community è viva?"
+
+#: src/Reports/Groups.php:127
+msgid "What is bringing people in?"
+msgstr "Cosa porta nuove persone?"
+
+#: src/Reports/Groups.php:129
+msgid "What is the staff doing, and what are they owed?"
+msgstr "Cosa sta facendo lo staff, e quanto gli è dovuto?"
+
+#: src/Reports/Hub.php:120 src/Reports/Hub.php:121 src/Reports/Hub.php:261
+msgid "Reports"
+msgstr "Report"
+
+#: src/Reports/Hub.php:265
+msgid "You are not allowed to view reports."
+msgstr "Non hai i permessi per visualizzare i report."
+
+#: src/Reports/Hub.php:270
+msgid "No reports yet."
+msgstr "Ancora nessun report."
+
+#: src/Reports/Hub.php:270
+msgid "Reports appear here as your Gather Grove plugins record activity."
+msgstr "I report compaiono qui man mano che i tuoi plugin Gather Grove registrano attività."
+
+#. translators: %s: a report group, e.g. "Money".
+#: src/Reports/Hub.php:403
+#, php-format
+msgid "← Back to %s"
+msgstr "← Torna a %s"
+
+#: src/Reports/Hub.php:466
+msgid "Location"
+msgstr "Sede"
+
+#: src/Reports/Hub.php:468 src/Reports/Renderer.php:155
+msgid "All locations"
+msgstr "Tutte le sedi"
+
+#: src/Reports/Hub.php:472
+msgid "Show"
+msgstr "Mostra"
+
+#: src/Reports/Hub.php:500
+msgid "Date range"
+msgstr "Intervallo di date"
+
+#: src/Reports/Hub.php:508
+msgid "From"
+msgstr "Da"
+
+#: src/Reports/Hub.php:509
+msgid "To"
+msgstr "A"
+
+#: src/Reports/Hub.php:512 src/Reports/Renderer.php:564
+msgid "Apply"
+msgstr "Applica"
+
+#: src/Reports/Hub.php:526
+msgid "Report groups"
+msgstr "Gruppi di report"
+
+#. translators: %s: the comparison period, e.g. "September" or "the previous 30 days".
+#: src/Reports/Query.php:317
+#, php-format
+msgid "vs %s"
+msgstr "rispetto a %s"
+
+#: src/Reports/Renderer.php:180
+msgid "Numbers appear here as soon as there is activity to count."
+msgstr "I numeri compaiono qui non appena c'è attività da contare."
+
+#: src/Reports/Renderer.php:182
+msgid "Nothing to report yet."
+msgstr "Ancora niente da segnalare."
+
+#: src/Reports/Renderer.php:214
+msgid "Headline numbers"
+msgstr "Numeri principali"
+
+#: src/Reports/Renderer.php:226
+msgid "No data in this range. Try expanding the date selector above."
+msgstr "Nessun dato in questo intervallo. Prova ad ampliare il selettore di date qui sopra."
+
+#: src/Reports/Renderer.php:248
+msgid "What this means"
+msgstr "Cosa significa"
+
+#: src/Reports/Renderer.php:306
+msgid "Nothing in this range"
+msgstr "Niente in questo intervallo"
+
+#: src/Reports/Renderer.php:447
+msgid "Actions"
+msgstr "Azioni"
+
+#. translators: %s: the number of rows, e.g. "View all 132".
+#: src/Reports/Renderer.php:477
+#, php-format
+msgid "View all %s"
+msgstr "Vedi tutti (%s)"
+
+#: src/Reports/Renderer.php:504
+msgid "Export CSV"
+msgstr "Esporta CSV"
+
+#: src/Reports/Renderer.php:509
+msgid "Export PNG"
+msgstr "Esporta PNG"
+
+#: src/Reports/Renderer.php:556
+msgid "All"
+msgstr "Tutti"
+
+#: src/Reports/Renderer.php:581
+msgid "Pages"
+msgstr "Pagine"
+
+#. translators: 1: first row number, 2: last row number, 3: total rows.
+#: src/Reports/Renderer.php:585
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr "Visualizzati %1$s–%2$s di %3$s"
+
+#: src/Reports/Renderer.php:593
+msgid "Previous"
+msgstr "Precedente"
+
+#: src/Reports/Rest.php:206
+msgid "report section"
+msgstr "sezione del report"
+
+#: src/Reports/Rest.php:211
+msgid "Unknown location."
+msgstr "Sede sconosciuta."
+
+#. translators: %s: comma-separated parameter names.
+#: src/Reports/Rest.php:231
+#, php-format
+msgid "Invalid parameter(s): %s"
+msgstr "Parametri non validi: %s"
+
+#: src/REST/Errors.php:96
+msgid "You do not have permission to do that."
+msgstr "Non hai i permessi per farlo."
+
+#: src/REST/Errors.php:110
+msgid "Authentication required."
+msgstr "Autenticazione richiesta."
+
+#. translators: %s: resource name (e.g., "form", "entry").
+#: src/REST/Errors.php:126
+#, php-format
+msgid "%s not found."
+msgstr "%s non trovato."
+
+#: src/REST/Errors.php:142
+msgid "Something went wrong."
+msgstr "Si è verificato un errore."
+
+#: src/REST/Errors.php:156
+msgid "Too many requests. Please wait a moment and try again."
+msgstr "Troppe richieste. Attendi un momento e riprova."
+
+#: src/REST/Errors.php:178
+msgid "One or more fields are invalid."
+msgstr "Uno o più campi non sono validi."
+
+#. translators: %s: how long until the visitor may try again, e.g. "12 mins".
+#: src/Security/LoginThrottle.php:90
+#, php-format
+msgid "<strong>Error:</strong> Too many failed login attempts. Please try again in %s."
+msgstr "<strong>Errore:</strong> troppi tentativi di accesso non riusciti. Riprova tra %s."
+
+#: src/Security/UserEnumeration.php:82
+msgid "Sorry, you are not allowed to list users."
+msgstr "Non hai i permessi per elencare gli utenti."
+
+#. translators: %s: invalid settings key
+#: src/Settings/SettingsManager.php:268
+#, php-format
+msgid "Invalid settings key: \"%s\". Expected \"group.field\" format."
+msgstr "Chiave di impostazione non valida: \"%s\". Formato previsto: \"group.field\"."
+
+#: src/Site/CronGate.php:208
+msgid "Held by Gather Grove: this site looks like a copy, so automatic jobs are paused. A replacement was scheduled."
+msgstr "Trattenuto da Gather Grove: questo sito sembra una copia, quindi le attività automatiche sono in pausa. È stata pianificata una sostituzione."
+
+#. translators: %s: the site's name.
+#: src/Site/Identity.php:383
+#, php-format
+msgid "[%s] Gather Grove paused automatic jobs on this site"
+msgstr "[%s] Gather Grove ha messo in pausa le attività automatiche su questo sito"
+
+#. translators: %s: the site's current address.
+#: src/Site/Identity.php:390
+#, php-format
+msgid "Gather Grove paused automatic jobs on %s."
+msgstr "Gather Grove ha messo in pausa le attività automatiche su %s."
+
+#: src/Site/Identity.php:394 src/Site/Notices.php:172
+msgid "Until you say which this is, scheduled emails, reminders, renewals, late fees and syncs are on hold. Anything you do by hand still works."
+msgstr "Finché non indichi di quale sito si tratta, email programmate, promemoria, rinnovi, penali per ritardo e sincronizzazioni restano in sospeso. Tutto ciò che fai manualmente continua a funzionare."
+
+#: src/Site/Identity.php:397
+msgid "If this is your live site, sign in and click \"This is the live site now\" on any admin screen:"
+msgstr "Se questo è il tuo sito live, accedi e fai clic su \"Questo è ora il sito live\" in una qualsiasi schermata di amministrazione:"
+
+#: src/Site/Identity.php:400
+msgid "If it is a copy (staging, a test site, the old host), click \"This is a copy, keep it paused\". Nothing else is needed."
+msgstr "Se è una copia (staging, un sito di prova, il vecchio hosting), fai clic su \"Questa è una copia, lasciala in pausa\". Non serve altro."
+
+#: src/Site/KeyCanary.php:267
+msgid "Links already sent by email (sign-in, unsubscribe and similar links) stop working; new ones work"
+msgstr "I link già inviati via email (accesso, annullamento dell'iscrizione e simili) smettono di funzionare; quelli nuovi funzionano"
+
+#: src/Site/KeyCanary.php:274
+msgid "Email delivery: the email provider key"
+msgstr "Invio delle email: la chiave del provider email"
+
+#: src/Site/Notices.php:81
+msgid "GATHER_GROVE_SITE_LIVE is set to false in wp-config.php."
+msgstr "GATHER_GROVE_SITE_LIVE è impostato su false in wp-config.php."
+
+#. translators: %s: the WordPress environment type, e.g. "staging".
+#: src/Site/Notices.php:87
+#, php-format
+msgid "WordPress reports this as a %s site."
+msgstr "WordPress indica che questo è un sito %s."
+
+#. translators: 1: the address the site used to be at, 2: the address it is at now.
+#: src/Site/Notices.php:94
+#, php-format
+msgid "It used to be at %1$s and is now at %2$s."
+msgstr "Prima si trovava su %1$s e ora si trova su %2$s."
+
+#: src/Site/Notices.php:108
+msgid "This site’s security keys changed."
+msgstr "Le chiavi di sicurezza di questo sito sono cambiate."
+
+#: src/Site/Notices.php:110
+msgid "Anything Gather Grove encrypted with the old keys can’t be read any more:"
+msgstr "Tutto ciò che Gather Grove ha cifrato con le vecchie chiavi non può più essere letto:"
+
+#: src/Site/Notices.php:116
+msgid "Reconnect"
+msgstr "Ricollega"
+
+#: src/Site/Notices.php:120
+msgid "Anything else a Gather Grove plugin connected or encrypted before the change."
+msgstr "Qualsiasi altra cosa che un plugin Gather Grove ha collegato o cifrato prima della modifica."
+
+#: src/Site/Notices.php:123
+msgid "If you moved hosts, the fix is to copy the old keys into wp-config.php (from the old host’s wp-config.php). The list will clear by itself. If the change was on purpose, reconnect each item, then click “I’ve reconnected everything”."
+msgstr "Se hai cambiato hosting, la soluzione è copiare le vecchie chiavi in wp-config.php (dal wp-config.php del vecchio hosting). L'elenco si svuoterà da solo. Se la modifica era voluta, ricollega ogni elemento, poi fai clic su “Ho ricollegato tutto”."
+
+#. translators: %s: comma-separated wp-config.php constant names, e.g. "AUTH_KEY, NONCE_SALT".
+#: src/Site/Notices.php:128
+#, php-format
+msgid "Changed: %s"
+msgstr "Cambiate: %s"
+
+#: src/Site/Notices.php:137
+msgid "I’ve reconnected everything"
+msgstr "Ho ricollegato tutto"
+
+#. translators: %s: the live site's address.
+#: src/Site/Notices.php:156
+#, php-format
+msgid "Copy of %s — automatic jobs paused."
+msgstr "Copia di %s: attività automatiche in pausa."
+
+#: src/Site/Notices.php:162
+msgid "Change"
+msgstr "Cambia"
+
+#: src/Site/Notices.php:168
+msgid "Gather Grove paused automatic jobs on this site."
+msgstr "Gather Grove ha messo in pausa le attività automatiche su questo sito."
+
+#: src/Site/Notices.php:176
+msgid "Remove the constant, or set it to true, when this is the live site."
+msgstr "Rimuovi la costante, o impostala su true, quando questo è il sito live."
+
+#: src/Site/Notices.php:182
+msgid "This is the live site now"
+msgstr "Questo è ora il sito live"
+
+#: src/Site/Notices.php:183
+msgid "This is a copy, keep it paused"
+msgstr "Questa è una copia, lasciala in pausa"
+
+#: src/Site/Notices.php:207 src/Site/Notices.php:233
+msgid "Sorry, you are not allowed to do that."
+msgstr "Non hai i permessi per farlo."
+
+#: src/Vocabulary/WordingPage.php:212 src/Vocabulary/WordingPage.php:213
+#: src/Vocabulary/WordingPage.php:448
+msgid "Wording"
+msgstr "Testi"
+
+#: src/Vocabulary/WordingPage.php:307 src/Vocabulary/WordingPage.php:453
+msgid "You are not allowed to change the wording."
+msgstr "Non hai i permessi per modificare i testi."
+
+#: src/Vocabulary/WordingPage.php:308
+msgid "Wording not saved"
+msgstr "Testi non salvati"
+
+#: src/Vocabulary/WordingPage.php:377
+msgid "Your wording was not saved: this page had been open too long. Please make your changes again and save."
+msgstr "I tuoi testi non sono stati salvati: questa pagina è rimasta aperta troppo a lungo. Ripeti le modifiche e salva."
+
+#: src/Vocabulary/WordingPage.php:381
+msgid "Set back to the default wording."
+msgstr "Ripristinati i testi predefiniti."
+
+#: src/Vocabulary/WordingPage.php:386
+msgid "Wording saved."
+msgstr "Testi salvati."
+
+#: src/Vocabulary/WordingPage.php:387
+msgid "Wording saved, except as noted below."
+msgstr "Testi salvati, tranne dove indicato qui sotto."
+
+#. translators: %s: comma-separated list of term names.
+#: src/Vocabulary/WordingPage.php:405
+#, php-format
+msgid "Not saved for %s: the “in a sentence” wording has to be the same word with different capitals. To use a different word, change the word itself."
+msgstr "Non salvato per %s: il testo “in una frase” deve essere la stessa parola con maiuscole diverse. Per usare una parola diversa, modifica la parola stessa."
+
+#: src/Vocabulary/WordingPage.php:462
+msgid "Make every word your members read your own. Leave a field blank to keep the wording shown in grey. Changes apply across every Gather Grove plugin — pages, emails and the member area."
+msgstr "Rendi tue tutte le parole che leggono i tuoi iscritti. Lascia un campo vuoto per mantenere il testo mostrato in grigio. Le modifiche valgono in tutti i plugin Gather Grove: pagine, email e area iscritti."
+
+#: src/Vocabulary/WordingPage.php:467
+msgid "None of your Gather Grove plugins has any wording to change yet."
+msgstr "Nessuno dei tuoi plugin Gather Grove ha ancora testi da modificare."
+
+#: src/Vocabulary/WordingPage.php:484
+msgid "Jump to a plugin"
+msgstr "Vai a un plugin"
+
+#: src/Vocabulary/WordingPage.php:588 src/Vocabulary/WordingPage.php:726
+msgid "Changed"
+msgstr "Modificato"
+
+#: src/Vocabulary/WordingPage.php:600
+msgid "One"
+msgstr "Uno"
+
+#: src/Vocabulary/WordingPage.php:609
+msgid "More than one"
+msgstr "Più di uno"
+
+#: src/Vocabulary/WordingPage.php:623
+msgid "Phrasing"
+msgstr "Formulazione"
+
+#. translators: 1: phrase-set name, 2: an example phrase from it.
+#: src/Vocabulary/WordingPage.php:629
+#, php-format
+msgid "%1$s — “%2$s”"
+msgstr "%1$s — “%2$s”"
+
+#. translators: 1: the plural as a heading shows it, 2: the singular with its article as running text shows it (e.g. "a session").
+#: src/Vocabulary/WordingPage.php:639
+#, php-format
+msgid "Reads as “%1$s” in a heading and “… %2$s …” mid-sentence."
+msgstr "Appare come “%1$s” in un titolo e “… %2$s …” all'interno di una frase."
+
+#: src/Vocabulary/WordingPage.php:666
+msgid "How it reads mid-sentence"
+msgstr "Come appare all'interno di una frase"
+
+#: src/Vocabulary/WordingPage.php:670
+msgid "Keep my capitals mid-sentence — it is a name"
+msgstr "Mantieni le mie maiuscole all'interno della frase: è un nome"
+
+#: src/Vocabulary/WordingPage.php:677
+msgid "One, in a sentence"
+msgstr "Uno, in una frase"
+
+#: src/Vocabulary/WordingPage.php:686
+msgid "More than one, in a sentence"
+msgstr "Più di uno, in una frase"
+
+#: src/Vocabulary/WordingPage.php:693
+msgid "Only to change capitals — e.g. “Zoom room” rather than “zoom room”. Same word as above."
+msgstr "Solo per cambiare le maiuscole: ad es. “Zoom room” invece di “zoom room”. Stessa parola di sopra."
+
+#: src/Vocabulary/WordingPage.php:697
+msgid "Before it"
+msgstr "Prima della parola"
+
+#. translators: %s: the article chosen automatically, "a" or "an".
+#: src/Vocabulary/WordingPage.php:700
+#, php-format
+msgid "Automatic (%s)"
+msgstr "Automatico (%s)"
+
+#: src/Vocabulary/WordingPage.php:704
+msgid "For words like “hour” (an) or “university” (a)."
+msgstr "Per parole come “hour” (an) o “university” (a)."
+
+#: src/Vocabulary/WordingPage.php:740
+msgid "You can use:"
+msgstr "Puoi usare:"
+
+#: src/Vocabulary/WordingPage.php:782
+msgid "Save wording"
+msgstr "Salva i testi"
+
+#: src/Vocabulary/WordingPage.php:792
+msgid "Reset to default"
+msgstr "Ripristina predefinito"

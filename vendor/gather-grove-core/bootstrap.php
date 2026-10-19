@@ -116,6 +116,14 @@ if ( is_file( $gg_core_action_scheduler ) ) {
  * at :20 arrive after the registry exists (admin-shell-contract.md §2, §7).
  */
 if ( function_exists( 'add_action' ) ) {
+	/*
+	 * Core's own translations (0.83.0) — the `gather-grove-core` domain, from
+	 * THIS (winning) copy's languages/ on init:1, unless a language pack in
+	 * wp-content/languages/plugins/ already supplies it. Before 0.83.0 nothing
+	 * loaded the domain and every core string rendered English.
+	 */
+	\GatherGrove\Core\I18n\Translations::register_hooks();
+
 	add_action(
 		'plugins_loaded',
 		array( \GatherGrove\Core\Admin\Shell\Bootstrap::class, 'boot' ),
@@ -291,6 +299,17 @@ if ( function_exists( 'add_action' ) ) {
 	 * Identity\EmailChange::apply() fire the event themselves.
 	 */
 	\GatherGrove\Core\Identity\EmailChange::register_hooks();
+
+	/*
+	 * Member deletion (0.82.0, member lifecycle spec §3.2): turns WordPress's
+	 * delete_user / wpmu_delete_user / deleted_user into
+	 * `gather_grove/member/deleting` (the account still readable) and
+	 * `gather_grove/member/deleted` (with a snapshot), and prints every
+	 * plugin's "before you delete" message on wp-admin's
+	 * delete-confirmation screen. Wired from the winning copy only, so each
+	 * deletion fires once however many plugins vendor core.
+	 */
+	\GatherGrove\Core\Identity\MemberDeletion::register_hooks();
 
 	/*
 	 * Interactive widgets (0.72.0, courses-interactive spec Part 1): the

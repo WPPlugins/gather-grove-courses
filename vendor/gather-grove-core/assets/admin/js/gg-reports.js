@@ -24,6 +24,11 @@
 
 	var config = window.ggReportsConfig || {};
 	var i18n = config.i18n || {};
+	// 0.83.0: the fallbacks below translate too (wp-i18n + core's JSON), for
+	// the page that prints the hub without its config. Identity without wp.i18n.
+	var __ = window.wp && window.wp.i18n ? window.wp.i18n.__ : function ( text ) {
+		return text;
+	};
 
 	var TIMEOUT_MS = 20000;
 	var BACKOFF_START_MS = 1000;
@@ -217,12 +222,12 @@
 		body.innerHTML = '';
 		var p = document.createElement( 'p' );
 		p.className = 'gg-reports-empty gg-reports-empty--error';
-		p.textContent = i18n.error || 'This report could not load. Try again in a moment.';
+		p.textContent = i18n.error || __( 'This report could not load. Try again in a moment.', 'gather-grove-core' );
 		var button = document.createElement( 'button' );
 		button.type = 'button';
 		button.className = 'button button-small';
 		button.setAttribute( 'data-gg-report-retry', '' );
-		button.textContent = i18n.retry || 'Try again';
+		button.textContent = i18n.retry || __( 'Try again', 'gather-grove-core' );
 		body.appendChild( p );
 		body.appendChild( button );
 	}

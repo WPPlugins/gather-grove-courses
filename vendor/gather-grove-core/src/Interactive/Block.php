@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace GatherGrove\Core\Interactive;
 
 use GatherGrove\Core\Core;
+use GatherGrove\Core\I18n\Translations;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,10 +52,13 @@ final class Block {
 		wp_register_script(
 			self::EDITOR_SCRIPT,
 			Core::asset_url( 'assets/js/gg-interactive-block.js' ),
-			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-api-fetch' ),
+			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-api-fetch', 'wp-i18n' ),
 			Core::VERSION,
 			true
 		);
+		// 0.83.0: the script's own fallbacks go through wp.i18n (the labels
+		// themselves still arrive translated in window.ggInteractiveBlock).
+		Translations::script( self::EDITOR_SCRIPT );
 
 		register_block_type(
 			self::NAME,

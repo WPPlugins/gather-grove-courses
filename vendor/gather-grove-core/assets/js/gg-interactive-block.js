@@ -18,6 +18,10 @@
 
 	var cfg = window.ggInteractiveBlock || {};
 	var i18n = cfg.i18n || {};
+	// 0.83.0: wp-i18n is a declared dependency; core's JSON translates this.
+	var __ = wp.i18n ? wp.i18n.__ : function ( text ) {
+		return text;
+	};
 	var widgets = Array.isArray( cfg.widgets ) ? cfg.widgets : [];
 	var h = wp.element.createElement;
 	var useState = wp.element.useState;
@@ -346,7 +350,7 @@
 
 	wp.blocks.registerBlockType( 'gather-grove/interactive', {
 		apiVersion: 3,
-		title: i18n.title || 'Interactive',
+		title: i18n.title || __( 'Interactive', 'gather-grove-core' ),
 		description: i18n.description,
 		category: 'widgets',
 		icon: 'welcome-learn-more',

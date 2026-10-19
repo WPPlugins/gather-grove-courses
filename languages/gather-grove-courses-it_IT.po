@@ -1,0 +1,4250 @@
+# Italian translation of Gather Grove courses.
+# This file is distributed under the GPL v2 or later.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: gather-grove-courses\n"
+"Report-Msgid-Bugs-To: https://gathergrove.io/support\n"
+"POT-Creation-Date: 2026-10-18 00:00+0000\n"
+"PO-Revision-Date: 2026-10-18 12:00+0000\n"
+"Last-Translator: Gather Grove <hello@gathergrove.io>\n"
+"Language-Team: Italian <hello@gathergrove.io>\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: gather-grove-courses\n"
+
+#. Plugin Name of the plugin
+#: gather-grove-courses.php
+#: src/Admin/Menu.php:234
+#: src/Admin/Menu.php:235
+#: src/Elementor/ElementorManager.php:176
+msgid "Gather Grove Courses"
+msgstr "Gather Grove Courses"
+
+#. Plugin URI of the plugin
+#: gather-grove-courses.php
+msgid "https://gathergrove.io/courses"
+msgstr "https://gathergrove.io/courses"
+
+#. Description of the plugin
+#: gather-grove-courses.php
+msgid "The on-demand learning layer of the Gather Grove studio ecosystem — courses, cohorts, drip release, and the live-class attendance handshake with Gather Grove Booking."
+msgstr "Il livello di apprendimento on demand dell'ecosistema per studi Gather Grove: corsi, gruppi, rilascio progressivo e il collegamento delle presenze alle lezioni dal vivo con Gather Grove Booking."
+
+#. Author of the plugin
+#: gather-grove-courses.php
+msgid "Rob Hewitt / Gather Grove"
+msgstr "Rob Hewitt / Gather Grove"
+
+#. Author URI of the plugin
+#: gather-grove-courses.php
+msgid "https://gathergrove.io"
+msgstr "https://gathergrove.io"
+
+#: gather-grove-courses.php:89
+msgid "Gather Grove Courses:"
+msgstr "Gather Grove Courses:"
+
+#. translators: %s: the command to run, as inline code.
+#: gather-grove-courses.php:92
+msgid "Required files are missing. Run %s in the plugin directory, or reinstall the plugin."
+msgstr "Mancano dei file necessari. Esegui %s nella cartella del plugin oppure reinstalla il plugin."
+
+#: src/Admin/CourseBuilderPage.php:45
+#: src/Admin/DripPreviewPage.php:39
+#: src/Admin/GradingQueuePage.php:89
+msgid "You do not have permission to manage courses."
+msgstr "Non hai i permessi per gestire i corsi."
+
+#: src/Admin/CourseBuilderPage.php:69
+msgid "You do not have permission to manage enrollments."
+msgstr "Non hai i permessi per gestire le iscrizioni."
+
+#: src/Admin/CourseBuilderPage.php:94
+#: src/Admin/CourseBuilderPage.php:121
+#: src/Admin/Menu.php:245
+#: src/Admin/Menu.php:246
+#: src/PostTypes/CoursePostType.php:449
+msgid "All Courses"
+msgstr "Tutti i corsi"
+
+#: src/Admin/CourseBuilderPage.php:98
+msgid "Loading members…"
+msgstr "Caricamento iscritti…"
+
+#: src/Admin/CourseBuilderPage.php:129
+#: src/Admin/CourseSettingsMetaBox.php:75
+msgid "Course settings"
+msgstr "Impostazioni del corso"
+
+#: src/Admin/CourseBuilderPage.php:138
+msgid "Live preview"
+msgstr "Anteprima dal vivo"
+
+#: src/Admin/CourseBuilderPage.php:140
+msgid "Preview as member"
+msgstr "Anteprima come iscritto"
+
+#: src/Admin/CourseBuilderPage.php:147
+msgid "Loading course…"
+msgstr "Caricamento corso…"
+
+#: src/Admin/CourseBuilderPage.php:175
+#: src/Admin/ImportPage.php:115
+#: src/Admin/ImportPage.php:157
+#: src/Admin/ModularBootstrap.php:86
+#: src/Admin/Module.php:63
+#: src/Admin/StarterPageImporter.php:855
+#: src/PostTypes/CoursePostType.php:450
+#: src/Support/Wording.php:263
+msgid "Courses"
+msgstr "Corsi"
+
+#: src/Admin/CourseBuilderPage.php:178
+#: src/Admin/CourseBuilderPage.php:198
+#: src/PostTypes/CoursePostType.php:442
+msgid "Add New Course"
+msgstr "Aggiungi nuovo corso"
+
+#: src/Admin/CourseBuilderPage.php:184
+#: src/Admin/CourseBuilderPage.php:193
+msgid "No courses yet"
+msgstr "Ancora nessun corso"
+
+#: src/Admin/CourseBuilderPage.php:185
+msgid "Once a course has been created, you can add and remove its members here."
+msgstr "Una volta creato un corso, qui potrai aggiungere e rimuovere i suoi iscritti."
+
+#: src/Admin/CourseBuilderPage.php:194
+msgid "Create your first course, then build out its modules and lessons here."
+msgstr "Crea il tuo primo corso, poi costruisci qui i suoi moduli e le sue lezioni."
+
+#: src/Admin/CourseBuilderPage.php:206
+msgid "Your courses"
+msgstr "I tuoi corsi"
+
+#: src/Admin/CourseBuilderPage.php:208
+msgid "Most recently edited first. Open one to see, add, remove or restore its members."
+msgstr "Prima i modificati più di recente. Aprine uno per vedere, aggiungere, rimuovere o ripristinare i suoi iscritti."
+
+#: src/Admin/CourseBuilderPage.php:209
+msgid "Most recently edited first. Open one to build its modules and lessons."
+msgstr "Prima i modificati più di recente. Aprine uno per costruirne moduli e lezioni."
+
+#: src/Admin/CourseBuilderPage.php:216
+#: src/Admin/DripPreviewPage.php:96
+#: src/Admin/GradingQueuePage.php:239
+#: src/Admin/ImportPage.php:166
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:78
+#: src/Elementor/Widgets/CohortCountdownWidget.php:60
+#: src/Elementor/Widgets/CourseCardWidget.php:62
+#: src/Elementor/Widgets/CourseCardWidget.php:72
+#: src/Elementor/Widgets/CurriculumWidget.php:61
+#: src/Elementor/Widgets/EnrollButtonWidget.php:66
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:71
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:66
+#: src/Elementor/Widgets/ProgressRingWidget.php:56
+#: src/Elementor/Widgets/ProgressRingWidget.php:64
+#: src/PostTypes/CoursePostType.php:451
+#: src/Support/Wording.php:262
+msgid "Course"
+msgstr "Corso"
+
+#: src/Admin/CourseBuilderPage.php:217
+#: src/Admin/CourseBuilderPage.php:696
+#: src/Admin/DripPreviewPage.php:173
+#: src/Admin/ImportPage.php:170
+msgid "Status"
+msgstr "Stato"
+
+#: src/Admin/CourseBuilderPage.php:240
+msgid "Build"
+msgstr "Costruisci"
+
+#: src/Admin/CourseBuilderPage.php:425
+#: src/Admin/CourseBuilderPage.php:520
+msgid "Interactive"
+msgstr "Interattivo"
+
+#: src/Admin/CourseBuilderPage.php:426
+msgid "Widget"
+msgstr "Widget"
+
+#: src/Admin/CourseBuilderPage.php:427
+msgid "Choose a widget…"
+msgstr "Scegli un widget…"
+
+#: src/Admin/CourseBuilderPage.php:428
+msgid "No interactive widgets are available on this site yet."
+msgstr "Su questo sito non sono ancora disponibili widget interattivi."
+
+#: src/Admin/CourseBuilderPage.php:429
+msgid "This widget comes from a plugin that isn't active. Its settings are kept and come back when the plugin is."
+msgstr "Questo widget proviene da un plugin non attivo. Le sue impostazioni vengono conservate e torneranno quando il plugin sarà di nuovo attivo."
+
+#: src/Admin/CourseBuilderPage.php:430
+#: src/Admin/Menu.php:284
+#: src/Admin/Menu.php:285
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/Admin/CourseBuilderPage.php:431
+msgid "Caption (optional)"
+msgstr "Didascalia (facoltativa)"
+
+#: src/Admin/CourseBuilderPage.php:432
+msgid "Completes the lesson"
+msgstr "Completa la lezione"
+
+#: src/Admin/CourseBuilderPage.php:433
+msgid "Mark complete stays off until the student finishes this activity."
+msgstr "“Segna come completata” resta disattivato finché lo studente non termina questa attività."
+
+#: src/Admin/CourseBuilderPage.php:434
+#: src/Admin/CourseBuilderPage.php:635
+msgid "Add"
+msgstr "Aggiungi"
+
+#: src/Admin/CourseBuilderPage.php:435
+#: src/Admin/CourseBuilderPage.php:636
+#: src/Admin/CourseBuilderPage.php:754
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/Admin/CourseBuilderPage.php:436
+#: src/Admin/CourseBuilderPage.php:601
+msgid "Move up"
+msgstr "Sposta su"
+
+#: src/Admin/CourseBuilderPage.php:437
+#: src/Admin/CourseBuilderPage.php:602
+msgid "Move down"
+msgstr "Sposta giù"
+
+#. translators: %d: the row's number.
+#: src/Admin/CourseBuilderPage.php:439
+msgid "Item %d"
+msgstr "Elemento %d"
+
+#. translators: %d: the most rows allowed.
+#: src/Admin/CourseBuilderPage.php:441
+msgid "Up to %d."
+msgstr "Fino a %d."
+
+#: src/Admin/CourseBuilderPage.php:442
+#: src/Admin/CourseBuilderPage.php:587
+#: src/Admin/CourseBuilderPage.php:753
+msgid "Choose image"
+msgstr "Scegli immagine"
+
+#: src/Admin/CourseBuilderPage.php:443
+#: src/Admin/CourseBuilderPage.php:542
+msgid "Choose audio"
+msgstr "Scegli audio"
+
+#: src/Admin/CourseBuilderPage.php:444
+msgid "Clear"
+msgstr "Cancella"
+
+#: src/Admin/CourseBuilderPage.php:445
+msgid "Separate items with commas."
+msgstr "Separa gli elementi con delle virgole."
+
+#: src/Admin/CourseBuilderPage.php:446
+msgid "Basic formatting (bold, italics, links, lists) is kept."
+msgstr "La formattazione di base (grassetto, corsivo, link, elenchi) viene mantenuta."
+
+#: src/Admin/CourseBuilderPage.php:447
+msgid "A note name such as C4 or F#3."
+msgstr "Il nome di una nota, ad esempio C4 o F#3."
+
+#: src/Admin/CourseBuilderPage.php:448
+msgid "Use this"
+msgstr "Usa questo"
+
+#: src/Admin/CourseBuilderPage.php:449
+#: src/Admin/DripPreviewPage.php:117
+#: src/Elementor/Widgets/CurriculumWidget.php:229
+#: src/Elementor/Widgets/CurriculumWidget.php:354
+#: src/Frontend/PlayerView.php:931
+msgid "Preview"
+msgstr "Anteprima"
+
+#: src/Admin/CourseBuilderPage.php:450
+msgid "Try it here. Progress in the preview is not saved."
+msgstr "Provalo qui. I progressi nell'anteprima non vengono salvati."
+
+#: src/Admin/CourseBuilderPage.php:451
+msgid "The preview could not load. The block still saves."
+msgstr "Impossibile caricare l'anteprima. Il blocco viene comunque salvato."
+
+#: src/Admin/CourseBuilderPage.php:499
+msgid "Add module"
+msgstr "Aggiungi modulo"
+
+#: src/Admin/CourseBuilderPage.php:500
+msgid "Add lesson"
+msgstr "Aggiungi lezione"
+
+#: src/Admin/CourseBuilderPage.php:501
+msgid "Delete module"
+msgstr "Elimina modulo"
+
+#: src/Admin/CourseBuilderPage.php:502
+msgid "Delete lesson"
+msgstr "Elimina lezione"
+
+#: src/Admin/CourseBuilderPage.php:503
+msgid "Delete this module and all its lessons?"
+msgstr "Eliminare questo modulo e tutte le sue lezioni?"
+
+#: src/Admin/CourseBuilderPage.php:504
+msgid "Delete this lesson?"
+msgstr "Eliminare questa lezione?"
+
+#: src/Admin/CourseBuilderPage.php:505
+msgid "Untitled"
+msgstr "Senza titolo"
+
+#: src/Admin/CourseBuilderPage.php:506
+#: src/Elementor/Widgets/CourseCardWidget.php:252
+#: src/Elementor/Widgets/CourseCardWidget.php:373
+msgid "Title"
+msgstr "Titolo"
+
+#: src/Admin/CourseBuilderPage.php:507
+msgid "Body"
+msgstr "Corpo"
+
+#: src/Admin/CourseBuilderPage.php:508
+msgid "Video URL"
+msgstr "URL del video"
+
+#: src/Admin/CourseBuilderPage.php:509
+msgid "Audio URL"
+msgstr "URL dell'audio"
+
+#: src/Admin/CourseBuilderPage.php:510
+#: src/Admin/CourseBuilderPage.php:561
+#: src/Admin/CourseBuilderPage.php:624
+msgid "File URL"
+msgstr "URL del file"
+
+#: src/Admin/CourseBuilderPage.php:511
+msgid "File label"
+msgstr "Etichetta del file"
+
+#: src/Admin/CourseBuilderPage.php:512
+#: src/Frontend/LessonContentRenderer.php:196
+msgid "Transcript"
+msgstr "Trascrizione"
+
+#: src/Admin/CourseBuilderPage.php:514
+msgid "Lesson content"
+msgstr "Contenuto della lezione"
+
+#: src/Admin/CourseBuilderPage.php:515
+msgid "Add block"
+msgstr "Aggiungi blocco"
+
+#: src/Admin/CourseBuilderPage.php:516
+msgid "Remove block"
+msgstr "Rimuovi blocco"
+
+#: src/Admin/CourseBuilderPage.php:517
+msgid "Remove this block?"
+msgstr "Rimuovere questo blocco?"
+
+#: src/Admin/CourseBuilderPage.php:518
+msgid "No content yet. Add a block below — text, video, audio, gallery, file, materials, or form — and arrange them in any order."
+msgstr "Ancora nessun contenuto. Aggiungi un blocco qui sotto (testo, video, audio, galleria, file, materiali o form) e disponili nell'ordine che preferisci."
+
+#: src/Admin/CourseBuilderPage.php:519
+#: src/Admin/CourseBuilderPage.php:522
+msgid "Form"
+msgstr "Form"
+
+#: src/Admin/CourseBuilderPage.php:521
+msgid "This block can't be edited on this site. It is kept exactly as it is."
+msgstr "Questo blocco non può essere modificato su questo sito. Viene conservato esattamente com'è."
+
+#: src/Admin/CourseBuilderPage.php:523
+msgid "— Choose a form —"
+msgstr "— Scegli un form —"
+
+#: src/Admin/CourseBuilderPage.php:524
+msgid "No forms available. Create one in Gather Grove Forms first."
+msgstr "Nessun form disponibile. Creane prima uno in Gather Grove Forms."
+
+#: src/Admin/CourseBuilderPage.php:525
+msgid "Submitting this form completes the lesson"
+msgstr "L'invio di questo form completa la lezione"
+
+#: src/Admin/CourseBuilderPage.php:526
+msgid "Use for a closing survey or reflection you want to count as finishing the lesson. Leave off for a mid-lesson prompt. Never applies to lessons completed by live attendance."
+msgstr "Da usare per un sondaggio o una riflessione finale che vuoi far valere come completamento della lezione. Lascialo disattivato per una domanda a metà lezione. Non si applica mai alle lezioni completate tramite presenza dal vivo."
+
+#: src/Admin/CourseBuilderPage.php:527
+msgid "Require watching this to complete the lesson"
+msgstr "Richiedi la visione per completare la lezione"
+
+#: src/Admin/CourseBuilderPage.php:528
+msgid "Available for video and audio files you upload or host yourself. YouTube, Vimeo, Spotify and other embedded players cannot report how much was watched, so they cannot require watching."
+msgstr "Disponibile per i file video e audio che carichi o ospiti tu stesso. YouTube, Vimeo, Spotify e altri player incorporati non possono indicare quanto è stato guardato, quindi non possono richiederne la visione."
+
+#: src/Admin/CourseBuilderPage.php:529
+msgid "How much of it a member must actually watch. Skipping ahead does not count. The lesson completes on its own once they get there, and the manual button stays off until then. Only applies to video and audio you host yourself — YouTube and Vimeo cannot report this."
+msgstr "Quanta parte deve effettivamente guardare un iscritto. Saltare in avanti non conta. La lezione si completa da sola una volta raggiunta la soglia e fino ad allora il pulsante manuale resta disattivato. Si applica solo a video e audio ospitati da te: YouTube e Vimeo non possono indicarlo."
+
+#: src/Admin/CourseBuilderPage.php:531
+msgid "Also show in Resources"
+msgstr "Mostra anche in Risorse"
+
+#: src/Admin/CourseBuilderPage.php:532
+msgid "Members can come back to it from the course’s Resources tab, grouped under this lesson. Playing it there does not count toward completing the lesson."
+msgstr "Gli iscritti potranno ritrovarlo nella scheda Risorse del corso, raggruppato sotto questa lezione. Riprodurlo da lì non conta per il completamento della lezione."
+
+#: src/Admin/CourseBuilderPage.php:533
+msgid "Lists it in the course’s Resources tab, grouped under this lesson. While “Include files attached to lessons” is on, every lesson file is listed there anyway — this keeps it listed if you turn that off."
+msgstr "Lo elenca nella scheda Risorse del corso, raggruppato sotto questa lezione. Mentre “Includi i file allegati alle lezioni” è attivo, ogni file delle lezioni viene comunque elencato lì: questa opzione lo mantiene in elenco anche se lo disattivi."
+
+#: src/Admin/CourseBuilderPage.php:534
+msgid "This lesson has reached the maximum number of blocks."
+msgstr "Questa lezione ha raggiunto il numero massimo di blocchi."
+
+#: src/Admin/CourseBuilderPage.php:535
+msgid "Format"
+msgstr "Formato"
+
+#: src/Admin/CourseBuilderPage.php:536
+msgid "Rich text"
+msgstr "Testo formattato"
+
+#: src/Admin/CourseBuilderPage.php:537
+msgid "Markdown"
+msgstr "Markdown"
+
+#: src/Admin/CourseBuilderPage.php:538
+msgid "Markdown — converted on save."
+msgstr "Markdown: convertito al salvataggio."
+
+#: src/Admin/CourseBuilderPage.php:540
+msgid "Choose file"
+msgstr "Scegli file"
+
+#: src/Admin/CourseBuilderPage.php:541
+msgid "Choose video"
+msgstr "Scegli video"
+
+#: src/Admin/CourseBuilderPage.php:543
+msgid "Add images"
+msgstr "Aggiungi immagini"
+
+#: src/Admin/CourseBuilderPage.php:544
+msgid "Choose a video"
+msgstr "Scegli un video"
+
+#: src/Admin/CourseBuilderPage.php:545
+msgid "Choose an audio file"
+msgstr "Scegli un file audio"
+
+#: src/Admin/CourseBuilderPage.php:546
+msgid "Choose a file"
+msgstr "Scegli un file"
+
+#: src/Admin/CourseBuilderPage.php:547
+msgid "Add images to the gallery"
+msgstr "Aggiungi immagini alla galleria"
+
+#: src/Admin/CourseBuilderPage.php:548
+msgid "Use this file"
+msgstr "Usa questo file"
+
+#: src/Admin/CourseBuilderPage.php:549
+msgid "Paste a YouTube or Vimeo link, or choose a video from your Media Library. YouTube videos must be Public or Unlisted — Private videos cannot be embedded."
+msgstr "Incolla un link di YouTube o Vimeo oppure scegli un video dalla Libreria media. I video di YouTube devono essere Pubblici o Non in elenco: i video Privati non possono essere incorporati."
+
+#: src/Admin/CourseBuilderPage.php:551
+msgid "Drag to reorder"
+msgstr "Trascina per riordinare"
+
+#: src/Admin/CourseBuilderPage.php:552
+msgid "Preview this lesson"
+msgstr "Anteprima di questa lezione"
+
+#: src/Admin/CourseBuilderPage.php:553
+msgid "Authoring format"
+msgstr "Formato di scrittura"
+
+#: src/Admin/CourseBuilderPage.php:554
+msgid "The default format for new text blocks you add. Each text block keeps its own toggle."
+msgstr "Il formato predefinito per i nuovi blocchi di testo che aggiungi. Ogni blocco di testo mantiene la propria impostazione."
+
+#: src/Admin/CourseBuilderPage.php:556
+msgid "Materials (downloads)"
+msgstr "Materiali (download)"
+
+#: src/Admin/CourseBuilderPage.php:557
+msgid "Downloadable files offered with this lesson — worksheets, PDFs, audio downloads. Shown as a titled \"Materials\" list wherever this block sits."
+msgstr "File scaricabili offerti con questa lezione: schede di lavoro, PDF, audio da scaricare. Mostrati come elenco \"Materiali\" con titolo, ovunque si trovi questo blocco."
+
+#: src/Admin/CourseBuilderPage.php:558
+msgid "Add material"
+msgstr "Aggiungi materiale"
+
+#: src/Admin/CourseBuilderPage.php:559
+msgid "Remove material"
+msgstr "Rimuovi materiale"
+
+#: src/Admin/CourseBuilderPage.php:560
+#: src/Admin/CourseBuilderPage.php:623
+msgid "Label"
+msgstr "Etichetta"
+
+#: src/Admin/CourseBuilderPage.php:562
+msgid "Free preview (viewable without enrolling)"
+msgstr "Anteprima gratuita (visibile senza iscrizione)"
+
+#: src/Admin/CourseBuilderPage.php:563
+msgid "Save lesson"
+msgstr "Salva lezione"
+
+#: src/Admin/CourseBuilderPage.php:564
+msgid "Saved"
+msgstr "Salvato"
+
+#: src/Admin/CourseBuilderPage.php:565
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+#: src/Admin/CourseBuilderPage.php:566
+msgid "Select a lesson to edit, or add one."
+msgstr "Seleziona una lezione da modificare oppure aggiungine una."
+
+#: src/Admin/CourseBuilderPage.php:567
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+#: src/Admin/CourseBuilderPage.php:569
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:279
+#: src/Elementor/Widgets/ProgressRingWidget.php:243
+#: src/Frontend/CourseTypography.php:300
+msgid "Text"
+msgstr "Testo"
+
+#: src/Admin/CourseBuilderPage.php:570
+msgid "Video (embed)"
+msgstr "Video (incorporato)"
+
+#: src/Admin/CourseBuilderPage.php:571
+msgid "Audio (embed)"
+msgstr "Audio (incorporato)"
+
+#: src/Admin/CourseBuilderPage.php:572
+msgid "Image gallery"
+msgstr "Galleria di immagini"
+
+#: src/Admin/CourseBuilderPage.php:573
+msgid "Downloadable file"
+msgstr "File scaricabile"
+
+#: src/Admin/CourseBuilderPage.php:575
+msgid "Spacer"
+msgstr "Spaziatore"
+
+#: src/Admin/CourseBuilderPage.php:576
+msgid "Divider"
+msgstr "Separatore"
+
+#: src/Admin/CourseBuilderPage.php:577
+msgid "Space"
+msgstr "Spazio"
+
+#: src/Admin/CourseBuilderPage.php:578
+msgid "Extra breathing room before the next block. Blocks are otherwise evenly spaced."
+msgstr "Spazio extra prima del blocco successivo. Altrimenti i blocchi sono distanziati in modo uniforme."
+
+#: src/Admin/CourseBuilderPage.php:579
+msgid "Small"
+msgstr "Piccolo"
+
+#: src/Admin/CourseBuilderPage.php:580
+msgid "Medium"
+msgstr "Medio"
+
+#: src/Admin/CourseBuilderPage.php:581
+msgid "Large"
+msgstr "Grande"
+
+#: src/Admin/CourseBuilderPage.php:582
+msgid "Extra large"
+msgstr "Molto grande"
+
+#: src/Admin/CourseBuilderPage.php:585
+msgid "Poster image"
+msgstr "Immagine di copertina"
+
+#: src/Admin/CourseBuilderPage.php:586
+msgid "The still shown before the video plays. Captured from the video automatically when you choose one from the Media Library — or pick a moment and capture again, or choose any image. YouTube and Vimeo use their own thumbnail."
+msgstr "Il fotogramma mostrato prima che il video parta. Viene catturato automaticamente dal video quando ne scegli uno dalla Libreria media; puoi anche scegliere un momento e catturarlo di nuovo, oppure scegliere un'immagine qualsiasi. YouTube e Vimeo usano la propria miniatura."
+
+#: src/Admin/CourseBuilderPage.php:588
+msgid "Capture frame"
+msgstr "Cattura fotogramma"
+
+#: src/Admin/CourseBuilderPage.php:589
+msgid "at second"
+msgstr "al secondo"
+
+#: src/Admin/CourseBuilderPage.php:590
+msgid "Capturing…"
+msgstr "Cattura in corso…"
+
+#: src/Admin/CourseBuilderPage.php:591
+msgid "Could not capture a frame from this video (it may be on another site). Choose an image instead."
+msgstr "Impossibile catturare un fotogramma da questo video (potrebbe trovarsi su un altro sito). Scegli invece un'immagine."
+
+#: src/Admin/CourseBuilderPage.php:592
+msgid "Choose a poster image"
+msgstr "Scegli un'immagine di copertina"
+
+#: src/Admin/CourseBuilderPage.php:593
+msgid "Normal text"
+msgstr "Testo normale"
+
+#: src/Admin/CourseBuilderPage.php:594
+msgid "Lead (largest)"
+msgstr "Introduzione (più grande)"
+
+#: src/Admin/CourseBuilderPage.php:595
+msgid "Style"
+msgstr "Stile"
+
+#: src/Admin/CourseBuilderPage.php:596
+msgid "Line"
+msgstr "Linea"
+
+#: src/Admin/CourseBuilderPage.php:597
+msgid "Dots"
+msgstr "Punti"
+
+#: src/Admin/CourseBuilderPage.php:598
+msgid "Short accent line"
+msgstr "Breve linea decorativa"
+
+#: src/Admin/CourseBuilderPage.php:599
+msgid "Image URLs (one per line)"
+msgstr "URL delle immagini (uno per riga)"
+
+#: src/Admin/CourseBuilderPage.php:600
+msgid "One image URL per line."
+msgstr "Un URL di immagine per riga."
+
+#: src/Admin/CourseBuilderPage.php:603
+msgid "New module"
+msgstr "Nuovo modulo"
+
+#: src/Admin/CourseBuilderPage.php:604
+msgid "New lesson"
+msgstr "Nuova lezione"
+
+#: src/Admin/CourseBuilderPage.php:606
+msgid "Unlocks after"
+msgstr "Si sblocca dopo"
+
+#: src/Admin/CourseBuilderPage.php:607
+msgid "— Available immediately —"
+msgstr "— Disponibile subito —"
+
+#: src/Admin/CourseBuilderPage.php:609
+msgid "Estimated duration (minutes)"
+msgstr "Durata stimata (minuti)"
+
+#: src/Admin/CourseBuilderPage.php:610
+msgid "Shown as a \"~N min\" badge next to the lesson in the player. Leave blank for none."
+msgstr "Mostrata come badge \"~N min\" accanto alla lezione nel player. Lascia vuoto per non mostrarla."
+
+#: src/Admin/CourseBuilderPage.php:612
+#: src/Frontend/PlayerView.php:280
+msgid "Resource Library"
+msgstr "Libreria risorse"
+
+#: src/Admin/CourseBuilderPage.php:613
+msgid "A \"Resources\" tab in the player listing every download in one place. Add course-wide sections here (a syllabus, a welcome pack); files attached to lessons are gathered in automatically, by module. To add a lesson’s video or audio too, tick \"Also show in Resources\" on that block — the library is then grouped by lesson."
+msgstr "Una scheda \"Risorse\" nel player che elenca tutti i download in un unico posto. Aggiungi qui le sezioni valide per tutto il corso (un programma, un kit di benvenuto); i file allegati alle lezioni vengono raccolti automaticamente, per modulo. Per aggiungere anche il video o l'audio di una lezione, spunta \"Mostra anche in Risorse\" su quel blocco: la libreria verrà allora raggruppata per lezione."
+
+#: src/Admin/CourseBuilderPage.php:614
+msgid "Lesson files follow prerequisite locks"
+msgstr "I file delle lezioni seguono i blocchi dei prerequisiti"
+
+#: src/Admin/CourseBuilderPage.php:615
+msgid "On: a lesson’s files, video and audio only appear once that lesson has unlocked for the member. Off: everything is listed from day one. Course-wide sections are always open to enrolled members."
+msgstr "Attivo: file, video e audio di una lezione compaiono solo quando quella lezione è sbloccata per l'iscritto. Disattivo: tutto è elencato fin dal primo giorno. Le sezioni valide per tutto il corso sono sempre aperte agli iscritti."
+
+#: src/Admin/CourseBuilderPage.php:616
+msgid "Include files attached to lessons"
+msgstr "Includi i file allegati alle lezioni"
+
+#: src/Admin/CourseBuilderPage.php:617
+msgid "Add section"
+msgstr "Aggiungi sezione"
+
+#: src/Admin/CourseBuilderPage.php:618
+msgid "Section title"
+msgstr "Titolo della sezione"
+
+#: src/Admin/CourseBuilderPage.php:619
+msgid "Remove section"
+msgstr "Rimuovi sezione"
+
+#: src/Admin/CourseBuilderPage.php:620
+msgid "Remove this section and its resources?"
+msgstr "Rimuovere questa sezione e le sue risorse?"
+
+#: src/Admin/CourseBuilderPage.php:621
+msgid "Add resource"
+msgstr "Aggiungi risorsa"
+
+#: src/Admin/CourseBuilderPage.php:622
+msgid "Remove resource"
+msgstr "Rimuovi risorsa"
+
+#: src/Admin/CourseBuilderPage.php:625
+msgid "No course-wide sections yet. Lesson files still appear in the Resources tab on their own."
+msgstr "Ancora nessuna sezione per tutto il corso. I file delle lezioni compaiono comunque da soli nella scheda Risorse."
+
+#: src/Admin/CourseBuilderPage.php:626
+msgid "Save resources"
+msgstr "Salva risorse"
+
+#. translators: 1: the studio's word for members (plural, lowercase), 2: its word for a course (lowercase).
+#: src/Admin/CourseBuilderPage.php:629
+msgid "Everyone enrolled in this %2$s. Add %1$s by name or email, or remove someone — their progress is kept if you add them back."
+msgstr "Tutti gli iscritti a questo %2$s. Aggiungi %1$s per nome o email, oppure rimuovi qualcuno: i suoi progressi vengono conservati se lo aggiungi di nuovo."
+
+#. translators: 1: the studio's word for members (plural, lowercase), 2: its word for a course (lowercase).
+#: src/Admin/CourseBuilderPage.php:630
+msgid "Nobody is enrolled yet."
+msgstr "Ancora nessun iscritto."
+
+#: src/Admin/CourseBuilderPage.php:631
+msgid "Add a person"
+msgstr "Aggiungi una persona"
+
+#: src/Admin/CourseBuilderPage.php:632
+msgid "Search by name or email"
+msgstr "Cerca per nome o email"
+
+#: src/Admin/CourseBuilderPage.php:633
+msgid "No one matches that search."
+msgstr "Nessun risultato per questa ricerca."
+
+#: src/Admin/CourseBuilderPage.php:634
+msgid "Already enrolled"
+msgstr "Già iscritto"
+
+#: src/Admin/CourseBuilderPage.php:637
+msgid "Remove this person from the course? Their progress is kept."
+msgstr "Rimuovere questa persona dal corso? I suoi progressi vengono conservati."
+
+#: src/Admin/CourseBuilderPage.php:638
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:50
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:61
+msgid "Enrolled"
+msgstr "Iscritto"
+
+#: src/Admin/CourseBuilderPage.php:639
+msgid "Removed"
+msgstr "Rimosso"
+
+#: src/Admin/CourseBuilderPage.php:640
+msgid "People removed from this course, by hand or by a refund. Restore brings them back with their progress."
+msgstr "Persone rimosse da questo corso, manualmente o tramite un rimborso. Ripristina le riporta con i loro progressi."
+
+#: src/Admin/CourseBuilderPage.php:641
+msgid "Nobody has been removed."
+msgstr "Nessuno è stato rimosso."
+
+#. translators: %s: the date the person was removed.
+#: src/Admin/CourseBuilderPage.php:643
+msgid "Removed %s"
+msgstr "Rimosso il %s"
+
+#: src/Admin/CourseBuilderPage.php:644
+msgid "Restore"
+msgstr "Ripristina"
+
+#: src/Admin/CourseBuilderPage.php:661
+msgid "Lesson files follow drip / prerequisite locks"
+msgstr "I file delle lezioni seguono i blocchi di rilascio progressivo e prerequisiti"
+
+#: src/Admin/CourseBuilderPage.php:663
+#: src/Support/Wording.php:277
+msgid "Cohort"
+msgstr "Gruppo"
+
+#: src/Admin/CourseBuilderPage.php:664
+msgid "No cohort (self-paced)"
+msgstr "Nessun gruppo (al proprio ritmo)"
+
+#: src/Admin/CourseBuilderPage.php:666
+msgid "Drip step (week)"
+msgstr "Passo di rilascio (settimana)"
+
+#: src/Admin/CourseBuilderPage.php:667
+msgid "For cohort/self-paced drip: the week this lesson releases (0 = first). Leave blank for no drip."
+msgstr "Per il rilascio progressivo di gruppo o al proprio ritmo: la settimana in cui questa lezione viene rilasciata (0 = la prima). Lascia vuoto per nessun rilascio progressivo."
+
+#: src/Admin/CourseBuilderPage.php:668
+msgid "Live session required (completes via attendance)"
+msgstr "Sessione dal vivo obbligatoria (si completa con la presenza)"
+
+#: src/Admin/CourseBuilderPage.php:669
+msgid "Recording access"
+msgstr "Accesso alla registrazione"
+
+#: src/Admin/CourseBuilderPage.php:670
+msgid "Who may watch the session recording of a live lesson."
+msgstr "Chi può guardare la registrazione della sessione di una lezione dal vivo."
+
+#: src/Admin/CourseBuilderPage.php:671
+msgid "Everyone enrolled"
+msgstr "Tutti gli iscritti"
+
+#: src/Admin/CourseBuilderPage.php:672
+msgid "Only members who attended the session"
+msgstr "Solo gli iscritti che hanno partecipato alla sessione"
+
+#: src/Admin/CourseBuilderPage.php:673
+msgid "Only members of the session’s cohort"
+msgstr "Solo i membri del gruppo della sessione"
+
+#: src/Admin/CourseBuilderPage.php:675
+msgid "Cohorts & schedule"
+msgstr "Gruppi e calendario"
+
+#: src/Admin/CourseBuilderPage.php:676
+msgid "Time-boxed groups for this course. The drip model and start date here decide when each lesson (by its drip step) unlocks for members."
+msgstr "Gruppi a tempo per questo corso. Il modello di rilascio progressivo e la data di inizio impostati qui decidono quando ogni lezione (in base al suo passo di rilascio) si sblocca per gli iscritti."
+
+#: src/Admin/CourseBuilderPage.php:677
+msgid "Add cohort"
+msgstr "Aggiungi gruppo"
+
+#: src/Admin/CourseBuilderPage.php:678
+msgid "Delete cohort"
+msgstr "Elimina gruppo"
+
+#: src/Admin/CourseBuilderPage.php:679
+msgid "Delete this cohort? Members keep their enrollment but lose its schedule."
+msgstr "Eliminare questo gruppo? Gli iscritti mantengono l'iscrizione ma perdono il suo calendario."
+
+#: src/Admin/CourseBuilderPage.php:680
+msgid "No cohorts yet. Add one to schedule a drip release, or leave the course self-paced."
+msgstr "Ancora nessun gruppo. Aggiungine uno per programmare un rilascio progressivo, oppure lascia il corso al proprio ritmo."
+
+#: src/Admin/CourseBuilderPage.php:681
+#: src/REST/CohortController.php:137
+#: src/REST/CohortController.php:191
+msgid "New cohort"
+msgstr "Nuovo gruppo"
+
+#: src/Admin/CourseBuilderPage.php:683
+#: src/Admin/Menu.php:263
+#: src/Support/Wording.php:283
+msgid "Members"
+msgstr "Iscritti"
+
+#: src/Admin/CourseBuilderPage.php:684
+msgid "No members in this cohort yet."
+msgstr "Ancora nessun iscritto in questo gruppo."
+
+#: src/Admin/CourseBuilderPage.php:685
+msgid "Move to"
+msgstr "Sposta in"
+
+#: src/Admin/CourseBuilderPage.php:686
+msgid "— Self-paced (no cohort) —"
+msgstr "— Al proprio ritmo (nessun gruppo) —"
+
+#: src/Admin/CourseBuilderPage.php:687
+msgid "Add member"
+msgstr "Aggiungi iscritto"
+
+#: src/Admin/CourseBuilderPage.php:688
+msgid "— Choose an enrolled member —"
+msgstr "— Scegli un iscritto al corso —"
+
+#: src/Admin/CourseBuilderPage.php:689
+msgid "Only members already enrolled in this course can be placed in a cohort. Moving a member keeps their progress; the new schedule applies on their next visit."
+msgstr "Solo gli iscritti a questo corso possono essere inseriti in un gruppo. Spostare un iscritto ne conserva i progressi; il nuovo calendario si applica alla sua visita successiva."
+
+#: src/Admin/CourseBuilderPage.php:690
+msgid "Self-paced members (no cohort)"
+msgstr "Iscritti al proprio ritmo (nessun gruppo)"
+
+#: src/Admin/CourseBuilderPage.php:691
+msgid "These members have every lesson unlocked. Place them in a cohort to put them on its schedule."
+msgstr "Questi iscritti hanno tutte le lezioni sbloccate. Inseriscili in un gruppo per applicare loro il suo calendario."
+
+#: src/Admin/CourseBuilderPage.php:692
+msgid "Place in cohort"
+msgstr "Inserisci nel gruppo"
+
+#: src/Admin/CourseBuilderPage.php:693
+msgid "Every enrolled member is in a cohort."
+msgstr "Ogni iscritto fa parte di un gruppo."
+
+#: src/Admin/CourseBuilderPage.php:694
+msgid "Nobody is enrolled in this course yet."
+msgstr "Nessuno è ancora iscritto a questo corso."
+
+#: src/Admin/CourseBuilderPage.php:695
+msgid "Name"
+msgstr "Nome"
+
+#: src/Admin/CourseBuilderPage.php:697
+msgid "Upcoming"
+msgstr "In arrivo"
+
+#: src/Admin/CourseBuilderPage.php:698
+msgid "Active"
+msgstr "Attivo"
+
+#: src/Admin/CourseBuilderPage.php:699
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:56
+#: src/Frontend/PlayerController.php:156
+#: src/Frontend/PlayerView.php:640
+#: src/Library/LibraryView.php:256
+msgid "Completed"
+msgstr "Completato"
+
+#: src/Admin/CourseBuilderPage.php:700
+msgid "Drip model"
+msgstr "Modello di rilascio progressivo"
+
+#: src/Admin/CourseBuilderPage.php:701
+msgid "Calendar (from start date)"
+msgstr "Calendario (dalla data di inizio)"
+
+#: src/Admin/CourseBuilderPage.php:702
+msgid "Enrollment-relative (from join date)"
+msgstr "Relativo all'iscrizione (dalla data di adesione)"
+
+#: src/Admin/CourseBuilderPage.php:703
+msgid "Attendance-relative (as members attend)"
+msgstr "Relativo alla presenza (man mano che gli iscritti partecipano)"
+
+#: src/Admin/CourseBuilderPage.php:704
+msgid "Start date"
+msgstr "Data di inizio"
+
+#: src/Admin/CourseBuilderPage.php:705
+msgid "Days per step"
+msgstr "Giorni per passo"
+
+#: src/Admin/CourseBuilderPage.php:707
+#: src/Admin/GradingQueuePage.php:240
+#: src/Admin/GradingQueuePage.php:485
+msgid "Quiz"
+msgstr "Quiz"
+
+#: src/Admin/CourseBuilderPage.php:708
+msgid "Loading quiz…"
+msgstr "Caricamento quiz…"
+
+#: src/Admin/CourseBuilderPage.php:709
+msgid "This lesson has no quiz. Passing a quiz is what completes the lesson."
+msgstr "Questa lezione non ha un quiz. Superare un quiz è ciò che completa la lezione."
+
+#: src/Admin/CourseBuilderPage.php:710
+msgid "Add quiz"
+msgstr "Aggiungi quiz"
+
+#: src/Admin/CourseBuilderPage.php:711
+msgid "Remove quiz"
+msgstr "Rimuovi quiz"
+
+#: src/Admin/CourseBuilderPage.php:712
+msgid "Remove this quiz and all its questions and attempts?"
+msgstr "Rimuovere questo quiz con tutte le sue domande e i tentativi?"
+
+#: src/Admin/CourseBuilderPage.php:713
+msgid "Quiz title"
+msgstr "Titolo del quiz"
+
+#: src/Admin/CourseBuilderPage.php:714
+msgid "Pass mark (%)"
+msgstr "Soglia di superamento (%)"
+
+#: src/Admin/CourseBuilderPage.php:715
+msgid "Retries"
+msgstr "Tentativi ripetuti"
+
+#: src/Admin/CourseBuilderPage.php:716
+#: src/Admin/CourseBuilderPage.php:758
+msgid "Unlimited"
+msgstr "Illimitati"
+
+#: src/Admin/CourseBuilderPage.php:717
+msgid "Limited"
+msgstr "Limitati"
+
+#: src/Admin/CourseBuilderPage.php:718
+msgid "Single attempt"
+msgstr "Tentativo singolo"
+
+#: src/Admin/CourseBuilderPage.php:719
+msgid "Max attempts"
+msgstr "Tentativi massimi"
+
+#: src/Admin/CourseBuilderPage.php:720
+msgid "Shuffle questions & options"
+msgstr "Mescola domande e opzioni"
+
+#: src/Admin/CourseBuilderPage.php:721
+msgid "Questions"
+msgstr "Domande"
+
+#: src/Admin/CourseBuilderPage.php:722
+msgid "Add question"
+msgstr "Aggiungi domanda"
+
+#: src/Admin/CourseBuilderPage.php:723
+msgid "Save question"
+msgstr "Salva domanda"
+
+#: src/Admin/CourseBuilderPage.php:724
+msgid "Delete question"
+msgstr "Elimina domanda"
+
+#: src/Admin/CourseBuilderPage.php:725
+msgid "Delete this question?"
+msgstr "Eliminare questa domanda?"
+
+#: src/Admin/CourseBuilderPage.php:726
+msgid "Question"
+msgstr "Domanda"
+
+#: src/Admin/CourseBuilderPage.php:727
+msgid "Points"
+msgstr "Punti"
+
+#: src/Admin/CourseBuilderPage.php:728
+msgid "Multiple choice"
+msgstr "Scelta multipla"
+
+#: src/Admin/CourseBuilderPage.php:729
+msgid "Multi-select"
+msgstr "Selezione multipla"
+
+#: src/Admin/CourseBuilderPage.php:730
+msgid "True / False"
+msgstr "Vero / Falso"
+
+#: src/Admin/CourseBuilderPage.php:731
+msgid "Fill in the blank"
+msgstr "Completa la frase"
+
+#: src/Admin/CourseBuilderPage.php:732
+msgid "Short essay"
+msgstr "Risposta aperta breve"
+
+#: src/Admin/CourseBuilderPage.php:733
+msgid "Add choice"
+msgstr "Aggiungi opzione"
+
+#: src/Admin/CourseBuilderPage.php:734
+#: src/Admin/CourseBuilderPage.php:735
+#: src/Frontend/PlayerController.php:275
+msgid "Correct answer"
+msgstr "Risposta corretta"
+
+#: src/Admin/CourseBuilderPage.php:736
+#: src/Quizzes/QuizPresenter.php:141
+msgid "True"
+msgstr "Vero"
+
+#: src/Admin/CourseBuilderPage.php:737
+#: src/Quizzes/QuizPresenter.php:145
+msgid "False"
+msgstr "Falso"
+
+#: src/Admin/CourseBuilderPage.php:738
+msgid "Accepted answers (one per line)"
+msgstr "Risposte accettate (una per riga)"
+
+#: src/Admin/CourseBuilderPage.php:739
+msgid "One accepted answer per line; matching ignores case and surrounding spaces."
+msgstr "Una risposta accettata per riga; il confronto ignora maiuscole/minuscole e gli spazi iniziali e finali."
+
+#: src/Admin/CourseBuilderPage.php:740
+msgid "Graded manually from the “Needs grading” queue."
+msgstr "Valutata manualmente dalla coda “Da valutare”."
+
+#: src/Admin/CourseBuilderPage.php:742
+msgid "Listening: choose the clip"
+msgstr "Ascolto: scegli la clip"
+
+#: src/Admin/CourseBuilderPage.php:743
+msgid "Listening: ABX (is X the same as A or B?)"
+msgstr "Ascolto: ABX (X è uguale ad A o a B?)"
+
+#: src/Admin/CourseBuilderPage.php:744
+msgid "Measuring loudness…"
+msgstr "Misurazione del volume…"
+
+#. translators: %s: each clip's label and loudness, e.g. "dry -18.2 LUFS · wet -17.9 LUFS".
+#: src/Admin/CourseBuilderPage.php:746
+msgid "Loudness: %s."
+msgstr "Volume: %s."
+
+#. translators: %s: how far apart the clips are, in LU.
+#: src/Admin/CourseBuilderPage.php:748
+msgid "These clips differ by %s LU. Match their loudness (within 0.5 LU) so students can't pick the louder one."
+msgstr "Queste clip differiscono di %s LU. Allinea il loro volume (entro 0,5 LU) così gli studenti non possono scegliere quella più forte."
+
+#: src/Admin/CourseBuilderPage.php:749
+msgid "Students hear A and B, labelled, and X, which is one of them, picked again for every attempt. They answer \"X is A\" or \"X is B\". There is no answer to tick, and after they submit they learn which X was."
+msgstr "Gli studenti ascoltano A e B, etichettate, e X, che è una delle due, estratta di nuovo a ogni tentativo. Rispondono \"X è A\" o \"X è B\". Non c'è una risposta da spuntare e, dopo l'invio, scoprono quale fosse X."
+
+#: src/Admin/CourseBuilderPage.php:750
+msgid "Give each choice a clip. Tick the correct one or ones. WAV or FLAC keeps small differences audible; match the clips' loudness so nobody can pick the louder one."
+msgstr "Assegna una clip a ogni opzione. Spunta quella o quelle corrette. WAV o FLAC mantengono udibili le piccole differenze; allinea il volume delle clip così nessuno può scegliere quella più forte."
+
+#: src/Admin/CourseBuilderPage.php:751
+msgid "What this clip is (e.g. \"+1 dB\")"
+msgstr "Cos'è questa clip (es. \"+1 dB\")"
+
+#: src/Admin/CourseBuilderPage.php:752
+msgid "Choose clip"
+msgstr "Scegli clip"
+
+#: src/Admin/CourseBuilderPage.php:755
+msgid "Blind: hide which clip is which"
+msgstr "Alla cieca: nascondi quale clip è quale"
+
+#: src/Admin/CourseBuilderPage.php:756
+msgid "Students see Clip 1, Clip 2… in a new order each attempt, and learn which was which after they submit."
+msgstr "Gli studenti vedono Clip 1, Clip 2… in un ordine diverso a ogni tentativo e scoprono quale era quale dopo l'invio."
+
+#: src/Admin/CourseBuilderPage.php:757
+msgid "Plays per clip"
+msgstr "Ascolti per clip"
+
+#: src/Admin/CourseBuilderPage.php:759
+msgid "With the question"
+msgstr "Con la domanda"
+
+#: src/Admin/CourseBuilderPage.php:760
+msgid "A clip to listen to"
+msgstr "Una clip da ascoltare"
+
+#: src/Admin/CourseBuilderPage.php:761
+msgid "An image"
+msgstr "Un'immagine"
+
+#: src/Admin/CourseBuilderPage.php:762
+msgid "Listening tests work best with short clips; long ones load slower for students and hold your server longer."
+msgstr "I test di ascolto funzionano meglio con clip brevi: quelle lunghe si caricano più lentamente per gli studenti e impegnano più a lungo il tuo server."
+
+#: src/Admin/CourseBuilderPage.php:763
+msgid "This clip is larger than your listening clip limit (Courses → Settings) and won't be saved."
+msgstr "Questa clip supera il limite per le clip di ascolto (Courses → Impostazioni) e non verrà salvata."
+
+#: src/Admin/CourseSettingsMetaBox.php:105
+msgid "On refund"
+msgstr "In caso di rimborso"
+
+#: src/Admin/CourseSettingsMetaBox.php:107
+msgid "Revoke access, keep progress (default)"
+msgstr "Revoca l'accesso, mantieni i progressi (predefinito)"
+
+#: src/Admin/CourseSettingsMetaBox.php:108
+#: src/Admin/SettingsPage.php:127
+msgid "Revoke access and delete progress"
+msgstr "Revoca l'accesso ed elimina i progressi"
+
+#: src/Admin/CourseSettingsMetaBox.php:109
+msgid "Keep access"
+msgstr "Mantieni l'accesso"
+
+#: src/Admin/CourseSettingsMetaBox.php:119
+#: src/Admin/SettingsPage.php:431
+msgid "Certificate template"
+msgstr "Modello di certificato"
+
+#: src/Admin/CourseSettingsMetaBox.php:120
+#: src/Admin/CourseSettingsMetaBox.php:170
+msgid "— Studio default —"
+msgstr "— Predefinito dello studio —"
+
+#: src/Admin/CourseSettingsMetaBox.php:139
+msgid "Enrollment"
+msgstr "Iscrizione"
+
+#: src/Admin/CourseSettingsMetaBox.php:143
+#: src/Admin/CourseSettingsMetaBox.php:289
+msgid "Open enrollment"
+msgstr "Iscrizione libera"
+
+#: src/Admin/CourseSettingsMetaBox.php:145
+#: src/Admin/CourseSettingsMetaBox.php:209
+msgid "Off"
+msgstr "Disattivata"
+
+#: src/Admin/CourseSettingsMetaBox.php:146
+msgid "On — logged-in members can enroll themselves"
+msgstr "Attiva: gli iscritti che hanno effettuato l'accesso possono iscriversi da soli"
+
+#: src/Admin/CourseSettingsMetaBox.php:150
+msgid "Adds an Enroll button to the course page. Visitors who are not logged in are asked to log in first. When this is on, the button enrolls for free even if the course is also sold or needs an application; course prerequisites still apply."
+msgstr "Aggiunge un pulsante Iscriviti alla pagina del corso. Ai visitatori che non hanno effettuato l'accesso viene chiesto prima di accedere. Quando è attiva, il pulsante iscrive gratuitamente anche se il corso è in vendita o richiede una candidatura; i prerequisiti del corso continuano ad applicarsi."
+
+#: src/Admin/CourseSettingsMetaBox.php:167
+#: src/Admin/SettingsPage.php:296
+msgid "Typography"
+msgstr "Tipografia"
+
+#: src/Admin/CourseSettingsMetaBox.php:168
+msgid "Fonts for the lesson player. Pick an Elementor global font to match the rest of your site, or choose a face just for this course."
+msgstr "Font per il player delle lezioni. Scegli un font globale di Elementor per adattarlo al resto del sito, oppure un carattere solo per questo corso."
+
+#: src/Admin/CourseSettingsMetaBox.php:174
+#: src/Admin/SettingsPage.php:385
+msgid "Heading font"
+msgstr "Font dei titoli"
+
+#: src/Admin/CourseSettingsMetaBox.php:180
+#: src/Admin/SettingsPage.php:386
+msgid "Body font"
+msgstr "Font del testo"
+
+#: src/Admin/CourseSettingsMetaBox.php:202
+#: src/Discussion/DiscussionPresenter.php:83
+msgid "Reflections & discussion"
+msgstr "Riflessioni e discussione"
+
+#: src/Admin/CourseSettingsMetaBox.php:203
+msgid "Adds a note box under every lesson. Notes save privately (visible to the member and to you); members can also choose to share a note with their cohort, or — for members without a cohort — with the space chosen below."
+msgstr "Aggiunge un riquadro per le note sotto ogni lezione. Le note vengono salvate in privato (visibili all'iscritto e a te); gli iscritti possono anche scegliere di condividere una nota con il proprio gruppo oppure, per chi non ha un gruppo, con lo spazio scelto qui sotto."
+
+#: src/Admin/CourseSettingsMetaBox.php:207
+msgid "Lesson reflections"
+msgstr "Riflessioni sulle lezioni"
+
+#: src/Admin/CourseSettingsMetaBox.php:210
+msgid "On"
+msgstr "Attivo"
+
+#: src/Admin/CourseSettingsMetaBox.php:215
+msgid "— None (cohort members only) —"
+msgstr "— Nessuno (solo membri del gruppo) —"
+
+#: src/Admin/CourseSettingsMetaBox.php:221
+msgid "Discussion space for members without a cohort"
+msgstr "Spazio di discussione per gli iscritti senza gruppo"
+
+#: src/Admin/CourseSettingsMetaBox.php:269
+msgid "Application gate"
+msgstr "Filtro candidatura"
+
+#: src/Admin/CourseSettingsMetaBox.php:270
+msgid "Require an approved application (a Gather Grove Forms form) before members can enroll."
+msgstr "Richiedi una candidatura approvata (un form di Gather Grove Forms) prima che gli iscritti possano iscriversi."
+
+#: src/Admin/CourseSettingsMetaBox.php:274
+msgid "Application form"
+msgstr "Form di candidatura"
+
+#: src/Admin/CourseSettingsMetaBox.php:277
+msgid "— No application required —"
+msgstr "— Nessuna candidatura richiesta —"
+
+#: src/Admin/CourseSettingsMetaBox.php:286
+msgid "If Forms is unavailable"
+msgstr "Se Forms non è disponibile"
+
+#: src/Admin/CourseSettingsMetaBox.php:288
+msgid "Block enrollment (default)"
+msgstr "Blocca l'iscrizione (predefinito)"
+
+#: src/Admin/CourseSettingsMetaBox.php:295
+msgid "Application page URL"
+msgstr "URL della pagina di candidatura"
+
+#: src/Admin/CourseSettingsMetaBox.php:297
+msgid "The page embedding the application form — where the Apply button sends visitors. Add course_id (and cohort_id) to the form shortcode on that page."
+msgstr "La pagina che incorpora il form di candidatura, dove il pulsante Candidati invia i visitatori. Aggiungi course_id (e cohort_id) allo shortcode del form in quella pagina."
+
+#. translators: %s: cohort name.
+#: src/Admin/CourseSettingsMetaBox.php:321
+msgid "Cohort override — %s"
+msgstr "Impostazione del gruppo — %s"
+
+#: src/Admin/CourseSettingsMetaBox.php:327
+msgid "— Inherit course setting —"
+msgstr "— Eredita l'impostazione del corso —"
+
+#: src/Admin/CourseSettingsMetaBox.php:328
+msgid "No application for this cohort"
+msgstr "Nessuna candidatura per questo gruppo"
+
+#: src/Admin/CourseSettingsMetaBox.php:351
+msgid "Form uuid"
+msgstr "UUID del form"
+
+#: src/Admin/CourseSettingsMetaBox.php:352
+msgid "Gather Grove Forms is not active — paste the application form's uuid."
+msgstr "Gather Grove Forms non è attivo: incolla l'UUID del form di candidatura."
+
+#: src/Admin/CourseSettingsMetaBox.php:471
+#: src/Admin/StarterPageImporter.php:794
+msgid "Instructor"
+msgstr "Insegnante"
+
+#: src/Admin/CourseSettingsMetaBox.php:479
+msgid "No one to choose yet. Instructors come from Gather Grove Booking, or from any user with a teaching role."
+msgstr "Ancora nessuno da scegliere. Gli insegnanti provengono da Gather Grove Booking o da qualsiasi utente con un ruolo di insegnamento."
+
+#: src/Admin/CourseSettingsMetaBox.php:486
+msgid "— None —"
+msgstr "— Nessuno —"
+
+#: src/Admin/CourseSettingsMetaBox.php:524
+msgid "Prerequisite courses"
+msgstr "Corsi propedeutici"
+
+#: src/Admin/CourseSettingsMetaBox.php:527
+msgid "No other published courses to require yet."
+msgstr "Non ci sono ancora altri corsi pubblicati da richiedere."
+
+#: src/Admin/CourseSettingsMetaBox.php:537
+msgid "Members must complete these courses before they can enroll. Hold Ctrl/⌘ to select more than one."
+msgstr "Gli iscritti devono completare questi corsi prima di potersi iscrivere. Tieni premuto Ctrl/⌘ per selezionarne più di uno."
+
+#: src/Admin/DripPreviewPage.php:55
+#: src/Admin/Menu.php:299
+#: src/Admin/Menu.php:300
+msgid "Drip preview"
+msgstr "Anteprima del rilascio progressivo"
+
+#: src/Admin/DripPreviewPage.php:58
+msgid "See when each lesson unlocks for a brand-new member of each cohort. The preview runs the real availability gate against a simulated date, so it matches what members actually experience."
+msgstr "Guarda quando ogni lezione si sblocca per un nuovissimo iscritto di ciascun gruppo. L'anteprima esegue il vero controllo di disponibilità su una data simulata, quindi corrisponde a ciò che gli iscritti vedono davvero."
+
+#: src/Admin/DripPreviewPage.php:86
+msgid "What to preview"
+msgstr "Cosa visualizzare in anteprima"
+
+#: src/Admin/DripPreviewPage.php:87
+msgid "Pick a course and two dates. The gate runs for real against them."
+msgstr "Scegli un corso e due date. Il controllo viene eseguito davvero su di esse."
+
+#: src/Admin/DripPreviewPage.php:98
+msgid "— Select a course —"
+msgstr "— Seleziona un corso —"
+
+#: src/Admin/DripPreviewPage.php:105
+msgid "Preview as of"
+msgstr "Anteprima alla data"
+
+#: src/Admin/DripPreviewPage.php:110
+msgid "Member joined on"
+msgstr "Iscritto il"
+
+#: src/Admin/DripPreviewPage.php:112
+msgid "Used only by enrollment-relative cohorts."
+msgstr "Usato solo dai gruppi relativi all'iscrizione."
+
+#: src/Admin/DripPreviewPage.php:131
+msgid "Every lesson is available immediately — module prerequisites still apply. Add a cohort on the course builder to schedule a drip release."
+msgstr "Tutte le lezioni sono disponibili subito; i prerequisiti dei moduli continuano ad applicarsi. Aggiungi un gruppo nel costruttore del corso per programmare un rilascio progressivo."
+
+#: src/Admin/DripPreviewPage.php:133
+msgid "This course has no cohorts, so it is self-paced."
+msgstr "Questo corso non ha gruppi, quindi è al proprio ritmo."
+
+#: src/Admin/DripPreviewPage.php:159
+msgid "No published lessons yet"
+msgstr "Ancora nessuna lezione pubblicata"
+
+#: src/Admin/DripPreviewPage.php:160
+msgid "Publish a lesson on the course builder and its unlock date appears here."
+msgstr "Pubblica una lezione nel costruttore del corso e la sua data di sblocco comparirà qui."
+
+#: src/Admin/DripPreviewPage.php:170
+#: src/Support/Wording.php:267
+msgid "Module"
+msgstr "Modulo"
+
+#: src/Admin/DripPreviewPage.php:171
+#: src/Support/Wording.php:272
+msgid "Lesson"
+msgstr "Lezione"
+
+#: src/Admin/DripPreviewPage.php:172
+msgid "Drip step"
+msgstr "Passo di rilascio"
+
+#: src/Admin/DripPreviewPage.php:201
+msgid "Calendar drip"
+msgstr "Rilascio a calendario"
+
+#: src/Admin/DripPreviewPage.php:202
+msgid "Enrollment-relative drip"
+msgstr "Rilascio relativo all'iscrizione"
+
+#: src/Admin/DripPreviewPage.php:203
+msgid "Attendance-relative drip"
+msgstr "Rilascio relativo alla presenza"
+
+#. translators: %s: cohort start date.
+#: src/Admin/DripPreviewPage.php:211
+msgid "starts %s"
+msgstr "inizia il %s"
+
+#. translators: %d: number of days between drip steps.
+#: src/Admin/DripPreviewPage.php:216
+msgid "%d day per step"
+msgid_plural "%d days per step"
+msgstr[0] "%d giorno per passo"
+msgstr[1] "%d giorni per passo"
+
+#: src/Admin/DripPreviewPage.php:238
+msgid "Available"
+msgstr "Disponibile"
+
+#: src/Admin/DripPreviewPage.php:243
+msgid "After prior module"
+msgstr "Dopo il modulo precedente"
+
+#. translators: %s: the date the lesson unlocks.
+#. translators: %s: the date the lesson becomes available.
+#: src/Admin/DripPreviewPage.php:247
+#: src/Elementor/Widgets/CurriculumWidget.php:275
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:243
+#: src/Frontend/PlayerView.php:1037
+msgid "Unlocks %s"
+msgstr "Si sblocca il %s"
+
+#: src/Admin/DripPreviewPage.php:251
+msgid "After attending"
+msgstr "Dopo la partecipazione"
+
+#: src/Admin/GeneralSettings.php:72
+msgid "You do not have permission to change these settings."
+msgstr "Non hai i permessi per modificare queste impostazioni."
+
+#: src/Admin/GeneralSettings.php:92
+msgid "General"
+msgstr "Generale"
+
+#: src/Admin/GeneralSettings.php:93
+msgid "Site-wide choices that belong to no single course."
+msgstr "Scelte valide per tutto il sito che non appartengono a un singolo corso."
+
+#: src/Admin/GeneralSettings.php:97
+msgid "Ask a site administrator to change these settings."
+msgstr "Chiedi a un amministratore del sito di modificare queste impostazioni."
+
+#: src/Admin/GeneralSettings.php:103
+#: src/Admin/SettingsPage.php:241
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: src/Admin/GeneralSettings.php:116
+msgid "When the plugin is deleted, also delete every course lesson, enrollment and progress record"
+msgstr "Quando il plugin viene eliminato, elimina anche ogni lezione, iscrizione e registro dei progressi dei corsi"
+
+#: src/Admin/GeneralSettings.php:119
+msgid "Off by default. Leave it off if you might reinstall — everything will be exactly as you left it. Your courses themselves are WordPress posts and stay either way."
+msgstr "Disattivato per impostazione predefinita. Lascialo disattivato se potresti reinstallare il plugin: tutto sarà esattamente come l'hai lasciato. I corsi stessi sono articoli WordPress e restano in ogni caso."
+
+#: src/Admin/GeneralSettings.php:124
+msgid "Save"
+msgstr "Salva"
+
+#: src/Admin/GradingQueuePage.php:103
+#: src/Admin/Menu.php:310
+#: src/Admin/Menu.php:326
+msgid "Needs grading"
+msgstr "Da valutare"
+
+#: src/Admin/GradingQueuePage.php:128
+msgid "You do not have permission to grade quizzes."
+msgstr "Non hai i permessi per valutare i quiz."
+
+#. translators: %d: the attempt's final percentage score.
+#: src/Admin/GradingQueuePage.php:179
+msgid "Attempt graded: %d%% — passed. The lesson is now complete for this member."
+msgstr "Tentativo valutato: %d%%, superato. La lezione è ora completata per questo iscritto."
+
+#. translators: %d: the attempt's final percentage score.
+#: src/Admin/GradingQueuePage.php:181
+msgid "Attempt graded: %d%% — below the pass mark."
+msgstr "Tentativo valutato: %d%%, sotto la soglia di superamento."
+
+#: src/Admin/GradingQueuePage.php:182
+msgid "Graded"
+msgstr "Valutato"
+
+#: src/Admin/GradingQueuePage.php:186
+msgid "That attempt is no longer awaiting grading — it may have just been graded by someone else."
+msgstr "Questo tentativo non è più in attesa di valutazione: potrebbe essere appena stato valutato da qualcun altro."
+
+#: src/Admin/GradingQueuePage.php:187
+msgid "The attempt could not be graded."
+msgstr "Impossibile valutare il tentativo."
+
+#: src/Admin/GradingQueuePage.php:188
+msgid "Not graded"
+msgstr "Non valutato"
+
+#: src/Admin/GradingQueuePage.php:209
+msgid "Nothing needs grading"
+msgstr "Niente da valutare"
+
+#: src/Admin/GradingQueuePage.php:210
+msgid "Essay answers land here the moment a member submits one, oldest first."
+msgstr "Le risposte aperte arrivano qui non appena un iscritto ne invia una, dalla più vecchia."
+
+#: src/Admin/GradingQueuePage.php:226
+msgid "Awaiting a grade"
+msgstr "In attesa di valutazione"
+
+#. translators: %s: number of attempts awaiting a grade.
+#: src/Admin/GradingQueuePage.php:229
+msgid "%s attempt, oldest first, across every course."
+msgid_plural "%s attempts, oldest first, across every course."
+msgstr[0] "%s tentativo, dal più vecchio, in tutti i corsi."
+msgstr[1] "%s tentativi, dal più vecchio, in tutti i corsi."
+
+#: src/Admin/GradingQueuePage.php:238
+#: src/Support/Wording.php:282
+msgid "Member"
+msgstr "Iscritto"
+
+#: src/Admin/GradingQueuePage.php:241
+msgid "Attempt"
+msgstr "Tentativo"
+
+#: src/Admin/GradingQueuePage.php:242
+msgid "Submitted"
+msgstr "Inviato"
+
+#: src/Admin/GradingQueuePage.php:267
+msgid "Untitled quiz"
+msgstr "Quiz senza titolo"
+
+#. translators: %d: the attempt number.
+#: src/Admin/GradingQueuePage.php:274
+msgid "#%d"
+msgstr "#%d"
+
+#: src/Admin/GradingQueuePage.php:285
+msgid "Grade"
+msgstr "Valuta"
+
+#: src/Admin/GradingQueuePage.php:326
+#: src/Frontend/PlayerView.php:777
+msgid "Previous"
+msgstr "Precedente"
+
+#. translators: 1: current page number, 2: total number of pages.
+#: src/Admin/GradingQueuePage.php:334
+msgid "Page %1$s of %2$s"
+msgstr "Pagina %1$s di %2$s"
+
+#: src/Admin/GradingQueuePage.php:342
+#: src/Frontend/PlayerView.php:782
+msgid "Next"
+msgstr "Successiva"
+
+#: src/Admin/GradingQueuePage.php:372
+msgid "Back to the queue"
+msgstr "Torna alla coda"
+
+#. translators: 1: member display name, 2: course title, 3: attempt number.
+#: src/Admin/GradingQueuePage.php:379
+msgid "%1$s · %2$s · attempt %3$d"
+msgstr "%1$s · %2$s · tentativo %3$d"
+
+#. translators: 1: objective points earned, 2: objective points possible, 3: pass threshold percent.
+#: src/Admin/GradingQueuePage.php:389
+msgid "Objective portion pre-scored: %1$d of %2$d points. Pass mark: %3$d%%."
+msgstr "Parte oggettiva già valutata: %1$d punti su %2$d. Soglia di superamento: %3$d%%."
+
+#: src/Admin/GradingQueuePage.php:410
+msgid "Save grade"
+msgstr "Salva valutazione"
+
+#: src/Admin/GradingQueuePage.php:429
+msgid "No response."
+msgstr "Nessuna risposta."
+
+#: src/Admin/GradingQueuePage.php:435
+msgid "Points awarded"
+msgstr "Punti assegnati"
+
+#. translators: %d: the question's maximum points.
+#: src/Admin/GradingQueuePage.php:439
+msgid "of %d point"
+msgid_plural "of %d points"
+msgstr[0] "su %d punto"
+msgstr[1] "su %d punti"
+
+#. translators: %d: the member's user id.
+#. translators: %d: member id, shown when the member has no display name.
+#: src/Admin/GradingQueuePage.php:459
+#: src/Certificates/CertificateIssuer.php:167
+#: src/REST/EnrollmentController.php:107
+#: src/REST/MembersController.php:448
+msgid "Member #%d"
+msgstr "Iscritto n. %d"
+
+#. translators: %d: the course post id.
+#: src/Admin/GradingQueuePage.php:472
+msgid "Course #%d"
+msgstr "Corso n. %d"
+
+#: src/Admin/ImportPage.php:45
+#: src/Admin/ImportPage.php:58
+#: src/Admin/Menu.php:275
+msgid "Import from LearnDash"
+msgstr "Importa da LearnDash"
+
+#: src/Admin/ImportPage.php:72
+msgid "It only reads your LearnDash data — nothing is written, changed, or deleted. Your LearnDash courses stay exactly as they are."
+msgstr "Legge soltanto i tuoi dati di LearnDash: niente viene scritto, modificato o eliminato. I tuoi corsi LearnDash restano esattamente come sono."
+
+#: src/Admin/ImportPage.php:74
+msgid "This is a dry run."
+msgstr "Questa è una simulazione."
+
+#: src/Admin/ImportPage.php:79
+msgid "LearnDash was not detected on this site"
+msgstr "LearnDash non è stato rilevato su questo sito"
+
+#: src/Admin/ImportPage.php:80
+msgid "When you are ready to migrate, activate LearnDash and return to this page to preview the import."
+msgstr "Quando sei pronto a migrare, attiva LearnDash e torna su questa pagina per visualizzare l'anteprima dell'importazione."
+
+#. translators: %s: LearnDash version.
+#: src/Admin/ImportPage.php:90
+msgid "LearnDash %s detected. Review the plan below, then download it or wait for the one-click migration step."
+msgstr "Rilevato LearnDash %s. Controlla il piano qui sotto, poi scaricalo o attendi il passaggio di migrazione con un clic."
+
+#: src/Admin/ImportPage.php:95
+msgid "LearnDash detected. Review the plan below."
+msgstr "LearnDash rilevato. Controlla il piano qui sotto."
+
+#: src/Admin/ImportPage.php:116
+#: src/Admin/ImportPage.php:167
+#: src/Support/Wording.php:268
+msgid "Modules"
+msgstr "Moduli"
+
+#: src/Admin/ImportPage.php:117
+#: src/Admin/ImportPage.php:168
+#: src/Admin/MediaUsageNotice.php:125
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:111
+#: src/Support/Wording.php:273
+msgid "Lessons"
+msgstr "Lezioni"
+
+#: src/Admin/ImportPage.php:118
+msgid "Groups → cohorts"
+msgstr "Gruppi → gruppi del corso"
+
+#: src/Admin/ImportPage.php:119
+#: src/Admin/ImportPage.php:169
+msgid "Students"
+msgstr "Studenti"
+
+#: src/Admin/ImportPage.php:120
+msgid "Completions"
+msgstr "Completamenti"
+
+#: src/Admin/ImportPage.php:123
+msgid "What will be imported"
+msgstr "Cosa verrà importato"
+
+#: src/Admin/ImportPage.php:150
+msgid "No LearnDash courses found"
+msgstr "Nessun corso LearnDash trovato"
+
+#: src/Admin/ImportPage.php:151
+msgid "LearnDash is active but has no courses to migrate."
+msgstr "LearnDash è attivo ma non ha corsi da migrare."
+
+#: src/Admin/ImportPage.php:158
+msgid "Everything ticked here comes across. A course already imported is unticked so a second run does not duplicate it."
+msgstr "Tutto ciò che è spuntato qui viene importato. Un corso già importato è deselezionato, così una seconda esecuzione non lo duplica."
+
+#: src/Admin/ImportPage.php:192
+msgid "Already imported"
+msgstr "Già importato"
+
+#: src/Admin/ImportPage.php:194
+msgid "New"
+msgstr "Nuovo"
+
+#: src/Admin/ImportPage.php:214
+msgid "Students & progress"
+msgstr "Studenti e progressi"
+
+#: src/Admin/ImportPage.php:218
+msgid "Also import students, their completed-lesson progress, and groups"
+msgstr "Importa anche studenti, progressi delle lezioni completate e gruppi"
+
+#: src/Admin/ImportPage.php:220
+msgid "When on, each selected course's LearnDash students are enrolled and the lessons they completed are marked done. Off by default — start with curriculum only if you prefer."
+msgstr "Se attivo, gli studenti LearnDash di ogni corso selezionato vengono iscritti e le lezioni che hanno completato vengono segnate come fatte. Disattivato per impostazione predefinita: se preferisci, inizia solo con il programma."
+
+#: src/Admin/ImportPage.php:228
+msgid "Turn LearnDash groups into cohorts"
+msgstr "Trasforma i gruppi LearnDash in gruppi del corso"
+
+#: src/Admin/ImportPage.php:229
+msgid "Optional, and only applies when importing students above. Leave a group unchecked and its members are still enrolled — just without a cohort."
+msgstr "Facoltativo, e valido solo se importi gli studenti qui sopra. Se lasci un gruppo deselezionato, i suoi membri vengono comunque iscritti, solo senza gruppo."
+
+#. translators: 1: number of courses, 2: number of members.
+#: src/Admin/ImportPage.php:239
+msgid "(%1$d courses, %2$d members)"
+msgstr "(%1$d corsi, %2$d membri)"
+
+#. translators: %d: number of quizzes.
+#: src/Admin/ImportPage.php:262
+msgid "%d quizzes (no Gather Grove quiz target yet)"
+msgstr "%d quiz (ancora nessuna destinazione quiz in Gather Grove)"
+
+#. translators: %d: number of certificates.
+#: src/Admin/ImportPage.php:269
+msgid "%d certificates (regenerated from Gather Grove templates)"
+msgstr "%d certificati (rigenerati dai modelli Gather Grove)"
+
+#. translators: %d: number of assignments.
+#: src/Admin/ImportPage.php:276
+msgid "%d assignments (a later release)"
+msgstr "%d compiti (in una versione successiva)"
+
+#. translators: %d: number of section headings.
+#: src/Admin/ImportPage.php:283
+msgid "%d section headings (flattened)"
+msgstr "%d titoli di sezione (appiattiti)"
+
+#: src/Admin/ImportPage.php:293
+msgid "Not migrated in this version"
+msgstr "Non migrato in questa versione"
+
+#: src/Admin/ImportPage.php:294
+msgid "Everything here stays untouched in LearnDash. Nothing is lost — it simply does not come across yet."
+msgstr "Tutto ciò che è qui resta intatto in LearnDash. Niente va perso: semplicemente non viene ancora importato."
+
+#: src/Admin/ImportPage.php:319
+msgid "Heads up"
+msgstr "Attenzione"
+
+#: src/Admin/ImportPage.php:337
+msgid "Run migration"
+msgstr "Avvia migrazione"
+
+#: src/Admin/ImportPage.php:341
+msgid "Download migration plan (JSON)"
+msgstr "Scarica il piano di migrazione (JSON)"
+
+#: src/Admin/ImportPage.php:344
+msgid "Migration runs in the background, one course at a time. You can leave this page once it starts."
+msgstr "La migrazione viene eseguita in background, un corso alla volta. Puoi lasciare questa pagina una volta avviata."
+
+#: src/Admin/ImportPage.php:379
+#: src/REST/ImportController.php:161
+msgid "Select at least one course to migrate."
+msgstr "Seleziona almeno un corso da migrare."
+
+#. translators: 1: courses finished, 2: total courses.
+#: src/Admin/ImportPage.php:381
+msgid "Migrating: %1$d of %2$d courses…"
+msgstr "Migrazione in corso: %1$d di %2$d corsi…"
+
+#. translators: 1: imported, 2: skipped, 3: failed.
+#: src/Admin/ImportPage.php:383
+msgid "Migration complete: %1$d imported, %2$d skipped, %3$d failed."
+msgstr "Migrazione completata: %1$d importati, %2$d saltati, %3$d non riusciti."
+
+#. translators: 1: students enrolled, 2: completions restored, 3: cohorts created.
+#: src/Admin/ImportPage.php:385
+msgid "People: %1$d students enrolled, %2$d completions restored, %3$d cohorts created."
+msgstr "Persone: %1$d studenti iscritti, %2$d completamenti ripristinati, %3$d gruppi creati."
+
+#: src/Admin/ImportPage.php:386
+msgid "Something went wrong starting the migration. Please try again."
+msgstr "Qualcosa è andato storto durante l'avvio della migrazione. Riprova."
+
+#: src/Admin/MediaUsageNotice.php:87
+msgid "Used in lessons"
+msgstr "Usato nelle lezioni"
+
+#: src/Admin/MediaUsageNotice.php:91
+msgid "Deleting this file breaks these lessons for students."
+msgstr "Eliminare questo file rompe queste lezioni per gli studenti."
+
+#. translators: %s: file names, each followed by its bulleted lessons.
+#: src/Admin/MediaUsageNotice.php:193
+msgid ""
+"Some of these files are used in lessons:\n"
+"\n"
+"%s\n"
+"\n"
+"Deleting them breaks those lessons for students. The site is not short on storage — deleting files never makes room for a bigger upload.\n"
+"\n"
+"Delete them permanently anyway?"
+msgstr ""
+"Alcuni di questi file sono usati nelle lezioni:\n"
+"\n"
+"%s\n"
+"\n"
+"Eliminarli rompe quelle lezioni per gli studenti. Lo spazio sul sito non manca: eliminare file non libera mai spazio per un caricamento più grande.\n"
+"\n"
+"Eliminarli comunque in modo permanente?"
+
+#: src/Admin/MediaUsageNotice.php:221
+msgid "That limit is per file, not a storage limit — deleting other files will not make room. For a bigger video, compress it first or add it to the lesson as a YouTube or Vimeo link."
+msgstr "Questo limite vale per singolo file, non è un limite di spazio: eliminare altri file non libera spazio. Per un video più grande, comprimilo prima oppure aggiungilo alla lezione come link di YouTube o Vimeo."
+
+#. translators: 1: placeholder for the file name (keep as %s), 2: the per-file limit, e.g. "100 MB".
+#: src/Admin/MediaUsageNotice.php:236
+msgid "%1$s is larger than the %2$s per-file upload limit. The site has plenty of storage — please compress the file, or add it to the lesson as a YouTube or Vimeo link."
+msgstr "%1$s supera il limite di caricamento per file di %2$s. Il sito ha spazio in abbondanza: comprimi il file oppure aggiungilo alla lezione come link di YouTube o Vimeo."
+
+#. translators: 1: file name, 2: bulleted list of "Course › Lesson" entries.
+#: src/Admin/MediaUsageNotice.php:256
+msgid ""
+"“%1$s” is used in these lessons:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you delete it, students will find a broken video or file there. The site is not short on storage — deleting files never makes room for a bigger upload.\n"
+"\n"
+"Delete it permanently anyway?"
+msgstr ""
+"“%1$s” è usato in queste lezioni:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Se lo elimini, gli studenti troveranno lì un video o un file non funzionante. Lo spazio sul sito non manca: eliminare file non libera mai spazio per un caricamento più grande.\n"
+"\n"
+"Eliminarlo comunque in modo permanente?"
+
+#: src/Admin/MediaUsageNotice.php:265
+msgid "(draft)"
+msgstr "(bozza)"
+
+#: src/Admin/Menu.php:262
+msgid "Course members"
+msgstr "Iscritti al corso"
+
+#: src/Admin/Menu.php:276
+msgid "Import"
+msgstr "Importa"
+
+#: src/Admin/ModularBootstrap.php:106
+msgid "Courses, cohorts, drip release, and the Booking attendance handshake."
+msgstr "Corsi, gruppi, rilascio progressivo e collegamento delle presenze con Booking."
+
+#: src/Admin/ModularBootstrap.php:109
+msgid "Online courses: modules, lessons, and each member's progress through them."
+msgstr "Corsi online: moduli, lezioni e i progressi di ogni iscritto."
+
+#: src/Admin/Module.php:66
+msgid "Published courses"
+msgstr "Corsi pubblicati"
+
+#: src/Admin/Module.php:72
+#: src/PostTypes/CoursePostType.php:441
+msgid "Add New"
+msgstr "Aggiungi nuovo"
+
+#: src/Admin/SettingsPage.php:126
+msgid "Revoke access, keep progress (recommended)"
+msgstr "Revoca l'accesso, mantieni i progressi (consigliato)"
+
+#: src/Admin/SettingsPage.php:128
+msgid "Keep access (honor despite the refund)"
+msgstr "Mantieni l'accesso (nonostante il rimborso)"
+
+#: src/Admin/SettingsPage.php:154
+msgid "Gather Grove Courses Settings"
+msgstr "Impostazioni di Gather Grove Courses"
+
+#: src/Admin/SettingsPage.php:166
+msgid "You are not allowed to change these settings."
+msgstr "Non hai i permessi per modificare queste impostazioni."
+
+#: src/Admin/SettingsPage.php:262
+msgid "Course delivery"
+msgstr "Erogazione dei corsi"
+
+#: src/Admin/SettingsPage.php:263
+msgid "How courses behave for members across the whole studio."
+msgstr "Come si comportano i corsi per gli iscritti in tutto lo studio."
+
+#: src/Admin/SettingsPage.php:268
+msgid "Default refund policy"
+msgstr "Politica di rimborso predefinita"
+
+#: src/Admin/SettingsPage.php:280
+msgid "Applied when a course is refunded and that course has no policy of its own. Individual courses can override this in the course editor."
+msgstr "Applicata quando un corso viene rimborsato e non ha una politica propria. I singoli corsi possono sostituirla nell'editor del corso."
+
+#: src/Admin/SettingsPage.php:289
+msgid "Member wording"
+msgstr "Testi per gli iscritti"
+
+#: src/Admin/SettingsPage.php:290
+msgid "What members see in their account. The words course, module, lesson, cohort and member come from the studio's shared Gather Grove wording."
+msgstr "Ciò che gli iscritti vedono nel proprio account. Le parole corso, modulo, lezione, gruppo e iscritto provengono dal vocabolario condiviso di Gather Grove dello studio."
+
+#: src/Admin/SettingsPage.php:297
+msgid "The fonts the lesson player uses on every course. Individual courses can override these in the course editor."
+msgstr "I font usati dal player delle lezioni in ogni corso. I singoli corsi possono sostituirli nell'editor del corso."
+
+#: src/Admin/SettingsPage.php:304
+msgid "Certificates"
+msgstr "Certificati"
+
+#: src/Admin/SettingsPage.php:305
+msgid "What a member receives when they finish a course."
+msgstr "Cosa riceve un iscritto quando termina un corso."
+
+#: src/Admin/SettingsPage.php:313
+msgid "Save settings"
+msgstr "Salva impostazioni"
+
+#: src/Admin/SettingsPage.php:338
+msgid "Classroom page"
+msgstr "Pagina Aula"
+
+#: src/Admin/SettingsPage.php:341
+msgid "The page your members land on when they choose \"Classroom\" in the community navigation — usually the page holding the [gather_grove_courses_library] shortcode. Leave this empty and no Classroom tab appears at all."
+msgstr "La pagina su cui arrivano i tuoi iscritti quando scelgono \"Aula\" nella navigazione della community, di solito la pagina che contiene lo shortcode [gather_grove_courses_library]. Se la lasci vuota, la scheda Aula non compare affatto."
+
+#: src/Admin/SettingsPage.php:357
+msgid "Account page tab label"
+msgstr "Etichetta della scheda nella pagina dell'account"
+
+#: src/Admin/SettingsPage.php:358
+#: src/Support/Wording.php:232
+#: src/Support/Wording.php:241
+msgid "Learning"
+msgstr "Formazione"
+
+#: src/Admin/SettingsPage.php:360
+msgid "The name of the tab that holds a member's courses on their account page. Leave empty for \"Learning\"."
+msgstr "Il nome della scheda che contiene i corsi di un iscritto nella pagina del suo account. Lascia vuoto per \"Formazione\"."
+
+#. translators: %s: the account-menu label, e.g. "My Courses".
+#: src/Admin/SettingsPage.php:367
+msgid "Add \"%s\" to the account menu"
+msgstr "Aggiungi \"%s\" al menu dell'account"
+
+#: src/Admin/SettingsPage.php:370
+msgid "Shown to members with at least one course, directly under \"My Account\", and linking to their courses on the account page. Skipped when the menu already has a link there."
+msgstr "Mostrato agli iscritti con almeno un corso, subito sotto \"Il mio account\", con un link ai loro corsi nella pagina dell'account. Viene saltato se il menu ha già un link lì."
+
+#: src/Admin/SettingsPage.php:382
+msgid "— Theme / brand default —"
+msgstr "— Predefinito del tema / brand —"
+
+#: src/Admin/SettingsPage.php:412
+msgid "Elementor global fonts follow your Site Settings; Google Fonts ship with the plugin and load from your own site on course pages."
+msgstr "I font globali di Elementor seguono le Impostazioni del sito; i Google Fonts sono inclusi nel plugin e vengono caricati dal tuo sito nelle pagine dei corsi."
+
+#: src/Admin/SettingsPage.php:443
+msgid "The design used for completion certificates. Individual courses can override this in the course editor."
+msgstr "Il design usato per i certificati di completamento. I singoli corsi possono sostituirlo nell'editor del corso."
+
+#: src/Admin/SettingsPage.php:449
+msgid "Signature image URL"
+msgstr "URL dell'immagine della firma"
+
+#: src/Admin/SettingsPage.php:452
+msgid "Optional. A transparent PNG of the signature, shown above the signatory line. Upload it in the Media Library and paste its URL here."
+msgstr "Facoltativo. Un PNG trasparente della firma, mostrato sopra la riga del firmatario. Caricalo nella Libreria media e incolla qui il suo URL."
+
+#: src/Admin/SettingsPage.php:458
+msgid "Signatory name"
+msgstr "Nome del firmatario"
+
+#: src/Admin/SettingsPage.php:461
+msgid "Optional. Printed under the signature line (e.g. the studio owner). When empty, the course instructor's name is used."
+msgstr "Facoltativo. Stampato sotto la riga della firma (es. il titolare dello studio). Se vuoto, viene usato il nome dell'insegnante del corso."
+
+#: src/Admin/SettingsPage.php:475
+msgid "Largest listening clip (MB)"
+msgstr "Clip di ascolto più grande (MB)"
+
+#. translators: %d: the server's upload limit in MB.
+#: src/Admin/SettingsPage.php:481
+msgid "The biggest audio file a listening question keeps. 25 MB is about a minute and a half of studio-quality WAV. Your server accepts uploads up to %d MB, and that limit always wins."
+msgstr "Il file audio più grande che una domanda di ascolto conserva. 25 MB corrispondono a circa un minuto e mezzo di WAV in qualità da studio. Il tuo server accetta caricamenti fino a %d MB e questo limite prevale sempre."
+
+#: src/Admin/SettingsPage.php:503
+msgid "Builds the page your members actually reach Courses through — a Classroom — and, with Elementor Pro, the Theme Builder templates for your course pages. Your Classroom page address is filled in above automatically."
+msgstr "Crea la pagina da cui i tuoi iscritti accedono davvero a Courses, un'Aula, e, con Elementor Pro, i modelli del Theme Builder per le pagine dei corsi. L'indirizzo della pagina Aula viene compilato automaticamente qui sopra."
+
+#: src/Admin/SettingsPage.php:505
+msgid "Builds the pages your members actually reach Courses through — a Classroom, a Course Catalog and a My Certificates page — and, with Elementor Pro, the Theme Builder templates for your course pages. Your Classroom page address is filled in above automatically."
+msgstr "Crea le pagine da cui i tuoi iscritti accedono davvero a Courses (un'Aula, un Catalogo corsi e una pagina I miei certificati) e, con Elementor Pro, i modelli del Theme Builder per le pagine dei corsi. L'indirizzo della pagina Aula viene compilato automaticamente qui sopra."
+
+#: src/Admin/SettingsPage.php:507
+#: src/Admin/SettingsPage.php:592
+msgid "Starter pages"
+msgstr "Pagine iniziali"
+
+#: src/Admin/SettingsPage.php:514
+msgid "Members have no way into your courses until one exists."
+msgstr "Finché non ne esiste una, gli iscritti non hanno modo di accedere ai tuoi corsi."
+
+#: src/Admin/SettingsPage.php:516
+msgid "No Classroom page yet."
+msgstr "Ancora nessuna pagina Aula."
+
+#: src/Admin/SettingsPage.php:522
+msgid "The Theme Builder templates will be skipped. The pages themselves are still created."
+msgstr "I modelli del Theme Builder verranno saltati. Le pagine vengono comunque create."
+
+#: src/Admin/SettingsPage.php:524
+msgid "Elementor Pro is not active."
+msgstr "Elementor Pro non è attivo."
+
+#: src/Admin/SettingsPage.php:537
+msgid "Nest pages under"
+msgstr "Inserisci le pagine sotto"
+
+#: src/Admin/SettingsPage.php:542
+msgid "— Top level —"
+msgstr "— Livello principale —"
+
+#: src/Admin/SettingsPage.php:548
+msgid "Optional. Choose a parent to group the new pages beneath an existing one."
+msgstr "Facoltativo. Scegli una pagina genitore per raggruppare le nuove pagine sotto una esistente."
+
+#: src/Admin/SettingsPage.php:555
+msgid "Also build a public \"Learn\" landing page"
+msgstr "Crea anche una pagina di presentazione pubblica \"Impara\""
+
+#: src/Admin/SettingsPage.php:558
+msgid "A marketing front door: a hero, your catalog, a short how-it-works strip and a closing call to action. Always created at the top level, and never set as your site's front page."
+msgstr "Una porta d'ingresso di marketing: un'intestazione, il tuo catalogo, una breve sezione su come funziona e un invito all'azione finale. Creata sempre al livello principale e mai impostata come homepage del sito."
+
+#: src/Admin/SettingsPage.php:565
+msgid "Create starter pages"
+msgstr "Crea pagine iniziali"
+
+#: src/Admin/SettingsPage.php:596
+msgid "Page"
+msgstr "Pagina"
+
+#: src/Admin/SettingsPage.php:597
+msgid "Outcome"
+msgstr "Esito"
+
+#: src/Admin/SettingsPage.php:608
+msgid "Created"
+msgstr "Creata"
+
+#: src/Admin/SettingsPage.php:609
+msgid "Already existed"
+msgstr "Esisteva già"
+
+#: src/Admin/SettingsPage.php:610
+msgid "Skipped"
+msgstr "Saltata"
+
+#: src/Admin/SettingsPage.php:628
+msgid "View"
+msgstr "Visualizza"
+
+#: src/Admin/SettingsPage.php:631
+msgid "Edit"
+msgstr "Modifica"
+
+#: src/Admin/SettingsPage.php:648
+msgid "You are not allowed to create these pages."
+msgstr "Non hai i permessi per creare queste pagine."
+
+#: src/Admin/StarterPageImporter.php:159
+#: src/Admin/StarterPageImporter.php:161
+#: src/Library/ClassroomSection.php:108
+msgid "Classroom"
+msgstr "Aula"
+
+#: src/Admin/StarterPageImporter.php:162
+msgid "Everything you are learning, in one place."
+msgstr "Tutto ciò che stai imparando, in un unico posto."
+
+#: src/Admin/StarterPageImporter.php:212
+msgid "Course Card — Loop Item"
+msgstr "Scheda corso — Elemento del loop"
+
+#: src/Admin/StarterPageImporter.php:218
+msgid "Course — Default"
+msgstr "Corso — Predefinito"
+
+#: src/Admin/StarterPageImporter.php:224
+msgid "Courses — Archive"
+msgstr "Corsi — Archivio"
+
+#: src/Admin/StarterPageImporter.php:244
+msgid "Elementor Pro is required for Theme Builder templates."
+msgstr "Per i modelli del Theme Builder è necessario Elementor Pro."
+
+#: src/Admin/StarterPageImporter.php:312
+msgid "Everything already exists. Any missing URLs have been written to Settings."
+msgstr "Esiste già tutto. Gli eventuali URL mancanti sono stati scritti nelle Impostazioni."
+
+#. translators: %d: number of created items.
+#: src/Admin/StarterPageImporter.php:316
+msgid "%d item created."
+msgid_plural "%d items created."
+msgstr[0] "%d elemento creato."
+msgstr[1] "%d elementi creati."
+
+#. translators: %s: comma-separated list of skipped item titles.
+#: src/Admin/StarterPageImporter.php:324
+msgid "Skipped: %s."
+msgstr "Saltati: %s."
+
+#: src/Admin/StarterPageImporter.php:359
+#: src/Admin/StarterPageImporter.php:361
+#: src/Elementor/Widgets/CourseCatalogWidget.php:48
+msgid "Course Catalog"
+msgstr "Catalogo corsi"
+
+#: src/Admin/StarterPageImporter.php:362
+msgid "Browse everything on offer and start whenever you are ready."
+msgstr "Scopri tutto ciò che offriamo e inizia quando vuoi."
+
+#: src/Admin/StarterPageImporter.php:366
+#: src/Admin/StarterPageImporter.php:368
+msgid "My Certificates"
+msgstr "I miei certificati"
+
+#: src/Admin/StarterPageImporter.php:369
+msgid "Every course you have finished, ready to download."
+msgstr "Tutti i corsi che hai terminato, pronti da scaricare."
+
+#: src/Admin/StarterPageImporter.php:381
+#: src/Admin/StarterPageImporter.php:407
+msgid "This page needs the full widget set, which this licence does not include."
+msgstr "Questa pagina richiede il set completo di widget, non incluso in questa licenza."
+
+#: src/Admin/StarterPageImporter.php:405
+#: src/Admin/StarterPageImporter.php:409
+#: src/Admin/StarterPageImporter.php:413
+#: src/Admin/StarterPageImporter.php:428
+msgid "Learn"
+msgstr "Impara"
+
+#: src/Admin/StarterPageImporter.php:466
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:161
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:527
+msgid "Browse courses"
+msgstr "Sfoglia i corsi"
+
+#: src/Admin/StarterPageImporter.php:735
+msgid "Learn with us"
+msgstr "Impara con noi"
+
+#: src/Admin/StarterPageImporter.php:736
+msgid "Short, practical courses you can take at your own pace — and come back to whenever you need them."
+msgstr "Corsi brevi e pratici da seguire al tuo ritmo, e a cui tornare ogni volta che ne hai bisogno."
+
+#: src/Admin/StarterPageImporter.php:742
+msgid "How it works"
+msgstr "Come funziona"
+
+#: src/Admin/StarterPageImporter.php:745
+msgid "Pick a course"
+msgstr "Scegli un corso"
+
+#: src/Admin/StarterPageImporter.php:746
+msgid "Browse the catalog and choose whatever fits where you are right now."
+msgstr "Sfoglia il catalogo e scegli ciò che fa per te in questo momento."
+
+#: src/Admin/StarterPageImporter.php:749
+msgid "Work through it"
+msgstr "Seguilo passo dopo passo"
+
+#: src/Admin/StarterPageImporter.php:750
+msgid "Lessons unlock as you go, and your place is saved between visits."
+msgstr "Le lezioni si sbloccano man mano e il punto in cui sei arrivato viene salvato tra una visita e l'altra."
+
+#: src/Admin/StarterPageImporter.php:753
+msgid "Keep what you earn"
+msgstr "Tieni ciò che conquisti"
+
+#: src/Admin/StarterPageImporter.php:754
+msgid "Finish a course and your certificate is yours to download any time."
+msgstr "Termina un corso e il tuo certificato sarà sempre disponibile da scaricare."
+
+#: src/Admin/StarterPageImporter.php:759
+msgid "Already enrolled?"
+msgstr "Sei già iscritto?"
+
+#: src/Admin/StarterPageImporter.php:760
+msgid "Pick up exactly where you left off."
+msgstr "Riprendi esattamente da dove avevi lasciato."
+
+#: src/Admin/StarterPageImporter.php:761
+msgid "Go to your classroom"
+msgstr "Vai alla tua aula"
+
+#: src/Admin/StarterPageImporter.php:790
+#: src/Admin/StarterPageImporter.php:823
+msgid "Course title"
+msgstr "Titolo del corso"
+
+#: src/Admin/StarterPageImporter.php:792
+#: src/Admin/StarterPageImporter.php:831
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:30
+msgid "12 lessons"
+msgstr "12 lezioni"
+
+#: src/Admin/StarterPageImporter.php:793
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:30
+msgid "4 modules"
+msgstr "4 moduli"
+
+#: src/Admin/StarterPageImporter.php:832
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:34
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:60
+#: src/Elementor/Widgets/CohortCountdownWidget.php:352
+msgid "In progress"
+msgstr "In corso"
+
+#: src/Admin/StarterPageImporter.php:837
+#: src/Elementor/Widgets/CourseCatalogWidget.php:138
+#: src/Elementor/Widgets/CourseCatalogWidget.php:371
+#: src/Elementor/Widgets/CourseCatalogWidget.php:380
+#: src/Elementor/Widgets/CourseCatalogWidget.php:449
+msgid "View course"
+msgstr "Vedi il corso"
+
+#: src/Admin/StarterPageImporter.php:856
+msgid "Everything on offer, all in one place."
+msgstr "Tutto ciò che offriamo, in un unico posto."
+
+#. translators: %s: comma-separated instructor names.
+#: src/Bridge/InstructorOptions.php:175
+msgid "%s has no login account yet, so they cannot be selected here. Add one from their instructor profile in Gather Grove Booking."
+msgid_plural "%s have no login account yet, so they cannot be selected here. Add one from their instructor profile in Gather Grove Booking."
+msgstr[0] "%s non ha ancora un account di accesso, quindi non può essere selezionato qui. Aggiungine uno dal suo profilo insegnante in Gather Grove Booking."
+msgstr[1] "%s non hanno ancora un account di accesso, quindi non possono essere selezionati qui. Aggiungine uno dal loro profilo insegnante in Gather Grove Booking."
+
+#: src/Certificates/CertificatesController.php:88
+#: src/Certificates/CertificatesView.php:57
+#: src/Elementor/Widgets/MyAchievementsWidget.php:36
+#: src/Elementor/Widgets/MyAchievementsWidget.php:200
+msgid "My Achievements"
+msgstr "I miei traguardi"
+
+#: src/Certificates/CertificatesView.php:53
+msgid "Log in to see your achievements."
+msgstr "Accedi per vedere i tuoi traguardi."
+
+#. translators: %s: the studio's word for a course with its article, e.g. "an offering".
+#: src/Certificates/CertificatesView.php:94
+msgid "Complete %s to earn your first certificate."
+msgstr "Completa %s per ottenere il tuo primo certificato."
+
+#: src/Certificates/CertificatesView.php:97
+msgid "Complete a course to earn your first certificate."
+msgstr "Completa un corso per ottenere il tuo primo certificato."
+
+#. translators: %s: the course-completion date.
+#. translators: %s: completion date.
+#: src/Certificates/CertificatesView.php:122
+#: templates/certificates/classic.php:42
+msgid "Completed on %s"
+msgstr "Completato il %s"
+
+#: src/Certificates/CertificatesView.php:127
+#: src/Elementor/Widgets/MyAchievementsWidget.php:206
+msgid "Certificate"
+msgstr "Certificato"
+
+#: src/Certificates/CertificatesView.php:131
+#: src/Elementor/Widgets/MyAchievementsWidget.php:210
+msgid "View certificate"
+msgstr "Vedi il certificato"
+
+#: src/Certificates/CertificatesView.php:132
+#: src/Elementor/Widgets/MyAchievementsWidget.php:211
+msgid "Verify"
+msgstr "Verifica"
+
+#: src/Certificates/CertificateTemplates.php:33
+msgid "Classic — serif, centered, formal border"
+msgstr "Classico: serif, centrato, cornice formale"
+
+#: src/Certificates/CertificateTemplates.php:34
+msgid "Modern — clean sans-serif with an accent bar"
+msgstr "Moderno: sans-serif pulito con barra d'accento"
+
+#: src/Certificates/CertificateTemplates.php:35
+msgid "Minimal — quiet whitespace and thin rules"
+msgstr "Minimale: spazi bianchi tranquilli e linee sottili"
+
+#. translators: %s: the studio's word for a cohort, lowercase.
+#: src/Discussion/DiscussionPresenter.php:79
+msgid "Share with my %s"
+msgstr "Condividi con il mio %s"
+
+#. translators: %s: the studio's word for a cohort, lowercase.
+#: src/Discussion/DiscussionPresenter.php:80
+msgid "Share with the group"
+msgstr "Condividi con il gruppo"
+
+#: src/Discussion/DiscussionPresenter.php:92
+msgid "Shared with the group"
+msgstr "Condiviso con il gruppo"
+
+#: src/Discussion/DiscussionPresenter.php:97
+msgid "Nothing shared here yet — yours could be the first."
+msgstr "Qui non è ancora stato condiviso nulla: il tuo potrebbe essere il primo."
+
+#: src/Discussion/DiscussionPresenter.php:98
+msgid "Nothing shared here yet."
+msgstr "Qui non è ancora stato condiviso nulla."
+
+#: src/Discussion/DiscussionPresenter.php:114
+msgid "A question, a noticing, a reflection…"
+msgstr "Una domanda, un'osservazione, una riflessione…"
+
+#: src/Discussion/DiscussionPresenter.php:117
+msgid "Save privately"
+msgstr "Salva in privato"
+
+#: src/Discussion/DiscussionPresenter.php:120
+msgid "Private notes are yours (and your instructor’s). Sharing posts it to the group, where others can reply."
+msgstr "Le note private sono tue (e del tuo insegnante). Condividendo, la nota viene pubblicata nel gruppo, dove gli altri possono rispondere."
+
+#: src/Discussion/DiscussionPresenter.php:122
+msgid "Private notes are yours (and your instructor’s)."
+msgstr "Le note private sono tue (e del tuo insegnante)."
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Discussion/DiscussionPresenter.php:135
+msgid "My notes on this %s"
+msgstr "Le mie note su questa %s"
+
+#. translators: %d: number of private notes.
+#: src/Discussion/DiscussionPresenter.php:164
+msgid "Private notes from members (%d) — instructor view"
+msgid_plural "Private notes from members (%d) — instructor view"
+msgstr[0] "Note private degli iscritti (%d) — vista insegnante"
+msgstr[1] "Note private degli iscritti (%d) — vista insegnante"
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Discussion/DiscussionPresenter.php:169
+msgid "No private notes on this %s yet."
+msgstr "Ancora nessuna nota privata su questa %s."
+
+#: src/Discussion/DiscussionPresenter.php:195
+msgid "A member"
+msgstr "Un iscritto"
+
+#: src/Discussion/DiscussionPresenter.php:213
+msgid "Shared"
+msgstr "Condivisa"
+
+#: src/Discussion/DiscussionPresenter.php:216
+msgid "Delete"
+msgstr "Elimina"
+
+#: src/Elementor/DynamicTags/CourseDescriptionTag.php:38
+msgid "Course: Description"
+msgstr "Corso: Descrizione"
+
+#: src/Elementor/DynamicTags/CourseDescriptionTag.php:42
+msgid "A six-week introduction to breath, posture and rest — at your own pace."
+msgstr "Un'introduzione di sei settimane a respiro, postura e riposo, al tuo ritmo."
+
+#: src/Elementor/DynamicTags/CourseEnrollUrlTag.php:32
+msgid "Course: Enrol URL"
+msgstr "Corso: URL di iscrizione"
+
+#: src/Elementor/DynamicTags/CourseImageTag.php:30
+msgid "Course: Featured image"
+msgstr "Corso: Immagine in evidenza"
+
+#: src/Elementor/DynamicTags/CourseInstructorTag.php:27
+msgid "Course: Instructor"
+msgstr "Corso: Insegnante"
+
+#: src/Elementor/DynamicTags/CourseInstructorTag.php:31
+msgid "Dana Reyes"
+msgstr "Dana Reyes"
+
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:26
+msgid "Course: Lesson count"
+msgstr "Corso: Numero di lezioni"
+
+#. translators: %s: number of published lessons.
+#: src/Elementor/DynamicTags/CourseLessonCountTag.php:41
+msgid "%s lesson"
+msgid_plural "%s lessons"
+msgstr[0] "%s lezione"
+msgstr[1] "%s lezioni"
+
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:26
+msgid "Course: Module count"
+msgstr "Corso: Numero di moduli"
+
+#. translators: %s: number of modules.
+#: src/Elementor/DynamicTags/CourseModuleCountTag.php:42
+msgid "%s module"
+msgid_plural "%s modules"
+msgstr[0] "%s modulo"
+msgstr[1] "%s moduli"
+
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:25
+msgid "Course: Progress (N of M)"
+msgstr "Corso: Progressi (N di M)"
+
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:29
+msgid "5 of 12 lessons"
+msgstr "5 lezioni su 12"
+
+#. translators: 1: lessons completed, 2: total published lessons.
+#: src/Elementor/DynamicTags/CourseProgressFractionTag.php:43
+msgid "%1$s of %2$s lesson"
+msgid_plural "%1$s of %2$s lessons"
+msgstr[0] "%1$s lezione su %2$s"
+msgstr[1] "%1$s lezioni su %2$s"
+
+#: src/Elementor/DynamicTags/CourseProgressPercentTag.php:28
+msgid "Course: Progress (%)"
+msgstr "Corso: Progressi (%)"
+
+#. translators: %s: completion percentage, already localised.
+#: src/Elementor/DynamicTags/CourseProgressPercentTag.php:46
+msgid "%s%%"
+msgstr "%s%%"
+
+#: src/Elementor/DynamicTags/CourseTitleTag.php:21
+msgid "Course: Title"
+msgstr "Corso: Titolo"
+
+#: src/Elementor/DynamicTags/CourseTitleTag.php:25
+msgid "Foundations of Breathwork"
+msgstr "Fondamenti di respirazione"
+
+#: src/Elementor/DynamicTags/CourseUrlTag.php:30
+msgid "Course: URL"
+msgstr "Corso: URL"
+
+#: src/Elementor/DynamicTags/CourseViewerStatusTag.php:30
+msgid "Course: Viewer status"
+msgstr "Corso: Stato del visitatore"
+
+#: src/Elementor/ElementorManager.php:148
+msgid "Gather Grove"
+msgstr "Gather Grove"
+
+#: src/Elementor/Widgets/AbstractCoursesWidget.php:117
+msgid "Inherit the page brand, use the Gather Grove default, or apply a named palette to this widget."
+msgstr "Eredita il brand della pagina, usa il predefinito di Gather Grove oppure applica a questo widget una palette con nome."
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:40
+msgid "Certificate Download"
+msgstr "Download certificato"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:70
+#: src/Elementor/Widgets/CohortCountdownWidget.php:53
+#: src/Elementor/Widgets/EnrollButtonWidget.php:58
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:58
+msgid "Content"
+msgstr "Contenuto"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:80
+#: src/Elementor/Widgets/CohortCountdownWidget.php:62
+#: src/Elementor/Widgets/CourseCardWidget.php:67
+#: src/Elementor/Widgets/CurriculumWidget.php:63
+#: src/Elementor/Widgets/EnrollButtonWidget.php:68
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:73
+#: src/Elementor/Widgets/ProgressRingWidget.php:66
+msgid "— Current / select a course —"
+msgstr "— Attuale / seleziona un corso —"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:82
+#: src/Elementor/Widgets/EnrollButtonWidget.php:70
+msgid "Leave on \"Current\" to target the course of the page this widget sits on."
+msgstr "Lascia su \"Attuale\" per usare il corso della pagina in cui si trova questo widget."
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:89
+#: src/Elementor/Widgets/CourseCardWidget.php:97
+msgid "Button Text"
+msgstr "Testo del pulsante"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:91
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:241
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:311
+msgid "Download certificate"
+msgstr "Scarica il certificato"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:99
+msgid "Show Hint When Incomplete"
+msgstr "Mostra suggerimento se incompleto"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:103
+msgid "By default the widget renders nothing until the certificate is earned. Switch on to show a quiet hint instead."
+msgstr "Per impostazione predefinita il widget non mostra nulla finché il certificato non è stato ottenuto. Attivalo per mostrare invece un suggerimento discreto."
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:110
+msgid "Hint Text"
+msgstr "Testo del suggerimento"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:112
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:277
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:306
+msgid "Complete the course to earn your certificate."
+msgstr "Completa il corso per ottenere il tuo certificato."
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:125
+#: src/Elementor/Widgets/CohortCountdownWidget.php:118
+#: src/Elementor/Widgets/CourseCardWidget.php:126
+#: src/Elementor/Widgets/CourseCatalogWidget.php:159
+#: src/Elementor/Widgets/EnrollButtonWidget.php:102
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:171
+#: src/Elementor/Widgets/ProgressRingWidget.php:112
+msgid "Editor Preview"
+msgstr "Anteprima nell'editor"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:133
+msgid "Earned (certificate CTA)"
+msgstr "Ottenuto (invito al certificato)"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:134
+msgid "Incomplete (hint)"
+msgstr "Incompleto (suggerimento)"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:147
+#: src/Elementor/Widgets/CohortCountdownWidget.php:138
+#: src/Elementor/Widgets/CourseCardWidget.php:140
+#: src/Elementor/Widgets/CourseCatalogWidget.php:171
+#: src/Elementor/Widgets/CurriculumWidget.php:92
+#: src/Elementor/Widgets/EnrollButtonWidget.php:132
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:94
+#: src/Elementor/Widgets/MyAchievementsWidget.php:83
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:89
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:193
+#: src/Elementor/Widgets/ProgressRingWidget.php:142
+msgid "Layout"
+msgstr "Layout"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:154
+#: src/Elementor/Widgets/CohortCountdownWidget.php:145
+#: src/Elementor/Widgets/EnrollButtonWidget.php:139
+#: src/Elementor/Widgets/ProgressRingWidget.php:149
+msgid "Alignment"
+msgstr "Allineamento"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:158
+#: src/Elementor/Widgets/CohortCountdownWidget.php:149
+#: src/Elementor/Widgets/EnrollButtonWidget.php:143
+#: src/Elementor/Widgets/ProgressRingWidget.php:153
+msgid "Left"
+msgstr "Sinistra"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:162
+#: src/Elementor/Widgets/CohortCountdownWidget.php:153
+#: src/Elementor/Widgets/EnrollButtonWidget.php:147
+#: src/Elementor/Widgets/ProgressRingWidget.php:157
+msgid "Center"
+msgstr "Centro"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:166
+#: src/Elementor/Widgets/CohortCountdownWidget.php:157
+#: src/Elementor/Widgets/EnrollButtonWidget.php:151
+#: src/Elementor/Widgets/ProgressRingWidget.php:161
+msgid "Right"
+msgstr "Destra"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:183
+#: src/Elementor/Widgets/EnrollButtonWidget.php:168
+msgid "Full Width"
+msgstr "Larghezza piena"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:197
+#: src/Elementor/Widgets/CourseCardWidget.php:157
+#: src/Elementor/Widgets/CourseCardWidget.php:336
+#: src/Elementor/Widgets/CourseCardWidget.php:376
+#: src/Elementor/Widgets/CourseCatalogWidget.php:100
+#: src/Elementor/Widgets/CourseCatalogWidget.php:248
+#: src/Elementor/Widgets/EnrollButtonWidget.php:182
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:213
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:374
+msgid "Button"
+msgstr "Pulsante"
+
+#: src/Elementor/Widgets/CertificateDownloadWidget.php:299
+msgid "Nothing is shown here until the certificate is earned. Switch on “Show Hint When Incomplete” to display a message instead."
+msgstr "Qui non viene mostrato nulla finché il certificato non è stato ottenuto. Attiva “Mostra suggerimento se incompleto” per visualizzare invece un messaggio."
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:38
+msgid "Cohort Countdown"
+msgstr "Conto alla rovescia del gruppo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:69
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:77
+msgid "Eyebrow Text"
+msgstr "Testo sopra il titolo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:71
+msgid "Next cohort"
+msgstr "Prossimo gruppo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:78
+msgid "Show Cohort Name"
+msgstr "Mostra il nome del gruppo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:87
+msgid "Show Start Date"
+msgstr "Mostra la data di inizio"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:99
+msgid "No Cohort"
+msgstr "Nessun gruppo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:106
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:140
+msgid "Message"
+msgstr "Messaggio"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:108
+msgid "New cohort dates coming soon."
+msgstr "Le date del nuovo gruppo arriveranno presto."
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:109
+msgid "Shown when no upcoming cohort is scheduled. Leave empty to render nothing."
+msgstr "Mostrato quando non è programmato alcun gruppo in arrivo. Lascia vuoto per non mostrare nulla."
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:126
+msgid "Countdown"
+msgstr "Conto alla rovescia"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:127
+msgid "No cohort (empty state)"
+msgstr "Nessun gruppo (stato vuoto)"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:175
+#: src/Elementor/Widgets/CourseCardWidget.php:170
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:225
+msgid "Card"
+msgstr "Scheda"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:182
+#: src/Elementor/Widgets/CourseCardWidget.php:177
+#: src/Elementor/Widgets/CourseCatalogWidget.php:208
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:232
+msgid "Background"
+msgstr "Sfondo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:190
+#: src/Elementor/Widgets/CourseCardWidget.php:194
+#: src/Elementor/Widgets/CourseCatalogWidget.php:223
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:249
+msgid "Border Radius"
+msgstr "Raggio del bordo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:205
+msgid "Number Colour"
+msgstr "Colore dei numeri"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:214
+msgid "Number Typography"
+msgstr "Tipografia dei numeri"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:253
+msgid "Spring Cohort"
+msgstr "Gruppo di primavera"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:336
+msgid "Starts when you enroll"
+msgstr "Inizia quando ti iscrivi"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:339
+msgid "Unlocks as you attend"
+msgstr "Si sblocca man mano che partecipi"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:344
+#: src/Elementor/Widgets/CohortCountdownWidget.php:349
+msgid "Dates coming soon"
+msgstr "Date in arrivo"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:355
+msgid "Today"
+msgstr "Oggi"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:355
+msgid "the cohort starts"
+msgstr "il gruppo inizia"
+
+#. translators: %s: "day" or "days".
+#: src/Elementor/Widgets/CohortCountdownWidget.php:362
+msgid "%s until it starts"
+msgstr "%s all'inizio"
+
+#: src/Elementor/Widgets/CohortCountdownWidget.php:363
+msgid "day"
+msgid_plural "days"
+msgstr[0] "giorno"
+msgstr[1] "giorni"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:39
+msgid "Course Card"
+msgstr "Scheda corso"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:76
+msgid "Leave on \"Current\" to show the course of the page this widget sits on (e.g. a Theme Builder course template)."
+msgstr "Lascia su \"Attuale\" per mostrare il corso della pagina in cui si trova questo widget (es. un modello di corso del Theme Builder)."
+
+#: src/Elementor/Widgets/CourseCardWidget.php:86
+msgid "Show"
+msgstr "Mostra"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:87
+msgid "Hide"
+msgstr "Nascondi"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:99
+#: src/Elementor/Widgets/CourseCardWidget.php:100
+#: src/Elementor/Widgets/CourseCardWidget.php:470
+#: src/PostTypes/CoursePostType.php:445
+msgid "View Course"
+msgstr "Vedi il corso"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:109
+msgid "Description Length (words)"
+msgstr "Lunghezza della descrizione (parole)"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:149
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:205
+msgid "Content Alignment"
+msgstr "Allineamento del contenuto"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:211
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:266
+msgid "Padding"
+msgstr "Spaziatura interna"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:232
+#: src/Elementor/Widgets/CourseCardWidget.php:372
+#: src/Elementor/Widgets/CourseCatalogWidget.php:97
+msgid "Featured Image"
+msgstr "Immagine in evidenza"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:267
+#: src/Elementor/Widgets/CourseCardWidget.php:295
+#: src/Elementor/Widgets/CourseCardWidget.php:323
+msgid "Colour"
+msgstr "Colore"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:280
+#: src/Elementor/Widgets/CourseCardWidget.php:374
+#: src/Elementor/Widgets/CourseCatalogWidget.php:98
+msgid "Description"
+msgstr "Descrizione"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:308
+msgid "Meta"
+msgstr "Meta"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:375
+#: src/Elementor/Widgets/CourseCatalogWidget.php:99
+msgid "Lesson Count"
+msgstr "Numero di lezioni"
+
+#. translators: %d: number of lessons in the course.
+#: src/Elementor/Widgets/CourseCardWidget.php:460
+#: src/Elementor/Widgets/CourseCatalogWidget.php:409
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] "%d lezione"
+msgstr[1] "%d lezioni"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:490
+#: src/Elementor/Widgets/CourseCatalogWidget.php:447
+#: src/Elementor/Widgets/MyAchievementsWidget.php:185
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:198
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:424
+msgid "Sunrise Vinyasa Foundations"
+msgstr "Fondamenti di Vinyasa all'alba"
+
+#: src/Elementor/Widgets/CourseCardWidget.php:492
+msgid "A four-week journey into a grounded morning practice — breath, alignment, and a steady flow you can return to."
+msgstr "Un percorso di quattro settimane verso una pratica mattutina radicata: respiro, allineamento e un flusso costante a cui tornare."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:68
+msgid "Catalog"
+msgstr "Catalogo"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:75
+msgid "Number of Courses"
+msgstr "Numero di corsi"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:79
+msgid "Use -1 to show all published courses."
+msgstr "Usa -1 per mostrare tutti i corsi pubblicati."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:85
+msgid "Order By"
+msgstr "Ordina per"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:89
+msgid "Title (A–Z)"
+msgstr "Titolo (A–Z)"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:90
+msgid "Newest first"
+msgstr "Prima i più recenti"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:91
+msgid "Manual (menu order)"
+msgstr "Manuale (ordine del menu)"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:116
+msgid "Enroll Button Text"
+msgstr "Testo del pulsante Iscriviti"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:118
+#: src/Elementor/Widgets/CourseCatalogWidget.php:377
+#: src/Elementor/Widgets/CourseCatalogWidget.php:447
+msgid "Enroll"
+msgstr "Iscriviti"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:126
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:87
+msgid "Resume Button Text"
+msgstr "Testo del pulsante Riprendi"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:128
+#: src/Elementor/Widgets/CourseCatalogWidget.php:349
+#: src/Elementor/Widgets/CourseCatalogWidget.php:448
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:89
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:483
+msgid "Resume"
+msgstr "Riprendi"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:136
+msgid "View Button Text"
+msgstr "Testo del pulsante Visualizza"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:139
+msgid "Fallback CTA shown when checkout is not yet available for a course."
+msgstr "Invito all'azione alternativo mostrato quando il pagamento non è ancora disponibile per un corso."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:147
+msgid "Empty Message"
+msgstr "Messaggio se vuoto"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:149
+msgid "No courses available yet."
+msgstr "Ancora nessun corso disponibile."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:183
+msgid "Card Content Alignment"
+msgstr "Allineamento del contenuto delle schede"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:201
+#: src/Elementor/Widgets/MyAchievementsWidget.php:122
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:128
+msgid "Cards"
+msgstr "Schede"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:239
+msgid "Title Typography"
+msgstr "Tipografia del titolo"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:357
+msgid "Apply"
+msgstr "Candidati"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:368
+msgid "Application received"
+msgstr "Candidatura ricevuta"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:447
+msgid "A grounded morning practice — breath, alignment, and a steady flow."
+msgstr "Una pratica mattutina radicata: respiro, allineamento e un flusso costante."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:448
+#: src/Elementor/Widgets/MyAchievementsWidget.php:189
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:204
+msgid "Restorative Evening Practice"
+msgstr "Pratica serale rigenerante"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:448
+msgid "Wind down with long-held, fully-supported shapes."
+msgstr "Rallenta con posizioni mantenute a lungo e completamente sostenute."
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:449
+#: src/Elementor/Widgets/MyAchievementsWidget.php:193
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:210
+msgid "Breathwork Essentials"
+msgstr "Essenziali di respirazione"
+
+#: src/Elementor/Widgets/CourseCatalogWidget.php:449
+msgid "Build a daily breath practice from the ground up."
+msgstr "Costruisci da zero una pratica quotidiana del respiro."
+
+#: src/Elementor/Widgets/CurriculumWidget.php:39
+msgid "Curriculum / Syllabus"
+msgstr "Programma / Syllabus"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:54
+msgid "Curriculum"
+msgstr "Programma"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:70
+msgid "Show Lesson Durations"
+msgstr "Mostra la durata delle lezioni"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:79
+msgid "Show Preview / Lock Badges"
+msgstr "Mostra i badge Anteprima / Bloccata"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:109
+msgid "Outline"
+msgstr "Struttura"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:117
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:119
+msgid "Module Title Typography"
+msgstr "Tipografia del titolo del modulo"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:124
+msgid "Module Title Colour"
+msgstr "Colore del titolo del modulo"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:132
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:126
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:332
+msgid "Lesson Colour"
+msgstr "Colore della lezione"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:142
+msgid "Divider Colour"
+msgstr "Colore del separatore"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:220
+msgid "Done"
+msgstr "Fatto"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:230
+#: src/Elementor/Widgets/CurriculumWidget.php:281
+#: src/Elementor/Widgets/CurriculumWidget.php:353
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:246
+#: src/Frontend/PlayerView.php:1040
+msgid "Locked"
+msgstr "Bloccata"
+
+#. translators: %d: estimated lesson length in minutes.
+#. translators: %d: minutes.
+#. translators: %d: estimated lesson duration in minutes.
+#: src/Elementor/Widgets/CurriculumWidget.php:296
+#: src/Elementor/Widgets/CurriculumWidget.php:348
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:265
+#: src/Frontend/PlayerView.php:1060
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] "%d min"
+msgstr[1] "%d min"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:311
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:281
+msgid "Module 1 — Foundations"
+msgstr "Modulo 1 — Fondamenti"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:314
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:284
+msgid "Welcome & setup"
+msgstr "Benvenuto e preparazione"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:319
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:288
+msgid "Standing balance"
+msgstr "Equilibrio in piedi"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:326
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:298
+msgid "Module 2 — Deepening"
+msgstr "Modulo 2 — Approfondimento"
+
+#: src/Elementor/Widgets/CurriculumWidget.php:329
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:301
+msgid "Backbends"
+msgstr "Piegamenti all'indietro"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:38
+msgid "Enroll / Buy Button"
+msgstr "Pulsante Iscriviti / Acquista"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:77
+msgid "Buy Text"
+msgstr "Testo Acquista"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:79
+#: src/Elementor/Widgets/EnrollButtonWidget.php:256
+#: src/Elementor/Widgets/EnrollButtonWidget.php:286
+#: src/Frontend/PlayerView.php:875
+msgid "Enroll now"
+msgstr "Iscriviti ora"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:87
+msgid "Resume Text"
+msgstr "Testo Riprendi"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:89
+#: src/Elementor/Widgets/EnrollButtonWidget.php:228
+#: src/Elementor/Widgets/EnrollButtonWidget.php:285
+msgid "Resume course"
+msgstr "Riprendi il corso"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:90
+msgid "Shown when the member already has access to the course."
+msgstr "Mostrato quando l'iscritto ha già accesso al corso."
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:110
+msgid "Buy (not enrolled)"
+msgstr "Acquista (non iscritto)"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:111
+msgid "Resume (enrolled)"
+msgstr "Riprendi (iscritto)"
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:120
+msgid "On the live page the Buy state is only shown once the Stripe-checkout workstream supplies an enroll URL; until then a not-enrolled member sees no button."
+msgstr "Sulla pagina pubblica lo stato Acquista viene mostrato solo quando il flusso di pagamento Stripe fornisce un URL di iscrizione; fino ad allora un utente non iscritto non vede alcun pulsante."
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:239
+#: src/Frontend/PlayerView.php:893
+msgid "Application received — we'll email you once it has been reviewed."
+msgstr "Candidatura ricevuta: ti scriveremo via email non appena sarà stata esaminata."
+
+#: src/Elementor/Widgets/EnrollButtonWidget.php:241
+#: src/Frontend/PlayerView.php:904
+msgid "Apply now"
+msgstr "Candidati ora"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:39
+msgid "Lesson Navigator"
+msgstr "Navigazione lezioni"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:64
+msgid "Navigator"
+msgstr "Navigazione"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:75
+msgid "Leave on \"Current\" to use the course of the page (e.g. the player page)."
+msgstr "Lascia su \"Attuale\" per usare il corso della pagina (es. la pagina del player)."
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:81
+msgid "Show Module Titles"
+msgstr "Mostra i titoli dei moduli"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:136
+msgid "Current Lesson Colour"
+msgstr "Colore della lezione attuale"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:196
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:308
+#: src/Frontend/PlayerView.php:412
+#: src/Frontend/PlayerView.php:917
+msgid "Course lessons"
+msgstr "Lezioni del corso"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:292
+msgid "Breath & flow"
+msgstr "Respiro e flusso"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:327
+msgid "Unlocks Mar 1"
+msgstr "Si sblocca il 1° mar"
+
+#: src/Elementor/Widgets/LessonNavigatorWidget.php:328
+msgid "8 min"
+msgstr "8 min"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:62
+msgid "Achievements"
+msgstr "Traguardi"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:69
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:66
+msgid "Show Heading"
+msgstr "Mostra il titolo"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:73
+msgid "Show the built-in \"My Achievements\" heading. Off by default — most layouts add their own heading widget above."
+msgstr "Mostra il titolo integrato \"I miei traguardi\". Disattivato per impostazione predefinita: la maggior parte dei layout aggiunge sopra un proprio widget titolo."
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:98
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:104
+msgid "Minimum Card Width"
+msgstr "Larghezza minima della scheda"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:114
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:120
+msgid "Cards wrap to fit; smaller values pack more columns."
+msgstr "Le schede vanno a capo per adattarsi; valori più piccoli mettono più colonne."
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:129
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:135
+msgid "Card Background"
+msgstr "Sfondo della scheda"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:139
+msgid "Kicker Colour"
+msgstr "Colore dell'occhiello"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:150
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:156
+msgid "Card Title Typography"
+msgstr "Tipografia del titolo della scheda"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:186
+msgid "Completed on May 12, 2026"
+msgstr "Completato il 12 maggio 2026"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:190
+msgid "Completed on June 3, 2026"
+msgstr "Completato il 3 giugno 2026"
+
+#: src/Elementor/Widgets/MyAchievementsWidget.php:194
+msgid "Completed on June 28, 2026"
+msgstr "Completato il 28 giugno 2026"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:34
+msgid "My Courses Library"
+msgstr "Libreria I miei corsi"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:59
+msgid "Library"
+msgstr "Libreria"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:70
+msgid "Show the built-in \"My Courses\" heading. Off by default — most layouts add their own heading widget above."
+msgstr "Mostra il titolo integrato \"I miei corsi\". Disattivato per impostazione predefinita: la maggior parte dei layout aggiunge sopra un proprio widget titolo."
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:76
+msgid "Empty state text"
+msgstr "Testo dello stato vuoto"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:78
+msgid "You're not enrolled in any courses yet."
+msgstr "Non sei ancora iscritto a nessun corso."
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:79
+msgid "Shown when the member has no courses. Leave empty to render nothing — useful when a Next-Lesson Hero above already says it."
+msgstr "Mostrato quando l'iscritto non ha corsi. Lascia vuoto per non mostrare nulla: utile quando un'intestazione Prossima lezione più in alto lo dice già."
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:145
+msgid "Progress Fill Colour"
+msgstr "Colore di riempimento dei progressi"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:200
+msgid "7 of 12 lessons"
+msgstr "7 lezioni su 12"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:201
+#: src/Library/LibraryView.php:297
+msgid "Continue"
+msgstr "Continua"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:206
+#: src/Elementor/Widgets/ProgressRingWidget.php:98
+#: src/Elementor/Widgets/ProgressRingWidget.php:99
+msgid "Complete"
+msgstr "Completato"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:207
+#: src/Library/LibraryView.php:295
+msgid "Review"
+msgstr "Rivedi"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:212
+msgid "0 of 8 lessons"
+msgstr "0 lezioni su 8"
+
+#: src/Elementor/Widgets/MyCoursesLibraryWidget.php:213
+#: src/Library/LibraryView.php:299
+msgid "Start"
+msgstr "Inizia"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:38
+msgid "Next Lesson Hero"
+msgstr "Intestazione Prossima lezione"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:68
+msgid "— Auto (member's current course) —"
+msgstr "— Automatico (corso attuale dell'iscritto) —"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:70
+msgid "Auto picks the member's most recent in-progress course. Or pin a specific course."
+msgstr "Automatico sceglie il corso in corso più recente dell'iscritto. Oppure fissa un corso specifico."
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:79
+msgid "Continue learning"
+msgstr "Continua a imparare"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:97
+msgid "Start Button Text"
+msgstr "Testo del pulsante Inizia"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:99
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:484
+msgid "Start course"
+msgstr "Inizia il corso"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:100
+msgid "Shown when the member has not completed any lesson yet."
+msgstr "Mostrato quando l'iscritto non ha ancora completato nessuna lezione."
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:108
+msgid "Show Next Lesson"
+msgstr "Mostra la prossima lezione"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:118
+msgid "Show Progress Bar"
+msgstr "Mostra la barra dei progressi"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:133
+msgid "Empty State"
+msgstr "Stato vuoto"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:142
+msgid "You have no courses in progress yet."
+msgstr "Non hai ancora corsi in corso."
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:143
+msgid "Shown when the member is signed out or has no accessible course. Leave empty to render nothing."
+msgstr "Mostrato quando l'iscritto non ha effettuato l'accesso o non ha corsi accessibili. Lascia vuoto per non mostrare nulla."
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:149
+msgid "Browse Courses Link"
+msgstr "Link Sfoglia i corsi"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:159
+msgid "Browse Link Text"
+msgstr "Testo del link Sfoglia"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:179
+msgid "In progress (Resume)"
+msgstr "In corso (Riprendi)"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:180
+msgid "No courses (empty state)"
+msgstr "Nessun corso (stato vuoto)"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:287
+msgid "Eyebrow Typography"
+msgstr "Tipografia del testo sopra il titolo"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:294
+msgid "Eyebrow Colour"
+msgstr "Colore del testo sopra il titolo"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:305
+msgid "Course Title Typography"
+msgstr "Tipografia del titolo del corso"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:313
+msgid "Course Title Colour"
+msgstr "Colore del titolo del corso"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:324
+msgid "Lesson Typography"
+msgstr "Tipografia della lezione"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:344
+msgid "Progress Bar"
+msgstr "Barra dei progressi"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:352
+#: src/Elementor/Widgets/ProgressRingWidget.php:221
+msgid "Track Colour"
+msgstr "Colore della traccia"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:362
+msgid "Fill Colour"
+msgstr "Colore di riempimento"
+
+#: src/Elementor/Widgets/NextLessonHeroWidget.php:427
+msgid "Lesson 5 — Standing balance"
+msgstr "Lezione 5 — Equilibrio in piedi"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:36
+msgid "Progress Ring"
+msgstr "Anello dei progressi"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:68
+msgid "Leave on \"Current\" to show the course of the page this widget sits on."
+msgstr "Lascia su \"Attuale\" per mostrare il corso della pagina in cui si trova questo widget."
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:75
+msgid "Show Percentage"
+msgstr "Mostra la percentuale"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:85
+msgid "Show Lessons Fraction"
+msgstr "Mostra la frazione di lezioni"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:89
+msgid "e.g. \"6 / 12 lessons\" beneath the ring."
+msgstr "es. \"6 / 12 lezioni\" sotto l'anello."
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:96
+msgid "Caption"
+msgstr "Didascalia"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:101
+msgid "Shown beneath the ring. Leave empty to hide."
+msgstr "Mostrata sotto l'anello. Lascia vuoto per nasconderla."
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:119
+msgid "Preview Percentage"
+msgstr "Percentuale di anteprima"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:132
+msgid "Editor-only — the live ring shows the viewing member's real progress."
+msgstr "Solo nell'editor: l'anello reale mostra i progressi effettivi dell'iscritto che lo visualizza."
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:174
+msgid "Ring Size"
+msgstr "Dimensione dell'anello"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:195
+msgid "Ring Thickness"
+msgstr "Spessore dell'anello"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:214
+msgid "Ring"
+msgstr "Anello"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:231
+msgid "Progress Colour"
+msgstr "Colore dei progressi"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:251
+msgid "Percentage Typography"
+msgstr "Tipografia della percentuale"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:258
+msgid "Percentage Colour"
+msgstr "Colore della percentuale"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:269
+msgid "Caption Typography"
+msgstr "Tipografia della didascalia"
+
+#: src/Elementor/Widgets/ProgressRingWidget.php:277
+msgid "Caption Colour"
+msgstr "Colore della didascalia"
+
+#. translators: %d: completion percentage.
+#. translators: %d: course completion percentage.
+#: src/Elementor/Widgets/ProgressRingWidget.php:323
+#: src/Frontend/PlayerView.php:374
+msgid "%d%% complete"
+msgstr "%d%% completato"
+
+#. translators: 1: completed lesson count, 2: total lesson count.
+#: src/Elementor/Widgets/ProgressRingWidget.php:343
+msgid "%1$d / %2$d lesson"
+msgid_plural "%1$d / %2$d lessons"
+msgstr[0] "%1$d / %2$d lezione"
+msgstr[1] "%1$d / %2$d lezioni"
+
+#: src/Enrollment/OpenEnrollment.php:143
+msgid "Log in to enroll"
+msgstr "Accedi per iscriverti"
+
+#: src/Frontend/BlockTemplates.php:67
+msgid "Single course"
+msgstr "Corso singolo"
+
+#: src/Frontend/BlockTemplates.php:68
+msgid "A course page: the course title, its featured image and the lesson player, inside your theme’s header and footer."
+msgstr "Una pagina del corso: il titolo del corso, la sua immagine in evidenza e il player delle lezioni, all'interno dell'header e del footer del tuo tema."
+
+#: src/Frontend/BlockTemplates.php:80
+msgid "Course catalogue"
+msgstr "Catalogo dei corsi"
+
+#: src/Frontend/BlockTemplates.php:81
+msgid "The list of all courses: each course’s image, title and summary, inside your theme’s header and footer."
+msgstr "L'elenco di tutti i corsi: immagine, titolo e riepilogo di ciascun corso, all'interno dell'header e del footer del tuo tema."
+
+#: src/Frontend/BlockTemplates.php:113
+msgid "No courses yet."
+msgstr "Ancora nessun corso."
+
+#: src/Frontend/CertificateController.php:229
+msgid "Valid certificate"
+msgstr "Certificato valido"
+
+#: src/Frontend/CertificateController.php:232
+msgid "Awarded to"
+msgstr "Conferito a"
+
+#: src/Frontend/CertificateController.php:233
+msgid "Completed on"
+msgstr "Completato il"
+
+#: src/Frontend/CertificateController.php:234
+msgid "Issued by"
+msgstr "Rilasciato da"
+
+#: src/Frontend/CertificateController.php:235
+msgid "Certificate ID"
+msgstr "ID del certificato"
+
+#: src/Frontend/CertificateController.php:237
+msgid "View the certificate"
+msgstr "Vedi il certificato"
+
+#: src/Frontend/CertificateController.php:240
+#: src/Frontend/CertificateController.php:255
+msgid "Certificate verification"
+msgstr "Verifica del certificato"
+
+#: src/Frontend/CertificateController.php:251
+msgid "No such certificate"
+msgstr "Certificato inesistente"
+
+#: src/Frontend/CertificateController.php:252
+msgid "This link does not match any certificate issued by this site. Check the link for typos, or contact the studio that provided it."
+msgstr "Questo link non corrisponde a nessun certificato rilasciato da questo sito. Controlla che il link non contenga errori o contatta lo studio che te lo ha fornito."
+
+#: src/Frontend/CourseTypography.php:255
+msgid "Elementor global fonts"
+msgstr "Font globali di Elementor"
+
+#: src/Frontend/CourseTypography.php:262
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+#: src/Frontend/CourseTypography.php:264
+msgid "System"
+msgstr "Sistema"
+
+#: src/Frontend/CourseTypography.php:265
+msgid "System sans-serif"
+msgstr "Sans-serif di sistema"
+
+#: src/Frontend/CourseTypography.php:266
+msgid "System serif"
+msgstr "Serif di sistema"
+
+#: src/Frontend/CourseTypography.php:298
+msgid "Primary"
+msgstr "Primario"
+
+#: src/Frontend/CourseTypography.php:299
+msgid "Secondary"
+msgstr "Secondario"
+
+#: src/Frontend/CourseTypography.php:301
+msgid "Accent"
+msgstr "Accento"
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/LessonContentRenderer.php:96
+msgid "This %s has no content yet."
+msgstr "Questa %s non ha ancora contenuti."
+
+#: src/Frontend/LessonContentRenderer.php:452
+msgid "This lesson embeds a form, but Gather Grove Forms is not active."
+msgstr "Questa lezione incorpora un form, ma Gather Grove Forms non è attivo."
+
+#: src/Frontend/LessonContentRenderer.php:469
+msgid "This lesson embeds a form that is missing or inactive."
+msgstr "Questa lezione incorpora un form mancante o non attivo."
+
+#: src/Frontend/LessonContentRenderer.php:532
+msgid "This lesson has an interactive block. Interactive blocks need an active Gather Grove Courses Professional license."
+msgstr "Questa lezione contiene un blocco interattivo. I blocchi interattivi richiedono una licenza attiva di Gather Grove Courses Professional."
+
+#: src/Frontend/LessonContentRenderer.php:587
+#: src/Frontend/LessonContentRenderer.php:615
+#: src/Resources/ResourceLibrary.php:184
+#: src/Resources/ResourceLibrary.php:357
+msgid "Download"
+msgstr "Scarica"
+
+#: src/Frontend/LessonContentRenderer.php:628
+msgid "Materials"
+msgstr "Materiali"
+
+#. translators: 1: number of lessons in the module, 2: the studio's word for lesson(s), lowercase, already singular or plural to match the number.
+#. translators: 1: lesson count, 2: the studio's word for lesson(s), lowercase, singular or plural to match the count.
+#: src/Frontend/NavModule.php:65
+#: src/Library/LibraryView.php:224
+msgid "%1$d %2$s"
+msgid_plural "%1$d %2$s"
+msgstr[0] "%1$d %2$s"
+msgstr[1] "%1$d %2$s"
+
+#: src/Frontend/PlayerController.php:157
+#: src/Frontend/PlayerController.php:225
+#: src/REST/ReflectionsController.php:141
+msgid "Could not save — please try again."
+msgstr "Impossibile salvare: riprova."
+
+#: src/Frontend/PlayerController.php:221
+msgid "Saved privately."
+msgstr "Salvata in privato."
+
+#: src/Frontend/PlayerController.php:222
+msgid "Shared with the group."
+msgstr "Condivisa con il gruppo."
+
+#: src/Frontend/PlayerController.php:223
+msgid "Saved privately — sharing is not available right now."
+msgstr "Salvata in privato: la condivisione non è disponibile in questo momento."
+
+#: src/Frontend/PlayerController.php:224
+#: src/REST/ReflectionsController.php:130
+msgid "Write something first."
+msgstr "Scrivi prima qualcosa."
+
+#: src/Frontend/PlayerController.php:226
+msgid "Could not reply — please try again."
+msgstr "Impossibile rispondere: riprova."
+
+#: src/Frontend/PlayerController.php:265
+msgid "Passed — you scored {score}%."
+msgstr "Superato: hai ottenuto il {score}%."
+
+#: src/Frontend/PlayerController.php:266
+msgid "You scored {score}%. Try again."
+msgstr "Hai ottenuto il {score}%. Riprova."
+
+#: src/Frontend/PlayerController.php:267
+#: src/Quizzes/QuizPresenter.php:477
+msgid "Your answers were submitted and are awaiting grading."
+msgstr "Le tue risposte sono state inviate e sono in attesa di valutazione."
+
+#: src/Frontend/PlayerController.php:268
+msgid "Could not submit — please try again."
+msgstr "Impossibile inviare: riprova."
+
+#: src/Frontend/PlayerController.php:270
+msgid "Try again"
+msgstr "Riprova"
+
+#: src/Frontend/PlayerController.php:271
+msgid "No plays left for this clip."
+msgstr "Non hai più ascolti disponibili per questa clip."
+
+#. translators: 1: the neutral clip name, e.g. "Clip 2"; 2: what the clip really was.
+#. translators: 1: course title, 2: warning detail.
+#: src/Frontend/PlayerController.php:273
+#: src/Import/LearnDash/Scanner.php:73
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: src/Frontend/PlayerController.php:274
+msgid "Your answer"
+msgstr "La tua risposta"
+
+#: src/Frontend/PlayerController.php:296
+msgid "Play"
+msgstr "Riproduci"
+
+#: src/Frontend/PlayerController.php:297
+msgid "Pause"
+msgstr "Pausa"
+
+#: src/Frontend/PlayerController.php:298
+msgid "Seek"
+msgstr "Cerca"
+
+#: src/Frontend/PlayerController.php:299
+msgid "Mute"
+msgstr "Disattiva audio"
+
+#: src/Frontend/PlayerController.php:300
+msgid "Unmute"
+msgstr "Riattiva audio"
+
+#: src/Frontend/PlayerController.php:301
+msgid "Volume"
+msgstr "Volume"
+
+#: src/Frontend/PlayerController.php:302
+msgid "Playback speed"
+msgstr "Velocità di riproduzione"
+
+#: src/Frontend/PlayerController.php:303
+msgid "Full screen"
+msgstr "Schermo intero"
+
+#: src/Frontend/PlayerController.php:304
+msgid "Exit full screen"
+msgstr "Esci da schermo intero"
+
+#. translators: 1: the studio's word for a course, 2: its word for lessons (both lowercase).
+#: src/Frontend/PlayerView.php:218
+msgid "This %1$s has no %2$s yet."
+msgstr "Questo %1$s non ha ancora %2$s."
+
+#: src/Frontend/PlayerView.php:255
+msgid "Course sections"
+msgstr "Sezioni del corso"
+
+#: src/Frontend/PlayerView.php:259
+msgid "Resources"
+msgstr "Risorse"
+
+#: src/Frontend/PlayerView.php:283
+msgid "No resources yet."
+msgstr "Ancora nessuna risorsa."
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:337
+msgid "Go to this %s"
+msgstr "Vai a questa %s"
+
+#. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lesson(s), lowercase, already singular or plural to match the total.
+#: src/Frontend/PlayerView.php:394
+msgid "%1$d of %2$d %3$s complete"
+msgid_plural "%1$d of %2$d %3$s complete"
+msgstr[0] "%1$d di %2$d %3$s completata"
+msgstr[1] "%1$d di %2$d %3$s completate"
+
+#: src/Frontend/PlayerView.php:476
+msgid "Today's practice"
+msgstr "La pratica di oggi"
+
+#. translators: %s: the studio's word for a course, lowercase.
+#: src/Frontend/PlayerView.php:529
+msgid "You teach this %s, so nothing here is tracked as progress for you."
+msgstr "Insegni in questo %s, quindi qui nulla viene registrato come tuo progresso."
+
+#: src/Frontend/PlayerView.php:568
+msgid "Session recording"
+msgstr "Registrazione della sessione"
+
+#. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
+#: src/Frontend/PlayerView.php:574
+msgid "This recording is available to %1$s %2$s who attended the live session."
+msgstr "Questa registrazione è disponibile per %2$s del %1$s che hanno partecipato alla sessione dal vivo."
+
+#. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
+#: src/Frontend/PlayerView.php:575
+msgid "The recording for this session is not yet available."
+msgstr "La registrazione di questa sessione non è ancora disponibile."
+
+#: src/Frontend/PlayerView.php:650
+msgid "Mark as watched"
+msgstr "Segna come guardato"
+
+#: src/Frontend/PlayerView.php:651
+msgid "Mark complete"
+msgstr "Segna come completata"
+
+#: src/Frontend/PlayerView.php:679
+#: src/REST/ProgressController.php:250
+msgid "Watch to the end to mark this complete."
+msgstr "Guarda fino alla fine per segnarla come completata."
+
+#: src/Frontend/PlayerView.php:687
+msgid "Finish the activity above to mark this complete."
+msgstr "Termina l'attività qui sopra per segnarla come completata."
+
+#: src/Frontend/PlayerView.php:774
+msgid "Lesson navigation"
+msgstr "Navigazione tra le lezioni"
+
+#: src/Frontend/PlayerView.php:811
+msgid "Free preview"
+msgstr "Anteprima gratuita"
+
+#. translators: 1: the studio's word for a lesson, 2: its word for a course (both lowercase).
+#: src/Frontend/PlayerView.php:863
+msgid "Enroll to unlock every %1$s in this %2$s."
+msgstr "Iscriviti per sbloccare ogni %1$s di questo %2$s."
+
+#: src/Frontend/PlayerView.php:898
+msgid "Enrollment is currently closed."
+msgstr "Le iscrizioni sono attualmente chiuse."
+
+#. translators: %s: the studio's word for a course, lowercase.
+#: src/Frontend/PlayerView.php:902
+msgid "This %s requires an application before you can enroll."
+msgstr "Per iscriverti a questo %s devi prima inviare una candidatura."
+
+#. translators: 1: the studio's word for a lesson, 2: its word for a module (both lowercase).
+#: src/Frontend/PlayerView.php:1013
+msgid "This %1$s unlocks once you complete the earlier %2$s."
+msgstr "Questa %1$s si sblocca quando completi il %2$s precedente."
+
+#. translators: 1: the studio's word for a lesson (lowercase), 2: the date it becomes available.
+#: src/Frontend/PlayerView.php:1019
+msgid "This %1$s unlocks on %2$s."
+msgstr "Questa %1$s si sblocca il %2$s."
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:1026
+msgid "This %s unlocks after you attend the live session."
+msgstr "Questa %s si sblocca dopo che hai partecipato alla sessione dal vivo."
+
+#. translators: %d: number of LearnDash section headings.
+#: src/Import/LearnDash/MappingStrategy.php:104
+msgid "%d section heading is flattened (section → module mapping arrives in a later version)."
+msgid_plural "%d section headings are flattened (section → module mapping arrives in a later version)."
+msgstr[0] "%d titolo di sezione viene appiattito (la corrispondenza sezione → modulo arriverà in una versione successiva)."
+msgstr[1] "%d titoli di sezione vengono appiattiti (la corrispondenza sezione → modulo arriverà in una versione successiva)."
+
+#. translators: %d: number of LearnDash quizzes.
+#: src/Import/LearnDash/Scanner.php:136
+msgid "%d quiz is not migrated in this version (quizzes have no Gather Grove target yet)."
+msgid_plural "%d quizzes are not migrated in this version (quizzes have no Gather Grove target yet)."
+msgstr[0] "%d quiz non viene migrato in questa versione (i quiz non hanno ancora una destinazione in Gather Grove)."
+msgstr[1] "%d quiz non vengono migrati in questa versione (i quiz non hanno ancora una destinazione in Gather Grove)."
+
+#. translators: %d: number of LearnDash certificates.
+#: src/Import/LearnDash/Scanner.php:149
+msgid "%d certificate is not migrated; certificates are regenerated from Gather Grove templates after migration."
+msgid_plural "%d certificates are not migrated; certificates are regenerated from Gather Grove templates after migration."
+msgstr[0] "%d certificato non viene migrato; i certificati vengono rigenerati dai modelli Gather Grove dopo la migrazione."
+msgstr[1] "%d certificati non vengono migrati; i certificati vengono rigenerati dai modelli Gather Grove dopo la migrazione."
+
+#. translators: %d: number of LearnDash assignments.
+#: src/Import/LearnDash/Scanner.php:162
+msgid "%d assignment is not migrated in this version (assignments arrive in a later release)."
+msgid_plural "%d assignments are not migrated in this version (assignments arrive in a later release)."
+msgstr[0] "%d compito non viene migrato in questa versione (i compiti arriveranno in una versione successiva)."
+msgstr[1] "%d compiti non vengono migrati in questa versione (i compiti arriveranno in una versione successiva)."
+
+#: src/Lessons/MediaUsage.php:71
+msgid "(untitled lesson)"
+msgstr "(lezione senza titolo)"
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/CoursesSwitcher.php:108
+msgid "Filter %s…"
+msgstr "Filtra %s…"
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/CoursesSwitcher.php:110
+msgid "Browse all %s →"
+msgstr "Sfoglia tutti i %s →"
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/LibraryView.php:50
+msgid "Log in to see your %s."
+msgstr "Accedi per vedere i tuoi %s."
+
+#. translators: %s: the studio's word for courses, lowercase plural.
+#: src/Library/LibraryView.php:105
+msgid "You're not enrolled in any %s yet."
+msgstr "Non sei ancora iscritto a nessun %s."
+
+#: src/Library/LibraryView.php:129
+msgid "You teach this"
+msgstr "Sei l'insegnante"
+
+#. translators: %s: the studio's word for lessons, lowercase plural.
+#: src/Library/LibraryView.php:221
+#: src/Library/LibraryView.php:254
+msgid "No %s yet"
+msgstr "Ancora nessuna %s"
+
+#: src/Library/LibraryView.php:242
+msgid "Open"
+msgstr "Apri"
+
+#. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lessons (lowercase plural), 4: percent complete.
+#: src/Library/LibraryView.php:260
+msgid "%1$d of %2$d %3$s · %4$d%% complete"
+msgstr "%1$d di %2$d %3$s · %4$d%% completato"
+
+#: src/PostTypes/CoursePostType.php:195
+msgid "WordPress user id of the instructor of record for this course. 0 = none."
+msgstr "ID utente WordPress dell'insegnante di riferimento per questo corso. 0 = nessuno."
+
+#: src/PostTypes/CoursePostType.php:208
+msgid "Course status: draft, published, or archived."
+msgstr "Stato del corso: bozza, pubblicato o archiviato."
+
+#: src/PostTypes/CoursePostType.php:231
+msgid "When a purchase that granted this course ends (refund, cancel, expiry): revoke_keep_progress (default), revoke_all, or keep_access."
+msgstr "Quando un acquisto che ha concesso questo corso termina (rimborso, annullamento, scadenza): revoke_keep_progress (predefinito), revoke_all o keep_access."
+
+#: src/PostTypes/CoursePostType.php:245
+msgid "Open enrollment — logged-in members can enroll themselves: 'on' or '' (off)."
+msgstr "Iscrizione libera, gli iscritti che hanno effettuato l'accesso possono iscriversi da soli: 'on' o '' (disattivata)."
+
+#: src/PostTypes/CoursePostType.php:260
+msgid "Lesson reflections & discussion: 'on' or '' (off)."
+msgstr "Riflessioni e discussione sulle lezioni: 'on' o '' (disattivate)."
+
+#: src/PostTypes/CoursePostType.php:272
+msgid "Communities Space id members without a cohort share reflections into (0 = none)."
+msgstr "ID dello spazio di Communities in cui gli iscritti senza gruppo condividono le riflessioni (0 = nessuno)."
+
+#: src/PostTypes/CoursePostType.php:288
+msgid "Font key for the lesson player (elementor:<id>, google:<Family>, system:sans|serif). Empty = studio default."
+msgstr "Chiave del font per il player delle lezioni (elementor:<id>, google:<Family>, system:sans|serif). Vuoto = predefinito dello studio."
+
+#: src/PostTypes/CoursePostType.php:303
+msgid "GG Forms form uuid gating enrollment behind an approved application. Empty = no gate."
+msgstr "UUID del form di GG Forms che subordina l'iscrizione a una candidatura approvata. Vuoto = nessun filtro."
+
+#: src/PostTypes/CoursePostType.php:316
+msgid "Gate behavior when Forms cannot answer: block (default) or open."
+msgstr "Comportamento del filtro quando Forms non può rispondere: block (predefinito) o open."
+
+#: src/PostTypes/CoursePostType.php:329
+msgid "The page embedding the application form — the Apply CTA destination. Empty = notice without a link."
+msgstr "La pagina che incorpora il form di candidatura, destinazione dell'invito Candidati. Vuoto = avviso senza link."
+
+#: src/PostTypes/CoursePostType.php:345
+msgid "Per-cohort application-form overrides, keyed by cohort id. Value \"none\" drops the gate for that cohort."
+msgstr "Sostituzioni del form di candidatura per gruppo, indicizzate per ID del gruppo. Il valore \"none\" rimuove il filtro per quel gruppo."
+
+#: src/PostTypes/CoursePostType.php:439
+msgctxt "post type general name"
+msgid "Courses"
+msgstr "Corsi"
+
+#: src/PostTypes/CoursePostType.php:440
+msgctxt "post type singular name"
+msgid "Course"
+msgstr "Corso"
+
+#: src/PostTypes/CoursePostType.php:443
+msgid "Edit Course"
+msgstr "Modifica corso"
+
+#: src/PostTypes/CoursePostType.php:444
+msgid "New Course"
+msgstr "Nuovo corso"
+
+#: src/PostTypes/CoursePostType.php:446
+msgid "Search Courses"
+msgstr "Cerca corsi"
+
+#: src/PostTypes/CoursePostType.php:447
+msgid "No courses found."
+msgstr "Nessun corso trovato."
+
+#: src/PostTypes/CoursePostType.php:448
+msgid "No courses found in Trash."
+msgstr "Nessun corso trovato nel cestino."
+
+#: src/Preview/PreviewAccess.php:197
+msgid "Preview — as an enrolled member. Prerequisites apply, so locked lessons stay locked."
+msgstr "Anteprima come iscritto. I prerequisiti si applicano, quindi le lezioni bloccate restano bloccate."
+
+#: src/Preview/PreviewAccess.php:198
+msgid "Preview — every lesson shown, ignoring prerequisites."
+msgstr "Anteprima con tutte le lezioni visibili, ignorando i prerequisiti."
+
+#: src/Preview/PreviewAccess.php:201
+msgid "Preview — as an enrolled member. Drip and prerequisites apply, so locked lessons stay locked."
+msgstr "Anteprima come iscritto. Rilascio progressivo e prerequisiti si applicano, quindi le lezioni bloccate restano bloccate."
+
+#: src/Preview/PreviewAccess.php:202
+msgid "Preview — every lesson shown, ignoring drip and prerequisites."
+msgstr "Anteprima con tutte le lezioni visibili, ignorando rilascio progressivo e prerequisiti."
+
+#: src/Preview/PreviewAccess.php:207
+msgid "Show every lesson"
+msgstr "Mostra tutte le lezioni"
+
+#: src/Preview/PreviewAccess.php:208
+msgid "Preview as a member"
+msgstr "Anteprima come iscritto"
+
+#: src/Preview/PreviewAccess.php:211
+msgid "Preview mode"
+msgstr "Modalità anteprima"
+
+#: src/Preview/PreviewAccess.php:214
+msgid "Nothing you do here is recorded as progress."
+msgstr "Nulla di ciò che fai qui viene registrato come progresso."
+
+#: src/Privacy/MemberMergeFootprint.php:152
+msgid "Merge the other way round so they stay with the account you keep."
+msgstr "Esegui l'unione nel verso opposto, così restano con l'account che mantieni."
+
+#: src/Privacy/MemberMergeFootprint.php:154
+msgid "Both accounts have course records and Courses can’t combine them, so these two can’t be merged."
+msgstr "Entrambi gli account hanno dati dei corsi e Courses non può combinarli, quindi questi due account non possono essere uniti."
+
+#: src/Privacy/MemberMergeFootprint.php:156
+msgid "Courses can’t move them to another account, so this one can’t be merged away."
+msgstr "Courses non può spostarli su un altro account, quindi questo account non può essere unito a un altro."
+
+#: src/Privacy/MemberMergeFootprint.php:263
+msgid "The duplicate account"
+msgstr "L'account duplicato"
+
+#. translators: %s: the duplicate account's display name.
+#: src/Privacy/MemberMergeFootprint.php:267
+msgid "%s (duplicate)"
+msgstr "%s (duplicato)"
+
+#. translators: %s: "Josh Smith (duplicate)".
+#: src/Privacy/MemberMergeFootprint.php:276
+msgid "Courses could not check what %s holds."
+msgstr "Courses non ha potuto verificare cosa contiene %s."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of courses.
+#: src/Privacy/MemberMergeFootprint.php:282
+msgid "%1$s is enrolled in %2$d course (counting any removed enrollment)."
+msgid_plural "%1$s is enrolled in %2$d courses (counting any removed enrollments)."
+msgstr[0] "%1$s è iscritto a %2$d corso (contando eventuali iscrizioni rimosse)."
+msgstr[1] "%1$s è iscritto a %2$d corsi (contando eventuali iscrizioni rimosse)."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of cohorts.
+#: src/Privacy/MemberMergeFootprint.php:285
+msgid "%1$s has a place in %2$d cohort."
+msgid_plural "%1$s has places in %2$d cohorts."
+msgstr[0] "%1$s ha un posto in %2$d gruppo."
+msgstr[1] "%1$s ha posti in %2$d gruppi."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of lessons.
+#: src/Privacy/MemberMergeFootprint.php:288
+msgid "%1$s has progress on %2$d lesson."
+msgid_plural "%1$s has progress on %2$d lessons."
+msgstr[0] "%1$s ha progressi su %2$d lezione."
+msgstr[1] "%1$s ha progressi su %2$d lezioni."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of quiz attempts.
+#: src/Privacy/MemberMergeFootprint.php:291
+msgid "%1$s has %2$d quiz attempt."
+msgid_plural "%1$s has %2$d quiz attempts."
+msgstr[0] "%1$s ha %2$d tentativo di quiz."
+msgstr[1] "%1$s ha %2$d tentativi di quiz."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of certificates.
+#: src/Privacy/MemberMergeFootprint.php:294
+msgid "%1$s holds %2$d certificate."
+msgid_plural "%1$s holds %2$d certificates."
+msgstr[0] "%1$s possiede %2$d certificato."
+msgstr[1] "%1$s possiede %2$d certificati."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of all-access grants.
+#: src/Privacy/MemberMergeFootprint.php:297
+msgid "%1$s has %2$d all-access library grant."
+msgid_plural "%1$s has %2$d all-access library grants."
+msgstr[0] "%1$s ha %2$d accesso completo alla libreria."
+msgstr[1] "%1$s ha %2$d accessi completi alla libreria."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of lesson notes.
+#: src/Privacy/MemberMergeFootprint.php:300
+msgid "%1$s has written %2$d lesson note."
+msgid_plural "%1$s has written %2$d lesson notes."
+msgstr[0] "%1$s ha scritto %2$d nota sulle lezioni."
+msgstr[1] "%1$s ha scritto %2$d note sulle lezioni."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of videos or recordings.
+#: src/Privacy/MemberMergeFootprint.php:303
+msgid "%1$s has saved watch progress on %2$d video or recording."
+msgid_plural "%1$s has saved watch progress on %2$d videos or recordings."
+msgstr[0] "%1$s ha progressi di visione salvati su %2$d video o registrazione."
+msgstr[1] "%1$s ha progressi di visione salvati su %2$d video o registrazioni."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of applications.
+#: src/Privacy/MemberMergeFootprint.php:306
+msgid "%1$s has %2$d approved course application waiting for its enrollment."
+msgid_plural "%1$s has %2$d approved course applications waiting for their enrollments."
+msgstr[0] "%1$s ha %2$d candidatura approvata in attesa dell'iscrizione."
+msgstr[1] "%1$s ha %2$d candidature approvate in attesa delle iscrizioni."
+
+#. translators: 1: "Josh Smith (duplicate)"; 2: number of courses.
+#: src/Privacy/MemberMergeFootprint.php:309
+msgid "%1$s is the instructor of %2$d course."
+msgid_plural "%1$s is the instructor of %2$d courses."
+msgstr[0] "%1$s è l'insegnante di %2$d corso."
+msgstr[1] "%1$s è l'insegnante di %2$d corsi."
+
+#. translators: %s: "Josh Smith (duplicate)".
+#: src/Privacy/MemberMergeFootprint.php:313
+msgid "%s has course records."
+msgstr "%s ha dati dei corsi."
+
+#: src/Privacy/WatchStatePersonalData.php:58
+#: src/Privacy/WatchStatePersonalData.php:73
+msgid "Gather Grove Courses — watch progress"
+msgstr "Gather Grove Courses — progressi di visione"
+
+#: src/Privacy/WatchStatePersonalData.php:97
+msgid "Course watch progress"
+msgstr "Progressi di visione dei corsi"
+
+#: src/Privacy/WatchStatePersonalData.php:101
+msgid "Lesson ID"
+msgstr "ID della lezione"
+
+#: src/Privacy/WatchStatePersonalData.php:105
+msgid "Media block"
+msgstr "Blocco multimediale"
+
+#: src/Privacy/WatchStatePersonalData.php:109
+msgid "Watched enough to complete"
+msgstr "Visione sufficiente per il completamento"
+
+#: src/Privacy/WatchStatePersonalData.php:110
+msgid "Yes"
+msgstr "Sì"
+
+#: src/Privacy/WatchStatePersonalData.php:110
+msgid "No"
+msgstr "No"
+
+#: src/Privacy/WatchStatePersonalData.php:113
+msgid "Last position (seconds)"
+msgstr "Ultima posizione (secondi)"
+
+#: src/Privacy/WatchStatePersonalData.php:117
+msgid "Last updated (UTC)"
+msgstr "Ultimo aggiornamento (UTC)"
+
+#. translators: %d: the clip's position in the list.
+#: src/Quizzes/QuizPresenter.php:210
+msgid "Clip %d"
+msgstr "Clip %d"
+
+#: src/Quizzes/QuizPresenter.php:255
+msgid "X is A"
+msgstr "X è A"
+
+#: src/Quizzes/QuizPresenter.php:255
+msgid "X is B"
+msgstr "X è B"
+
+#. translators: %s: the studio's word for a lesson, e.g. "Lesson".
+#: src/Quizzes/QuizPresenter.php:441
+msgid "%s quiz"
+msgstr "Quiz della %s"
+
+#. translators: %d: the passing score percentage.
+#: src/Quizzes/QuizPresenter.php:449
+msgid "Pass mark: %d%%"
+msgstr "Soglia di superamento: %d%%"
+
+#. translators: %d: the score the member passed with.
+#: src/Quizzes/QuizPresenter.php:470
+msgid "Passed — you scored %d%%."
+msgstr "Superato: hai ottenuto il %d%%."
+
+#. translators: %d: the member's most recent score.
+#: src/Quizzes/QuizPresenter.php:484
+msgid "No attempts remaining. Your last score was %d%%."
+msgstr "Non hai più tentativi disponibili. Il tuo ultimo punteggio è stato %d%%."
+
+#: src/Quizzes/QuizPresenter.php:487
+msgid "No attempts remaining."
+msgstr "Non hai più tentativi disponibili."
+
+#: src/Quizzes/QuizPresenter.php:506
+msgid "This quiz has no questions yet."
+msgstr "Questo quiz non ha ancora domande."
+
+#: src/Quizzes/QuizPresenter.php:519
+msgid "Submit answers"
+msgstr "Invia le risposte"
+
+#. translators: %d: number of quiz attempts remaining.
+#: src/Quizzes/QuizPresenter.php:526
+msgid "%d attempt remaining"
+msgid_plural "%d attempts remaining"
+msgstr[0] "%d tentativo rimasto"
+msgstr[1] "%d tentativi rimasti"
+
+#. translators: 1: question number, 2: the question prompt.
+#: src/Quizzes/QuizPresenter.php:549
+msgid "%1$d. %2$s"
+msgstr "%1$d. %2$s"
+
+#. translators: %s: the choice's label, e.g. "Clip 2".
+#. translators: %s: the clip's name, e.g. "A: dry" or "X".
+#: src/Quizzes/QuizPresenter.php:603
+#: src/Quizzes/QuizPresenter.php:638
+msgid "Play %s"
+msgstr "Riproduci %s"
+
+#: src/Quizzes/QuizPresenter.php:663
+msgid "Play the question's clip"
+msgstr "Riproduci la clip della domanda"
+
+#: src/Quizzes/QuizPresenter.php:663
+msgid "Listen"
+msgstr "Ascolta"
+
+#: src/REST/BuilderController.php:246
+msgid "Send the Resource Library as a JSON object with a \"sections\" list."
+msgstr "Invia la Libreria risorse come oggetto JSON con un elenco \"sections\"."
+
+#: src/REST/BuilderController.php:267
+msgid "Untitled module"
+msgstr "Modulo senza titolo"
+
+#: src/REST/BuilderController.php:313
+#: src/REST/BuilderController.php:440
+#: src/REST/CohortController.php:210
+#: src/REST/EnrollmentController.php:125
+#: src/REST/QuizBuilderController.php:240
+#: src/REST/QuizBuilderController.php:334
+msgid "Nothing to update."
+msgstr "Niente da aggiornare."
+
+#: src/REST/BuilderController.php:353
+msgid "Untitled lesson"
+msgstr "Lezione senza titolo"
+
+#: src/REST/CohortController.php:126
+#: src/REST/CohortController.php:178
+#: src/REST/CohortController.php:232
+#: src/REST/EnrollmentController.php:138
+#: src/REST/MembersController.php:378
+msgid "Cohorts require a Gather Grove Courses Pro license."
+msgstr "I gruppi richiedono una licenza di Gather Grove Courses Pro."
+
+#: src/REST/EnrollmentController.php:152
+#: src/REST/MembersController.php:388
+msgid "That cohort belongs to a different course."
+msgstr "Questo gruppo appartiene a un altro corso."
+
+#: src/REST/MembersController.php:218
+msgid "That person has no member record on this site yet."
+msgstr "Questa persona non ha ancora una scheda iscritto su questo sito."
+
+#: src/REST/ProgressController.php:202
+#: src/REST/ProgressController.php:214
+#: src/REST/QuizController.php:219
+#: src/REST/ReflectionsController.php:125
+#: src/REST/WatchStateController.php:121
+msgid "You are not enrolled in this course."
+msgstr "Non sei iscritto a questo corso."
+
+#: src/REST/ProgressController.php:206
+msgid "This lesson is completed by attending the live session; no recording is available to watch."
+msgstr "Questa lezione si completa partecipando alla sessione dal vivo; non è disponibile alcuna registrazione da guardare."
+
+#: src/REST/ProgressController.php:222
+msgid "Finish the activity to mark this complete."
+msgstr "Termina l'attività per segnarla come completata."
+
+#: src/REST/ProgressController.php:264
+#: src/REST/QuizController.php:216
+#: src/REST/WatchStateController.php:125
+msgid "This lesson is not yet available."
+msgstr "Questa lezione non è ancora disponibile."
+
+#: src/REST/QuizBuilderController.php:187
+msgid "This lesson already has a quiz."
+msgstr "Questa lezione ha già un quiz."
+
+#: src/REST/QuizController.php:222
+msgid "You have already passed this quiz."
+msgstr "Hai già superato questo quiz."
+
+#: src/REST/QuizController.php:225
+msgid "You have no attempts remaining for this quiz."
+msgstr "Non hai più tentativi disponibili per questo quiz."
+
+#: src/REST/QuizController.php:228
+msgid "This quiz submission could not be processed."
+msgstr "Impossibile elaborare l'invio di questo quiz."
+
+#: src/REST/ReflectionsController.php:122
+msgid "Reflections are not enabled for this course."
+msgstr "Le riflessioni non sono attive per questo corso."
+
+#: src/REST/ReflectionsController.php:133
+msgid "That note is too long — please shorten it."
+msgstr "Questa nota è troppo lunga: accorciala."
+
+#: src/REST/ReflectionsController.php:173
+msgid "Could not delete — please try again."
+msgstr "Impossibile eliminare: riprova."
+
+#: src/REST/WatchStateController.php:131
+msgid "That media is not part of this lesson."
+msgstr "Questo contenuto multimediale non fa parte della lezione."
+
+#: src/REST/WatchStateController.php:138
+msgid "Nothing to save."
+msgstr "Niente da salvare."
+
+#: src/Support/SpacesCatalog.php:47
+msgid "members-only"
+msgstr "solo iscritti"
+
+#: src/Support/SpacesCatalog.php:48
+msgid "open"
+msgstr "aperto"
+
+#. translators: %s: the studio's plural word for courses, e.g. "Courses".
+#: src/Support/Wording.php:216
+msgid "My %s"
+msgstr "I miei %s"
+
+#: src/Support/Wording.php:278
+msgid "Cohorts"
+msgstr "Gruppi"
+
+#. translators: 1: course title, 2: member name.
+#: templates/certificates/classic.php:28
+#: templates/certificates/minimal.php:28
+#: templates/certificates/modern.php:28
+msgid "Certificate — %1$s — %2$s"
+msgstr "Certificato — %1$s — %2$s"
+
+#: templates/certificates/classic.php:37
+#: templates/certificates/modern.php:39
+msgid "Certificate of Completion"
+msgstr "Certificato di completamento"
+
+#: templates/certificates/classic.php:38
+msgid "This certifies that"
+msgstr "Si certifica che"
+
+#: templates/certificates/classic.php:40
+msgid "has successfully completed the course"
+msgstr "ha completato con successo il corso"
+
+#: templates/certificates/classic.php:55
+#: templates/certificates/minimal.php:54
+#: templates/certificates/modern.php:56
+msgid "Verify this certificate:"
+msgstr "Verifica questo certificato:"
+
+#: templates/certificates/classic.php:61
+#: templates/certificates/minimal.php:60
+#: templates/certificates/modern.php:63
+msgid "Download / Print"
+msgstr "Scarica / Stampa"
+
+#: templates/certificates/minimal.php:38
+msgid "Certificate of completion, awarded to"
+msgstr "Certificato di completamento, conferito a"
+
+#: templates/certificates/modern.php:41
+msgid "has successfully completed"
+msgstr "ha completato con successo"
