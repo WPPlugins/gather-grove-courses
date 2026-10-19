@@ -59,6 +59,19 @@ final class Identity {
 	public const EVENT_COPY_DETECTED = 'gather_grove/site/copy_detected';
 	public const EVENT_URL_CHANGED   = 'gather_grove/site/url_changed';
 
+	/**
+	 * Filter: what each plugin re-pointed after a move, for the "this site
+	 * moved" report (since 0.85.0). Each row is `[ 'label' => string,
+	 * 'status' => STATUS_*, 'detail' => string (optional, plain text),
+	 * 'fix_url' => string (optional) ]`. Do the work on
+	 * {@see EVENT_URL_CHANGED}, store the result, report it here.
+	 */
+	public const FILTER_URL_DEPENDENTS = 'gather_grove/site/url_dependents';
+
+	public const STATUS_DONE   = 'done';
+	public const STATUS_TODO   = 'todo';
+	public const STATUS_FAILED = 'failed';
+
 	public const DECISION_LIVE = 'live';
 	public const DECISION_COPY = 'copy';
 
@@ -192,15 +205,25 @@ final class Identity {
 		$old     = (string) $state['home'];
 		$current = self::current_home();
 
+		$moved = '' !== $old && $old !== $current;
+
 		$state['home']                  = $current;
 		$state['set_at']                = gmdate( 'Y-m-d H:i:s' );
 		$state['decisions'][ $current ] = self::DECISION_LIVE;
+		if ( $moved ) {
+			// The "this site moved" report reads it until "Got it" (0.85.0).
+			$state['moved'] = array(
+				'old' => $old,
+				'new' => $current,
+				'at'  => gmdate( 'Y-m-d H:i:s' ),
+			);
+		}
 		self::save( $state );
 
 		delete_option( self::NOTIFIED_OPTION );
 		self::flush();
 
-		if ( '' !== $old && $old !== $current ) {
+		if ( $moved ) {
 			/**
 			 * A person confirmed this site's new address (site identity §3.2).
 			 * Re-register anything an outside service calls back on: provider
@@ -213,6 +236,54 @@ final class Identity {
 			 */
 			do_action( self::EVENT_URL_CHANGED, $old, $current );
 		}
+	}
+
+	/**
+	 * The last confirmed move, until a person has read the report.
+	 *
+	 * @return array{old: string, new: string, at: string}|null
+	 */
+	public static function moved(): ?array {
+		$moved = self::state()['moved'] ?? null;
+
+		return is_array( $moved ) && '' !== (string) ( $moved['new'] ?? '' ) ? $moved : null;
+	}
+
+	/**
+	 * "Got it": the move report has been read.
+	 *
+	 * @return void
+	 */
+	public static function acknowledge_move(): void {
+		$state = self::state();
+		unset( $state['moved'] );
+		self::save( $state );
+	}
+
+	/**
+	 * The report's rows, from {@see FILTER_URL_DEPENDENTS}: rows without a
+	 * label dropped, an unknown status read as "todo".
+	 *
+	 * @return array<int, array{label: string, status: string, detail: string, fix_url: string}>
+	 */
+	public static function url_dependents(): array {
+		$rows = apply_filters( self::FILTER_URL_DEPENDENTS, array() );
+		$out  = array();
+
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			if ( ! is_array( $row ) || '' === trim( (string) ( $row['label'] ?? '' ) ) ) {
+				continue;
+			}
+			$status = (string) ( $row['status'] ?? '' );
+			$out[]  = array(
+				'label'   => (string) $row['label'],
+				'status'  => in_array( $status, array( self::STATUS_DONE, self::STATUS_FAILED ), true ) ? $status : self::STATUS_TODO,
+				'detail'  => (string) ( $row['detail'] ?? '' ),
+				'fix_url' => (string) ( $row['fix_url'] ?? '' ),
+			);
+		}
+
+		return $out;
 	}
 
 	/**
@@ -255,7 +326,7 @@ final class Identity {
 	/**
 	 * The stored identity, written on first read when missing.
 	 *
-	 * @return array{v: int, home: string, set_at: string, decisions: array<string, string>}
+	 * @return array{v: int, home: string, set_at: string, decisions: array<string, string>, moved?: array{old: string, new: string, at: string}}
 	 */
 	public static function state(): array {
 		$stored = get_option( self::OPTION, false );

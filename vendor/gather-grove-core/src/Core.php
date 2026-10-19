@@ -1199,8 +1199,89 @@ final class Core {
 	 *         `gg-reports` and `gg-interactive-block` declare `wp-i18n` and get
 	 *         `wp_set_script_translations()`. bin/vendor-core.sh now copies
 	 *         `languages/`. Additive; English sites see no change.
+	 * 0.84.0: consent changed + the suppression list — phase A2 of the member
+	 *         lifecycle spec (§3.5). `Consent` fires
+	 *         `gather_grove/consent/changed( $user_id, $channel, $purpose,
+	 *         $status, $source, $context )` once, after the write, only when
+	 *         the effective status moved (granted | withdrawn | opted_out;
+	 *         context: from, to, email, address, source_kind, actor_id,
+	 *         changed_at). NEW `Consent\Suppressions` (+ `SuppressionStore`,
+	 *         `DbSuppressionStore`, `MemorySuppressionStore`): a network-wide
+	 *         `gg_core_suppressions` table of sha256(normalized address) ×
+	 *         channel × reason (unsubscribed | complained | bounced), made on
+	 *         `init` (so on an update) and back-filled once from existing
+	 *         email opt-outs. Every marketing withdrawal / stop lands on it;
+	 *         the account holder's own grant lifts it (never a bounce;
+	 *         `grant( …, $person_said_yes = false )` for an import);
+	 *         `may_send()` checks it for email marketing, so an opt-out
+	 *         outlives a deleted or erased account (spec §9 Q7). NEW
+	 *         `Consent::opt_out_address()`, `is_suppressed()`,
+	 *         `may_send_to_address()`, `email_of()`. Listeners: a provider's
+	 *         permanent bounce, spam complaint or recipient unsubscribe
+	 *         (`gather_grove/mail/event`); `gather_grove/member/deleting`
+	 *         keeps a refusal as a hash; `pre_wp_mail` (5) refuses a
+	 *         marketing wp_mail() whose every recipient is suppressed
+	 *         (`gather_grove/consent/suppressed_send`). Never gates
+	 *         transactional mail. Additive.
+	 * 0.85.0: after a move — site identity D4 (docs/site-identity-spec-draft.md
+	 *         §4). "This is the live site now" at a new address records
+	 *         `moved` ( old, new, at ) on the identity; `Site\Notices` shows
+	 *         "This site moved from … to …" with one line per row of the NEW
+	 *         filter `gather_grove/site/url_dependents` ( label, status
+	 *         done | todo | failed, detail, fix_url ) until "Got it"
+	 *         (`Identity::moved()`, `acknowledge_move()`, `url_dependents()`).
+	 *         NEW `Mail\Webhooks\SiteMove`: on `site/url_changed` it re-points
+	 *         core's Postmark webhook from the old address
+	 *         (`PostmarkWebhooks::ensure()` / `status()` and
+	 *         `Onboarding::repair_webhooks()` take `$previous` addresses: a
+	 *         webhook there is ours and is updated in place, never a second
+	 *         one beside it) and reports the outcome. Additive.
+	 * 0.86.0: double opt-in before an unsubscribe is undone (member lifecycle
+	 *         spec §3.5, Rob 2026-10-18). `Consent::grant( …,
+	 *         $person_said_yes = true )` on an address suppressed as
+	 *         `unsubscribed` or `complained` no longer lifts it: it records
+	 *         the grant (and fires `consent/changed` as before) and NEW
+	 *         `Consent\Reconfirm` emails the person one link (security mail,
+	 *         `wordpress.marketing_reconfirm` in the message log; sha256 of the
+	 *         token in user meta `gg_consent_reconfirm`, 7 days; at most one
+	 *         per 10 minutes and 3 a day). The link opens a page with a button
+	 *         and only its POST lifts the address — mail scanners open every
+	 *         link. `gather_grove/consent/reconfirmed( $user_id, $channel )`
+	 *         fires then. A bounce is never offered one. `Reconfirm::pending()`
+	 *         for a UI. Behaviour change: until the click, `may_send()` stays
+	 *         false for that member's marketing email.
+	 * 0.87.0: one sender and a home for the postal address — audit CS-5 /
+	 *         CS-6 (Phase C slice). `Mail\Router::align_from()`: with routing
+	 *         on, a From (header or `wp_mail_from` filter) that isn't on the
+	 *         verified domain is sent as the connection's address, display
+	 *         name kept, the original in Reply-To unless the call set one;
+	 *         the replaced address is noted on the connection
+	 *         (`sender_replaced`, once a day) and the Email delivery card
+	 *         explains it. Before this Postmark refused every Booking receipt
+	 *         whose sender was the owner's Gmail. NEW "Marketing email
+	 *         details" section on the Email delivery page (always shown, even
+	 *         unconnected): postal address, sender name, receiving note,
+	 *         saved by NEW `MarketingFooter::save()`, which verifies the
+	 *         address against the stored option (not the cache). Additive.
+	 * 0.88.0: privacy export / erase — member lifecycle spec §3.4, phase A6
+	 *         (audit ID-5, ID-14). NEW `Identity\MemberPrivacy`: ONE
+	 *         "Gather Grove" exporter and eraser for WordPress's Export /
+	 *         Erase Personal Data. `who( $email )` = the account whose
+	 *         CURRENT email it is (never one found by an old address — after a
+	 *         typo fix that is a stranger's) + every address in
+	 *         `EmailChangeLog`, + ids a plugin adds on
+	 *         `gather_grove/member/who`. Plugins answer
+	 *         `gather_grove/member/export` ( {data, done}, $who, $page ) and
+	 *         `gather_grove/member/erase` ( {items_removed, items_retained,
+	 *         messages, done}, $who, $context ) — `merge_erase()` helps;
+	 *         `gather_grove/member/erased( $who, $context )` fires once after
+	 *         the last page (outside copies: Kit, Mailchimp, Notion, Stripe);
+	 *         a subscriber reports a failure with `MemberPrivacy::note()`.
+	 *         Core's own rows: push-notification devices and a pending
+	 *         re-subscribe link. The suppression list is never erased (Q7).
+	 *         Additive.
 	 */
-	public const VERSION = '0.83.0';
+	public const VERSION = '0.88.0';
 
 	/**
 	 * Whether boot() has already announced readiness.

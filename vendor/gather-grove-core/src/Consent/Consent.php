@@ -87,6 +87,44 @@ final class Consent {
 	public const STATUS_DEFAULT = 'default';
 
 	/**
+	 * The status `consent/changed` reports when a channel's global marketing
+	 * stop is set ({@see opt_out()}). Never stored as a record's status.
+	 *
+	 * @since 0.84.0
+	 */
+	public const STATUS_OPTED_OUT = 'opted_out';
+
+	/**
+	 * Fires once, after the write, whenever a member's (or an address's)
+	 * effective consent changes — never when nothing changed.
+	 *
+	 * Its shape: `do_action( CHANGED, int $user_id, string $channel, string $purpose, string $status, string $source, array $context )`.
+	 *
+	 * The arguments:
+	 *
+	 * - `$user_id` — the account, or **0** for an address with no account
+	 *   (a guest's unsubscribe, a complaint from an address nobody holds);
+	 *   `$context['email']` names it then.
+	 * - `$status` ∈ `granted` | `withdrawn` | `opted_out` (the global stop).
+	 * - `$source` — the provenance as recorded: 'unsubscribe_link',
+	 *   'complaint:postmark', 'booking_checkout', 'admin', 'import', ….
+	 * - `$context` — `from` (the effective status before: granted | withdrawn
+	 *   | opted_out | default), `to` (= `$status`), `email` (the account's
+	 *   address, normalized, or the guest address; '' when unknown),
+	 *   `address` (the normalized address an address-only change was made
+	 *   for — an email, or a phone's digits for sms; '' for an account),
+	 *   `source_kind` (the source up to its first ':'), `actor_id`,
+	 *   `changed_at` (UTC `Y-m-d H:i:s`).
+	 *
+	 * Subscribers mirror it (Booking's `marketing_opt_in`, an ESP list) and
+	 * must be idempotent: a plugin that writes through `Consent` hears its own
+	 * write back.
+	 *
+	 * @since 0.84.0
+	 */
+	public const CHANGED = 'gather_grove/consent/changed';
+
+	/**
 	 * Per-channel global stop. Set by an SMS STOP reply or an "unsubscribe from
 	 * everything" click. Suppresses **marketing only** — see {@see may_send()}.
 	 */
@@ -94,6 +132,18 @@ final class Consent {
 
 	/** Prefix for the per-(channel, purpose) record. */
 	private const RECORD_META = '_gg_consent_';
+
+	/**
+	 * Wired once, from the winning core copy's bootstrap: the suppression
+	 * list's table, and its listeners (provider reports, member deletion, the
+	 * marketing wp_mail() net). See {@see Suppressions}.
+	 *
+	 * @since 0.84.0
+	 */
+	public static function register_hooks(): void {
+		Suppressions::register_hooks();
+		Reconfirm::register_hooks();
+	}
 
 	/**
 	 * Whether a send of this kind is permitted right now.
@@ -107,7 +157,9 @@ final class Consent {
 	 *    member who texted STOP has stopped marketing, not their class
 	 *    reminders. Only an explicit transactional withdrawal suppresses one.
 	 * 3. Marketing → suppressed by the global opt-out, or by a withdrawal on
-	 *    this channel.
+	 *    this channel, or (0.84.0) by the member's email address being on the
+	 *    suppression list — an opt-out a deleted account with the same
+	 *    address made, a guest's, a complaint, a permanent bounce.
 	 * 4. Otherwise the channel default ({@see default_for()}).
 	 *
 	 * @param int    $member_id WP user ID.
@@ -132,6 +184,15 @@ final class Consent {
 			return false;
 		}
 
+		// 0.84.0: the address remembers what an account cannot. Email only —
+		// core does not hold a member's phone yet (spec §9 Q4).
+		if ( self::PURPOSE_MARKETING === $purpose && self::CHANNEL_EMAIL === $channel ) {
+			$email = self::email_of( $member_id );
+			if ( '' !== $email && Suppressions::is_suppressed( $email, $channel, $purpose ) ) {
+				return false;
+			}
+		}
+
 		if ( self::STATUS_GRANTED === $status ) {
 			return true;
 		}
@@ -148,8 +209,23 @@ final class Consent {
 	 * @param string $source    Where the agreement came from — 'booking_checkout',
 	 *                          'profile', 'import', 'sms_reply'. Recorded verbatim
 	 *                          and shown in the audit trail; be specific.
+	 * @param bool   $person_said_yes 0.84.0. True (default) when the grant is the
+	 *                          person's own act — a ticked box, their My Account
+	 *                          switch, staff recording what they asked for at the
+	 *                          desk. Since 0.86.0 that no longer lifts an earlier
+	 *                          opt-out of their address by itself: it emails the
+	 *                          person a confirmation link ({@see Reconfirm}), and
+	 *                          the address comes off the list when they click it.
+	 *                          **Pass false for an
+	 *                          operator's assertion** — an import, a sheet — which
+	 *                          records the grant but leaves the address suppressed,
+	 *                          so `may_send()` keeps saying no until the person
+	 *                          says yes themselves (CAN-SPAM: an opt-out is undone
+	 *                          only by the recipient).
 	 */
-	public static function grant( int $member_id, string $channel, string $purpose, string $source = '' ): bool {
+	public static function grant( int $member_id, string $channel, string $purpose, string $source = '', bool $person_said_yes = true ): bool {
+		$from = self::effective( $member_id, $channel, $purpose );
+
 		if ( ! self::write( $member_id, $channel, $purpose, self::STATUS_GRANTED, $source ) ) {
 			return false;
 		}
@@ -159,6 +235,20 @@ final class Consent {
 		if ( self::PURPOSE_MARKETING === $purpose && function_exists( 'delete_user_meta' ) ) {
 			delete_user_meta( $member_id, self::OPT_OUT_META . $channel );
 		}
+
+		// …and their address's own opt-out (0.84.0) — not a bounce, which no
+		// "yes" makes deliverable, and not on an operator's say-so. 0.86.0
+		// (Rob 2026-10-18): not on this "yes" either. Only the person, from
+		// that mailbox, undoes an unsubscribe or a spam report: Reconfirm sends
+		// a link, and the address stays suppressed until it is clicked.
+		if ( $person_said_yes && self::PURPOSE_MARKETING === $purpose && self::CHANNEL_EMAIL === $channel ) {
+			$email = self::email_of( $member_id );
+			if ( '' !== $email && Reconfirm::needed( $email, $channel ) ) {
+				Reconfirm::request( $member_id, $email, $channel );
+			}
+		}
+
+		self::announce( $member_id, $channel, $purpose, $from, self::STATUS_GRANTED, $source );
 
 		return true;
 	}
@@ -175,7 +265,19 @@ final class Consent {
 	 * @param string $source    Where the withdrawal came from.
 	 */
 	public static function withdraw( int $member_id, string $channel, string $purpose, string $source = '' ): bool {
-		return self::write( $member_id, $channel, $purpose, self::STATUS_WITHDRAWN, $source );
+		$from = self::effective( $member_id, $channel, $purpose );
+
+		if ( ! self::write( $member_id, $channel, $purpose, self::STATUS_WITHDRAWN, $source ) ) {
+			return false;
+		}
+
+		self::suppress_member( $member_id, $channel, $purpose, $source );
+
+		// Withdrawing under a global stop changes nothing a sender sees: the
+		// effective status stays `opted_out`, and no event fires.
+		self::announce( $member_id, $channel, $purpose, $from, self::effective( $member_id, $channel, $purpose ), $source );
+
+		return true;
 	}
 
 	/**
@@ -196,6 +298,8 @@ final class Consent {
 			return false;
 		}
 
+		$from = self::effective( $member_id, $channel, self::PURPOSE_MARKETING );
+
 		update_user_meta(
 			$member_id,
 			self::OPT_OUT_META . $channel,
@@ -209,7 +313,106 @@ final class Consent {
 		// trail explains the suppression without a second lookup.
 		self::write( $member_id, $channel, self::PURPOSE_MARKETING, self::STATUS_WITHDRAWN, $source );
 
+		self::suppress_member( $member_id, $channel, self::PURPOSE_MARKETING, $source );
+
+		// ONE event for the stop, not a second one for the mirrored record.
+		self::announce( $member_id, $channel, self::PURPOSE_MARKETING, $from, self::STATUS_OPTED_OUT, $source );
+
 		return true;
+	}
+
+	/**
+	 * An opt-out for an ADDRESS — a guest's unsubscribe, a provider's
+	 * complaint or unsubscribe report — when the caller may not know whether
+	 * an account holds it.
+	 *
+	 * - An account with this email → that member's {@see opt_out()}.
+	 * - No account → the address goes on the suppression list
+	 *   ({@see Suppressions}), and `consent/changed` fires with user 0 and
+	 *   `context.email`, so a plugin holding a guest row (Booking) can follow.
+	 *
+	 * Idempotent: an address already opted out fires nothing.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param string $address An email address (or, for sms, a phone number).
+	 * @param string $channel A `CHANNEL_*` constant.
+	 * @param string $source  Where the stop came from.
+	 */
+	public static function opt_out_address( string $address, string $channel, string $source = '' ): bool {
+		if ( ! self::is_channel( $channel ) ) {
+			return false;
+		}
+
+		$normalized = Suppressions::normalize( $address, $channel );
+		if ( '' === $normalized ) {
+			return false;
+		}
+
+		$member_id = self::CHANNEL_EMAIL === $channel ? self::member_for_email( $normalized ) : 0;
+		if ( $member_id > 0 ) {
+			if ( self::STATUS_OPTED_OUT === self::effective( $member_id, $channel, self::PURPOSE_MARKETING ) ) {
+				// Already stopped: the first stop's date and source are the
+				// audit record, and a secondhand report must not overwrite them.
+				self::suppress_member( $member_id, $channel, self::PURPOSE_MARKETING, $source );
+				return true;
+			}
+			return self::opt_out( $member_id, $channel, $source );
+		}
+
+		if ( Suppressions::add( $normalized, $channel, Suppressions::reason_for_source( $source ), self::clean_source( $source ) ) ) {
+			self::announce( 0, $channel, self::PURPOSE_MARKETING, self::STATUS_DEFAULT, self::STATUS_OPTED_OUT, $source, $normalized );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether this ADDRESS is on the suppression list for this purpose —
+	 * the question for a recipient with no account (a guest client row, a
+	 * form entry, an imported list). Always false for transactional.
+	 *
+	 * For an account holder ask {@see may_send()}, which checks this too.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param string $address An email address (or, for sms, a phone number).
+	 * @param string $channel A `CHANNEL_*` constant.
+	 * @param string $purpose A `PURPOSE_*` constant.
+	 */
+	public static function is_suppressed( string $address, string $channel = self::CHANNEL_EMAIL, string $purpose = self::PURPOSE_MARKETING ): bool {
+		return Suppressions::is_suppressed( $address, $channel, $purpose );
+	}
+
+	/**
+	 * {@see may_send()} for an address: the account's answer when an account
+	 * holds it (email), else not suppressed and the channel default allows it.
+	 * ⚠ The default for sms marketing is no, so a guest's sms marketing needs
+	 * the caller's own recorded opt-in as well.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param string $address An email address (or, for sms, a phone number).
+	 * @param string $channel A `CHANNEL_*` constant.
+	 * @param string $purpose A `PURPOSE_*` constant.
+	 */
+	public static function may_send_to_address( string $address, string $channel, string $purpose ): bool {
+		if ( ! self::is_channel( $channel ) || ! self::is_purpose( $purpose ) ) {
+			return false;
+		}
+
+		if ( self::CHANNEL_EMAIL === $channel ) {
+			$member_id = self::member_for_email( $address );
+			if ( $member_id > 0 ) {
+				return self::may_send( $member_id, $channel, $purpose );
+			}
+		}
+
+		if ( Suppressions::is_suppressed( $address, $channel, $purpose ) ) {
+			return false;
+		}
+
+		return self::default_for( $channel, $purpose );
 	}
 
 	/**
@@ -329,9 +532,137 @@ final class Consent {
 		return array( self::PURPOSE_TRANSACTIONAL, self::PURPOSE_MARKETING );
 	}
 
+	/**
+	 * The member's email, lower-cased, or '' — what the suppression list keys
+	 * an account's refusal on.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param int $member_id WP user ID.
+	 */
+	public static function email_of( int $member_id ): string {
+		if ( $member_id <= 0 || ! function_exists( 'get_userdata' ) ) {
+			return '';
+		}
+		$user = get_userdata( $member_id );
+		$mail = is_object( $user ) && isset( $user->user_email ) ? (string) $user->user_email : '';
+		return Suppressions::normalize( $mail, self::CHANNEL_EMAIL );
+	}
+
+	/**
+	 * The user meta key of a channel's global stop — for the suppression
+	 * list's one-off backfill.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param string $channel A `CHANNEL_*` constant.
+	 */
+	public static function stop_meta_key( string $channel ): string {
+		return self::OPT_OUT_META . $channel;
+	}
+
+	/**
+	 * The user meta key of a channel × purpose record — for the backfill.
+	 *
+	 * @since 0.84.0
+	 *
+	 * @param string $channel A `CHANNEL_*` constant.
+	 * @param string $purpose A `PURPOSE_*` constant.
+	 */
+	public static function record_meta_key( string $channel, string $purpose ): string {
+		return self::meta_key( $channel, $purpose );
+	}
+
 	// ---------------------------------------------------------------------
 	// Internals
 	// ---------------------------------------------------------------------
+
+	/**
+	 * What a sender sees: `opted_out` under a marketing stop, else the
+	 * record's status (granted | withdrawn | default).
+	 *
+	 * @param int    $member_id WP user ID.
+	 * @param string $channel   A `CHANNEL_*` constant.
+	 * @param string $purpose   A `PURPOSE_*` constant.
+	 */
+	private static function effective( int $member_id, string $channel, string $purpose ): string {
+		if ( self::PURPOSE_MARKETING === $purpose && self::is_opted_out( $member_id, $channel ) ) {
+			return self::STATUS_OPTED_OUT;
+		}
+		return self::status( $member_id, $channel, $purpose );
+	}
+
+	/**
+	 * Fires {@see CHANGED} — only when the effective status moved.
+	 *
+	 * @param int    $member_id WP user ID, or 0 for an address alone.
+	 * @param string $channel   A `CHANNEL_*` constant.
+	 * @param string $purpose   A `PURPOSE_*` constant.
+	 * @param string $from      Effective status before.
+	 * @param string $to        Effective status after.
+	 * @param string $source    Provenance.
+	 * @param string $address   The address, when there is no account.
+	 */
+	private static function announce( int $member_id, string $channel, string $purpose, string $from, string $to, string $source, string $address = '' ): void {
+		if ( $from === $to || ! function_exists( 'do_action' ) ) {
+			return;
+		}
+
+		$source = self::clean_source( $source );
+		$email  = $member_id > 0 ? self::email_of( $member_id ) : ( self::CHANNEL_EMAIL === $channel ? $address : '' );
+		$colon  = strpos( $source, ':' );
+
+		do_action(
+			self::CHANGED,
+			$member_id,
+			$channel,
+			$purpose,
+			$to,
+			$source,
+			array(
+				'from'        => $from,
+				'to'          => $to,
+				'email'       => $email,
+				'address'     => $address,
+				'source_kind' => false === $colon ? $source : substr( $source, 0, $colon ),
+				'actor_id'    => function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0,
+				'changed_at'  => self::now(),
+			)
+		);
+	}
+
+	/**
+	 * A member's marketing refusal, onto the suppression list by their email
+	 * — so it outlives the account (spec §3.4 / §9 Q7).
+	 *
+	 * @param int    $member_id WP user ID.
+	 * @param string $channel   A `CHANNEL_*` constant.
+	 * @param string $purpose   A `PURPOSE_*` constant.
+	 * @param string $source    Provenance.
+	 */
+	private static function suppress_member( int $member_id, string $channel, string $purpose, string $source ): void {
+		if ( self::PURPOSE_MARKETING !== $purpose || self::CHANNEL_EMAIL !== $channel ) {
+			return;
+		}
+		$email = self::email_of( $member_id );
+		if ( '' !== $email ) {
+			Suppressions::add( $email, $channel, Suppressions::reason_for_source( $source ), self::clean_source( $source ) );
+		}
+	}
+
+	/**
+	 * The account holding this email, or 0.
+	 *
+	 * @param string $address An email address.
+	 */
+	private static function member_for_email( string $address ): int {
+		$address = Suppressions::normalize( $address, self::CHANNEL_EMAIL );
+		if ( '' === $address || ! function_exists( 'get_user_by' ) ) {
+			return 0;
+		}
+		$user = get_user_by( 'email', $address );
+		return is_object( $user ) && isset( $user->ID ) ? (int) $user->ID : 0;
+	}
 
 	/**
 	 * Persists a status record.

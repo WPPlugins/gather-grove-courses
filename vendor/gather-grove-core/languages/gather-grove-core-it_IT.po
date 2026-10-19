@@ -3,7 +3,7 @@
 # Glossary: informal "tu" on member-facing screens and emails, neutral on admin screens.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gather Grove Core 0.83.0\n"
+"Project-Id-Version: Gather Grove Core 0.88.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GTurtle108/gather-grove-core/issues\n"
 "POT-Creation-Date: 2026-10-18T18:02:01+00:00\n"
 "PO-Revision-Date: 2026-10-18T18:02:01+00:00\n"
@@ -2882,3 +2882,129 @@ msgstr "Salva i testi"
 #: src/Vocabulary/WordingPage.php:792
 msgid "Reset to default"
 msgstr "Ripristina predefinito"
+
+msgid "The webhook still sends to the site’s old address."
+msgstr "Il webhook invia ancora all’indirizzo precedente del sito."
+
+msgid "The Postmark key can’t be read on this site, so the webhook couldn’t be moved. Copy the old site’s security keys into wp-config.php, or enter the key again."
+msgstr "La chiave di Postmark non è leggibile su questo sito, quindi non è stato possibile spostare il webhook. Copia le chiavi di sicurezza del vecchio sito in wp-config.php, oppure inserisci di nuovo la chiave."
+
+msgid "Email delivery: Postmark’s delivery and bounce reports"
+msgstr "Invio email: i rapporti di consegna e di mancato recapito di Postmark"
+
+msgid "Open Email delivery and click Repair."
+msgstr "Apri Invio email e fai clic su Ripara."
+
+msgid "Postmark now sends them to this address."
+msgstr "Ora Postmark li invia a questo indirizzo."
+
+#. translators: 1: the site's old address, 2: its new address.
+#, php-format
+msgid "This site moved from %1$s to %2$s."
+msgstr "Questo sito si è spostato da %1$s a %2$s."
+
+msgid "Nothing Gather Grove connected to an outside service needed changing."
+msgstr "Nessun collegamento di Gather Grove con servizi esterni doveva essere modificato."
+
+msgid "Here’s what Gather Grove updated:"
+msgstr "Ecco cosa ha aggiornato Gather Grove:"
+
+msgid "Done:"
+msgstr "Fatto:"
+
+msgid "Didn’t work:"
+msgstr "Non riuscito:"
+
+msgid "Needs you:"
+msgstr "Serve il tuo intervento:"
+
+msgid "Fix it"
+msgstr "Risolvi"
+
+msgid "Anything outside Gather Grove that calls the old address (Zapier or Make, calendar subscriptions, links in old emails) has to be changed there."
+msgstr "Tutto ciò che, al di fuori di Gather Grove, usa il vecchio indirizzo (Zapier o Make, iscrizioni ai calendari, link nelle email già inviate) va modificato lì."
+
+msgid "This link has expired"
+msgstr "Questo link è scaduto"
+
+msgid "This confirmation link has expired or was already used. To get emails again, turn them back on from your account and we’ll send a new link."
+msgstr "Questo link di conferma è scaduto o è già stato usato. Per ricevere di nuovo le email, riattivale dalla tua Area personale e ti invieremo un nuovo link."
+
+msgid "You’re subscribed again"
+msgstr "Sei di nuovo iscritto"
+
+#. translators: %s: studio name
+#, php-format
+msgid "Thanks! You’ll get news and offers from %s by email again. You can unsubscribe at any time from the link in any of them."
+msgstr "Grazie! Riceverai di nuovo via email novità e offerte da %s. Puoi annullare l’iscrizione in qualsiasi momento dal link presente in ogni email."
+
+#. translators: %s: studio name
+#, php-format
+msgid "You unsubscribed from %s’s emails earlier. Do you want to get news and offers by email again?"
+msgstr "In passato hai annullato l’iscrizione alle email di %s. Vuoi ricevere di nuovo novità e offerte via email?"
+
+msgid "Yes, send me emails again"
+msgstr "Sì, inviatemi di nuovo le email"
+
+msgid "Confirm your email preferences"
+msgstr "Conferma le tue preferenze email"
+
+#. translators: %s: studio name
+#, php-format
+msgid "Confirm you want emails from %s"
+msgstr "Conferma che vuoi ricevere email da %s"
+
+#. translators: %s: studio name
+#, php-format
+msgid "You asked to get news and offers from %s by email again. Because this address unsubscribed before, we need you to confirm it’s really you."
+msgstr "Hai chiesto di ricevere di nuovo via email novità e offerte da %s. Poiché questo indirizzo aveva annullato l’iscrizione, abbiamo bisogno che tu confermi che sei davvero tu."
+
+msgid "If you didn’t ask for this, ignore this email: nothing changes, and the link stops working in 7 days."
+msgstr "Se non sei stato tu a chiederlo, ignora questa email: non cambia nulla e il link smette di funzionare tra 7 giorni."
+
+msgid "Confirm marketing email again"
+msgstr "Conferma di nuovo le email promozionali"
+
+msgid "The address could not be saved. Please try again, or contact support if it keeps happening."
+msgstr "Non è stato possibile salvare l’indirizzo. Riprova oppure contatta l’assistenza se il problema persiste."
+
+msgid "Saved. Without a postal address, marketing email (newsletters, offers, “News & offers” automations) won’t be sent."
+msgstr "Salvato. Senza un indirizzo postale, le email promozionali (newsletter, offerte, automazioni “Novità e offerte”) non verranno inviate."
+
+msgid "Saved. Every marketing email now carries this address."
+msgstr "Salvato. Ora ogni email promozionale riporta questo indirizzo."
+
+#. translators: 1: the address a plugin asked to send from, 2: the sending domain, 3: the address used instead.
+#, php-format
+msgid "Some of your site’s email is set to come from %1$s, which isn’t on %2$s, so Postmark would refuse it. Gather Grove sends it from %3$s instead, and replies still go to %1$s. To stop this, change the sender in the plugin that sends it (for example Booking’s notification settings) to an address on %2$s."
+msgstr "Alcune email del tuo sito sono impostate per partire da %1$s, che non appartiene a %2$s, quindi Postmark le rifiuterebbe. Gather Grove le invia invece da %3$s, e le risposte arrivano comunque a %1$s. Per evitarlo, cambia il mittente nel plugin che le invia (ad esempio nelle impostazioni delle notifiche di Booking) con un indirizzo su %2$s."
+
+msgid "Marketing email details"
+msgstr "Dati per le email promozionali"
+
+msgid "The law requires every newsletter, offer and “News & offers” email to show where your studio is. Gather Grove adds these details to the bottom of each one. Confirmations, reminders and receipts don’t need them."
+msgstr "La legge richiede che ogni newsletter, offerta ed email “Novità e offerte” indichi dove si trova il tuo studio. Gather Grove aggiunge questi dati in fondo a ciascuna. Conferme, promemoria e ricevute non ne hanno bisogno."
+
+msgid "No postal address yet, so no marketing email is sent."
+msgstr "Non hai ancora inserito un indirizzo postale, quindi non viene inviata alcuna email promozionale."
+
+msgid "Postal address"
+msgstr "Indirizzo postale"
+
+msgid "Your studio’s street address, or a PO box or registered mailbox."
+msgstr "L’indirizzo del tuo studio, oppure una casella postale."
+
+msgid "Name shown above the address"
+msgstr "Nome mostrato sopra l’indirizzo"
+
+msgid "Why they’re getting it (optional)"
+msgstr "Perché la ricevono (facoltativo)"
+
+msgid "Save marketing details"
+msgstr "Salva i dati per le email promozionali"
+
+msgid "Push notifications"
+msgstr "Notifiche push"
+
+msgid "Devices that get notifications"
+msgstr "Dispositivi che ricevono le notifiche"

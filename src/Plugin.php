@@ -303,13 +303,18 @@ final class Plugin {
 				return new Progress\WatchStateRepository( $wpdb );
 			}
 		);
+		// Privacy export / erase (member lifecycle A6, audit ID-5): every
+		// member-keyed table, watch state included.
 		$this->set(
-			'privacy.watch_state',
-			static fn ( self $c ): Privacy\WatchStatePersonalData
-				=> new Privacy\WatchStatePersonalData(
-					$c->get( 'progress.watch_state' ),
-					$c->get( 'support.member_context' )
-				)
+			'privacy.personal_data',
+			static function ( self $c ): Privacy\PersonalData {
+				global $wpdb;
+				return new Privacy\PersonalData(
+					$wpdb,
+					$c->get( 'support.member_context' ),
+					$c->get( 'progress.watch_state' )
+				);
+			}
 		);
 		// The member-merge footprint contract: asked before another plugin
 		// deletes a duplicate account, says what course records it holds.
@@ -1102,9 +1107,10 @@ final class Plugin {
 		// REST routes (gather-grove/courses/v1) — registers on rest_api_init.
 		$this->get( 'rest.routes' )->register_hooks();
 
-		// Personal-data export + erase for watch state (D13): the one new kind
-		// of per-member record that release added, so it arrives with its way out.
-		$this->get( 'privacy.watch_state' )->register_hooks();
+		// WordPress's Export / Erase Personal Data, through core's one
+		// "Gather Grove" runner (core 0.88.0), or its own exporter and eraser
+		// until the vendored core has that runner.
+		$this->get( 'privacy.personal_data' )->register_hooks();
 
 		// Answers `gather_grove/member/merge_blockers` (and declares itself on
 		// `merge_responders`), so a merge never deletes an account that still

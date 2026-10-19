@@ -103,6 +103,8 @@ final class WordPressMail {
 			self::PREFIX . 'email_changed'             => __( 'Email address changed', 'gather-grove-core' ),
 			// Sent by Gather Grove's own email change (Identity\EmailChangeNotice, 0.79.0).
 			self::PREFIX . 'email_changed_new'         => __( 'Email address changed (to the new address)', 'gather-grove-core' ),
+			// Sent by Gather Grove before an unsubscribe is undone (Consent\Reconfirm, 0.86.0).
+			self::PREFIX . 'marketing_reconfirm'       => __( 'Confirm marketing email again', 'gather-grove-core' ),
 			self::PREFIX . 'new_user_admin'            => __( 'New user registered (to staff)', 'gather-grove-core' ),
 			self::PREFIX . 'password_changed_admin'    => __( 'Password changed (to staff)', 'gather-grove-core' ),
 			self::PREFIX . 'admin_email_changed'       => __( 'Site admin email changed', 'gather-grove-core' ),

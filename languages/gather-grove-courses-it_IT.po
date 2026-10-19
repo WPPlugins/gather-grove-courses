@@ -4248,3 +4248,84 @@ msgstr "Certificato di completamento, conferito a"
 #: templates/certificates/modern.php:41
 msgid "has successfully completed"
 msgstr "ha completato con successo"
+
+msgid "Name removed at the holder’s request"
+msgstr "Nome rimosso su richiesta del titolare"
+
+msgid "Course enrollments that came with a purchase were kept for the studio’s records, without the person’s name. Their access has ended."
+msgstr "Le iscrizioni ai corsi legate a un acquisto sono state conservate per i registri dello studio, senza il nome della persona. Il suo accesso è terminato."
+
+msgid "Certificates were kept so their verification links still work, with the name removed."
+msgstr "I certificati sono stati conservati, senza il nome, così i loro link di verifica continuano a funzionare."
+
+msgid "Courses could not finish erasing this person’s data. Try again, or contact support."
+msgstr "Courses non è riuscito a completare la cancellazione dei dati di questa persona. Riprova o contatta l’assistenza."
+
+msgid "Course enrollments"
+msgstr "Iscrizioni ai corsi"
+
+msgid "How you enrolled"
+msgstr "Come ti sei iscritto"
+
+msgid "Enrolled (UTC)"
+msgstr "Iscrizione (UTC)"
+
+msgid "Lesson progress"
+msgstr "Progressi nelle lezioni"
+
+msgid "State"
+msgstr "Stato"
+
+msgid "Completed by"
+msgstr "Completata tramite"
+
+msgid "Completed (UTC)"
+msgstr "Completata (UTC)"
+
+msgid "Reflection"
+msgstr "Riflessione"
+
+msgid "Written (UTC)"
+msgstr "Scritta (UTC)"
+
+msgid "Course library access"
+msgstr "Accesso alla libreria dei corsi"
+
+msgid "Product"
+msgstr "Prodotto"
+
+msgid "Granted (UTC)"
+msgstr "Concesso (UTC)"
+
+msgid "Course applications"
+msgstr "Candidature ai corsi"
+
+msgid "Approved application"
+msgstr "Candidatura approvata"
+
+msgid "Quiz attempts"
+msgstr "Tentativi dei quiz"
+
+msgid "Score"
+msgstr "Punteggio"
+
+msgid "Passed"
+msgstr "Superato"
+
+msgid "Submitted (UTC)"
+msgstr "Inviato (UTC)"
+
+msgid "Your answers"
+msgstr "Le tue risposte"
+
+msgid "Name on the certificate"
+msgstr "Nome sul certificato"
+
+msgid "Issued (UTC)"
+msgstr "Rilasciato (UTC)"
+
+msgid "Verification code"
+msgstr "Codice di verifica"
+
+msgid "Verification page"
+msgstr "Pagina di verifica"

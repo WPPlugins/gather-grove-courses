@@ -87,9 +87,10 @@ final class MarketingFooter {
 	 * assume WHICH transactional mail a site sends.
 	 *
 	 * 🔑 Empty means "use the default", never "no sentence" — see
-	 * {@see note()}. Core owns the key and the read because the footer is
-	 * core's; the field that edits it lives on Pulse's Sending screen, next to
-	 * the address, because Pulse is the only plugin that sends marketing mail.
+	 * {@see note()}. Core owns the key, the read and (0.87.0) the screen: the
+	 * field sits with the address on core's Email delivery page, because
+	 * Booking sends marketing mail too ("News & offers" automations), not
+	 * only Pulse (audit CS-6). Pulse's Sending screen edits the same keys.
 	 *
 	 * ⚠ In `marketing`, the group nothing else registers. See
 	 * {@see SETTING_ADDRESS} before moving it.
@@ -156,6 +157,36 @@ final class MarketingFooter {
 		}
 
 		return $missing;
+	}
+
+	/**
+	 * Save the marketing details, and say whether they really stuck.
+	 *
+	 * 🚨 Checked against the option itself, not SettingsManager's cache: the
+	 * cache once reported a postal address as saved while another plugin's
+	 * sanitiser had dropped it (see {@see SETTING_ADDRESS}).
+	 *
+	 * @since 0.87.0
+	 *
+	 * @param string      $address The postal address (multi-line plain text).
+	 * @param string      $sender  The sender name ('' = the site name).
+	 * @param string|null $note    The "why you're receiving this" sentence; null leaves it.
+	 * @return bool True when the stored address is the one given.
+	 */
+	public static function save( string $address, string $sender, ?string $note = null ): bool {
+		$address  = trim( sanitize_textarea_field( $address ) );
+		$sender   = trim( sanitize_text_field( $sender ) );
+		$settings = SettingsManager::for( 'gather_grove' );
+
+		$settings->set( self::SETTING_ADDRESS, $address );
+		$settings->set( self::SETTING_SENDER, $sender );
+		if ( null !== $note ) {
+			$settings->set( self::SETTING_NOTE, self::clean_note( $note ) );
+		}
+
+		$stored = get_option( 'gather_grove_marketing', array() );
+
+		return is_array( $stored ) && trim( (string) ( $stored['postal_address'] ?? '' ) ) === $address;
 	}
 
 	/**

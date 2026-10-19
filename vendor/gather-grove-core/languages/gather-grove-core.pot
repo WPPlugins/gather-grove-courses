@@ -1,14 +1,14 @@
 # Copyright (C) Gather Grove. This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gather Grove Core 0.83.0\n"
+"Project-Id-Version: Gather Grove Core 0.88.0\n"
 "Report-Msgid-Bugs-To: https://github.com/GTurtle108/gather-grove-core/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T18:10:20+00:00\n"
+"POT-Creation-Date: 2026-10-19T02:46:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gather-grove-core\n"
@@ -20,6 +20,8 @@ msgstr ""
 #: src/Admin/Shell/Menu.php:243
 #: src/Admin/Shell/Menu.php:244
 #: src/Brand/Swatches.php:130
+#: src/Identity/MemberPrivacy.php:160
+#: src/Identity/MemberPrivacy.php:174
 #: src/Interactive/BuiltinWidgets.php:31
 #: src/Interactive/Interactive.php:60
 #: src/Portal/Shell/MemberSurfaceMeta.php:89
@@ -635,6 +637,55 @@ msgstr ""
 msgid "primary"
 msgstr ""
 
+#: src/Consent/Reconfirm.php:252
+msgid "This link has expired"
+msgstr ""
+
+#: src/Consent/Reconfirm.php:253
+msgid "This confirmation link has expired or was already used. To get emails again, turn them back on from your account and we’ll send a new link."
+msgstr ""
+
+#: src/Consent/Reconfirm.php:261
+msgid "You’re subscribed again"
+msgstr ""
+
+#. translators: %s: studio name
+#: src/Consent/Reconfirm.php:265
+#, php-format
+msgid "Thanks! You’ll get news and offers from %s by email again. You can unsubscribe at any time from the link in any of them."
+msgstr ""
+
+#. translators: %s: studio name
+#: src/Consent/Reconfirm.php:277
+#, php-format
+msgid "You unsubscribed from %s’s emails earlier. Do you want to get news and offers by email again?"
+msgstr ""
+
+#: src/Consent/Reconfirm.php:284
+#: src/Consent/Reconfirm.php:377
+msgid "Yes, send me emails again"
+msgstr ""
+
+#: src/Consent/Reconfirm.php:286
+msgid "Confirm your email preferences"
+msgstr ""
+
+#. translators: %s: studio name
+#: src/Consent/Reconfirm.php:366
+#, php-format
+msgid "Confirm you want emails from %s"
+msgstr ""
+
+#. translators: %s: studio name
+#: src/Consent/Reconfirm.php:373
+#, php-format
+msgid "You asked to get news and offers from %s by email again. Because this address unsubscribed before, we need you to confirm it’s really you."
+msgstr ""
+
+#: src/Consent/Reconfirm.php:378
+msgid "If you didn’t ask for this, ignore this email: nothing changes, and the link stops working in 7 days."
+msgstr ""
+
 #: src/Elementor/Kit/ButtonControls.php:147
 #: src/Elementor/Kit/EditorPreviewControls.php:147
 msgid "Selected"
@@ -1053,23 +1104,23 @@ msgstr ""
 msgid "Active Tab Background"
 msgstr ""
 
-#: src/Email/MarketingFooter.php:155
+#: src/Email/MarketingFooter.php:156
 msgid "A physical mailing address for marketing email"
 msgstr ""
 
-#: src/Email/MarketingFooter.php:247
+#: src/Email/MarketingFooter.php:278
 msgid "You are receiving this because you have an account here. Class reminders and booking confirmations are separate and will keep arriving."
 msgstr ""
 
-#: src/Email/MarketingFooter.php:250
+#: src/Email/MarketingFooter.php:281
 msgid "You are receiving this because you have an account here. Account and purchase emails are separate and will keep arriving."
 msgstr ""
 
-#: src/Email/MarketingFooter.php:340
+#: src/Email/MarketingFooter.php:371
 msgid "This message is missing its required sender address or unsubscribe link. Configure them before sending marketing email."
 msgstr ""
 
-#: src/Email/MarketingFooter.php:396
+#: src/Email/MarketingFooter.php:427
 msgid "Unsubscribe"
 msgstr ""
 
@@ -1155,6 +1206,14 @@ msgstr ""
 msgid "User #%d"
 msgstr ""
 
+#: src/Identity/MemberPrivacy.php:118
+msgid "Push notifications"
+msgstr ""
+
+#: src/Identity/MemberPrivacy.php:122
+msgid "Devices that get notifications"
+msgstr ""
+
 #: src/Identity/Names.php:82
 msgid "New member"
 msgstr ""
@@ -1168,6 +1227,7 @@ msgid "Flip card"
 msgstr ""
 
 #: src/Interactive/Assets.php:103
+#: src/Site/Notices.php:246
 msgid "Got it"
 msgstr ""
 
@@ -1489,315 +1549,365 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:98
+#: src/Mail/Admin/EmailDeliveryPage.php:99
 msgid "Email delivery"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:105
+#: src/Mail/Admin/EmailDeliveryPage.php:106
 msgid "Send your site's email through your own email provider, with delivery and bounce reports."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:174
+#: src/Mail/Admin/EmailDeliveryPage.php:175
 msgid "Unknown action."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:180
+#: src/Mail/Admin/EmailDeliveryPage.php:181
 msgid "You are not allowed to change the site's email delivery."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:220
+#: src/Mail/Admin/EmailDeliveryPage.php:221
 msgid "Disconnected. Your site sends email the way it did before."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:246
+#: src/Mail/Admin/EmailDeliveryPage.php:247
 #: src/Mail/Onboarding.php:286
 #: src/Mail/Onboarding.php:520
 msgid "Connect a provider first."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:248
+#: src/Mail/Admin/EmailDeliveryPage.php:249
 msgid "Delivery reports are set up on every stream."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:290
+#: src/Mail/Admin/EmailDeliveryPage.php:263
+msgid "The address could not be saved. Please try again, or contact support if it keeps happening."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:265
+msgid "Saved. Without a postal address, marketing email (newsletters, offers, “News & offers” automations) won’t be sent."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:266
+msgid "Saved. Every marketing email now carries this address."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:307
 #: src/Mail/Onboarding.php:76
 msgid "This site cannot store a sending key safely — it needs the OpenSSL extension and a security key in wp-config.php. Ask your host."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:296
+#: src/Mail/Admin/EmailDeliveryPage.php:315
 msgid "1. Connect your email provider"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:299
+#: src/Mail/Admin/EmailDeliveryPage.php:318
 msgid "Your site sends through your own provider account: your key, your bill, your sending reputation. Gather Grove never sees your mail."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:306
+#: src/Mail/Admin/EmailDeliveryPage.php:325
 msgid "Create a Postmark account"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:311
+#: src/Mail/Admin/EmailDeliveryPage.php:330
 msgid "Postmark key"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:316
+#: src/Mail/Admin/EmailDeliveryPage.php:335
 msgid "Connect"
 msgstr ""
 
 #. translators: %s: provider name, e.g. Postmark.
-#: src/Mail/Admin/EmailDeliveryPage.php:323
+#: src/Mail/Admin/EmailDeliveryPage.php:342
 #, php-format
 msgid "Connected to %s. Key:"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:337
+#: src/Mail/Admin/EmailDeliveryPage.php:356
 msgid "Replace key"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:339
+#: src/Mail/Admin/EmailDeliveryPage.php:358
 msgid "New key"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:341
+#: src/Mail/Admin/EmailDeliveryPage.php:360
 msgid "A key for the same Postmark server changes nothing else — your domain and site email carry on. A key for a different server starts setup again."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:342
+#: src/Mail/Admin/EmailDeliveryPage.php:361
 msgid "Save new key"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:346
+#: src/Mail/Admin/EmailDeliveryPage.php:365
 msgid "Disconnect"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:356
+#: src/Mail/Admin/EmailDeliveryPage.php:376
 msgid "2. Your sending domain"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:358
+#: src/Mail/Admin/EmailDeliveryPage.php:378
 msgid "Domain"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:364
+#: src/Mail/Admin/EmailDeliveryPage.php:384
 msgid "Set up domain"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:364
+#: src/Mail/Admin/EmailDeliveryPage.php:384
 msgid "Set up again"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:371
+#: src/Mail/Admin/EmailDeliveryPage.php:391
 msgid "Check with Postmark"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:373
+#: src/Mail/Admin/EmailDeliveryPage.php:393
 #: src/Mail/Provider/PostmarkProvider.php:397
 msgid "Postmark has verified your domain."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:379
+#: src/Mail/Admin/EmailDeliveryPage.php:399
 msgid "3. Who your email comes from"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:381
+#: src/Mail/Admin/EmailDeliveryPage.php:401
 msgid "Name"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:383
+#: src/Mail/Admin/EmailDeliveryPage.php:403
 msgid "Address"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:385
+#: src/Mail/Admin/EmailDeliveryPage.php:405
 msgid "Use a real mailbox someone reads, on your sending domain. Replies go there."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:386
+#: src/Mail/Admin/EmailDeliveryPage.php:406
 msgid "Save sender"
 msgstr ""
 
+#. translators: 1: the address a plugin asked to send from, 2: the sending domain, 3: the address used instead.
+#: src/Mail/Admin/EmailDeliveryPage.php:414
+#, php-format
+msgid "Some of your site’s email is set to come from %1$s, which isn’t on %2$s, so Postmark would refuse it. Gather Grove sends it from %3$s instead, and replies still go to %1$s. To stop this, change the sender in the plugin that sends it (for example Booking’s notification settings) to an address on %2$s."
+msgstr ""
+
 #. translators: 1: an email address, 2: a domain.
-#: src/Mail/Admin/EmailDeliveryPage.php:393
+#: src/Mail/Admin/EmailDeliveryPage.php:428
 #, php-format
 msgid "%1$s is not on %2$s, so Postmark will refuse to send from it. Use an address on your sending domain."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:403
+#: src/Mail/Admin/EmailDeliveryPage.php:438
 msgid "4. Send a test"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:405
+#: src/Mail/Admin/EmailDeliveryPage.php:440
 msgid "Send it to an address outside your domain, like a personal Gmail. That is the one that proves your members will get their email."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:409
+#: src/Mail/Admin/EmailDeliveryPage.php:444
 msgid "Send test"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:411
+#: src/Mail/Admin/EmailDeliveryPage.php:446
 msgid "Available once Postmark has verified your domain and your sender is on it."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:416
+#: src/Mail/Admin/EmailDeliveryPage.php:451
 msgid "Delivery reports"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:419
+#: src/Mail/Admin/EmailDeliveryPage.php:454
 msgid "Repair"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:423
+#: src/Mail/Admin/EmailDeliveryPage.php:458
 msgid "Send all your site's email through Postmark"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:453
+#: src/Mail/Admin/EmailDeliveryPage.php:477
+msgid "Marketing email details"
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:478
+msgid "The law requires every newsletter, offer and “News & offers” email to show where your studio is. Gather Grove adds these details to the bottom of each one. Confirmations, reminders and receipts don’t need them."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:480
+msgid "No postal address yet, so no marketing email is sent."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:483
+msgid "Postal address"
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:485
+msgid "Your studio’s street address, or a PO box or registered mailbox."
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:486
+msgid "Name shown above the address"
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:493
+msgid "Why they’re getting it (optional)"
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:500
+msgid "Save marketing details"
+msgstr ""
+
+#: src/Mail/Admin/EmailDeliveryPage.php:527
 msgid "Ready"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:453
+#: src/Mail/Admin/EmailDeliveryPage.php:527
 msgid "Not connected"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:453
+#: src/Mail/Admin/EmailDeliveryPage.php:527
 msgid "Setting up"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:471
+#: src/Mail/Admin/EmailDeliveryPage.php:545
 msgid "Add these records where your domain's DNS is managed (often your domain registrar or Cloudflare). Each row says whether it is live yet."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:473
+#: src/Mail/Admin/EmailDeliveryPage.php:547
 msgid "Type"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:473
+#: src/Mail/Admin/EmailDeliveryPage.php:547
 msgid "Host"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:473
+#: src/Mail/Admin/EmailDeliveryPage.php:547
 msgid "Value"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:473
+#: src/Mail/Admin/EmailDeliveryPage.php:547
 msgid "What it does"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:473
+#: src/Mail/Admin/EmailDeliveryPage.php:547
 msgid "Live?"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:487
+#: src/Mail/Admin/EmailDeliveryPage.php:561
 msgid "Live"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:487
+#: src/Mail/Admin/EmailDeliveryPage.php:561
 msgid "Not yet"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:494
+#: src/Mail/Admin/EmailDeliveryPage.php:568
 msgid "On Cloudflare, set the CNAME record to \"DNS only\" (grey cloud). Proxied, it cannot work."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:505
+#: src/Mail/Admin/EmailDeliveryPage.php:579
 msgid "Not set up yet. Choose Repair to set them up now."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:510
+#: src/Mail/Admin/EmailDeliveryPage.php:584
 msgid "Transactional (receipts, reminders, password resets)"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:511
+#: src/Mail/Admin/EmailDeliveryPage.php:585
 msgid "Broadcasts (newsletters)"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:524
+#: src/Mail/Admin/EmailDeliveryPage.php:598
 msgid "Reporting"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:524
+#: src/Mail/Admin/EmailDeliveryPage.php:598
 msgid "Not reporting"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:538
+#: src/Mail/Admin/EmailDeliveryPage.php:612
 msgid "On. Every email your site sends — booking confirmations, receipts, password resets, forms — goes through Postmark."
 msgstr ""
 
 #. translators: %s: plugin name(s).
-#: src/Mail/Admin/EmailDeliveryPage.php:546
+#: src/Mail/Admin/EmailDeliveryPage.php:620
 #, php-format
 msgid "%s is still active but no longer sends your mail. You can deactivate it."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:555
+#: src/Mail/Admin/EmailDeliveryPage.php:629
 msgid "Turn off"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:563
+#: src/Mail/Admin/EmailDeliveryPage.php:637
 msgid "Today your site's own emails (bookings, receipts, password resets, forms) are sent by your web server."
 msgstr ""
 
 #. translators: %s: plugin name(s), e.g. FluentSMTP.
-#: src/Mail/Admin/EmailDeliveryPage.php:566
+#: src/Mail/Admin/EmailDeliveryPage.php:640
 #, php-format
 msgid "Today your site's emails are sent by %s."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:573
+#: src/Mail/Admin/EmailDeliveryPage.php:647
 msgid "Available once setup is finished."
 msgstr ""
 
 #. translators: %s: plugin name(s).
-#: src/Mail/Admin/EmailDeliveryPage.php:583
+#: src/Mail/Admin/EmailDeliveryPage.php:657
 #, php-format
 msgid "Deactivate %s first: it replaces WordPress's email function, so nothing else can send the site's mail while it is active."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:584
+#: src/Mail/Admin/EmailDeliveryPage.php:658
 msgid "the other email plugin"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:593
+#: src/Mail/Admin/EmailDeliveryPage.php:667
 msgid "Send all site email through Postmark"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:630
+#: src/Mail/Admin/EmailDeliveryPage.php:704
 msgid "Last report: none yet. One arrives a few seconds after the first email on this stream."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:634
+#: src/Mail/Admin/EmailDeliveryPage.php:708
 msgid "Delivered"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:635
+#: src/Mail/Admin/EmailDeliveryPage.php:709
 msgid "Opened"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:636
+#: src/Mail/Admin/EmailDeliveryPage.php:710
 msgid "Clicked"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:637
+#: src/Mail/Admin/EmailDeliveryPage.php:711
 msgid "Bounced"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:638
+#: src/Mail/Admin/EmailDeliveryPage.php:712
 msgid "Spam complaint"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:639
+#: src/Mail/Admin/EmailDeliveryPage.php:713
 msgid "Unsubscribed"
 msgstr ""
 
 #. translators: 1: an event such as "Delivered", 2: a time span such as "3 minutes".
-#: src/Mail/Admin/EmailDeliveryPage.php:644
+#: src/Mail/Admin/EmailDeliveryPage.php:718
 #, php-format
 msgid "Last report: %1$s, %2$s ago"
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:664
+#: src/Mail/Admin/EmailDeliveryPage.php:738
 msgid "Your domain is set up, so Gather Grove no longer keeps your Postmark Account token — it opens your whole Postmark account and sending does not need it. You will only need it again to set up a different domain."
 msgstr ""
 
-#: src/Mail/Admin/EmailDeliveryPage.php:670
+#: src/Mail/Admin/EmailDeliveryPage.php:744
 msgid "account token"
 msgstr ""
 
@@ -1934,30 +2044,30 @@ msgstr ""
 msgid "Sent. Check %s — if it arrived, your email is ready."
 msgstr ""
 
-#: src/Mail/Onboarding.php:650
+#: src/Mail/Onboarding.php:653
 msgid "Site email is back to being sent the way it was before."
 msgstr ""
 
-#: src/Mail/Onboarding.php:657
+#: src/Mail/Onboarding.php:660
 msgid "Finish setup first: a test email has to reach an address outside your domain."
 msgstr ""
 
 #. translators: %s: plugin name(s), e.g. "FluentSMTP".
-#: src/Mail/Onboarding.php:668
+#: src/Mail/Onboarding.php:671
 #, php-format
 msgid "%s is handling your site's email in a way that cannot be shared. Deactivate it first, then switch this on."
 msgstr ""
 
-#: src/Mail/Onboarding.php:669
+#: src/Mail/Onboarding.php:672
 msgid "Another plugin"
 msgstr ""
 
-#: src/Mail/Onboarding.php:681
+#: src/Mail/Onboarding.php:684
 msgid "All your site's email now goes through your provider."
 msgstr ""
 
 #. translators: %s: plugin name(s), e.g. "FluentSMTP".
-#: src/Mail/Onboarding.php:684
+#: src/Mail/Onboarding.php:687
 #, php-format
 msgid "All your site's email now goes through your provider. %s is no longer needed for sending; you can deactivate it."
 msgstr ""
@@ -2022,45 +2132,65 @@ msgstr ""
 
 #. translators: %s: an HTTP error message.
 #: src/Mail/Provider/PostmarkProvider.php:647
-#: src/Mail/Webhooks/PostmarkWebhooks.php:278
+#: src/Mail/Webhooks/PostmarkWebhooks.php:299
 #, php-format
 msgid "Could not reach Postmark: %s"
 msgstr ""
 
 #. translators: %s: the provider's own error message.
 #: src/Mail/Provider/PostmarkProvider.php:657
-#: src/Mail/Webhooks/PostmarkWebhooks.php:288
+#: src/Mail/Webhooks/PostmarkWebhooks.php:309
 #, php-format
 msgid "Postmark said: %s"
 msgstr ""
 
 #. translators: %d: an HTTP status code.
 #: src/Mail/Provider/PostmarkProvider.php:662
-#: src/Mail/Webhooks/PostmarkWebhooks.php:293
+#: src/Mail/Webhooks/PostmarkWebhooks.php:314
 #, php-format
 msgid "Postmark returned HTTP %d."
 msgstr ""
 
 #. translators: %s: a file name.
-#: src/Mail/Router.php:367
+#: src/Mail/Router.php:450
 #, php-format
 msgid "The attachment %s could not be read, so the email was not sent."
 msgstr ""
 
-#: src/Mail/Router.php:391
+#: src/Mail/Router.php:474
 msgid "The email provider did not accept the message."
 msgstr ""
 
-#: src/Mail/Webhooks/PostmarkWebhooks.php:193
+#: src/Mail/Webhooks/PostmarkWebhooks.php:206
 msgid "The webhook is there but out of date, for example after the secret in its address was changed."
 msgstr ""
 
-#: src/Mail/Webhooks/PostmarkWebhooks.php:200
+#: src/Mail/Webhooks/PostmarkWebhooks.php:214
+msgid "The webhook still sends to the site’s old address."
+msgstr ""
+
+#: src/Mail/Webhooks/PostmarkWebhooks.php:221
 msgid "Postmark is not reporting deliveries and bounces on this stream yet."
 msgstr ""
 
 #: src/Mail/Webhooks/Receiver.php:116
 msgid "Not permitted."
+msgstr ""
+
+#: src/Mail/Webhooks/SiteMove.php:73
+msgid "The Postmark key can’t be read on this site, so the webhook couldn’t be moved. Copy the old site’s security keys into wp-config.php, or enter the key again."
+msgstr ""
+
+#: src/Mail/Webhooks/SiteMove.php:102
+msgid "Email delivery: Postmark’s delivery and bounce reports"
+msgstr ""
+
+#: src/Mail/Webhooks/SiteMove.php:115
+msgid "Open Email delivery and click Repair."
+msgstr ""
+
+#: src/Mail/Webhooks/SiteMove.php:124
+msgid "Postmark now sends them to this address."
 msgstr ""
 
 #: src/Messages/SentTracker.php:247
@@ -2091,51 +2221,55 @@ msgstr ""
 msgid "Email address changed (to the new address)"
 msgstr ""
 
-#: src/Messages/WordPressMail.php:106
-msgid "New user registered (to staff)"
-msgstr ""
-
 #: src/Messages/WordPressMail.php:107
-msgid "Password changed (to staff)"
+msgid "Confirm marketing email again"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:108
-msgid "Site admin email changed"
+msgid "New user registered (to staff)"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:109
-msgid "WordPress update notice"
+msgid "Password changed (to staff)"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:110
-msgid "Plugin and theme update notice"
+msgid "Site admin email changed"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:111
-msgid "Site error (recovery mode)"
+msgid "WordPress update notice"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:112
-msgid "Privacy request confirmation"
+msgid "Plugin and theme update notice"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:113
-msgid "Privacy request confirmed (to staff)"
+msgid "Site error (recovery mode)"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:114
-msgid "Personal data export ready"
+msgid "Privacy request confirmation"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:115
-msgid "Personal data erased"
+msgid "Privacy request confirmed (to staff)"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:116
-msgid "New comment"
+msgid "Personal data export ready"
 msgstr ""
 
 #: src/Messages/WordPressMail.php:117
+msgid "Personal data erased"
+msgstr ""
+
+#: src/Messages/WordPressMail.php:118
+msgid "New comment"
+msgstr ""
+
+#: src/Messages/WordPressMail.php:119
 msgid "Comment awaiting moderation"
 msgstr ""
 
@@ -2693,27 +2827,27 @@ msgid "Held by Gather Grove: this site looks like a copy, so automatic jobs are 
 msgstr ""
 
 #. translators: %s: the site's name.
-#: src/Site/Identity.php:383
+#: src/Site/Identity.php:454
 #, php-format
 msgid "[%s] Gather Grove paused automatic jobs on this site"
 msgstr ""
 
 #. translators: %s: the site's current address.
-#: src/Site/Identity.php:390
+#: src/Site/Identity.php:461
 #, php-format
 msgid "Gather Grove paused automatic jobs on %s."
 msgstr ""
 
-#: src/Site/Identity.php:394
-#: src/Site/Notices.php:172
+#: src/Site/Identity.php:465
+#: src/Site/Notices.php:180
 msgid "Until you say which this is, scheduled emails, reminders, renewals, late fees and syncs are on hold. Anything you do by hand still works."
 msgstr ""
 
-#: src/Site/Identity.php:397
+#: src/Site/Identity.php:468
 msgid "If this is your live site, sign in and click \"This is the live site now\" on any admin screen:"
 msgstr ""
 
-#: src/Site/Identity.php:400
+#: src/Site/Identity.php:471
 msgid "If it is a copy (staging, a test site, the old host), click \"This is a copy, keep it paused\". Nothing else is needed."
 msgstr ""
 
@@ -2725,80 +2859,114 @@ msgstr ""
 msgid "Email delivery: the email provider key"
 msgstr ""
 
-#: src/Site/Notices.php:81
+#: src/Site/Notices.php:89
 msgid "GATHER_GROVE_SITE_LIVE is set to false in wp-config.php."
 msgstr ""
 
 #. translators: %s: the WordPress environment type, e.g. "staging".
-#: src/Site/Notices.php:87
+#: src/Site/Notices.php:95
 #, php-format
 msgid "WordPress reports this as a %s site."
 msgstr ""
 
 #. translators: 1: the address the site used to be at, 2: the address it is at now.
-#: src/Site/Notices.php:94
+#: src/Site/Notices.php:102
 #, php-format
 msgid "It used to be at %1$s and is now at %2$s."
 msgstr ""
 
-#: src/Site/Notices.php:108
+#: src/Site/Notices.php:116
 msgid "This site’s security keys changed."
 msgstr ""
 
-#: src/Site/Notices.php:110
+#: src/Site/Notices.php:118
 msgid "Anything Gather Grove encrypted with the old keys can’t be read any more:"
 msgstr ""
 
-#: src/Site/Notices.php:116
+#: src/Site/Notices.php:124
 msgid "Reconnect"
 msgstr ""
 
-#: src/Site/Notices.php:120
+#: src/Site/Notices.php:128
 msgid "Anything else a Gather Grove plugin connected or encrypted before the change."
 msgstr ""
 
-#: src/Site/Notices.php:123
+#: src/Site/Notices.php:131
 msgid "If you moved hosts, the fix is to copy the old keys into wp-config.php (from the old host’s wp-config.php). The list will clear by itself. If the change was on purpose, reconnect each item, then click “I’ve reconnected everything”."
 msgstr ""
 
 #. translators: %s: comma-separated wp-config.php constant names, e.g. "AUTH_KEY, NONCE_SALT".
-#: src/Site/Notices.php:128
+#: src/Site/Notices.php:136
 #, php-format
 msgid "Changed: %s"
 msgstr ""
 
-#: src/Site/Notices.php:137
+#: src/Site/Notices.php:145
 msgid "I’ve reconnected everything"
 msgstr ""
 
 #. translators: %s: the live site's address.
-#: src/Site/Notices.php:156
+#: src/Site/Notices.php:164
 #, php-format
 msgid "Copy of %s — automatic jobs paused."
 msgstr ""
 
-#: src/Site/Notices.php:162
+#: src/Site/Notices.php:170
 msgid "Change"
 msgstr ""
 
-#: src/Site/Notices.php:168
+#: src/Site/Notices.php:176
 msgid "Gather Grove paused automatic jobs on this site."
 msgstr ""
 
-#: src/Site/Notices.php:176
+#: src/Site/Notices.php:184
 msgid "Remove the constant, or set it to true, when this is the live site."
 msgstr ""
 
-#: src/Site/Notices.php:182
+#: src/Site/Notices.php:190
 msgid "This is the live site now"
 msgstr ""
 
-#: src/Site/Notices.php:183
+#: src/Site/Notices.php:191
 msgid "This is a copy, keep it paused"
 msgstr ""
 
-#: src/Site/Notices.php:207
-#: src/Site/Notices.php:233
+#. translators: 1: the site's old address, 2: its new address.
+#: src/Site/Notices.php:209
+#, php-format
+msgid "This site moved from %1$s to %2$s."
+msgstr ""
+
+#: src/Site/Notices.php:217
+msgid "Nothing Gather Grove connected to an outside service needed changing."
+msgstr ""
+
+#: src/Site/Notices.php:220
+msgid "Here’s what Gather Grove updated:"
+msgstr ""
+
+#: src/Site/Notices.php:225
+msgid "Done:"
+msgstr ""
+
+#: src/Site/Notices.php:227
+msgid "Didn’t work:"
+msgstr ""
+
+#: src/Site/Notices.php:229
+msgid "Needs you:"
+msgstr ""
+
+#: src/Site/Notices.php:236
+msgid "Fix it"
+msgstr ""
+
+#: src/Site/Notices.php:243
+msgid "Anything outside Gather Grove that calls the old address (Zapier or Make, calendar subscriptions, links in old emails) has to be changed there."
+msgstr ""
+
+#: src/Site/Notices.php:271
+#: src/Site/Notices.php:299
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 

@@ -312,6 +312,24 @@ if ( function_exists( 'add_action' ) ) {
 	\GatherGrove\Core\Identity\MemberDeletion::register_hooks();
 
 	/*
+	 * Privacy export / erase (0.88.0, member lifecycle spec §3.4, A6): ONE
+	 * "Gather Grove" exporter and eraser for WordPress's privacy tools that
+	 * find a member by account and every address they have had, and ask each
+	 * plugin (`gather_grove/member/export` / `erase`); `member/erased` after.
+	 */
+	\GatherGrove\Core\Identity\MemberPrivacy::register_hooks();
+
+	/*
+	 * Consent changed + the suppression list (0.84.0, member lifecycle spec
+	 * §3.5, phase A2). Consent's writes fire `gather_grove/consent/changed`
+	 * themselves; this wires the list: its table (made on init, so on an
+	 * update too), a provider's bounce / complaint / unsubscribe reports, the
+	 * refusal kept as a hash when a member is deleted, and the net that stops
+	 * a marketing wp_mail() to a suppressed address. Winning copy only.
+	 */
+	\GatherGrove\Core\Consent\Consent::register_hooks();
+
+	/*
 	 * Interactive widgets (0.72.0, courses-interactive spec Part 1): the
 	 * registry plugins fill on `gather_grove/interactive/register`, the
 	 * `[gather_grove_interactive]` shortcode, the per-member progress route
@@ -352,4 +370,12 @@ if ( function_exists( 'add_action' ) ) {
 	\GatherGrove\Core\Site\KeyCanary::register_hooks();
 	\GatherGrove\Core\Site\CronGate::register_hooks();
 	\GatherGrove\Core\Site\Notices::register_hooks();
+
+	/*
+	 * After a move (0.85.0, site identity D4): "This is the live site now" at
+	 * a new address re-points core's Postmark webhook from the old address
+	 * and reports it on the move notice, beside each plugin's own rows
+	 * (`gather_grove/site/url_dependents`).
+	 */
+	\GatherGrove\Core\Mail\Webhooks\SiteMove::register_hooks();
 }

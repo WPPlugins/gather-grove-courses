@@ -31,6 +31,10 @@ defined( 'ABSPATH' ) || exit;
  * - **"Ours" means core's receiver path**, matched on scheme, host and path
  *   with the query (the token) ignored. That is how a stale token is found
  *   and re-pointed instead of a second webhook being added beside it.
+ * - **After a move**, the caller passes the receiver's address on the OLD
+ *   site as `$previous` (since 0.85.0). A webhook still pointing there is
+ *   ours too and is re-pointed, so the old host stops receiving the site's
+ *   bounces and Postmark is not left calling two addresses.
  * - **Idempotent, and never destructive.** An existing webhook of ours is
  *   updated in place; a missing one is created; **anything else on the server
  *   is left alone and nothing is ever deleted.** Pulse's own webhook, or one
@@ -82,14 +86,15 @@ final class PostmarkWebhooks {
 	/**
 	 * Where each stream stands, without changing anything.
 	 *
-	 * @param array<int, string> $streams e.g. `array( 'outbound', 'broadcast' )`.
+	 * @param array<int, string> $streams  e.g. `array( 'outbound', 'broadcast' )`.
+	 * @param array<int, string> $previous Receiver addresses on an old site (after a move).
 	 * @return array<string, array{state:string, id:int, message:string}> Keyed by stream.
 	 */
-	public function status( string $api_key, string $url, array $streams ): array {
+	public function status( string $api_key, string $url, array $streams, array $previous = array() ): array {
 		$out = array();
 
 		foreach ( $streams as $stream ) {
-			$out[ $stream ] = $this->stream_status( $api_key, $url, $stream );
+			$out[ $stream ] = $this->stream_status( $api_key, $url, $stream, $previous );
 		}
 
 		return $out;
@@ -99,13 +104,14 @@ final class PostmarkWebhooks {
 	 * Creates or re-points core's webhook on every stream given.
 	 *
 	 * @param array<int, string> $streams
+	 * @param array<int, string> $previous Receiver addresses on an old site (after a move).
 	 * @return array<string, array{state:string, id:int, message:string}> Keyed by stream.
 	 */
-	public function ensure( string $api_key, string $url, array $streams ): array {
+	public function ensure( string $api_key, string $url, array $streams, array $previous = array() ): array {
 		$out = array();
 
 		foreach ( $streams as $stream ) {
-			$status = $this->stream_status( $api_key, $url, $stream );
+			$status = $this->stream_status( $api_key, $url, $stream, $previous );
 
 			switch ( $status['state'] ) {
 				case self::STATE_MISSING:
@@ -146,9 +152,10 @@ final class PostmarkWebhooks {
 	}
 
 	/**
+	 * @param array<int, string> $previous Receiver addresses on an old site.
 	 * @return array{state:string, id:int, message:string}
 	 */
-	private function stream_status( string $api_key, string $url, string $stream ): array {
+	private function stream_status( string $api_key, string $url, string $stream, array $previous = array() ): array {
 		$response = $this->client->request(
 			'GET',
 			self::API . '/webhooks?MessageStream=' . rawurlencode( $stream ),
@@ -165,11 +172,17 @@ final class PostmarkWebhooks {
 		}
 
 		$stale = null;
+		$moved = null;
 
 		foreach ( (array) ( $response['body']['Webhooks'] ?? array() ) as $hook ) {
 			$hook_url = (string) ( $hook['Url'] ?? '' );
 
 			if ( ! self::same_endpoint( $hook_url, $url ) ) {
+				foreach ( $previous as $old ) {
+					if ( null === $moved && self::same_endpoint( $hook_url, (string) $old ) ) {
+						$moved = (int) ( $hook['ID'] ?? 0 );
+					}
+				}
 				continue;
 			}
 
@@ -191,6 +204,14 @@ final class PostmarkWebhooks {
 				'state'   => self::STATE_STALE,
 				'id'      => $stale,
 				'message' => __( 'The webhook is there but out of date, for example after the secret in its address was changed.', 'gather-grove-core' ),
+			);
+		}
+
+		if ( null !== $moved ) {
+			return array(
+				'state'   => self::STATE_STALE,
+				'id'      => $moved,
+				'message' => __( 'The webhook still sends to the site’s old address.', 'gather-grove-core' ),
 			);
 		}
 

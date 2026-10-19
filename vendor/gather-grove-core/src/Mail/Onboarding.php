@@ -611,16 +611,19 @@ final class Onboarding {
 	 * The result is kept on the connection so the card can show webhook
 	 * health without calling Postmark on every page load.
 	 *
+	 * @param array<int, string> $previous The receiver's address on the old
+	 *                                     site, after a move (since 0.85.0):
+	 *                                     a webhook there is re-pointed.
 	 * @return array<string, array{state:string, id:int, message:string}>
 	 */
-	public function repair_webhooks(): array {
+	public function repair_webhooks( array $previous = array() ): array {
 		$key = $this->connection->key();
 
 		if ( 'postmark' !== $this->connection->provider_id() || null === $key ) {
 			return array();
 		}
 
-		$result = ( new PostmarkWebhooks( $this->client ) )->ensure( $key, Receiver::url( 'postmark' ), $this->streams() );
+		$result = ( new PostmarkWebhooks( $this->client ) )->ensure( $key, Receiver::url( 'postmark' ), $this->streams(), $previous );
 
 		$this->connection->update(
 			array(

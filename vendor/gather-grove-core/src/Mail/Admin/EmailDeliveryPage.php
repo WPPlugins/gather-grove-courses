@@ -17,6 +17,7 @@ use GatherGrove\Core\Mail\Health;
 use GatherGrove\Core\Mail\MailerDetector;
 use GatherGrove\Core\Mail\Onboarding;
 use GatherGrove\Core\Mail\ProviderRegistry;
+use GatherGrove\Core\Email\MarketingFooter;
 use GatherGrove\Core\Mail\Webhooks\PostmarkWebhooks;
 
 defined( 'ABSPATH' ) || exit;
@@ -67,7 +68,7 @@ final class EmailDeliveryPage {
 	private const STYLE_HANDLE = 'gg-email-delivery';
 
 	/** The admin-post actions this screen handles. */
-	private const ACTIONS = array( 'connect', 'replace', 'disconnect', 'domain', 'check', 'from', 'test', 'repair', 'routing' );
+	private const ACTIONS = array( 'connect', 'replace', 'disconnect', 'domain', 'check', 'from', 'test', 'repair', 'routing', 'marketing' );
 
 	private static bool $hooked = false;
 
@@ -250,6 +251,22 @@ final class EmailDeliveryPage {
 				);
 				break;
 
+			case 'marketing':
+				// The legally required details every marketing email carries
+				// (0.87.0, audit CS-6). Multi-line, so not $field().
+				$address = isset( $post['postal_address'] ) ? sanitize_textarea_field( wp_unslash( (string) $post['postal_address'] ) ) : '';
+				$note    = isset( $post['receiving_note'] ) ? sanitize_textarea_field( wp_unslash( (string) $post['receiving_note'] ) ) : null;
+				$saved   = MarketingFooter::save( $address, $field( 'sender_name' ), $note );
+				$result  = array(
+					'ok'      => $saved,
+					'message' => ! $saved
+						? __( 'The address could not be saved. Please try again, or contact support if it keeps happening.', 'gather-grove-core' )
+						: ( '' === trim( $address )
+							? __( 'Saved. Without a postal address, marketing email (newsletters, offers, “News & offers” automations) won’t be sent.', 'gather-grove-core' )
+							: __( 'Saved. Every marketing email now carries this address.', 'gather-grove-core' ) ),
+				);
+				break;
+
 			default: // routing
 				$result = $onboarding->set_routing( '1' === $field( 'routing' ) );
 		}
@@ -286,9 +303,11 @@ final class EmailDeliveryPage {
 
 		if ( ! $connection->can_store_keys() ) {
 			printf(
-				'<div class="notice notice-error inline"><p>%s</p></div></div>',
+				'<div class="notice notice-error inline"><p>%s</p></div>',
 				esc_html__( 'This site cannot store a sending key safely — it needs the OpenSSL extension and a security key in wp-config.php. Ask your host.', 'gather-grove-core' )
 			);
+			self::render_marketing();
+			echo '</div>';
 			return;
 		}
 
@@ -348,6 +367,7 @@ final class EmailDeliveryPage {
 		self::close_step();
 
 		if ( null === $provider || null === $connection->key() ) {
+			self::render_marketing();
 			echo '</div>';
 			return;
 		}
@@ -384,6 +404,21 @@ final class EmailDeliveryPage {
 		printf( '<input type="email" id="gg-mail-from-email" name="from_email" class="regular-text" value="%1$s" placeholder="%2$s" /></p>', esc_attr( (string) $all['from_email'] ), esc_attr( $connection->from_email() ) );
 		echo '<p class="description">' . esc_html__( 'Use a real mailbox someone reads, on your sending domain. Replies go there.', 'gather-grove-core' ) . '</p>';
 		self::form_close( __( 'Save sender', 'gather-grove-core' ), 'secondary' );
+		$replaced = is_array( $all['sender_replaced'] ?? null ) ? $all['sender_replaced'] : null;
+		if ( null !== $replaced && $connection->routes_all_mail() && strtotime( (string) ( $replaced['at'] ?? '' ) . ' UTC' ) > time() - 30 * DAY_IN_SECONDS ) {
+			printf(
+				'<div class="notice notice-info inline"><p>%s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: 1: the address a plugin asked to send from, 2: the sending domain, 3: the address used instead. */
+						__( 'Some of your site’s email is set to come from %1$s, which isn’t on %2$s, so Postmark would refuse it. Gather Grove sends it from %3$s instead, and replies still go to %1$s. To stop this, change the sender in the plugin that sends it (for example Booking’s notification settings) to an address on %2$s.', 'gather-grove-core' ),
+						(string) ( $replaced['email'] ?? '' ),
+						$connection->domain(),
+						$connection->from_email()
+					)
+				)
+			);
+		}
 		if ( '' !== $connection->domain() && ! $connection->from_matches_domain() ) {
 			printf(
 				'<div class="notice notice-warning inline"><p>%s</p></div>',
@@ -424,7 +459,46 @@ final class EmailDeliveryPage {
 		self::render_routing( $connection );
 		self::close_step();
 
+		self::render_marketing();
+
 		echo '</div>';
+	}
+
+	/**
+	 * The marketing details every marketing email must carry (0.87.0, audit
+	 * CS-6): the studio's postal address (CAN-SPAM; similar rules in Canada
+	 * and the EU), the sender name and the "why you're receiving this"
+	 * sentence. Shown whether or not a provider is connected: Booking's
+	 * "News & offers" automations send without one.
+	 */
+	private static function render_marketing(): void {
+		$address = MarketingFooter::address();
+
+		self::open_step( 'marketing', __( 'Marketing email details', 'gather-grove-core' ) );
+		echo '<p>' . esc_html__( 'The law requires every newsletter, offer and “News & offers” email to show where your studio is. Gather Grove adds these details to the bottom of each one. Confirmations, reminders and receipts don’t need them.', 'gather-grove-core' ) . '</p>';
+		if ( '' === $address ) {
+			printf( '<div class="notice notice-warning inline"><p>%s</p></div>', esc_html__( 'No postal address yet, so no marketing email is sent.', 'gather-grove-core' ) );
+		}
+		self::form_open( 'marketing' );
+		printf( '<p><label for="gg-mail-postal">%s</label><br />', esc_html__( 'Postal address', 'gather-grove-core' ) );
+		printf( '<textarea id="gg-mail-postal" name="postal_address" rows="3" class="large-text">%s</textarea></p>', esc_textarea( $address ) );
+		echo '<p class="description">' . esc_html__( 'Your studio’s street address, or a PO box or registered mailbox.', 'gather-grove-core' ) . '</p>';
+		printf( '<p><label for="gg-mail-sender-name">%s</label><br />', esc_html__( 'Name shown above the address', 'gather-grove-core' ) );
+		$settings = \GatherGrove\Core\Settings\SettingsManager::for( 'gather_grove' );
+		printf(
+			'<input type="text" id="gg-mail-sender-name" name="sender_name" class="regular-text" value="%1$s" placeholder="%2$s" /></p>',
+			esc_attr( (string) $settings->get( MarketingFooter::SETTING_SENDER, '' ) ),
+			esc_attr( (string) get_bloginfo( 'name' ) )
+		);
+		printf( '<p><label for="gg-mail-note">%s</label><br />', esc_html__( 'Why they’re getting it (optional)', 'gather-grove-core' ) );
+		printf(
+			'<textarea id="gg-mail-note" name="receiving_note" rows="2" class="large-text" maxlength="%1$d" placeholder="%2$s">%3$s</textarea></p>',
+			(int) MarketingFooter::NOTE_MAX,
+			esc_attr( MarketingFooter::default_note() ),
+			esc_textarea( MarketingFooter::custom_note() )
+		);
+		self::form_close( __( 'Save marketing details', 'gather-grove-core' ), 'secondary' );
+		self::close_step();
 	}
 
 	private static function render_notice(): void {

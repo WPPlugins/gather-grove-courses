@@ -19,6 +19,9 @@ defined( 'ABSPATH' ) || exit;
  * - **Copy mode** — the two-button question ("This is the live site now" /
  *   "This is a copy, keep it paused"); once answered "copy", a one-line banner
  *   with a "Change" button that brings the question back.
+ * - **Moved** (0.85.0) — after "This is the live site now" at a new address:
+ *   what each plugin re-pointed, what failed and what needs a person
+ *   ({@see Identity::FILTER_URL_DEPENDENTS}), until "Got it".
  *
  * Both are shown only to `manage_options` users, and both handlers check a
  * nonce and `manage_options`.
@@ -31,6 +34,9 @@ final class Notices {
 
 	/** The admin-post action for the copy-mode decision. */
 	public const ACTION_IDENTITY = 'gather_grove_site_identity';
+
+	/** The copy-mode handler's decision for the move report's "Got it". */
+	public const DECISION_MOVE_READ = 'move_read';
 
 	/** The admin-post action for "I've reconnected everything". */
 	public const ACTION_KEYS = 'gather_grove_site_keys';
@@ -65,6 +71,8 @@ final class Notices {
 
 		if ( Identity::is_copy() ) {
 			self::render_copy();
+		} elseif ( null !== Identity::moved() ) {
+			self::render_moved( (array) Identity::moved() );
 		}
 	}
 
@@ -185,6 +193,61 @@ final class Notices {
 	}
 
 	/**
+	 * The move report: one line per thing a plugin re-pointed (or could not).
+	 *
+	 * @param array{old: string, new: string, at: string} $moved The move.
+	 * @return void
+	 */
+	private static function render_moved( array $moved ): void {
+		$rows   = Identity::url_dependents();
+		$all_ok = array() === array_filter( $rows, static fn( array $row ): bool => Identity::STATUS_DONE !== $row['status'] );
+
+		echo '<div class="notice ' . ( $all_ok ? 'notice-success' : 'notice-warning' ) . ' gg-site-moved"><p><strong>';
+		echo esc_html(
+			sprintf(
+				/* translators: 1: the site's old address, 2: its new address. */
+				__( 'This site moved from %1$s to %2$s.', 'gather-grove-core' ),
+				(string) $moved['old'],
+				(string) $moved['new']
+			)
+		);
+		echo '</strong> ';
+
+		if ( array() === $rows ) {
+			echo esc_html__( 'Nothing Gather Grove connected to an outside service needed changing.', 'gather-grove-core' );
+			echo '</p>';
+		} else {
+			echo esc_html__( 'Here’s what Gather Grove updated:', 'gather-grove-core' );
+			echo '</p><ul class="ul-disc">';
+			foreach ( $rows as $row ) {
+				echo '<li>';
+				if ( Identity::STATUS_DONE === $row['status'] ) {
+					echo esc_html__( 'Done:', 'gather-grove-core' );
+				} elseif ( Identity::STATUS_FAILED === $row['status'] ) {
+					echo '<strong>' . esc_html__( 'Didn’t work:', 'gather-grove-core' ) . '</strong>';
+				} else {
+					echo '<strong>' . esc_html__( 'Needs you:', 'gather-grove-core' ) . '</strong>';
+				}
+				echo ' ' . esc_html( $row['label'] );
+				if ( '' !== $row['detail'] ) {
+					echo ' &mdash; ' . esc_html( $row['detail'] );
+				}
+				if ( '' !== $row['fix_url'] && Identity::STATUS_DONE !== $row['status'] ) {
+					echo ' &middot; <a href="' . esc_url( $row['fix_url'] ) . '">' . esc_html__( 'Fix it', 'gather-grove-core' ) . '</a>';
+				}
+				echo '</li>';
+			}
+			echo '</ul>';
+		}
+
+		echo '<p class="description">' . esc_html__( 'Anything outside Gather Grove that calls the old address (Zapier or Make, calendar subscriptions, links in old emails) has to be changed there.', 'gather-grove-core' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><p>';
+		self::identity_fields();
+		echo '<button type="submit" name="decision" value="' . esc_attr( self::DECISION_MOVE_READ ) . '" class="button">' . esc_html__( 'Got it', 'gather-grove-core' ) . '</button>';
+		echo '</p></form></div>';
+	}
+
+	/**
 	 * The hidden fields both copy-mode forms post.
 	 *
 	 * @return void
@@ -195,7 +258,8 @@ final class Notices {
 	}
 
 	/**
-	 * Admin-post: the copy-mode decision (`live`, `copy` or `reset`).
+	 * Admin-post: the copy-mode decision (`live`, `copy` or `reset`), or the
+	 * move report's "Got it".
 	 *
 	 * @param callable|null $finish Test seam: receives the redirect URL instead
 	 *                              of redirecting and exiting.
@@ -215,6 +279,8 @@ final class Notices {
 			Identity::mark_copy();
 		} elseif ( 'reset' === $decision ) {
 			Identity::reset_decision();
+		} elseif ( self::DECISION_MOVE_READ === $decision ) {
+			Identity::acknowledge_move();
 		}
 
 		self::finish( $finish );

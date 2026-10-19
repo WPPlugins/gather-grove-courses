@@ -49,7 +49,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * ## What the sender filters still decide
  *
- * - A `From:` header on the call wins, as in WordPress.
+ * - A `From:` header on the call wins, as in WordPress — **as long as it is
+ *   on the verified domain** (0.87.0). One that isn't is sent as the
+ *   connection's address, with the original in Reply-To ({@see align_from()}).
  * - Otherwise `wp_mail_from` / `wp_mail_from_name` run with **WordPress's own
  *   defaults** (`wordpress@host`, `WordPress`), because that is what plugins'
  *   filters look for. Booking's replaces only that default with the studio's
@@ -185,18 +187,99 @@ final class Router {
 			return $attachments;
 		}
 
+		[ $from, $reply_to ] = $this->align_from( '' !== $parsed['from'] ? $parsed['from'] : $this->from(), $parsed['reply_to'] );
+
 		return array(
-			'from'         => '' !== $parsed['from'] ? $parsed['from'] : $this->from(),
+			'from'         => $from,
 			'to'           => implode( ', ', self::address_list( $atts['to'] ?? '' ) ),
 			'cc'           => implode( ', ', $parsed['cc'] ),
 			'bcc'          => implode( ', ', $parsed['bcc'] ),
-			'reply_to'     => implode( ', ', $parsed['reply_to'] ),
+			'reply_to'     => implode( ', ', $reply_to ),
 			'subject'      => (string) ( $atts['subject'] ?? '' ),
 			'body'         => (string) ( $atts['message'] ?? '' ),
 			'content_type' => strtolower( $content_type ),
 			'purpose'      => Consent::PURPOSE_MARKETING === $purpose ? Consent::PURPOSE_MARKETING : Consent::PURPOSE_TRANSACTIONAL,
 			'headers'      => $parsed['other'],
 			'attachments'  => $attachments,
+		);
+	}
+
+	/**
+	 * One sender for the whole site (0.87.0, audit CS-5).
+	 *
+	 * 🚨 A provider refuses a From address that isn't on the verified domain.
+	 * Booking's own sender setting (`owner@gmail.com`, set years before the
+	 * studio connected Postmark) put that address on every receipt and
+	 * invite, and every one was refused. So an off-domain From is sent as the
+	 * connection's address instead, **keeping the display name** and putting
+	 * the original address in Reply-To (unless the call set one), so replies
+	 * still reach the mailbox the plugin meant. The replaced address is kept on
+	 * the connection (`sender_replaced`) for the Email delivery card.
+	 *
+	 * Nothing changes when there is no domain to check against, or the From is
+	 * already on it.
+	 *
+	 * @param string             $from     `"Name" <email>` or a bare address.
+	 * @param array<int, string> $reply_to Reply-To addresses from the call.
+	 * @return array{0: string, 1: array<int, string>}
+	 */
+	public function align_from( string $from, array $reply_to ): array {
+		$email = self::address_of( $from );
+
+		if ( '' === $this->connection->domain() || '' === $email || $this->connection->is_on_domain( $email ) ) {
+			return array( $from, $reply_to );
+		}
+
+		$name = self::name_of( $from );
+		$this->note_replaced( $email );
+
+		return array(
+			self::format_address( '' !== $name ? $name : $this->connection->from_name(), $this->connection->from_email() ),
+			array() !== $reply_to ? $reply_to : array( $email ),
+		);
+	}
+
+	/**
+	 * The address part of `"Name" <email>` (or a bare address), lower-cased.
+	 */
+	public static function address_of( string $from ): string {
+		$from = trim( $from );
+
+		if ( preg_match( '/<([^>]+)>\s*$/', $from, $m ) ) {
+			$from = $m[1];
+		}
+
+		return strtolower( trim( $from ) );
+	}
+
+	/**
+	 * The display name of `"Name" <email>`, or ''.
+	 */
+	private static function name_of( string $from ): string {
+		if ( ! preg_match( '/^(.*)<[^>]+>\s*$/', trim( $from ), $m ) ) {
+			return '';
+		}
+
+		return trim( str_replace( array( '"', '\\' ), '', $m[1] ) );
+	}
+
+	/**
+	 * Remember the address that was replaced, at most once a day per address.
+	 */
+	private function note_replaced( string $email ): void {
+		$noted = $this->connection->all()['sender_replaced'] ?? null;
+
+		if ( is_array( $noted ) && ( $noted['email'] ?? '' ) === $email && strtotime( (string) ( $noted['at'] ?? '' ) . ' UTC' ) > time() - DAY_IN_SECONDS ) {
+			return;
+		}
+
+		$this->connection->update(
+			array(
+				'sender_replaced' => array(
+					'email' => $email,
+					'at'    => gmdate( 'Y-m-d H:i:s' ),
+				),
+			)
 		);
 	}
 
