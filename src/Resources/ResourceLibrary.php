@@ -326,8 +326,8 @@ final class ResourceLibrary {
 	}
 
 	/**
-	 * @param list<array{type:string, url:string, poster:string}> $out
-	 * @param array<string, mixed>                                $data
+	 * @param list<array{type:string, url:string, poster:string, card?:array<string, string>}> $out
+	 * @param array<string, mixed>                                                             $data
 	 */
 	private function push_media( array &$out, string $type, array $data ): void {
 		$url = $this->sanitizer->url( is_scalar( $data['url'] ?? null ) ? (string) $data['url'] : '' );
@@ -335,11 +335,28 @@ final class ResourceLibrary {
 			return;
 		}
 		$poster = 'video' === $type && is_scalar( $data['poster'] ?? null ) ? $this->sanitizer->url( (string) $data['poster'] ) : '';
-		$out[]  = array(
+		$item   = array(
 			'type'   => $type,
 			'url'    => $url,
 			'poster' => $poster,
 		);
+
+		// An audio block's practice card travels with it, so the track looks
+		// the same in Resources as in the lesson. Only keys that are set, so
+		// the shape is unchanged for every block without one.
+		if ( 'audio' === $type ) {
+			$card = array();
+			foreach ( array_merge( array( 'cover' ), array_keys( LessonContentSanitizer::AUDIO_CARD_TEXT ) ) as $key ) {
+				if ( is_scalar( $data[ $key ] ?? null ) && '' !== trim( (string) $data[ $key ] ) ) {
+					$card[ $key ] = (string) $data[ $key ];
+				}
+			}
+			if ( array() !== $card ) {
+				$item['card'] = $card;
+			}
+		}
+
+		$out[] = $item;
 	}
 
 	/**

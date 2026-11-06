@@ -27,6 +27,7 @@ final class RestRoutes {
 	 * @param ImportController           $import       LearnDash migrator routes.
 	 * @param ReflectionsController      $reflections  Lesson notes routes.
 	 * @param WatchStateController       $watch_state  Media watch-state routes.
+	 * @param StepChecksController       $step_checks  Step check-off routes.
 	 * @param MembersController          $members      Course members routes.
 	 */
 	public function __construct(
@@ -35,6 +36,7 @@ final class RestRoutes {
 		private readonly ImportController $import,
 		private readonly ReflectionsController $reflections,
 		private readonly WatchStateController $watch_state,
+		private readonly StepChecksController $step_checks,
 		private readonly MembersController $members,
 	) {}
 
@@ -48,6 +50,7 @@ final class RestRoutes {
 		$this->import->register_routes();
 		$this->reflections->register_routes();
 		$this->watch_state->register_routes();
+		$this->step_checks->register_routes();
 		$this->members->register_routes();
 
 		

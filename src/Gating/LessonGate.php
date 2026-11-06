@@ -154,6 +154,64 @@ final class LessonGate {
 	}
 
 	/**
+	 * Where a Member's class is: the id of the last lesson their cohort's
+	 * schedule has released, or null when there is no class to keep pace with.
+	 *
+	 * Answers "Your class is currently at Lesson N" on the library's Continue
+	 * strip and the Next-Lesson Hero. It is the cohort's schedule, not this
+	 * Member's progress: two members of one cohort get the same answer.
+	 *
+	 * Only a **calendar** cohort has one. `enrollment_relative` drips each
+	 * member on their own clock (there is no shared "where the class is"), and
+	 * `attendance_relative` has no dates to read. Also null: no cohort, drip not
+	 * has released every lesson (nothing left to pace against). "Last" is the
+	 * highest released schedule position, so a week that releases several
+	 * lessons puts the class at that week's last one.
+	 */
+	public function class_lesson_id( int $member_id, int $course_id ): ?int {
+		$lesson_id = null;
+		
+
+		return $lesson_id;
+	}
+
+	/**
+	 * The pure frontier rule behind {@see self::class_lesson_id()}: among the
+	 * lessons on the schedule (a `cohort_position`) whose release time has
+	 * passed, the one at the highest position; within one position, the last
+	 * row (rows come in module, then lesson order). Null before the first
+	 * release and once every scheduled lesson is out.
+	 *
+	 * @param list<array{id:int, cohort_position:?int}> $rows      Gate rows.
+	 * @param int                                       $anchor    The cohort start, Unix time.
+	 * @param int                                       $interval  Days between positions.
+	 * @param int                                       $now       Unix time.
+	 */
+	public static function class_frontier( array $rows, int $anchor, int $interval, int $now ): ?int {
+		$frontier  = null;
+		$at        = -1;
+		$scheduled = 0;
+		$released  = 0;
+
+		foreach ( $rows as $row ) {
+			if ( null === ( $row['cohort_position'] ?? null ) ) {
+				continue;
+			}
+			$position = (int) $row['cohort_position'];
+			++$scheduled;
+			if ( $anchor + ( $position * $interval * DAY_IN_SECONDS ) <= $now ) {
+				++$released;
+				if ( $position >= $at ) {
+					$at       = $position;
+					$frontier = (int) $row['id'];
+				}
+			}
+		}
+
+		return ( null === $frontier || $released === $scheduled ) ? null : $frontier;
+	}
+
+	/**
 	 * The core per-lesson decision, before the filter. Precedence: preview and
 	 * manager bypass → already-completed (never re-lock) → module prerequisite →
 	 * the release rule, when there is one.

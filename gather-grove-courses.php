@@ -3,7 +3,7 @@
  * Plugin Name:       Gather Grove Courses
  * Plugin URI:        https://gathergrove.io/courses
  * Description:       The on-demand learning layer of the Gather Grove studio ecosystem — courses, cohorts, drip release, and the live-class attendance handshake with Gather Grove Booking.
- * Version:           1.49.1
+ * Version:           1.52.0
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Rob Hewitt / Gather Grove
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
  * activation/uninstall.
  */
 if ( ! defined( 'GATHER_GROVE_COURSES_VERSION' ) ) {
-	define( 'GATHER_GROVE_COURSES_VERSION', '1.49.1' );
+	define( 'GATHER_GROVE_COURSES_VERSION', '1.52.0' );
 }
 if ( ! defined( 'GATHER_GROVE_COURSES_FILE' ) ) {
 	define( 'GATHER_GROVE_COURSES_FILE', __FILE__ );
@@ -94,7 +94,7 @@ require_once GATHER_GROVE_COURSES_DIR . 'vendor/gather-grove-core/gg-core-loader
 // vendor/gather-grove-core/src/Core.php::VERSION; re-sync with
 // `bash ../gather-grove-core/bin/vendor-core.sh .` and bump together.
 GG_Core_Loader::offer(
-	'0.89.0',
+	'0.91.0',
 	GATHER_GROVE_COURSES_DIR . 'vendor/gather-grove-core/bootstrap.php'
 );
 

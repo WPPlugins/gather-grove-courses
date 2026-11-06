@@ -130,4 +130,19 @@ final class CourseTagHelper {
 
 		return (int) self::service( 'progress.repository' )->completed_count( $member_id, $course_id );
 	}
+
+	/**
+	 * The viewer's course percentage, with partial credit from step
+	 * check-offs when the course has them on — the number the player's ring
+	 * shows. 0 for anonymous viewers.
+	 */
+	public static function percent( int $course_id, int $member_id, int $total ): int {
+		if ( $course_id <= 0 || $member_id <= 0 ) {
+			return 0;
+		}
+
+		$completed = self::service( 'progress.repository' )->completed_lesson_map( $member_id, $course_id );
+
+		return (int) self::service( 'progress.steps' )->percent( $member_id, $course_id, $completed, $total );
+	}
 }

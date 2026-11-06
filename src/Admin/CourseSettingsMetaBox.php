@@ -10,11 +10,13 @@ declare(strict_types=1);
 namespace GatherGrove\Courses\Admin;
 
 use GatherGrove\Courses\Discussion\DiscussionSettings;
+use GatherGrove\Courses\Progress\StepChecks;
 use GatherGrove\Courses\Enrollment\CohortRepository;
 use GatherGrove\Courses\Enrollment\OpenEnrollment;
 use GatherGrove\Courses\Frontend\CourseTypography;
 use GatherGrove\Courses\Gating\ApplicationGate;
 use GatherGrove\Courses\Gating\PrerequisiteRepository;
+use GatherGrove\Courses\Lessons\LessonThumbnails;
 use GatherGrove\Courses\PostTypes\CoursePostType;
 use WP_Post;
 
@@ -115,6 +117,8 @@ final class CourseSettingsMetaBox {
 		$this->render_application_fields( $post->ID );
 		$this->render_typography_fields( $post->ID );
 		$this->render_discussion_fields( $post->ID );
+		$this->render_step_fields( $post->ID );
+		$this->render_thumbnail_fields( $post->ID );
 
 		echo '</div>';
 	}
@@ -210,6 +214,52 @@ final class CourseSettingsMetaBox {
 			__( 'Discussion space for members without a cohort', 'gather-grove-courses' ),
 			$options,
 			(string) DiscussionSettings::sanitize_space_id( get_post_meta( $course_id, DiscussionSettings::META_SPACE_ID, true ) )
+		);
+
+		Ui::panel_close();
+	}
+
+	/**
+	 * Step check-offs: a Done toggle under each video of a multi-video
+	 * lesson, each one moving the course percentage a little. Off by
+	 * default; "Each video" leaves audio out because a lesson often pairs a
+	 * practice video with the same practice as audio.
+	 */
+	private function render_step_fields( int $course_id ): void {
+		Ui::panel_open( __( 'Video check-offs', 'gather-grove-courses' ), null, true );
+		echo '<p class="description">' . esc_html__( 'In a lesson with several videos, members can tick each one off as they finish it. Their progress percentage moves with every tick, and ticking the last one completes the lesson.', 'gather-grove-courses' ) . '</p>';
+
+		$this->render_select(
+			StepChecks::META,
+			__( 'Check off each video', 'gather-grove-courses' ),
+			array(
+				StepChecks::MODE_OFF   => __( 'Off', 'gather-grove-courses' ),
+				StepChecks::MODE_VIDEO => __( 'Each video', 'gather-grove-courses' ),
+				StepChecks::MODE_MEDIA => __( 'Each video and audio', 'gather-grove-courses' ),
+			),
+			StepChecks::sanitize_mode( get_post_meta( $course_id, StepChecks::META, true ) )
+		);
+
+		Ui::panel_close();
+	}
+
+	/**
+	 * Lesson thumbnails: the course nav and the Curriculum widget show a
+	 * picture per lesson. Off by default — a long course reads better as the
+	 * compact list.
+	 */
+	private function render_thumbnail_fields( int $course_id ): void {
+		Ui::panel_open( __( 'Lesson list', 'gather-grove-courses' ), null, true );
+		echo '<p class="description">' . esc_html__( "Show a picture beside each lesson in the course menu and the Curriculum widget. Each lesson uses its own image if it has one, otherwise its first video's poster. Best for shorter courses; long courses read better as the compact list.", 'gather-grove-courses' ) . '</p>';
+
+		$this->render_select(
+			LessonThumbnails::META,
+			__( 'Lesson list style', 'gather-grove-courses' ),
+			array(
+				''                   => __( 'Compact list', 'gather-grove-courses' ),
+				LessonThumbnails::ON => __( 'With thumbnails', 'gather-grove-courses' ),
+			),
+			LessonThumbnails::sanitize_mode( get_post_meta( $course_id, LessonThumbnails::META, true ) )
 		);
 
 		Ui::panel_close();
@@ -421,6 +471,14 @@ final class CourseSettingsMetaBox {
 		$discussion_sp = isset( $_POST[ DiscussionSettings::META_SPACE_ID ] ) ? DiscussionSettings::sanitize_space_id( absint( wp_unslash( $_POST[ DiscussionSettings::META_SPACE_ID ] ) ) ) : 0;
 		update_post_meta( $post_id, DiscussionSettings::META_ENABLED, $discussion_on );
 		update_post_meta( $post_id, DiscussionSettings::META_SPACE_ID, $discussion_sp );
+
+		// Video check-offs.
+		$step_mode = isset( $_POST[ StepChecks::META ] ) ? StepChecks::sanitize_mode( sanitize_key( wp_unslash( $_POST[ StepChecks::META ] ) ) ) : StepChecks::MODE_OFF;
+		update_post_meta( $post_id, StepChecks::META, $step_mode );
+
+		// Lesson thumbnails.
+		$thumbs = isset( $_POST[ LessonThumbnails::META ] ) ? LessonThumbnails::sanitize_mode( sanitize_key( wp_unslash( $_POST[ LessonThumbnails::META ] ) ) ) : '';
+		update_post_meta( $post_id, LessonThumbnails::META, $thumbs );
 
 		// Prerequisites are table-backed (the gate reads the table, not post meta).
 		// set() filters self-edges and syncs the full desired set in one call.

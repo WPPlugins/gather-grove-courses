@@ -305,6 +305,24 @@ final class Plugin {
 		);
 		// Privacy export / erase (member lifecycle A6, audit ID-5): every
 		// member-keyed table, watch state included.
+		// Step check-offs: a member's ticks on the videos inside a lesson,
+		// and the partial credit they earn toward the course percentage.
+		$this->set(
+			'progress.step_checks',
+			static function (): Progress\StepCheckRepository {
+				global $wpdb;
+				return new Progress\StepCheckRepository( $wpdb );
+			}
+		);
+		$this->set(
+			'progress.steps',
+			static fn ( self $c ): Progress\StepProgress
+				=> new Progress\StepProgress(
+					$c->get( 'progress.step_checks' ),
+					$c->get( 'lessons.repository' ),
+					$c->get( 'lessons.content_migration' )
+				)
+		);
 		$this->set(
 			'privacy.personal_data',
 			static function ( self $c ): Privacy\PersonalData {
@@ -312,7 +330,8 @@ final class Plugin {
 				return new Privacy\PersonalData(
 					$wpdb,
 					$c->get( 'support.member_context' ),
-					$c->get( 'progress.watch_state' )
+					$c->get( 'progress.watch_state' ),
+					$c->get( 'progress.step_checks' )
 				);
 			}
 		);
@@ -350,6 +369,7 @@ final class Plugin {
 					$c->get( 'progress.repository' ),
 					$c->get( 'discussion.reflections' ),
 					$c->get( 'progress.watch_state' ),
+					$c->get( 'progress.step_checks' ),
 				)
 		);
 		$this->set(
@@ -364,6 +384,16 @@ final class Plugin {
 		$this->set(
 			'lessons.content_migration',
 			static fn (): Lessons\LessonContentMigration => new Lessons\LessonContentMigration()
+		);
+		// Lesson thumbnails in the nav + Curriculum widget (course opt-in).
+		$this->set(
+			'lessons.thumbnails',
+			static fn ( self $c ): Lessons\LessonThumbnails
+				=> new Lessons\LessonThumbnails(
+					$c->get( 'lessons.repository' ),
+					$c->get( 'lessons.content_migration' ),
+					$c->get( 'support.sanitizer' )
+				)
 		);
 		$this->set(
 			'lessons.markdown',
@@ -614,6 +644,9 @@ final class Plugin {
 					$c->get( 'frontend.typography' ),
 					$c->get( 'resources.library' ),
 					$c->get( 'progress.watch_state' ),
+					$c->get( 'progress.steps' ),
+					$c->get( 'progress.step_checks' ),
+					thumbnails: $c->get( 'lessons.thumbnails' ),
 				)
 		);
 		// Author preview — grants view access to a manager holding a signed,
@@ -645,7 +678,9 @@ final class Plugin {
 					$c->get( 'enrollments.repository' ),
 					$c->get( 'lessons.repository' ),
 					$c->get( 'progress.repository' ),
-					$c->get( 'enrollment.teaching' )
+					$c->get( 'enrollment.teaching' ),
+					$c->get( 'progress.steps' ),
+					$c->get( 'gating.lesson_gate' )
 				)
 		);
 		$this->set(
@@ -805,7 +840,8 @@ final class Plugin {
 					$c->get( 'support.member_context' ),
 					$c->get( 'bridge.recording_resolver' ),
 					$c->get( 'gating.lesson_gate' ),
-					$c->get( 'progress.watch_state' )
+					$c->get( 'progress.watch_state' ),
+					$c->get( 'progress.steps' )
 				)
 		);
 		$this->set(
@@ -815,6 +851,19 @@ final class Plugin {
 					$c->get( 'progress.watch_state' ),
 					$c->get( 'lessons.repository' ),
 					$c->get( 'lessons.content_migration' ),
+					$c->get( 'enrollment.access_policy' ),
+					$c->get( 'support.member_context' ),
+					$c->get( 'gating.lesson_gate' )
+				)
+		);
+		$this->set(
+			'rest.step_checks_controller',
+			static fn ( self $c ): REST\StepChecksController
+				=> new REST\StepChecksController(
+					$c->get( 'progress.step_checks' ),
+					$c->get( 'progress.steps' ),
+					$c->get( 'lessons.repository' ),
+					$c->get( 'progress.repository' ),
 					$c->get( 'enrollment.access_policy' ),
 					$c->get( 'support.member_context' ),
 					$c->get( 'gating.lesson_gate' )
@@ -878,6 +927,7 @@ final class Plugin {
 					$c->get( 'rest.import_controller' ),
 					$c->get( 'rest.reflections_controller' ),
 					$c->get( 'rest.watch_state_controller' ),
+					$c->get( 'rest.step_checks_controller' ),
 					$c->get( 'rest.members_controller' ),
 				)
 		);

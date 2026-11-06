@@ -12,9 +12,11 @@ namespace GatherGrove\Courses\Library;
 use GatherGrove\Courses\Enrollment\AccessPolicy;
 use GatherGrove\Courses\Enrollment\EnrollmentRepository;
 use GatherGrove\Courses\Enrollment\TeachingAccess;
+use GatherGrove\Courses\Gating\LessonGate;
 use GatherGrove\Courses\Lessons\LessonRepository;
 use GatherGrove\Courses\PostTypes\CoursePostType;
 use GatherGrove\Courses\Progress\ProgressRepository;
+use GatherGrove\Courses\Progress\StepProgress;
 
 /**
  * The data layer behind the "My Courses" library (courses-spec §4.1 "Member
@@ -38,6 +40,13 @@ use GatherGrove\Courses\Progress\ProgressRepository;
  * "Today's practice" rule the player defaults to (Appendix A.1) — so the library
  * and the player agree on where a Member resumes.
  *
+ * Each card also names the next lesson (`next_lesson`: its number in the
+ * course, title and module) and, for a member in a calendar cohort, where
+ * the class is on the schedule (`class_lesson`, from
+ * {@see LessonGate::class_lesson_id()}) — the library's Continue strip and
+ * the Next-Lesson Hero read both. No streaks: a studio's members practise
+ * on their own rhythm, and a broken streak reads as a scolding.
+ *
  * Progress is computed per course (a count read each) — fine for the alpha's
  * course counts; the §8.3 transient cache layers on later without shape change.
  */
@@ -47,14 +56,16 @@ final class LibraryService {
 		private readonly EnrollmentRepository $enrollments,
 		private readonly LessonRepository $lessons,
 		private readonly ProgressRepository $progress,
-		private readonly ?TeachingAccess $teaching = null
+		private readonly ?TeachingAccess $teaching = null,
+		private readonly ?StepProgress $steps = null,
+		private readonly ?LessonGate $gate = null
 	) {}
 
 	/**
 	 * The Member's library as ordered course cards (enrolled first, by recency;
 	 * then any all-access courses not already enrolled). Empty for member_id <= 0.
 	 *
-	 * @return list<array{course_id:int, title:string, permalink:string, total:int, completed:int, percent:int, is_complete:bool, continue_url:string, teaches:bool, is_learner:bool}>
+	 * @return list<array{course_id:int, title:string, permalink:string, total:int, completed:int, percent:int, is_complete:bool, continue_url:string, next_lesson:?array{number:int, title:string, module:string}, class_lesson:?array{number:int, title:string, module:string}, teaches:bool, is_learner:bool}>
 	 */
 	public function courses_for_member( int $member_id ): array {
 		if ( $member_id <= 0 ) {
@@ -96,9 +107,21 @@ final class LibraryService {
 		// build_card() was a real query per course rather than a cache hit.
 		_prime_post_caches( $course_ids, false, false );
 
+		// Each card reads its course's step check-off setting (post meta);
+		// one read for every card, not one per card.
+		if ( null !== $this->steps ) {
+			update_postmeta_cache( $course_ids );
+		}
+
 		$totals    = $this->lessons->published_lesson_counts( $course_ids );
 		$outlines  = $this->lessons->course_outlines( $course_ids );
 		$completed = $this->progress->completed_lesson_maps( $member_id, $course_ids );
+
+		// Only a cohort enrollment can have a class to keep pace with; one read
+		// finds them, and only those courses ask the gate.
+		$in_cohort = null !== $this->gate
+			? array_flip( array_intersect( $this->enrollments->cohort_course_ids( $member_id ), $learning ) )
+			: array();
 
 		$cards = array();
 		foreach ( $course_ids as $course_id ) {
@@ -106,13 +129,17 @@ final class LibraryService {
 				$course_id,
 				$totals[ $course_id ] ?? 0,
 				$outlines[ $course_id ] ?? array(),
-				$completed[ $course_id ] ?? array()
+				$completed[ $course_id ] ?? array(),
+				$member_id
 			);
 
 			if ( null !== $card ) {
-				$card['teaches']    = isset( $teaches[ $course_id ] );
-				$card['is_learner'] = isset( $is_learner[ $course_id ] );
-				$cards[]            = $card;
+				$card['teaches']      = isset( $teaches[ $course_id ] );
+				$card['is_learner']   = isset( $is_learner[ $course_id ] );
+				$card['class_lesson'] = isset( $in_cohort[ $course_id ] ) && null !== $this->gate
+					? self::lesson_ref( $outlines[ $course_id ] ?? array(), (int) $this->gate->class_lesson_id( $member_id, $course_id ) )
+					: null;
+				$cards[]              = $card;
 			}
 		}
 
@@ -186,7 +213,7 @@ final class LibraryService {
 	 *
 	 * @return array{course_id:int, title:string, permalink:string, total:int, completed:int, percent:int, is_complete:bool, continue_url:string}|null
 	 */
-	private function build_card( int $course_id, int $total, array $outline, array $completed_map ): ?array {
+	private function build_card( int $course_id, int $total, array $outline, array $completed_map, int $member_id = 0 ): ?array {
 		$post = get_post( $course_id );
 		if ( null === $post || CoursePostType::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
 			return null;
@@ -195,8 +222,14 @@ final class LibraryService {
 		// 🔑 `count( $completed_map )` rather than a `completed_count()` query:
 		// the map is the same rows, already read for the continue link.
 		$completed = count( $completed_map );
-		$percent   = ProgressRepository::percent( $completed, $total );
+		// Step check-offs add partial credit; a course without them is the
+		// plain completed-of-total, and asks nothing more of the database.
+		$percent   = null !== $this->steps
+			? $this->steps->percent( $member_id, $course_id, $completed_map, $total )
+			: ProgressRepository::percent( $completed, $total );
 		$permalink = (string) get_permalink( $course_id );
+
+		$next = self::select_next_uuid( $outline, $completed_map );
 
 		return array(
 			'course_id'    => $course_id,
@@ -207,7 +240,58 @@ final class LibraryService {
 			'percent'      => $percent,
 			'is_complete'  => $total > 0 && $completed >= $total,
 			'continue_url' => $this->continue_url( $outline, $completed_map, $permalink ),
+			'next_lesson'  => '' === $next ? null : self::lesson_ref_by_uuid( $outline, $next ),
 		);
+	}
+
+	/**
+	 * A lesson as the Continue strip names it: its number in the course (1 =
+	 * the first published lesson, counted across modules in outline order),
+	 * title and module. Null when the id is not in the outline (or is 0).
+	 * Pure.
+	 *
+	 * @param list<array{title?:string, lessons:list<array{id:int, uuid:string, title?:string}>}> $outline
+	 * @return array{number:int, title:string, module:string}|null
+	 */
+	public static function lesson_ref( array $outline, int $lesson_id ): ?array {
+		if ( $lesson_id <= 0 ) {
+			return null;
+		}
+
+		return self::find_lesson( $outline, static fn ( array $lesson ): bool => (int) $lesson['id'] === $lesson_id );
+	}
+
+	/**
+	 * {@see self::lesson_ref()} by uuid. Pure.
+	 *
+	 * @param list<array{title?:string, lessons:list<array{id:int, uuid:string, title?:string}>}> $outline
+	 * @return array{number:int, title:string, module:string}|null
+	 */
+	public static function lesson_ref_by_uuid( array $outline, string $uuid ): ?array {
+		return self::find_lesson( $outline, static fn ( array $lesson ): bool => (string) $lesson['uuid'] === $uuid );
+	}
+
+	/**
+	 * @param list<array{title?:string, lessons:list<array<string, mixed>>}> $outline
+	 * @param callable(array<string, mixed>): bool                           $is_it
+	 * @return array{number:int, title:string, module:string}|null
+	 */
+	private static function find_lesson( array $outline, callable $is_it ): ?array {
+		$number = 0;
+		foreach ( $outline as $module ) {
+			foreach ( $module['lessons'] as $lesson ) {
+				++$number;
+				if ( $is_it( $lesson ) ) {
+					return array(
+						'number' => $number,
+						'title'  => (string) ( $lesson['title'] ?? '' ),
+						'module' => (string) ( $module['title'] ?? '' ),
+					);
+				}
+			}
+		}
+
+		return null;
 	}
 
 	/**

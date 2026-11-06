@@ -55,6 +55,8 @@ final class Assets {
 			'i18n'  => array(
 				'play'           => __( 'Play', 'gather-grove-core' ),
 				'pause'          => __( 'Pause', 'gather-grove-core' ),
+				'back'           => __( 'Back 15 seconds', 'gather-grove-core' ),
+				'forward'        => __( 'Forward 15 seconds', 'gather-grove-core' ),
 				'seek'           => __( 'Seek', 'gather-grove-core' ),
 				'mute'           => __( 'Mute', 'gather-grove-core' ),
 				'unmute'         => __( 'Unmute', 'gather-grove-core' ),

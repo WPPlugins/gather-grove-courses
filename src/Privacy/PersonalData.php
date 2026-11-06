@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace GatherGrove\Courses\Privacy;
 
 use GatherGrove\Courses\Enrollment\ApplicationApprovalListener;
+use GatherGrove\Courses\Progress\StepCheckRepository;
 use GatherGrove\Courses\Progress\WatchStateRepository;
 use GatherGrove\Courses\Support\MemberContext;
 use wpdb;
@@ -77,7 +78,8 @@ final class PersonalData {
 	public function __construct(
 		private readonly wpdb $wpdb,
 		private readonly MemberContext $member_context,
-		private readonly WatchStateRepository $watch_state
+		private readonly WatchStateRepository $watch_state,
+		private readonly StepCheckRepository $step_checks
 	) {}
 
 	public function register_hooks(): void {
@@ -282,6 +284,7 @@ final class PersonalData {
 				// phpcs:enable WordPress.DB.DirectDatabaseQuery
 
 				$removed += $this->watch_state->delete_for_member( $member_id );
+				$removed += $this->step_checks->delete_for_member( $member_id );
 
 				if ( $paid + $library_kept > 0 ) {
 					$retained  += $paid + $library_kept;
@@ -379,6 +382,7 @@ final class PersonalData {
 			$this->enrollments_source( $member_id ),
 			$this->progress_source( $member_id ),
 			$this->watch_source( $member_id ),
+			$this->steps_source( $member_id ),
 			$this->reflections_source( $member_id ),
 			$this->library_source( $member_id ),
 		);
@@ -515,6 +519,36 @@ final class PersonalData {
 					__( 'Watched enough to complete', 'gather-grove-courses' ) => 1 === (int) $row['satisfied'] ? $yes : $no,
 					__( 'Last position (seconds)', 'gather-grove-courses' ) => (string) (int) $row['position_seconds'],
 					__( 'Last updated (UTC)', 'gather-grove-courses' )      => (string) $row['updated_at'],
+				)
+			)
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery
+	}
+
+	/**
+	 * Step check-offs: one row per video the member ticked inside a lesson.
+	 *
+	 * @return array{count: callable, rows: callable, item: callable}
+	 */
+	private function steps_source( int $member_id ): array {
+		$wpdb    = $this->wpdb;
+		$steps   = $wpdb->prefix . 'gg_courses_step_checks';
+		$lessons = $wpdb->prefix . 'gg_courses_lessons';
+		$label   = __( 'Videos ticked off in lessons', 'gather-grove-courses' );
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Table names from the prefix; values parameterized.
+		return self::source(
+			static fn (): int => (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE member_id = %d', $steps, $member_id ) ),
+			static fn ( int $limit, int $offset ): array => (array) $wpdb->get_results( $wpdb->prepare( 'SELECT s.id, s.course_id, s.lesson_id, s.block_id, s.checked_at, l.title AS lesson_title FROM %i s LEFT JOIN %i l ON l.id = s.lesson_id WHERE s.member_id = %d ORDER BY s.id LIMIT %d OFFSET %d', $steps, $lessons, $member_id, $limit, $offset ), ARRAY_A ),
+			static fn ( array $row ): array => self::item(
+				'gg-courses-step-checks',
+				$label,
+				'gg-courses-step-' . (int) $row['id'],
+				array(
+					__( 'Course', 'gather-grove-courses' ) => self::course_title( (int) $row['course_id'] ),
+					__( 'Lesson', 'gather-grove-courses' ) => (string) ( $row['lesson_title'] ?? '' ) !== '' ? (string) $row['lesson_title'] : '#' . (int) $row['lesson_id'],
+					__( 'Media block', 'gather-grove-courses' ) => (string) $row['block_id'],
+					__( 'Ticked (UTC)', 'gather-grove-courses' ) => (string) $row['checked_at'],
 				)
 			)
 		);

@@ -14,9 +14,22 @@
  * where content would otherwise run edge-to-edge. On themes that DO wrap
  * content, a max-width with auto inline margins is inert — it never
  * double-constrains a narrower wrapper.
+ *
+ * 🚨 THEME ARMOR: EVERY selector in this file ends in `:not(#gg-courses-armor)`
+ * (before any ::pseudo-element). That adds one ID of specificity and matches
+ * everything (no element has that id), so a theme's link and button rules can
+ * no longer repaint the player. Measured on chakrabreathing.org (Hello
+ * Elementor, 2026-10): the Kit's `body:not(.elementor-page) .site-main
+ * a:not(.button)` (0,3,2) underlined every lesson link and turned the current
+ * tab purple-on-dark; Hello's `[type=button], button` reset (0,1,0, loaded
+ * after us) gave Mark done and the step checks a pink border. The same ID on
+ * every rule keeps the file's own cascade exactly as it was. A new rule needs
+ * the suffix too, and so does an Elementor Style control that targets these
+ * classes (LessonNavigatorWidget) — tests/js/regressions/theme-armor.test.js
+ * fails without it.
  */
 
-.gg-courses-player {
+.gg-courses-player:not(#gg-courses-armor) {
 	display: grid;
 	grid-template-columns: minmax(220px, 300px) 1fr;
 	gap: var(--gg-space-6);
@@ -29,8 +42,19 @@
 }
 
 @media (max-width: 860px) {
-	.gg-courses-player {
-		grid-template-columns: 1fr;
+	/* minmax(0, …), not 1fr: a plain 1fr track will not shrink below its
+	   widest child's min-content, which pushed the page 4px past a phone's
+	   edge and cut off the sidebar panel's border (chakrabreathing, 390px). */
+	.gg-courses-player:not(#gg-courses-armor) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	/* The theme already pads the page on a phone; a second 24px gutter left a
+	   lesson card too narrow for the player's control strip. */
+	.gg-courses-player:not(#gg-courses-armor) {
+		padding-inline: var(--gg-space-3);
 	}
 }
 
@@ -43,12 +67,12 @@
  * the grid is a single column and source order stacks naturally.
  */
 @media (min-width: 861px) {
-	.gg-courses-player__sidebar {
+	.gg-courses-player__sidebar:not(#gg-courses-armor) {
 		grid-column: 1;
 		grid-row: 1;
 	}
 
-	.gg-courses-player__main {
+	.gg-courses-player__main:not(#gg-courses-armor) {
 		grid-column: 2;
 		grid-row: 1;
 		min-width: 0;
@@ -57,23 +81,56 @@
 
 /* ── Sidebar ──────────────────────────────────────────────────────── */
 
-.gg-courses-player__sidebar {
+/*
+ * The sidebar sticks and is capped at the viewport, and the lesson list inside
+ * it scrolls on its own. Uncapped, a 31-lesson course left the bottom of the
+ * list reachable only by scrolling the whole page to its end (chakrabreathing,
+ * 2026-10). The ring and tabs stay put; only the nav scrolls, and
+ * `overscroll-behavior` keeps a flick at its end from dragging the lesson along.
+ * WordPress's fixed admin bar (32px from 783px up) would otherwise cover the
+ * top of it for anyone logged in as staff.
+ */
+.gg-courses-player__sidebar:not(#gg-courses-armor) {
+	--gg-courses-sticky-top: var(--gg-space-5);
 	position: sticky;
-	top: var(--gg-space-5);
+	top: var(--gg-courses-sticky-top);
+	max-height: calc(100vh - var(--gg-courses-sticky-top) - var(--gg-space-5));
+	max-height: calc(100dvh - var(--gg-courses-sticky-top) - var(--gg-space-5));
 	display: flex;
 	flex-direction: column;
 	gap: var(--gg-space-5);
 }
 
+.admin-bar .gg-courses-player__sidebar:not(#gg-courses-armor) {
+	--gg-courses-sticky-top: calc(var(--gg-space-5) + 32px);
+}
+
+.gg-courses-player__sidebar > .gg-courses-nav:not(#gg-courses-armor) {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	/* Without the gutter the scrollbar sat on the module counts ("4 lesso"). */
+	scrollbar-gutter: stable;
+	padding-right: var(--gg-space-2);
+	scrollbar-width: thin;
+	scrollbar-color: var(--gg-color-border) transparent;
+}
+
 @media (max-width: 860px) {
-	.gg-courses-player__sidebar {
+	.gg-courses-player__sidebar:not(#gg-courses-armor) {
 		position: static;
+		max-height: none;
+	}
+
+	.gg-courses-player__sidebar > .gg-courses-nav:not(#gg-courses-armor) {
+		overflow-y: visible;
+		padding-right: 0;
 	}
 }
 
 /* ── Lessons / Resources tabs ─────────────────────────────────────── */
 
-.gg-courses-player__tabs {
+.gg-courses-player__tabs:not(#gg-courses-armor) {
 	display: flex;
 	gap: var(--gg-space-1);
 	padding: var(--gg-space-1);
@@ -81,7 +138,7 @@
 	border-radius: var(--gg-radius-pill);
 }
 
-.gg-courses-player__tab {
+.gg-courses-player__tab:not(#gg-courses-armor) {
 	flex: 1 1 0;
 	padding: var(--gg-space-2) var(--gg-space-3);
 	border-radius: var(--gg-radius-pill);
@@ -95,29 +152,29 @@
 	transition: background-color var(--gg-duration-fast) var(--gg-ease-out), color var(--gg-duration-fast) var(--gg-ease-out);
 }
 
-.gg-courses-player__tab:hover,
-.gg-courses-player__tab:focus-visible {
+.gg-courses-player__tab:hover:not(#gg-courses-armor),
+.gg-courses-player__tab:focus-visible:not(#gg-courses-armor) {
 	background: var(--gg-color-primary-soft);
 	color: var(--gg-color-primary-strong);
 }
 
-.gg-courses-player__tab:focus-visible {
+.gg-courses-player__tab:focus-visible:not(#gg-courses-armor) {
 	outline: none;
 	box-shadow: var(--gg-shadow-focus);
 }
 
-.gg-courses-player__tab.is-current {
+.gg-courses-player__tab.is-current:not(#gg-courses-armor) {
 	background: var(--gg-color-primary);
 	color: var(--gg-color-text-inverse);
 }
 
 /* ── Resource Library ─────────────────────────────────────────────── */
 
-.gg-courses-resources__section + .gg-courses-resources__section {
+.gg-courses-resources__section + .gg-courses-resources__section:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-6);
 }
 
-.gg-courses-resources__title {
+.gg-courses-resources__title:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-3);
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-sm);
@@ -126,7 +183,7 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-resources__list {
+.gg-courses-resources__list:not(#gg-courses-armor) {
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -135,7 +192,7 @@
 	gap: var(--gg-space-2);
 }
 
-.gg-courses-resources__item {
+.gg-courses-resources__item:not(#gg-courses-armor) {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -146,24 +203,24 @@
 	background: var(--gg-color-surface);
 }
 
-.gg-courses-resources__link {
+.gg-courses-resources__link:not(#gg-courses-armor) {
 	font-weight: var(--gg-type-weight-medium);
 	color: var(--gg-color-primary-strong);
 	text-decoration: none;
 }
 
-.gg-courses-resources__link::before {
+.gg-courses-resources__link:not(#gg-courses-armor)::before {
 	content: '↓';
 	margin-inline-end: var(--gg-space-2);
 	color: var(--gg-color-accent);
 }
 
-.gg-courses-resources__link:hover,
-.gg-courses-resources__link:focus-visible {
+.gg-courses-resources__link:hover:not(#gg-courses-armor),
+.gg-courses-resources__link:focus-visible:not(#gg-courses-armor) {
 	text-decoration: underline;
 }
 
-.gg-courses-resources__source {
+.gg-courses-resources__source:not(#gg-courses-armor) {
 	margin-inline-start: auto;
 	font-size: var(--gg-type-size-xs);
 	color: var(--gg-color-text-muted);
@@ -172,7 +229,7 @@
 /* Lesson-grouped library — a course whose author marked blocks "Also show in
    Resources". The module is the small uppercase label; each lesson reads as a
    heading, with its practice media first and its handouts underneath. */
-.gg-courses-resources__module {
+.gg-courses-resources__module:not(#gg-courses-armor) {
 	margin: var(--gg-space-8) 0 var(--gg-space-3);
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-sm);
@@ -181,17 +238,17 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-resources > header + .gg-courses-resources__module {
+.gg-courses-resources > header + .gg-courses-resources__module:not(#gg-courses-armor) {
 	margin-top: 0;
 }
 
-.gg-courses-resources__section--lesson {
+.gg-courses-resources__section--lesson:not(#gg-courses-armor) {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gg-space-3);
 }
 
-.gg-courses-resources .gg-courses-resources__lesson-title {
+.gg-courses-resources .gg-courses-resources__lesson-title:not(#gg-courses-armor) {
 	margin: 0;
 	font-family: var(--gg-type-heading);
 	font-size: var(--gg-type-size-lg);
@@ -200,30 +257,30 @@
 	color: var(--gg-color-text);
 }
 
-.gg-courses-resources__media {
+.gg-courses-resources__media:not(#gg-courses-armor) {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gg-space-3);
 }
 
-.gg-courses-resources__lesson-link {
+.gg-courses-resources__lesson-link:not(#gg-courses-armor) {
 	margin: 0;
 	font-size: var(--gg-type-size-sm);
 }
 
-.gg-courses-resources__lesson-link a {
+.gg-courses-resources__lesson-link a:not(#gg-courses-armor) {
 	color: var(--gg-color-primary-strong);
 }
 
 /* ── Progress ring ────────────────────────────────────────────────── */
 
-.gg-courses-progress {
+.gg-courses-progress:not(#gg-courses-armor) {
 	display: flex;
 	align-items: center;
 	gap: var(--gg-space-3);
 }
 
-.gg-courses-progress__ring {
+.gg-courses-progress__ring:not(#gg-courses-armor) {
 	--gg-courses-progress: 0;
 	flex: 0 0 auto;
 	width: 56px;
@@ -239,13 +296,13 @@
 		);
 }
 
-.gg-courses-progress__pct {
+.gg-courses-progress__pct:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-xs);
 	font-weight: var(--gg-type-weight-bold);
 	color: var(--gg-color-primary-strong);
 }
 
-.gg-courses-progress__label {
+.gg-courses-progress__label:not(#gg-courses-armor) {
 	margin: 0;
 	font-size: var(--gg-type-size-sm);
 	color: var(--gg-color-text-muted);
@@ -254,7 +311,7 @@
 
 /* ── Nav ──────────────────────────────────────────────────────────── */
 
-.gg-courses-nav__module + .gg-courses-nav__module {
+.gg-courses-nav__module + .gg-courses-nav__module:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-4);
 }
 
@@ -264,7 +321,7 @@
  * the <summary> itself keeps every native behaviour — click, Enter, Space, and
  * the screen-reader disclosure semantics.
  */
-.gg-courses-nav__module-summary {
+.gg-courses-nav__module-summary:not(#gg-courses-armor) {
 	display: flex;
 	align-items: baseline;
 	gap: var(--gg-space-2);
@@ -274,11 +331,11 @@
 }
 
 /* Both spellings are needed: WebKit uses the pseudo-element, others the property. */
-.gg-courses-nav__module-summary::-webkit-details-marker {
+.gg-courses-nav__module-summary:not(#gg-courses-armor)::-webkit-details-marker {
 	display: none;
 }
 
-.gg-courses-nav__module-summary::before {
+.gg-courses-nav__module-summary:not(#gg-courses-armor)::before {
 	content: '';
 	flex: none;
 	width: 0;
@@ -290,17 +347,17 @@
 	transition: transform var(--gg-duration-fast) var(--gg-ease-out);
 }
 
-.gg-courses-nav__module[open] > .gg-courses-nav__module-summary::before {
+.gg-courses-nav__module[open] > .gg-courses-nav__module-summary:not(#gg-courses-armor)::before {
 	transform: translateY(-1px) rotate(90deg);
 }
 
-.gg-courses-nav__module-summary:focus-visible {
+.gg-courses-nav__module-summary:focus-visible:not(#gg-courses-armor) {
 	outline: none;
 	box-shadow: var(--gg-shadow-focus);
 	border-radius: var(--gg-radius-sm);
 }
 
-.gg-courses-nav__module-title {
+.gg-courses-nav__module-title:not(#gg-courses-armor) {
 	margin: 0;
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-xs);
@@ -313,31 +370,31 @@
  * Only meaningful when the module is closed, but shown always — appearing on
  * collapse would make the row jump, and it reads fine open.
  */
-.gg-courses-nav__module-count {
+.gg-courses-nav__module-count:not(#gg-courses-armor) {
 	margin-inline-start: auto;
 	font-size: var(--gg-type-size-xs);
 	color: var(--gg-color-text-muted);
 	white-space: nowrap;
 }
 
-.gg-courses-nav__module > .gg-courses-nav__lessons {
+.gg-courses-nav__module > .gg-courses-nav__lessons:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.gg-courses-nav__module-summary::before {
+	.gg-courses-nav__module-summary:not(#gg-courses-armor)::before {
 		transition: none;
 	}
 }
 
-.gg-courses-nav__lessons {
+.gg-courses-nav__lessons:not(#gg-courses-armor) {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-.gg-courses-nav__lesson > a,
-.gg-courses-nav__lesson > .gg-courses-nav__lesson-title {
+.gg-courses-nav__lesson > a:not(#gg-courses-armor),
+.gg-courses-nav__lesson > .gg-courses-nav__lesson-title:not(#gg-courses-armor) {
 	display: flex;
 	align-items: center;
 	gap: var(--gg-space-2);
@@ -350,50 +407,142 @@
 	transition: background-color var(--gg-duration-fast) var(--gg-ease-out);
 }
 
-.gg-courses-nav__lesson > a:hover,
-.gg-courses-nav__lesson > a:focus-visible {
+.gg-courses-nav__lesson > a:hover:not(#gg-courses-armor),
+.gg-courses-nav__lesson > a:focus-visible:not(#gg-courses-armor) {
 	background: var(--gg-color-primary-soft);
 }
 
-.gg-courses-nav__lesson.is-current > a {
+.gg-courses-nav__lesson.is-current > a:not(#gg-courses-armor) {
 	background: var(--gg-color-primary-soft);
 	font-weight: var(--gg-type-weight-bold);
 	color: var(--gg-color-primary-strong);
 }
 
-.gg-courses-nav__lesson.is-locked > .gg-courses-nav__lesson-title {
+.gg-courses-nav__lesson.is-locked > .gg-courses-nav__lesson-title:not(#gg-courses-armor) {
 	color: var(--gg-color-text-muted);
 	cursor: default;
 }
 
-.gg-courses-nav__check {
+.gg-courses-nav__check:not(#gg-courses-armor) {
 	flex: 0 0 1.25em;
 	text-align: center;
 	color: var(--gg-color-success);
 	font-weight: var(--gg-type-weight-bold);
 }
 
-.gg-courses-nav__lesson-title {
+.gg-courses-nav__lesson-title:not(#gg-courses-armor) {
 	flex: 1 1 auto;
 }
 
-.gg-courses-nav__duration,
-.gg-courses-nav__tag {
+.gg-courses-nav__duration:not(#gg-courses-armor),
+.gg-courses-nav__steps:not(#gg-courses-armor),
+.gg-courses-nav__tag:not(#gg-courses-armor) {
 	flex: 0 0 auto;
 	font-size: var(--gg-type-size-xs);
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-nav__tag {
+.gg-courses-nav__tag:not(#gg-courses-armor) {
 	font-family: var(--gg-type-label);
 	text-transform: uppercase;
 	letter-spacing: var(--gg-type-tracking-wide);
 	color: var(--gg-color-accent);
 }
 
+/* ── Lesson thumbnails (course setting "With thumbnails") ─────────────
+   `.gg-courses-nav--thumbs`: each row is a 16:9 picture, then the title
+   with the duration under it; the check sits on the picture's corner.
+   Off (the default) none of this applies and the nav is the compact list.
+   Shared with the Curriculum widget's thumbnail rows (NavModule::thumb()). */
+
+.gg-courses-nav--thumbs .gg-courses-nav__lesson > a:not(#gg-courses-armor) {
+	position: relative;
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	grid-template-rows: auto auto;
+	column-gap: var(--gg-space-3);
+	row-gap: 2px;
+	align-items: center;
+	padding: var(--gg-space-2);
+}
+
+.gg-courses-nav__thumb:not(#gg-courses-armor) {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--gg-radius-sm);
+	background: var(--gg-color-primary-soft);
+}
+
+.gg-courses-nav__thumb img:not(#gg-courses-armor) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: cover;
+}
+
+.gg-courses-nav__thumb-number:not(#gg-courses-armor) {
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	color: var(--gg-color-primary);
+	opacity: 0.6;
+}
+
+.gg-courses-nav--thumbs .gg-courses-nav__lesson-title:not(#gg-courses-armor) {
+	grid-column: 2;
+	align-self: end;
+}
+
+.gg-courses-nav--thumbs :is(.gg-courses-nav__duration, .gg-courses-nav__steps, .gg-courses-nav__tag):not(#gg-courses-armor) {
+	grid-column: 2;
+	align-self: start;
+}
+
+/* A row with nothing under its title centres the title on the picture. */
+.gg-courses-nav--thumbs .gg-courses-nav__lesson > a:not(:has(.gg-courses-nav__duration, .gg-courses-nav__steps, .gg-courses-nav__tag)) .gg-courses-nav__lesson-title:not(#gg-courses-armor) {
+	grid-row: 1 / span 2;
+	align-self: center;
+}
+
+.gg-courses-nav--thumbs .gg-courses-nav__check:not(#gg-courses-armor) {
+	position: absolute;
+	z-index: 1;
+	top: calc(var(--gg-space-2) + 4px);
+	left: calc(var(--gg-space-2) + 4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-surface);
+	box-shadow: var(--gg-shadow-sm);
+	font-size: var(--gg-type-size-xs);
+	line-height: 1;
+}
+
+.gg-courses-nav--thumbs .gg-courses-nav__check:empty:not(#gg-courses-armor) {
+	display: none;
+}
+
+.gg-courses-nav--thumbs .gg-courses-nav__lesson.is-current .gg-courses-nav__thumb:not(#gg-courses-armor) {
+	box-shadow: 0 0 0 2px var(--gg-color-primary);
+}
+
+.gg-courses-nav--thumbs .gg-courses-nav__lesson.is-locked .gg-courses-nav__thumb:not(#gg-courses-armor) {
+	opacity: 0.55;
+}
+
 /* ── Lesson content ───────────────────────────────────────────────── */
 
-.gg-courses-lesson__eyebrow {
+.gg-courses-lesson__eyebrow:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-1);
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-xs);
@@ -408,7 +557,7 @@
  * out-specifies a lone class and would pin the title to the kit's face even
  * when a course chose its own font (1.23.0). Two classes beat class+element.
  */
-.gg-courses-player .gg-courses-lesson__title {
+.gg-courses-player .gg-courses-lesson__title:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-4);
 	font-family: var(--gg-type-heading);
 	font-size: var(--gg-type-size-3xl);
@@ -416,7 +565,7 @@
 	color: var(--gg-color-text);
 }
 
-.gg-courses-lesson__content {
+.gg-courses-lesson__content:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-md);
 	line-height: var(--gg-type-leading-relaxed);
 }
@@ -427,7 +576,7 @@
  * Spacer block, and nothing else in this file may add a block-specific
  * margin (that is exactly what produced the "random" gaps before 1.23.0).
  */
-.gg-courses-lesson__content > * + * {
+.gg-courses-lesson__content > * + *:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-5);
 }
 
@@ -440,12 +589,12 @@
  * lesson title above it. Pin every level to the same ladder the title uses
  * (title = 3xl, then 2xl / xl / lg) in the heading face.
  */
-.gg-courses-player .gg-courses-lesson__text h2,
-.gg-courses-player .gg-courses-lesson__text h3,
-.gg-courses-player .gg-courses-lesson__text h4,
-.gg-courses-player .gg-courses-lesson__transcript-body h2,
-.gg-courses-player .gg-courses-lesson__transcript-body h3,
-.gg-courses-player .gg-courses-lesson__transcript-body h4 {
+.gg-courses-player .gg-courses-lesson__text h2:not(#gg-courses-armor),
+.gg-courses-player .gg-courses-lesson__text h3:not(#gg-courses-armor),
+.gg-courses-player .gg-courses-lesson__text h4:not(#gg-courses-armor),
+.gg-courses-player .gg-courses-lesson__transcript-body h2:not(#gg-courses-armor),
+.gg-courses-player .gg-courses-lesson__transcript-body h3:not(#gg-courses-armor),
+.gg-courses-player .gg-courses-lesson__transcript-body h4:not(#gg-courses-armor) {
 	margin: var(--gg-space-5) 0 var(--gg-space-2);
 	font-family: var(--gg-type-heading);
 	font-weight: var(--gg-type-weight-bold);
@@ -453,19 +602,19 @@
 	color: var(--gg-color-text);
 }
 
-.gg-courses-lesson__text > :first-child {
+.gg-courses-lesson__text > :first-child:not(#gg-courses-armor) {
 	margin-top: 0;
 }
 
-.gg-courses-player .gg-courses-lesson__text h2 {
+.gg-courses-player .gg-courses-lesson__text h2:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-2xl);
 }
 
-.gg-courses-player .gg-courses-lesson__text h3 {
+.gg-courses-player .gg-courses-lesson__text h3:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-xl);
 }
 
-.gg-courses-player .gg-courses-lesson__text h4 {
+.gg-courses-player .gg-courses-lesson__text h4:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-lg);
 }
 
@@ -475,19 +624,19 @@
  * font change; they deliberately do not touch headings' own sizes above unless
  * the author applied one to a heading on purpose.
  */
-.gg-courses-lesson__text .gg-text-sm {
+.gg-courses-lesson__text .gg-text-sm:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-sm);
 }
 
-.gg-courses-lesson__text .gg-text-md {
+.gg-courses-lesson__text .gg-text-md:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-md);
 }
 
-.gg-courses-lesson__text .gg-text-lg {
+.gg-courses-lesson__text .gg-text-lg:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-lg);
 }
 
-.gg-courses-lesson__text .gg-text-xl {
+.gg-courses-lesson__text .gg-text-xl:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-xl);
 	line-height: var(--gg-type-leading-snug);
 }
@@ -501,35 +650,35 @@
  * one below, so "sm" is a nudge and "xl" is a section break. Token steps, not
  * pixels, so they follow the studio's spacing scale.
  */
-.gg-courses-lesson__spacer {
+.gg-courses-lesson__spacer:not(#gg-courses-armor) {
 	height: var(--gg-space-5);
 }
 
-.gg-courses-lesson__spacer--sm {
+.gg-courses-lesson__spacer--sm:not(#gg-courses-armor) {
 	height: var(--gg-space-3);
 }
 
-.gg-courses-lesson__spacer--lg {
+.gg-courses-lesson__spacer--lg:not(#gg-courses-armor) {
 	height: var(--gg-space-7);
 }
 
-.gg-courses-lesson__spacer--xl {
+.gg-courses-lesson__spacer--xl:not(#gg-courses-armor) {
 	height: var(--gg-space-9);
 }
 
-.gg-courses-lesson__divider {
+.gg-courses-lesson__divider:not(#gg-courses-armor) {
 	margin: 0;
 	border: 0;
 	border-top: 1px solid var(--gg-color-border);
 	height: 0;
 }
 
-.gg-courses-lesson__divider--dots {
+.gg-courses-lesson__divider--dots:not(#gg-courses-armor) {
 	border-top-style: dotted;
 	border-top-width: 3px;
 }
 
-.gg-courses-lesson__divider--short {
+.gg-courses-lesson__divider--short:not(#gg-courses-armor) {
 	width: 4rem;
 	margin-inline: auto;
 	border-top-width: 2px;
@@ -537,14 +686,14 @@
 }
 
 /* Responsive 16:9 embed wrapper for oembed iframes. */
-.gg-courses-embed {
+.gg-courses-embed:not(#gg-courses-armor) {
 	position: relative;
 	width: 100%;
 	aspect-ratio: 16 / 9;
 }
 
-.gg-courses-embed iframe,
-.gg-courses-embed video {
+.gg-courses-embed iframe:not(#gg-courses-armor),
+.gg-courses-embed video:not(#gg-courses-armor) {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -553,43 +702,43 @@
 	border-radius: var(--gg-radius-md);
 }
 
-.gg-courses-lesson__video video,
-.gg-courses-lesson__audio audio {
+.gg-courses-lesson__video video:not(#gg-courses-armor),
+.gg-courses-lesson__audio audio:not(#gg-courses-armor) {
 	width: 100%;
 }
 
-.gg-courses-gallery {
+.gg-courses-gallery:not(#gg-courses-armor) {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
 	gap: var(--gg-space-3);
 }
 
-.gg-courses-gallery__item {
+.gg-courses-gallery__item:not(#gg-courses-armor) {
 	margin: 0;
 }
 
-.gg-courses-gallery__item img {
+.gg-courses-gallery__item img:not(#gg-courses-armor) {
 	width: 100%;
 	height: auto;
 	border-radius: var(--gg-radius-md);
 	display: block;
 }
 
-.gg-courses-lesson__empty {
+.gg-courses-lesson__empty:not(#gg-courses-armor) {
 	color: var(--gg-color-text-muted);
 	font-style: italic;
 }
 
 /* ── Transcript ───────────────────────────────────────────────────── */
 
-.gg-courses-lesson__transcript {
+.gg-courses-lesson__transcript:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-5);
 	border: 1px solid var(--gg-color-border);
 	border-radius: var(--gg-radius-md);
 	padding: var(--gg-space-3) var(--gg-space-4);
 }
 
-.gg-courses-lesson__transcript-toggle {
+.gg-courses-lesson__transcript-toggle:not(#gg-courses-armor) {
 	cursor: pointer;
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-sm);
@@ -598,7 +747,7 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-lesson__transcript-body {
+.gg-courses-lesson__transcript-body:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-3);
 	font-size: var(--gg-type-size-sm);
 	line-height: var(--gg-type-leading-relaxed);
@@ -615,11 +764,11 @@
  * shares the one rhythm rule above, and an author who wants more room adds a
  * Spacer block.
  */
-.gg-courses-lesson__form {
+.gg-courses-lesson__form:not(#gg-courses-armor) {
 	margin: 0;
 }
 
-.gg-courses-lesson__form-notice {
+.gg-courses-lesson__form-notice:not(#gg-courses-armor) {
 	padding: var(--gg-space-3) var(--gg-space-4);
 	border-left: 3px solid var(--gg-color-border);
 	font-size: var(--gg-type-size-sm);
@@ -634,13 +783,13 @@
  * sections and not others — nobody had asked for it and nothing could remove
  * it. Lines and gaps are now the author's: the Divider and Spacer blocks.
  */
-.gg-courses-lesson__materials {
+.gg-courses-lesson__materials:not(#gg-courses-armor) {
 	margin: 0;
 	padding: 0;
 	border: 0;
 }
 
-.gg-courses-lesson__materials-title {
+.gg-courses-lesson__materials-title:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-3);
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-sm);
@@ -649,7 +798,7 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-lesson__materials-list {
+.gg-courses-lesson__materials-list:not(#gg-courses-armor) {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--gg-space-3);
@@ -660,7 +809,7 @@
 
 /* ── Buttons + status ─────────────────────────────────────────────── */
 
-.gg-courses-button {
+.gg-courses-button:not(#gg-courses-armor) {
 	display: inline-block;
 	padding: var(--gg-space-2) var(--gg-space-5);
 	border: 0;
@@ -676,27 +825,36 @@
 	transition: background-color var(--gg-duration-fast) var(--gg-ease-out);
 }
 
-.gg-courses-button:hover,
-.gg-courses-button:focus-visible {
+.gg-courses-button:hover:not(#gg-courses-armor),
+.gg-courses-button:focus-visible:not(#gg-courses-armor) {
 	background: var(--gg-color-primary-strong);
 }
 
-.gg-courses-button:focus-visible {
+.gg-courses-button:focus-visible:not(#gg-courses-armor) {
 	outline: none;
 	box-shadow: var(--gg-shadow-focus);
 }
 
-.gg-courses-button[disabled] {
+.gg-courses-button[disabled]:not(#gg-courses-armor) {
 	opacity: 0.6;
 	cursor: default;
 }
 
-.gg-courses-button--download {
+.gg-courses-button--download:not(#gg-courses-armor) {
 	background: var(--gg-color-accent);
 	color: var(--gg-color-primary-strong);
 }
 
-.gg-courses-lesson__actions {
+/* Its own hover: the base hover paints primary-strong, which on a dark brand
+   swallowed the dark label whole (chakrabreathing, 1.51.0). A deeper accent
+   keeps the label readable on any palette. */
+.gg-courses-button--download:hover:not(#gg-courses-armor),
+.gg-courses-button--download:focus-visible:not(#gg-courses-armor) {
+	background: color-mix(in srgb, var(--gg-color-accent) 82%, var(--gg-color-text));
+	color: var(--gg-color-primary-strong);
+}
+
+.gg-courses-lesson__actions:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-6);
 }
 
@@ -705,15 +863,15 @@
  * quiet on purpose: it is explaining why a control is off, not selling a
  * feature, and it disappears the moment the lesson completes itself.
  */
-.gg-courses-lesson__watch-hint,
-.gg-courses-lesson__interactive-hint {
+.gg-courses-lesson__watch-hint:not(#gg-courses-armor),
+.gg-courses-lesson__interactive-hint:not(#gg-courses-armor) {
 	margin: var(--gg-space-2) 0 0;
 	font-size: var(--gg-type-size-sm);
 	color: var(--gg-color-text-muted);
 }
 
 /* In place of Mark complete, for a member who only teaches the course. */
-.gg-courses-lesson__teaching-note {
+.gg-courses-lesson__teaching-note:not(#gg-courses-armor) {
 	margin: var(--gg-space-6) 0 0;
 	padding: var(--gg-space-3) var(--gg-space-4);
 	border-radius: var(--gg-radius-md);
@@ -722,18 +880,100 @@
 	font-size: var(--gg-type-size-sm);
 }
 
-.gg-courses-lesson__status.is-complete {
-	margin-top: var(--gg-space-6);
+/* The completed state is the finished bar now (Surfaces → Finish bar). */
+
+/*
+ * Step check-offs: "3 of 8 videos done" under the lesson title, and a Done
+ * toggle under each video. Quiet by design — a ledger of small wins, not a
+ * second Mark complete. Spacing between blocks stays the content rhythm's
+ * (`> * + *`); the toggle only pulls itself up to sit with its video.
+ */
+.gg-courses-nav__steps:not(#gg-courses-armor) {
+	font-variant-numeric: tabular-nums;
+}
+
+.gg-courses-lesson__steps:not(#gg-courses-armor) {
+	display: flex;
+	align-items: center;
+	gap: var(--gg-space-3);
+	margin: var(--gg-space-3) 0 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-lesson__steps-bar:not(#gg-courses-armor) {
+	flex: 0 0 8rem;
+	height: 6px;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-border);
+	overflow: hidden;
+}
+
+.gg-courses-lesson__steps-bar > span:not(#gg-courses-armor) {
+	display: block;
+	height: 100%;
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-success);
+	transition: width var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+/* A step's Done toggle is the footer of its media card (Surfaces, below). */
+
+.gg-courses-step__toggle:not(#gg-courses-armor) {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--gg-space-2);
+	padding: var(--gg-space-1) var(--gg-space-3) var(--gg-space-1) var(--gg-space-1);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-pill);
+	background: var(--gg-color-surface);
+	color: var(--gg-color-text);
+	font-family: var(--gg-type-label);
+	font-size: var(--gg-type-size-sm);
+	cursor: pointer;
+	transition: border-color var(--gg-duration-fast) var(--gg-ease-out), color var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-step__toggle:hover:not(#gg-courses-armor) {
+	border-color: var(--gg-color-success);
+}
+
+.gg-courses-step__toggle:focus-visible:not(#gg-courses-armor) {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+.gg-courses-step__box:not(#gg-courses-armor) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5em;
+	height: 1.5em;
+	border: 2px solid var(--gg-color-border);
+	border-radius: 50%;
+	font-size: var(--gg-type-size-xs);
+	line-height: 1;
+}
+
+.gg-courses-step__toggle.is-done:not(#gg-courses-armor) {
+	border-color: var(--gg-color-success);
 	color: var(--gg-color-success);
 	font-weight: var(--gg-type-weight-bold);
 }
 
+.gg-courses-step__toggle.is-done .gg-courses-step__box:not(#gg-courses-armor) {
+	border-color: var(--gg-color-success);
+	background: var(--gg-color-success);
+	color: var(--gg-color-text-inverse);
+}
+
+.gg-courses-step__toggle[aria-busy="true"]:not(#gg-courses-armor) {
+	cursor: progress;
+}
+
 /* ── Pager ────────────────────────────────────────────────────────── */
 
-.gg-courses-pager {
+.gg-courses-pager:not(#gg-courses-armor) {
 	display: flex;
 	justify-content: space-between;
 	gap: var(--gg-space-4);
@@ -742,7 +982,7 @@
 	border-top: 1px solid var(--gg-color-border);
 }
 
-.gg-courses-pager__link {
+.gg-courses-pager__link:not(#gg-courses-armor) {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gg-space-1);
@@ -751,12 +991,12 @@
 	max-width: 45%;
 }
 
-.gg-courses-pager__next {
+.gg-courses-pager__next:not(#gg-courses-armor) {
 	margin-left: auto;
 	text-align: right;
 }
 
-.gg-courses-pager__dir {
+.gg-courses-pager__dir:not(#gg-courses-armor) {
 	font-family: var(--gg-type-label);
 	font-size: var(--gg-type-size-xs);
 	letter-spacing: var(--gg-type-tracking-wide);
@@ -764,13 +1004,13 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-pager__title {
+.gg-courses-pager__title:not(#gg-courses-armor) {
 	font-weight: var(--gg-type-weight-medium);
 }
 
 /* ── Locked / enroll ──────────────────────────────────────────────── */
 
-.gg-courses-locked__cta {
+.gg-courses-locked__cta:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-6);
 	padding: var(--gg-space-5);
 	border: 1px solid var(--gg-color-border);
@@ -779,7 +1019,7 @@
 	text-align: center;
 }
 
-.gg-courses-locked__notice {
+.gg-courses-locked__notice:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-3);
 	color: var(--gg-color-primary-strong);
 }
@@ -790,7 +1030,7 @@
    loud, sticks to the top of the viewport, and states plainly that
    nothing here is recorded. */
 
-.gg-courses-preview-banner {
+.gg-courses-preview-banner:not(#gg-courses-armor) {
 	position: sticky;
 	top: 0;
 	z-index: 999;
@@ -808,25 +1048,356 @@
 	line-height: 1.4;
 }
 
-.gg-courses-preview-banner__tag {
+.gg-courses-preview-banner__tag:not(#gg-courses-armor) {
 	text-transform: uppercase;
 	letter-spacing: var(--gg-type-tracking-wide, 0.06em);
 	font-size: var(--gg-type-size-xs, 0.8125rem);
 }
 
-.gg-courses-preview-banner__text {
+.gg-courses-preview-banner__text:not(#gg-courses-armor) {
 	flex: 1 1 16rem;
 }
 
-.gg-courses-preview-banner__toggle {
+.gg-courses-preview-banner__toggle:not(#gg-courses-armor) {
 	flex: 0 0 auto;
 	font-weight: 600;
 }
 
 /* Secondary to the mode explanation, but must not be droppable — it is the
    line that stops an author thinking they have completed their own course. */
-.gg-courses-preview-banner__note {
+.gg-courses-preview-banner__note:not(#gg-courses-armor) {
 	flex: 1 1 100%;
 	opacity: 0.8;
 	font-size: var(--gg-type-size-xs, 0.8125rem);
+}
+
+/* ── Surfaces: separation between the parts of the page ───────────── */
+
+/*
+ * "Everything washes together" (Rob, 2026-10): on a cream theme every part of
+ * the player sat transparent on the page colour, divided only by whitespace.
+ * Now each part that is a THING has its own surface — the sidebar is a panel,
+ * a player and its Done toggle are one card, Materials is one card, the
+ * reflections are a section, the pager is two tiles — while prose stays on
+ * the page, so a lesson reads as text with objects set into it. Surface,
+ * border, radius and shadow are all tokens, so each studio's brand recolours
+ * them. Block spacing is still the one `> * + *` rule above; cards add
+ * padding inside, never margin outside.
+ */
+
+.gg-courses-player__sidebar:not(#gg-courses-armor) {
+	padding: var(--gg-space-4);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-courses-lesson__header:not(#gg-courses-armor) {
+	margin-bottom: var(--gg-space-6);
+	padding-bottom: var(--gg-space-5);
+	border-bottom: 1px solid var(--gg-color-border);
+}
+
+.gg-courses-player .gg-courses-lesson__header .gg-courses-lesson__title:not(#gg-courses-armor) {
+	margin-bottom: var(--gg-space-3);
+}
+
+.gg-courses-lesson__header > :last-child:not(#gg-courses-armor) {
+	margin-bottom: 0;
+}
+
+/* Media: a bare player, or a player + its Done toggle (`.gg-courses-media-card`). */
+.gg-courses-lesson__content > .gg-courses-media-card:not(#gg-courses-armor),
+.gg-courses-lesson__content > .gg-courses-lesson__video:not(#gg-courses-armor),
+.gg-courses-lesson__content > .gg-courses-lesson__audio:not(#gg-courses-armor) {
+	overflow: hidden;
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-courses-media-card > .gg-courses-step:not(#gg-courses-armor) {
+	display: flex;
+	justify-content: flex-end;
+	padding: var(--gg-space-3) var(--gg-space-4);
+	border-top: 1px solid var(--gg-color-border);
+}
+
+/* Inside a card the card owns the corners; an embed's own radius would leave
+   a sliver of page colour at each one. */
+.gg-courses-lesson__content > :is(.gg-courses-media-card, .gg-courses-lesson__video, .gg-courses-lesson__audio) :is(iframe, video):not(#gg-courses-armor) {
+	border-radius: 0;
+}
+
+.gg-courses-lesson__content > .gg-courses-lesson__materials:not(#gg-courses-armor) {
+	padding: var(--gg-space-4) var(--gg-space-5);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
+}
+
+.gg-courses-pager__link:not(#gg-courses-armor) {
+	padding: var(--gg-space-3) var(--gg-space-4);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	transition: border-color var(--gg-duration-fast) var(--gg-ease-out), box-shadow var(--gg-duration-fast) var(--gg-ease-out);
+}
+
+.gg-courses-pager__link:hover:not(#gg-courses-armor),
+.gg-courses-pager__link:focus-visible:not(#gg-courses-armor) {
+	border-color: var(--gg-color-primary);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-courses-pager__link:focus-visible:not(#gg-courses-armor) {
+	outline: none;
+	box-shadow: var(--gg-shadow-focus);
+}
+
+@media (max-width: 860px) {
+	.gg-courses-player__sidebar:not(#gg-courses-armor) {
+		padding: var(--gg-space-3);
+	}
+}
+
+/* ── Finish bar ───────────────────────────────────────────────────── */
+
+/*
+ * The end of a lesson asks a question instead of leaving a lone button under
+ * the last block (Rob, 2026-10: "a larger or full width Complete button").
+ * Unfinished: "Finished this lesson?" + why, and a large Mark complete beside
+ * it. Finished: the same bar in the success colour, with Next → the lesson
+ * after — complete, then continue, without hunting for the pager.
+ */
+.gg-courses-finish:not(#gg-courses-armor) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--gg-space-4);
+	margin-top: var(--gg-space-7);
+	padding: var(--gg-space-5) var(--gg-space-6);
+	background: var(--gg-color-primary-soft);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
+}
+
+.gg-courses-finish__text:not(#gg-courses-armor) {
+	flex: 1 1 16rem;
+	min-width: 0;
+}
+
+.gg-courses-player .gg-courses-finish__title:not(#gg-courses-armor) {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-xl);
+	line-height: var(--gg-type-leading-tight);
+	color: var(--gg-color-text);
+}
+
+.gg-courses-finish__sub:not(#gg-courses-armor) {
+	margin: var(--gg-space-1) 0 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+/* A gate's own hint says what to do; the generic line would only repeat it. */
+.gg-courses-finish__sub:has(~ .gg-courses-lesson__watch-hint, ~ .gg-courses-lesson__interactive-hint):not(#gg-courses-armor) {
+	display: none;
+}
+
+.gg-courses-finish .gg-courses-button:not(#gg-courses-armor) {
+	padding: var(--gg-space-3) var(--gg-space-7);
+	font-size: var(--gg-type-size-md);
+	text-align: center;
+}
+
+.gg-courses-finish > .gg-courses-lesson__error:not(#gg-courses-armor) {
+	flex-basis: 100%;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-error);
+}
+
+.gg-courses-finish--done:not(#gg-courses-armor) {
+	background: var(--gg-color-success-soft);
+	border-color: var(--gg-color-success);
+}
+
+
+.gg-courses-finish__icon:not(#gg-courses-armor) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 2.25em;
+	height: 2.25em;
+	border-radius: 50%;
+	background: var(--gg-color-success);
+	color: var(--gg-color-text-inverse);
+	font-weight: var(--gg-type-weight-bold);
+}
+
+@media (max-width: 600px) {
+	.gg-courses-finish:not(#gg-courses-armor) {
+		padding: var(--gg-space-4);
+	}
+
+	.gg-courses-finish .gg-courses-button:not(#gg-courses-armor) {
+		flex: 1 1 100%;
+	}
+}
+
+/*
+ * Phones: core's strip already drops the volume slider under 480px and keeps
+ * mute on purpose; what still overran a 360px card was the scrubber's 4rem
+ * floor beside a two-digit "0:00 / 11:44". Inside a lesson card it may give
+ * up more — the card clips anything that overflows.
+ */
+@media (max-width: 480px) {
+	.gg-courses-lesson__content .gg-courses-media-player__scrub:not(#gg-courses-armor) {
+		min-width: 2.5rem;
+	}
+}
+
+/* ── Practice audio card ────────────────────────────────────────────────
+   An audio block with cover art, a title, a teacher line or a description
+   (`LessonContentRenderer::audio_card()`): square cover beside the title and
+   teacher, the player, then the description. Mindvalley's daily-practice
+   card is the model. The player inside is core's strip, unchanged; here it
+   loses its own border (the card is the surface) and lays out as scrubber
+   on top, then time · Back 15 / Play / Forward 15 · volume and speed. */
+
+.gg-courses-audio-card:not(#gg-courses-armor) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--gg-space-4);
+	align-items: start;
+	padding: var(--gg-space-4);
+}
+
+.gg-courses-audio-card--cover:not(#gg-courses-armor) {
+	grid-template-columns: clamp(6rem, 28%, 10rem) minmax(0, 1fr);
+}
+
+/* On its own in the lesson, the card is the surface. Inside a
+   `.gg-courses-media-card` (step check-offs on), that card already is. */
+.gg-courses-lesson__content > .gg-courses-audio-card:not(#gg-courses-armor),
+.gg-courses-resources__media > .gg-courses-audio-card:not(#gg-courses-armor) {
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
+	box-shadow: var(--gg-shadow-sm);
+}
+
+.gg-courses-audio-card__cover:not(#gg-courses-armor) {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: var(--gg-radius-md);
+	margin: 0;
+}
+
+.gg-courses-audio-card__body:not(#gg-courses-armor) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-3);
+	min-width: 0;
+}
+
+.gg-courses-audio-card__head:not(#gg-courses-armor) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gg-space-1);
+}
+
+.gg-courses-audio-card__title:not(#gg-courses-armor) {
+	margin: 0;
+	font-family: var(--gg-type-heading);
+	font-size: var(--gg-type-size-lg);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--gg-color-text);
+}
+
+.gg-courses-audio-card__teacher:not(#gg-courses-armor) {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-audio-card__description:not(#gg-courses-armor) {
+	margin: 0;
+	font-size: var(--gg-type-size-sm);
+	line-height: 1.6;
+	color: var(--gg-color-text-muted);
+}
+
+.gg-courses-audio-card .gg-courses-lesson__audio:not(#gg-courses-armor) {
+	margin: 0;
+}
+
+.gg-courses-audio-card .gg-courses-media-player__controls:not(#gg-courses-armor) {
+	flex-wrap: wrap;
+	row-gap: var(--gg-space-2);
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.gg-courses-audio-card .gg-courses-media-player__scrub:not(#gg-courses-armor) {
+	order: -2;
+	flex-basis: 100%;
+}
+
+.gg-courses-audio-card .gg-courses-media-player__time:not(#gg-courses-armor) {
+	order: -1;
+}
+
+.gg-courses-audio-card .gg-courses-media-player__transport:not(#gg-courses-armor) {
+	margin-inline: auto;
+	gap: var(--gg-space-2);
+}
+
+/* Mute stays; the slider goes. A practice card is listened to at the
+   device's volume, and without it time · transport · mute · speed fit one
+   row under the scrubber at every card width. */
+.gg-courses-audio-card .gg-courses-media-player__volume:not(#gg-courses-armor) {
+	display: none;
+}
+
+.gg-courses-audio-card .gg-courses-media-player__controls .gg-courses-media-player__play:not(#gg-courses-armor) {
+	width: 3rem;
+	height: 3rem;
+}
+
+/* A phone: a small cover beside the title, then the player and the
+   description across the full card. */
+@media (max-width: 480px) {
+	.gg-courses-audio-card--cover:not(#gg-courses-armor) {
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		align-items: center;
+		gap: var(--gg-space-3);
+	}
+
+	.gg-courses-audio-card--cover .gg-courses-audio-card__body:not(#gg-courses-armor) {
+		display: contents;
+	}
+
+	.gg-courses-audio-card--cover .gg-courses-audio-card__body > :not(.gg-courses-audio-card__head):not(#gg-courses-armor) {
+		grid-column: 1 / -1;
+	}
+
+	/* On a phone the hardware buttons are the volume control, so mute goes
+	   too and time · Back 15 / Play / Forward 15 · speed stay on one row. */
+	.gg-courses-audio-card .gg-courses-media-player__mute:not(#gg-courses-armor) {
+		display: none;
+	}
+
+	.gg-courses-audio-card .gg-courses-media-player__transport:not(#gg-courses-armor) {
+		gap: var(--gg-space-1);
+	}
 }

@@ -64,6 +64,21 @@ final class EnrollmentRepository {
 	}
 
 	/**
+	 * The courses a Member is actively enrolled in **as part of a cohort** —
+	 * one read for the whole library, so the Continue strip only asks the
+	 * drip gate about courses that can have a class to keep pace with.
+	 *
+	 * @return list<int>
+	 */
+	public function cohort_course_ids( int $member_id ): array {
+		$wpdb = $this->wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Repository read; table from a constructor-set property; values parameterized.
+		$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT course_id FROM %i WHERE member_id = %d AND status = %s AND cohort_id IS NOT NULL', $this->table, $member_id, 'active' ) );
+
+		return array_map( 'intval', is_array( $ids ) ? $ids : array() );
+	}
+
+	/**
 	 * Active enrollments granted by a given Product, for a Member — the rows a
 	 * refund of that Product may revoke (RefundListener). Returns `{id, course_id}`
 	 * pairs so the caller can apply each course's own refund policy.

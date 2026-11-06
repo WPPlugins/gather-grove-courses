@@ -154,6 +154,8 @@
 		material: { type: '',      titleKey: 'mediaTitleFile' },
 		gallery:  { type: 'image', titleKey: 'mediaTitleImages', multiple: true },
 		poster:   { type: 'image', titleKey: 'mediaTitlePoster' },
+		cover:    { type: 'image', titleKey: 'mediaTitleCover' },
+		lessonimage: { type: 'image', titleKey: 'mediaTitleLessonImage' },
 		resource: { type: '',      titleKey: 'mediaTitleFile' }
 	};
 
@@ -221,6 +223,16 @@
 				return;
 			}
 
+			if ( 'cover' === kind ) {
+				paintCoverPreview( button.closest( '.gg-courses-builder__block' ), picked.url );
+				return;
+			}
+
+			if ( 'lessonimage' === kind ) {
+				paintLessonImage( fieldNode, picked.url );
+				return;
+			}
+
 			// A downloadable file gets a sensible default label from the
 			// attachment title, without overwriting one the author wrote.
 			if ( 'file' === kind ) {
@@ -253,6 +265,9 @@
 	// Defaults to ONE second in, not frame zero: the very first frame of most
 	// recordings is black or mid-fade.
 
+	// Resolves true when a poster was captured and filled in, false otherwise
+	// (no URL, a provider embed, a tainted canvas…) — never rejects, so the
+	// bulk "Add missing posters" run can keep going past one bad video.
 	function capturePoster( card ) {
 		var urlInput = card.querySelector( '.gg-courses-builder__block-url' );
 		var posterInput = card.querySelector( '.gg-courses-builder__block-poster' );
@@ -260,7 +275,7 @@
 		var status = card.querySelector( '.gg-courses-builder__poster-status' );
 		var url = urlInput ? urlInput.value.trim() : '';
 		if ( ! url || ! posterInput || ! cfg.mediaUploadUrl ) {
-			return;
+			return Promise.resolve( false );
 		}
 		var at = atInput ? parseFloat( atInput.value ) : 1;
 		if ( ! ( at >= 0 ) ) {
@@ -271,7 +286,7 @@
 			status.textContent = i18n.capturing;
 		}
 
-		captureFrame( url, at ).then( function ( blob ) {
+		return captureFrame( url, at ).then( function ( blob ) {
 			return uploadPoster( blob );
 		} ).then( function ( posterUrl ) {
 			posterInput.value = posterUrl;
@@ -279,10 +294,61 @@
 			if ( status ) {
 				status.textContent = '';
 			}
+			return true;
 		} ).catch( function () {
 			if ( status ) {
 				status.textContent = i18n.captureFailed;
 			}
+			return false;
+		} );
+	}
+
+	// A video file we can draw from: a direct media URL, not a provider page
+	// (YouTube/Vimeo hand us an iframe we cannot read a frame out of).
+	var VIDEO_FILE = /\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i;
+
+	// "Add missing posters": fill every self-hosted video in the open lesson
+	// whose poster is empty, one at a time (each is a decode + an upload), and
+	// say what happened. Existing posters are never replaced. Fills the fields
+	// only — the author saves the lesson as for any other edit.
+	function fillMissingPosters( button ) {
+		var region = button.closest( '.gg-courses-builder__content-blocks' );
+		var note = region && region.querySelector( '.gg-courses-builder__posters-status' );
+		var cards = Array.prototype.filter.call( region ? region.querySelectorAll( '.gg-courses-builder__block' ) : [], function ( card ) {
+			var poster = card.querySelector( '.gg-courses-builder__block-poster' );
+			var url = card.querySelector( '.gg-courses-builder__block-url' );
+			return poster && ! poster.value && url && VIDEO_FILE.test( url.value.trim() );
+		} );
+
+		if ( ! cards.length ) {
+			if ( note ) {
+				note.textContent = i18n.postersNone;
+			}
+			return Promise.resolve( 0 );
+		}
+
+		button.disabled = true;
+		if ( note ) {
+			note.textContent = i18n.capturing;
+		}
+
+		var added = 0;
+		return cards.reduce( function ( chain, card ) {
+			return chain.then( function () {
+				return capturePoster( card ).then( function ( ok ) {
+					if ( ok ) {
+						added++;
+					}
+				} );
+			} );
+		}, Promise.resolve() ).then( function () {
+			button.disabled = false;
+			if ( note ) {
+				note.textContent = added
+					? i18n.postersAdded.replace( '%d', String( added ) )
+					: i18n.captureFailed;
+			}
+			return added;
 		} );
 	}
 
@@ -302,14 +368,24 @@
 				}
 			}
 
+			// A frame that is still (nearly) black — a slow fade-in — is no
+			// poster at all: try two seconds later, a few times, before
+			// settling for it. chakrabreathing's recordings are black at 0s
+			// and bright from 1s; a longer fade would otherwise ship a black box.
+			var target = at;
+			var tries = 0;
+			function seek( to ) {
+				var duration = video.duration;
+				if ( isFinite( duration ) && duration > 0 && to > duration - 0.1 ) {
+					to = Math.max( 0, duration - 0.1 );
+				}
+				target = to;
+				video.currentTime = to;
+			}
+
 			video.addEventListener( 'error', fail );
 			video.addEventListener( 'loadedmetadata', function () {
-				var duration = video.duration;
-				var target = at;
-				if ( isFinite( duration ) && duration > 0 && target > duration - 0.1 ) {
-					target = Math.max( 0, duration - 0.1 );
-				}
-				video.currentTime = target;
+				seek( at );
 			} );
 			video.addEventListener( 'seeked', function () {
 				if ( done ) {
@@ -322,7 +398,12 @@
 					if ( ! canvas.width || ! canvas.height ) {
 						return fail();
 					}
-					canvas.getContext( '2d' ).drawImage( video, 0, 0, canvas.width, canvas.height );
+					var context = canvas.getContext( '2d' );
+					context.drawImage( video, 0, 0, canvas.width, canvas.height );
+					if ( tries < 3 && isDark( context, canvas.width, canvas.height ) && target + 2 < video.duration ) {
+						tries++;
+						return seek( target + 2 );
+					}
 					canvas.toBlob( function ( blob ) {
 						if ( blob ) {
 							done = true;
@@ -340,6 +421,20 @@
 			video.src = url;
 			video.load();
 		} );
+	}
+
+	// Mean brightness of a sparse grid of pixels, 0–255; under 16 is black.
+	// Throws on a tainted canvas, which the caller already treats as failure.
+	function isDark( context, width, height ) {
+		var data = context.getImageData( 0, 0, width, height ).data;
+		var step = Math.max( 4, Math.floor( data.length / 4 / 2000 ) ) * 4;
+		var sum = 0;
+		var count = 0;
+		for ( var i = 0; i < data.length; i += step ) {
+			sum += ( data[ i ] + data[ i + 1 ] + data[ i + 2 ] ) / 3;
+			count++;
+		}
+		return count > 0 && sum / count < 16;
 	}
 
 	function uploadPoster( blob ) {
@@ -367,6 +462,102 @@
 
 	function paintPosterPreview( card, url ) {
 		var preview = card.querySelector( '.gg-courses-builder__poster-preview' );
+		if ( ! preview ) {
+			return;
+		}
+		preview.innerHTML = '';
+		if ( url ) {
+			preview.appendChild( el( 'img', { src: url, alt: '' } ) );
+		}
+	}
+
+	function paintCoverPreview( card, url ) {
+		var preview = card && card.querySelector( '.gg-courses-builder__cover-preview' );
+		if ( ! preview ) {
+			return;
+		}
+		preview.innerHTML = '';
+		if ( url ) {
+			preview.appendChild( el( 'img', { src: url, alt: '' } ) );
+		}
+	}
+
+	// The practice card on an audio block: cover art, title, teacher line and
+	// a short description. All optional; with any one set the member sees the
+	// audio as a card instead of the bare strip. A <details>, closed until
+	// something is in it, so an audio block that doesn't want a card stays as
+	// short as it was. The server (`LessonContentSanitizer::sanitize_audio_card`)
+	// stays the authority on what is kept.
+	var AUDIO_CARD_KEYS = [ 'cover', 'title', 'teacher', 'description' ];
+
+	function audioCardField( data ) {
+		var hasCard = AUDIO_CARD_KEYS.some( function ( key ) {
+			return !! ( data[ key ] && String( data[ key ] ).trim() );
+		} );
+
+		var cover = mediaField(
+			i18n.audioCover,
+			el( 'input', { type: 'url', class: 'gg-courses-builder__block-cover', value: data.cover || '' } ),
+			'cover',
+			i18n.choosePoster,
+			i18n.audioCoverHelp
+		);
+		var preview = el( 'div', { class: 'gg-courses-builder__cover-preview gg-courses-builder__poster-preview' } );
+		if ( data.cover ) {
+			preview.appendChild( el( 'img', { src: data.cover, alt: '' } ) );
+		}
+		cover.appendChild( preview );
+
+		var details = el( 'details', { class: 'gg-courses-builder__audio-card' }, [
+			el( 'summary', { text: i18n.audioCard } ),
+			el( 'p', { class: 'gg-courses-builder__field-help', text: i18n.audioCardHelp } ),
+			cover,
+			field( i18n.audioTitle, el( 'input', { type: 'text', class: 'gg-courses-builder__block-card-title', maxlength: '160', value: data.title || '' } ) ),
+			field( i18n.audioTeacher, el( 'input', { type: 'text', class: 'gg-courses-builder__block-card-teacher', maxlength: '120', placeholder: i18n.audioTeacherPlaceholder, value: data.teacher || '' } ) ),
+			field( i18n.audioDescription, el( 'textarea', { class: 'gg-courses-builder__block-card-description', rows: '3', maxlength: '1000' }, [ document.createTextNode( data.description || '' ) ] ) )
+		] );
+		details.open = hasCard;
+
+		return details;
+	}
+
+	// Read the card fields back; only the ones with something in them.
+	function collectAudioCard( card, data ) {
+		var map = {
+			cover: '.gg-courses-builder__block-cover',
+			title: '.gg-courses-builder__block-card-title',
+			teacher: '.gg-courses-builder__block-card-teacher',
+			description: '.gg-courses-builder__block-card-description'
+		};
+		AUDIO_CARD_KEYS.forEach( function ( key ) {
+			var input = card.querySelector( map[ key ] );
+			var value = input ? input.value.trim() : '';
+			if ( value ) {
+				data[ key ] = value;
+			}
+		} );
+	}
+
+	// The lesson's own image: its thumbnail in the course nav and the
+	// Curriculum widget when the course shows thumbnails. Optional — without
+	// one the lesson's first video poster is used. Lesson-level, saved on the
+	// content like the transcript (`content.image`).
+	function lessonImageField( content ) {
+		var input = el( 'input', { type: 'url', id: 'gg-lesson-image', class: 'gg-courses-builder__lesson-image', value: content.image || '' } );
+		var node = mediaField( i18n.lessonImage, input, 'lessonimage', i18n.choosePoster, i18n.lessonImageHelp );
+		var preview = el( 'div', { class: 'gg-courses-builder__lesson-image-preview gg-courses-builder__poster-preview' } );
+		if ( content.image ) {
+			preview.appendChild( el( 'img', { src: content.image, alt: '' } ) );
+		}
+		node.appendChild( preview );
+		input.addEventListener( 'change', function () {
+			paintLessonImage( node, input.value.trim() );
+		} );
+		return node;
+	}
+
+	function paintLessonImage( fieldNode, url ) {
+		var preview = fieldNode && fieldNode.querySelector( '.gg-courses-builder__lesson-image-preview' );
 		if ( ! preview ) {
 			return;
 		}
@@ -1178,6 +1369,7 @@
 
 		fields.push( renderBlocksField( content ) );
 		fields.push( field( i18n.transcript, el( 'textarea', { id: 'gg-lesson-transcript', rows: '3' }, [ document.createTextNode( content.transcript || '' ) ] ) ) );
+		fields.push( lessonImageField( content ) );
 
 		var previewLabel = el( 'label', { class: 'gg-courses-builder__check' }, [
 			el( 'input', { type: 'checkbox', id: 'gg-lesson-preview', checked: !! lesson.is_preview } ),
@@ -1353,7 +1545,8 @@
 		return {
 			version: 2,
 			blocks: content.blocks || [],
-			transcript: content.transcript || ''
+			transcript: content.transcript || '',
+			image: content.image || ''
 		};
 	}
 
@@ -1403,7 +1596,9 @@
 			el( 'div', { class: 'gg-courses-builder__blocks' }, cards.length ? cards : [ el( 'p', { class: 'gg-courses-builder__empty', text: i18n.noBlocks } ) ] ),
 			el( 'div', { class: 'gg-courses-builder__add-block' }, [
 				typeSelect,
-				el( 'button', { type: 'button', class: 'button', 'data-action': 'add-block', text: '+ ' + i18n.addBlock } )
+				el( 'button', { type: 'button', class: 'button', 'data-action': 'add-block', text: '+ ' + i18n.addBlock } ),
+				el( 'button', { type: 'button', class: 'button', 'data-action': 'fill-posters', text: i18n.addMissingPosters } ),
+				el( 'span', { class: 'gg-courses-builder__posters-status', role: 'status' } )
 			] ),
 			renderAuthoringFormat()
 		] );
@@ -1465,6 +1660,7 @@
 			case 'audio':
 				return [
 					mediaField( i18n.audioUrl, el( 'input', { type: 'url', class: 'gg-courses-builder__block-url', value: data.url || '' } ), 'audio', i18n.chooseAudio ),
+					audioCardField( data ),
 					watchGateField( data ),
 					inResourcesField( block )
 				];
@@ -1639,6 +1835,11 @@
 		if ( transcript ) {
 			content.transcript = transcript.value;
 		}
+		// Only when set, so a lesson without an image saves what it always did.
+		var image = document.getElementById( 'gg-lesson-image' );
+		if ( image && image.value.trim() ) {
+			content.image = image.value.trim();
+		}
 		return content;
 	}
 
@@ -1676,6 +1877,9 @@
 			var posterEl = card.querySelector( '.gg-courses-builder__block-poster' );
 			if ( type === 'video' && posterEl && posterEl.value.trim() ) {
 				block.data.poster = posterEl.value.trim();
+			}
+			if ( type === 'audio' ) {
+				collectAudioCard( card, block.data );
 			}
 		} else if ( type === 'file' ) {
 			var fileUrl = card.querySelector( '.gg-courses-builder__block-file-url' );
@@ -2296,6 +2500,7 @@
 			case 'move-block-down': moveBlock( target.getAttribute( 'data-block-id' ), 1 ); break;
 			case 'pick-media': pickMedia( target ); break;
 			case 'capture-poster': capturePoster( target.closest( '.gg-courses-builder__block' ) ); break;
+			case 'fill-posters': fillMissingPosters( target ); break;
 			case 'add-resource-section': addResourceSection(); break;
 			case 'remove-resource-section': removeResourceSection( target.getAttribute( 'data-section-id' ) ); break;
 			case 'move-resource-section-up': moveResourceSection( target.getAttribute( 'data-section-id' ), -1 ); break;

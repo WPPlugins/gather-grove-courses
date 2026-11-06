@@ -24,7 +24,8 @@ use GatherGrove\Courses\Support\Sanitizer;
  *
  *   { "version": 2,
  *     "blocks": [ { "id": "<short unique string>", "type": "<block type>", "data": { … } } ],
- *     "transcript"?: "<rich html>" }
+ *     "transcript"?: "<rich html>",
+ *     "image"?: "<url>" }                                    (the lesson's thumbnail)
  *
  * Block types and their `data` (each maps 1:1 onto the v1 per-type logic AND
  * onto a core Gutenberg block, so a future block-editor authoring surface is a
@@ -32,7 +33,7 @@ use GatherGrove\Courses\Support\Sanitizer;
  *
  *   text      — { format: 'html'|'md', source?, html }   (core/paragraph…)
  *   video     — { url, watch_percent?, poster?, in_resources? } (core/embed, core/video)
- *   audio     — { url, watch_percent?, in_resources? }   (core/audio)
+ *   audio     — { url, watch_percent?, cover?, title?, teacher?, description?, in_resources? } (core/audio)
  *   file      — { url, label, in_resources? }            (core/file)
  *   gallery   — { images: [ { url, alt } ] }              (core/gallery)
  *   materials — { items: [ { url, label } ], in_resources? } (core/file list)
@@ -108,6 +109,17 @@ final class LessonContentSanitizer {
 	 */
 	public const RESOURCE_BLOCK_TYPES = array( 'video', 'audio', 'file', 'materials' );
 
+	/**
+	 * The practice card's text fields on an audio block and their caps, in
+	 * characters. A title and a byline are one line; the description is a
+	 * short paragraph, not a second text block.
+	 */
+	public const AUDIO_CARD_TEXT = array(
+		'title'       => 160,
+		'teacher'     => 120,
+		'description' => 1000,
+	);
+
 	public function __construct(
 		private readonly Sanitizer $sanitizer,
 		private readonly LessonContentMigration $migration,
@@ -141,6 +153,15 @@ final class LessonContentSanitizer {
 		$transcript = (string) ( $v2['transcript'] ?? '' );
 		if ( '' !== trim( $transcript ) ) {
 			$out['transcript'] = wp_kses_post( $transcript );
+		}
+
+		// The lesson's own image — its thumbnail in the course nav and the
+		// Curriculum widget when the course shows thumbnails. A URL,
+		// lesson-level like the transcript; kept only when set, so a lesson
+		// without one saves byte-identically.
+		$image = is_scalar( $v2['image'] ?? null ) ? $this->sanitizer->url( (string) $v2['image'] ) : '';
+		if ( '' !== $image ) {
+			$out['image'] = $image;
 		}
 
 		return $out;
@@ -189,8 +210,8 @@ final class LessonContentSanitizer {
 
 		$clean = match ( $type ) {
 			'text'        => $this->sanitize_text_data( $data ),
-			'video'       => $this->sanitize_media_data( $data, true ),
-			'audio'       => $this->sanitize_media_data( $data, false ),
+			'video'       => $this->sanitize_media_data( $data, 'video' ),
+			'audio'       => $this->sanitize_media_data( $data, 'audio' ),
 			'file'        => $this->sanitize_file_data( $data ),
 			'gallery'     => $this->sanitize_gallery_data( $data ),
 			'materials'   => $this->sanitize_materials_data( $data ),
@@ -325,11 +346,19 @@ final class LessonContentSanitizer {
 	 * bring their own thumbnail, so the renderer only emits it on our own
 	 * `<video>` element.
 	 *
+	 * The **practice card** (audio only): `cover` (an image URL), `title`,
+	 * `teacher` (the byline under the title, "with Alana") and `description`
+	 * (plain text, newlines kept). With any of them set the renderer draws the
+	 * audio as a card — square cover art, title, teacher line, the player, the
+	 * description — instead of the bare strip. All optional and stored only when
+	 * non-empty, so an audio block authored before them saves byte-identically
+	 * and renders exactly as it did.
+	 *
 	 * @param array<string, mixed> $data
-	 * @param bool                 $allow_poster Whether this media type carries a poster (video).
+	 * @param string               $type 'video' or 'audio'.
 	 * @return array<string, mixed>|null
 	 */
-	private function sanitize_media_data( array $data, bool $allow_poster ): ?array {
+	private function sanitize_media_data( array $data, string $type ): ?array {
 		$url = $this->sanitizer->url( (string) ( $data['url'] ?? '' ) );
 		if ( '' === $url ) {
 			return null;
@@ -337,11 +366,15 @@ final class LessonContentSanitizer {
 
 		$clean = array( 'url' => $url );
 
-		if ( $allow_poster && is_scalar( $data['poster'] ?? null ) ) {
+		if ( 'video' === $type && is_scalar( $data['poster'] ?? null ) ) {
 			$poster = $this->sanitizer->url( (string) $data['poster'] );
 			if ( '' !== $poster ) {
 				$clean['poster'] = $poster;
 			}
+		}
+
+		if ( 'audio' === $type ) {
+			$clean += $this->sanitize_audio_card( $data );
 		}
 
 		if ( isset( $data['watch_percent'] ) && '' !== $data['watch_percent'] && null !== $data['watch_percent'] ) {
@@ -354,6 +387,36 @@ final class LessonContentSanitizer {
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * The practice-card fields of an audio block, each only when non-empty.
+	 *
+	 * @param array<string, mixed> $data
+	 * @return array<string, string>
+	 */
+	private function sanitize_audio_card( array $data ): array {
+		$out = array();
+
+		$cover = is_scalar( $data['cover'] ?? null ) ? $this->sanitizer->url( (string) $data['cover'] ) : '';
+		if ( '' !== $cover ) {
+			$out['cover'] = $cover;
+		}
+
+		foreach ( self::AUDIO_CARD_TEXT as $key => $max ) {
+			if ( ! is_scalar( $data[ $key ] ?? null ) ) {
+				continue;
+			}
+			$value = 'description' === $key
+				? $this->sanitizer->textarea( (string) $data[ $key ] )
+				: $this->sanitizer->text( (string) $data[ $key ] );
+			$value = trim( mb_substr( $value, 0, $max ) );
+			if ( '' !== $value ) {
+				$out[ $key ] = $value;
+			}
+		}
+
+		return $out;
 	}
 
 	/**

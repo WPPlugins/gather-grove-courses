@@ -20,6 +20,7 @@ use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\WatchGate;
 use GatherGrove\Courses\Progress\CompletionService;
 use GatherGrove\Courses\Progress\ProgressRepository;
+use GatherGrove\Courses\Progress\StepProgress;
 use GatherGrove\Courses\Progress\WatchStateRepository;
 use GatherGrove\Courses\Support\MemberContext;
 use WP_Error;
@@ -83,7 +84,8 @@ final class ProgressController {
 		private readonly MemberContext $member_context,
 		private readonly RecordingResolver $recordings,
 		private readonly LessonGate $gate,
-		private readonly WatchStateRepository $watch_state
+		private readonly WatchStateRepository $watch_state,
+		private readonly StepProgress $steps
 	) {
 		$this->auth   = Auth::for( 'gg_courses' );
 		$this->errors = Errors::for( 'gg_courses' );
@@ -350,13 +352,15 @@ final class ProgressController {
 	 */
 	private function progress_summary( int $member_id, int $course_id ): array {
 		$total     = $this->lessons->published_lesson_count( $course_id );
-		$completed = $this->progress->completed_count( $member_id, $course_id );
+		$map       = $this->progress->completed_lesson_map( $member_id, $course_id );
+		$completed = count( $map );
 
 		return array(
 			'course_id' => $course_id,
 			'total'     => $total,
 			'completed' => $completed,
-			'percent'   => ProgressRepository::percent( $completed, $total ),
+			// Partial credit from step check-offs when the course has them on.
+			'percent'   => $this->steps->percent( $member_id, $course_id, $map, $total ),
 			'label'     => PlayerView::progress_label( $completed, $total ),
 		);
 	}

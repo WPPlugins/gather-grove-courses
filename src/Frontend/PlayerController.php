@@ -12,6 +12,7 @@ namespace GatherGrove\Courses\Frontend;
 use GatherGrove\Core\Player\Assets as CorePlayerAssets;
 
 use GatherGrove\Courses\PostTypes\CoursePostType;
+use GatherGrove\Courses\Support\Wording;
 use GatherGrove\Core\REST\Nonce;
 
 /**
@@ -144,10 +145,22 @@ final class PlayerController {
 				// Where media.js saves the member's watch state (D13) — satisfied
 				// gates and resume positions, so both follow their account.
 				'watchUrl' => esc_url_raw( rest_url( 'gather-grove/courses/v1/watch-state' ) ),
+				// Where a video's Done toggle saves (step check-offs).
+				'stepsUrl' => esc_url_raw( rest_url( 'gather-grove/courses/v1/steps' ) ),
 				'nonce'    => Nonce::for_output(),
 				'i18n'     => array(
-					'completed' => __( 'Completed', 'gather-grove-courses' ),
-					'error'     => __( 'Could not save — please try again.', 'gather-grove-courses' ),
+					'completed'      => __( 'Completed', 'gather-grove-courses' ),
+					'error'          => __( 'Could not save — please try again.', 'gather-grove-courses' ),
+					'markDone'       => __( 'Mark done', 'gather-grove-courses' ),
+					'done'           => __( 'Done', 'gather-grove-courses' ),
+					// The finished bar player.js paints after a click — the
+					// same strings PlayerView::render_finished_bar() prints.
+					/* translators: %s: the studio's word for a lesson, title case. */
+					'lessonComplete' => sprintf( __( '%s complete', 'gather-grove-courses' ), Wording::singular( 'lesson' ) ),
+					/* translators: %s: the next lesson's title. */
+					'upNext'         => __( 'Up next: %s', 'gather-grove-courses' ),
+					/* translators: %s: the studio's word for a lesson, lowercase. */
+					'nextLesson'     => sprintf( __( 'Next %s', 'gather-grove-courses' ), Wording::lower( 'lesson' ) ),
 				),
 			)
 		);

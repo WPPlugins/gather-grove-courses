@@ -147,6 +147,14 @@
 	color: var(--gg-color-text-inverse, #fefaf7);
 }
 
+/* Back 15 · Play · Forward 15 travel together (core 0.91.0). */
+.gg-courses-media-player__transport {
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	gap: var(--gg-space-1, 0.25rem);
+}
+
 /* ── Scrubber ────────────────────────────────────────────────────────── */
 
 .gg-courses-media-player__scrub {
@@ -455,8 +463,19 @@
 	}
 
 	.gg-courses-media-player__controls {
+		flex-wrap: wrap;
 		gap: var(--gg-space-1, 0.25rem);
 		padding-inline: var(--gg-space-2, 0.5rem);
+	}
+
+	/*
+	 * With the skip buttons the strip is too long for one phone row, and the
+	 * scrubber is what would get squeezed. It takes a full row of its own at
+	 * the top, the way phone players lay it out; the buttons follow below.
+	 */
+	.gg-courses-media-player__scrub {
+		order: -1;
+		flex-basis: 100%;
 	}
 }
 

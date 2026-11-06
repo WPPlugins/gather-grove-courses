@@ -80,6 +80,7 @@ final class MemberMergeFootprint {
 	public const CODE_LIBRARY      = 'library_access';
 	public const CODE_NOTES        = 'lesson_notes';
 	public const CODE_WATCH        = 'watch_progress';
+	public const CODE_STEPS        = 'step_checks';
 	public const CODE_APPLICATIONS = 'course_applications';
 	public const CODE_TEACHES      = 'teaches_courses';
 	public const CODE_UNREADABLE   = 'could_not_check';
@@ -99,6 +100,7 @@ final class MemberMergeFootprint {
 		'library_grants' => self::CODE_LIBRARY,
 		'reflections'    => self::CODE_NOTES,
 		'watch_state'    => self::CODE_WATCH,
+		'step_checks'    => self::CODE_STEPS,
 	);
 
 	public function __construct(
@@ -301,6 +303,9 @@ final class MemberMergeFootprint {
 			case self::CODE_WATCH:
 				/* translators: 1: "Josh Smith (duplicate)"; 2: number of videos or recordings. */
 				return sprintf( _n( '%1$s has saved watch progress on %2$d video or recording.', '%1$s has saved watch progress on %2$d videos or recordings.', $count, 'gather-grove-courses' ), $who, $count );
+			case self::CODE_STEPS:
+				/* translators: 1: "Josh Smith (duplicate)"; 2: number of videos. */
+				return sprintf( _n( '%1$s has ticked off %2$d video inside a lesson.', '%1$s has ticked off %2$d videos inside lessons.', $count, 'gather-grove-courses' ), $who, $count );
 			case self::CODE_APPLICATIONS:
 				/* translators: 1: "Josh Smith (duplicate)"; 2: number of applications. */
 				return sprintf( _n( '%1$s has %2$d approved course application waiting for its enrollment.', '%1$s has %2$d approved course applications waiting for their enrollments.', $count, 'gather-grove-courses' ), $who, $count );

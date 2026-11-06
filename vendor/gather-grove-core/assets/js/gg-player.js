@@ -51,6 +51,13 @@
 	/** Seconds the arrow keys jump. */
 	var SEEK_STEP = 5;
 
+	/**
+	 * Seconds the back / forward buttons jump (core 0.91.0). Fifteen is the
+	 * podcast-app convention members already know, and long enough to replay
+	 * a missed cue in a practice recording without hunting on the scrubber.
+	 */
+	var SKIP_STEP = 15;
+
 	/** Volume step for the up/down arrows. */
 	var VOLUME_STEP = 0.05;
 
@@ -144,9 +151,23 @@
 	function buildControls( wrapper, media, isVideo ) {
 		var root = el( 'div', 'gg-courses-media-player__controls' );
 
+		// Back 15 · Play · Forward 15, as one group: the three transport
+		// controls sit together so a card layout can centre them as a unit.
+		var transport = el( 'div', 'gg-courses-media-player__transport' );
+
+		var back = button( 'gg-courses-media-player__button gg-courses-media-player__skip gg-courses-media-player__skip--back', i18n.back || 'Back 15 seconds' );
+		back.innerHTML = icon( 'back' );
+		transport.appendChild( back );
+
 		var play = button( 'gg-courses-media-player__button gg-courses-media-player__play', i18n.play || 'Play' );
 		play.innerHTML = icon( 'play' );
-		root.appendChild( play );
+		transport.appendChild( play );
+
+		var forward = button( 'gg-courses-media-player__button gg-courses-media-player__skip gg-courses-media-player__skip--forward', i18n.forward || 'Forward 15 seconds' );
+		forward.innerHTML = icon( 'forward' );
+		transport.appendChild( forward );
+
+		root.appendChild( transport );
 
 		// Scrub track. The buffered bar is painted behind the range input via a
 		// custom property so there is one element to move, not a second slider.
@@ -203,6 +224,8 @@
 		return {
 			root: root,
 			play: play,
+			back: back,
+			forward: forward,
 			seek: seek,
 			buffered: buffered,
 			elapsed: elapsed,
@@ -380,6 +403,17 @@
 
 		c.play.addEventListener( 'click', function () {
 			togglePlay( media );
+		} );
+
+		// A seek, never a play(): skipping while paused stays paused. The
+		// scrubber and a host's resume layer repaint from the `timeupdate`
+		// the seek fires, exactly as for the arrow keys.
+		c.back.addEventListener( 'click', function () {
+			nudgeTime( media, -SKIP_STEP );
+		} );
+
+		c.forward.addEventListener( 'click', function () {
+			nudgeTime( media, SKIP_STEP );
 		} );
 
 		c.seek.addEventListener( 'input', function () {
@@ -930,12 +964,25 @@
 			volume: '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/>',
 			muted: '<path d="M3 9v6h4l5 5V4L7 9H3zm18 .4L19.6 8 17 10.6 14.4 8 13 9.4l2.6 2.6L13 14.6 14.4 16 17 13.4 19.6 16 21 14.6 18.4 12 21 9.4z"/>',
 			expand: '<path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/>',
-			collapse: '<path d="M10 4v6H4V8h4V4h2zm4 0h2v4h4v2h-6V4zM4 14h6v6H8v-4H4v-2zm10 0h6v2h-4v4h-2v-6z"/>'
+			collapse: '<path d="M10 4v6H4V8h4V4h2zm4 0h2v4h4v2h-6V4zM4 14h6v6H8v-4H4v-2zm10 0h6v2h-4v4h-2v-6z"/>',
+			// A circular arrow around the number of seconds it jumps.
+			back: '<path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/>' + skipLabel(),
+			forward: '<path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/>' + skipLabel()
 		};
 
 		return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20" fill="currentColor">' +
 			( paths[ name ] || '' ) +
 			'</svg>';
+	}
+
+	/**
+	 * The "15" inside the skip icons, drawn from SKIP_STEP so the picture can
+	 * never disagree with the jump.
+	 *
+	 * @return {string}
+	 */
+	function skipLabel() {
+		return '<text x="12" y="15.9" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui, sans-serif">' + SKIP_STEP + '</text>';
 	}
 
 	// ── Boot ─────────────────────────────────────────────────────────────

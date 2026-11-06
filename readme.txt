@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.49.1
+Stable tag: 1.52.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,29 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.52.0 =
+* New: practice audio cards. Give an audio block cover art, a title, a teacher line and a short description, and members see it as a card: square cover, title, who is teaching, the player and the description. Audio without these fields looks exactly as before.
+* New: back 15 and forward 15 second buttons on every audio and video player.
+* New: a Continue strip in the member library. With two or more courses under way, each one shows its next lesson ("Lesson 4 · Breath of fire") with a Continue button. With one course, its card names the next lesson instead.
+* New: for members in a cohort with a dated schedule, the library and the Next Lesson Hero widget show where the cohort is, for example "Your cohort is currently at Lesson 6".
+* New: lesson thumbnails. Turn on Course settings › Lesson list › With thumbnails and the course menu and the Curriculum widget show a picture beside each lesson: the lesson's own image if you add one, otherwise its first video's poster. Off by default, so long courses keep the compact list.
+
+= 1.51.1 =
+* Improved: the course menu opens only the section you're in; the others show their title and lesson count and open with a click.
+* Improved: every lesson's header now says where it sits, for example "Welcome & Foundations · Lesson 2 of 5", in place of a "Today's practice" label that only appeared sometimes.
+* Fixed: download buttons turned solid black when hovered on dark brand colours.
+
+= 1.51.0 =
+* New: a clearer lesson page. The course sidebar is its own panel, the lesson title sits in a header band, each video and its "Mark done" tick are one card, back-to-back Materials show as one card with a row of download buttons, and Reflections and the Previous/Next links each get their own space. Lesson text stays on your page colour; everything takes your brand colours.
+* New: the end of a lesson asks "Finished this lesson?" with a large Mark complete button. Once it's done, the bar says "Lesson complete", names the next lesson, and offers a Next lesson button.
+* New: "Add missing posters" in the course builder fills in a still image for every self-hosted video in a lesson that doesn't have one yet, skipping the black first frame of a fade-in. Save the lesson to keep them.
+* Improved: the lesson list in the sidebar scrolls on its own, keeps the progress ring and tabs in view, and opens scrolled to the lesson you're on.
+* Fixed: on some themes (Hello Elementor with a site kit) the lesson menu was underlined, the selected Lessons tab was hard to read, and lesson buttons picked up the theme's pink outline. The player now keeps its own styling on any theme.
+* Fixed: on phones the lesson page could run a few pixels wider than the screen, and a video's control bar could be cut off.
+
+= 1.50.0 =
+* New: video check-offs. In a lesson with several videos, members can tick each one off as they finish it, see "3 of 8 videos done" under the lesson title and "3/8" beside the lesson in the course menu, and watch their progress percentage move with every tick instead of only when the whole lesson is done. Ticking the last video completes the lesson. Turn it on per course under Course settings → Video check-offs: "Each video", or "Each video and audio" for courses that use audio as practices too. Off by default. A tick never gets past a watch requirement, an activity or a quiz; the lesson completes the way it always has once those are done. Ticks follow the member's account, are covered by Tools → Export / Erase Personal Data, and are removed with their lesson.
 
 = 1.49.1 =
 * Fixed: a site running Courses alongside other Gather Grove plugins could stop with a "critical error" on every page when Courses carried the newest shared core. Includes Gather Grove core 0.89.0, which prevents it.

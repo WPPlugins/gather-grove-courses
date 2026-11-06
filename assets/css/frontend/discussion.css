@@ -6,47 +6,63 @@
  * player; the shared thread inside it is Communities markup
  * (`.gg-communities-discussion__*`) and keeps Communities' own styling, with
  * a few surface tweaks below so it sits on the player's background.
+ *
+ * 🚨 THEME ARMOR: EVERY selector in this file ends in `:not(#gg-courses-armor)`
+ * (before any ::pseudo-element). That adds one ID of specificity and matches
+ * everything (no element has that id), so a theme's link and button rules can
+ * no longer repaint the player. Measured on chakrabreathing.org (Hello
+ * Elementor, 2026-10): the Kit's `body:not(.elementor-page) .site-main
+ * a:not(.button)` (0,3,2) underlined every lesson link and turned the current
+ * tab purple-on-dark; Hello's `[type=button], button` reset (0,1,0, loaded
+ * after us) gave Mark done and the step checks a pink border. The same ID on
+ * every rule keeps the file's own cascade exactly as it was. A new rule needs
+ * the suffix too, and so does an Elementor Style control that targets these
+ * classes (LessonNavigatorWidget) — tests/js/regressions/theme-armor.test.js
+ * fails without it.
  */
 
-.gg-courses-discussion {
-	margin-top: var(--gg-space-6);
-	padding-top: var(--gg-space-5);
-	border-top: 1px solid var(--gg-color-border);
+.gg-courses-discussion:not(#gg-courses-armor) {
+	margin-top: var(--gg-space-7);
+	/* Its own section card (the player's Surfaces), not a rule above it. */
+	padding: var(--gg-space-5) var(--gg-space-6);
+	background: var(--gg-color-surface);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-lg);
 	font-family: var(--gg-type-body);
 }
 
-.gg-courses-discussion__title {
+.gg-courses-discussion__title:not(#gg-courses-armor) {
 	margin: 0 0 var(--gg-space-4);
 	font-family: var(--gg-type-heading);
 	font-size: var(--gg-type-size-xl);
 	line-height: var(--gg-type-leading-tight);
 }
 
-.gg-courses-discussion__subtitle {
+.gg-courses-discussion__subtitle:not(#gg-courses-armor) {
 	margin: var(--gg-space-5) 0 var(--gg-space-3);
 	font-family: var(--gg-type-heading);
 	font-size: var(--gg-type-size-md);
 	font-weight: var(--gg-type-weight-bold);
 }
 
-.gg-courses-discussion__subtitle.is-hidden {
+.gg-courses-discussion__subtitle.is-hidden:not(#gg-courses-armor) {
 	display: none;
 }
 
 /* ---------------------------------------------------------- The note box. */
 
-.gg-courses-discussion__form {
+.gg-courses-discussion__form:not(#gg-courses-armor) {
 	display: flex;
 	flex-direction: column;
 	gap: var(--gg-space-2);
 }
 
-.gg-courses-discussion__label {
+.gg-courses-discussion__label:not(#gg-courses-armor) {
 	font-size: var(--gg-type-size-sm);
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-discussion__input {
+.gg-courses-discussion__input:not(#gg-courses-armor) {
 	width: 100%;
 	min-height: 5rem;
 	padding: var(--gg-space-3);
@@ -59,19 +75,19 @@
 	resize: vertical;
 }
 
-.gg-courses-discussion__input:focus {
+.gg-courses-discussion__input:focus:not(#gg-courses-armor) {
 	outline: 2px solid var(--gg-color-primary);
 	outline-offset: 1px;
 }
 
-.gg-courses-discussion__actions {
+.gg-courses-discussion__actions:not(#gg-courses-armor) {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--gg-space-2) var(--gg-space-3);
 }
 
-.gg-courses-discussion__button {
+.gg-courses-discussion__button:not(#gg-courses-armor) {
 	padding: var(--gg-space-2) var(--gg-space-4);
 	border: 1px solid var(--gg-color-primary);
 	border-radius: var(--gg-radius-pill, 999px);
@@ -83,40 +99,40 @@
 	cursor: pointer;
 }
 
-.gg-courses-discussion__button--share {
+.gg-courses-discussion__button--share:not(#gg-courses-armor) {
 	background: var(--gg-color-primary);
 	color: var(--gg-color-on-primary, #fff);
 }
 
-.gg-courses-discussion__button:disabled {
+.gg-courses-discussion__button:disabled:not(#gg-courses-armor) {
 	opacity: 0.6;
 	cursor: default;
 }
 
-.gg-courses-discussion__hint {
+.gg-courses-discussion__hint:not(#gg-courses-armor) {
 	flex-basis: 100%;
 	margin: 0;
 	font-size: var(--gg-type-size-xs, 0.8em);
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-discussion__status {
+.gg-courses-discussion__status:not(#gg-courses-armor) {
 	margin: 0;
 	font-size: var(--gg-type-size-sm);
 	color: var(--gg-color-success);
 }
 
-.gg-courses-discussion__status.is-error {
+.gg-courses-discussion__status.is-error:not(#gg-courses-armor) {
 	color: var(--gg-color-error);
 }
 
-.gg-courses-discussion__status:empty {
+.gg-courses-discussion__status:empty:not(#gg-courses-armor) {
 	display: none;
 }
 
 /* ------------------------------------------------------- Private notes. */
 
-.gg-courses-discussion__note {
+.gg-courses-discussion__note:not(#gg-courses-armor) {
 	padding: var(--gg-space-3) var(--gg-space-4);
 	margin-bottom: var(--gg-space-3);
 	border-left: 3px solid var(--gg-color-border);
@@ -124,11 +140,11 @@
 	border-radius: 0 var(--gg-radius-md) var(--gg-radius-md) 0;
 }
 
-.gg-courses-discussion__note.is-shared {
+.gg-courses-discussion__note.is-shared:not(#gg-courses-armor) {
 	border-left-color: var(--gg-color-primary);
 }
 
-.gg-courses-discussion__meta {
+.gg-courses-discussion__meta:not(#gg-courses-armor) {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -138,12 +154,12 @@
 	color: var(--gg-color-text-muted);
 }
 
-.gg-courses-discussion__author {
+.gg-courses-discussion__author:not(#gg-courses-armor) {
 	font-weight: var(--gg-type-weight-bold);
 	color: var(--gg-color-text);
 }
 
-.gg-courses-discussion__badge {
+.gg-courses-discussion__badge:not(#gg-courses-armor) {
 	padding: 0 var(--gg-space-2);
 	border-radius: var(--gg-radius-pill, 999px);
 	background: var(--gg-color-primary-soft, var(--gg-color-muted-soft));
@@ -153,7 +169,7 @@
 /* Doubled selector: Elementor's kit paints every <button> with the site's
    primary button (`.elementor-kit-N button`), which out-specifies a single
    class and turned this text link into a big pill. */
-.gg-courses-player .gg-courses-discussion__delete.gg-courses-discussion__delete {
+.gg-courses-player .gg-courses-discussion__delete.gg-courses-discussion__delete:not(#gg-courses-armor) {
 	margin-left: auto;
 	padding: 0;
 	border: 0;
@@ -168,15 +184,15 @@
 	cursor: pointer;
 }
 
-.gg-courses-discussion__body > :last-child {
+.gg-courses-discussion__body > :last-child:not(#gg-courses-armor) {
 	margin-bottom: 0;
 }
 
-.gg-courses-discussion__body > :first-child {
+.gg-courses-discussion__body > :first-child:not(#gg-courses-armor) {
 	margin-top: 0;
 }
 
-.gg-courses-discussion__empty {
+.gg-courses-discussion__empty:not(#gg-courses-armor) {
 	margin: 0;
 	color: var(--gg-color-text-muted);
 	font-style: italic;
@@ -184,30 +200,30 @@
 
 /* ----------------------------------------------------- Instructor view. */
 
-.gg-courses-discussion__review {
+.gg-courses-discussion__review:not(#gg-courses-armor) {
 	margin-top: var(--gg-space-5);
 	padding: var(--gg-space-3) var(--gg-space-4);
 	border: 1px dashed var(--gg-color-border);
 	border-radius: var(--gg-radius-md);
 }
 
-.gg-courses-discussion__review > summary {
+.gg-courses-discussion__review > summary:not(#gg-courses-armor) {
 	margin: 0;
 	cursor: pointer;
 }
 
-.gg-courses-discussion__review[open] > summary {
+.gg-courses-discussion__review[open] > summary:not(#gg-courses-armor) {
 	margin-bottom: var(--gg-space-3);
 }
 
 /* ------------------------------------- The shared thread (Communities). */
 
-.gg-courses-discussion__thread .gg-communities-discussion__item {
+.gg-courses-discussion__thread .gg-communities-discussion__item:not(#gg-courses-armor) {
 	background: var(--gg-color-surface);
 	box-shadow: none;
 	border: 1px solid var(--gg-color-border);
 }
 
-.gg-courses-discussion__thread .gg-communities-discussion__reply-status.is-error {
+.gg-courses-discussion__thread .gg-communities-discussion__reply-status.is-error:not(#gg-courses-armor) {
 	color: var(--gg-color-error);
 }

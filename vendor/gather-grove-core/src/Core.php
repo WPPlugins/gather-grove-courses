@@ -1289,8 +1289,28 @@ final class Core {
 	 *         a sibling plugin's copy that has it (NEW
 	 *         `Support\SiblingCopies`; safe because core is append-only).
 	 *         Additive.
+	 * 0.90.0: a light brand primary gets a dark label (core#136). Every
+	 *         plugin labels a `--gg-color-primary` fill with the fixed pale
+	 *         `--gg-color-text-inverse`; on a site whose primary is a light
+	 *         page ground (goldenturtlesound.com, `#F4F3EA`) every CTA read
+	 *         about 1.06:1. `StyleBridge::inline_vars()` now emits
+	 *         `--gg-color-on-primary` (dark ink) when the pale label fails AA
+	 *         on the primary the page paints, and NEW public
+	 *         `StyleBridge::on_primary()` answers the same for an emitter that
+	 *         prints its own palette (Booking). The brand colour is never
+	 *         changed. Dark primaries emit nothing new. `Palettes::inline_vars()`
+	 *         now also declares its preset's own `--gg-color-on-primary` (NEW
+	 *         `Palettes::ON_PRIMARY`), so a form or widget that re-scopes the
+	 *         primary never inherits a light site's dark ink. Additive.
+	 * 0.91.0: the player's back 15 / forward 15 buttons (Courses practice
+	 *         audio card). `gg-player.js` wraps Back 15 · Play · Forward 15 in
+	 *         a NEW `.gg-courses-media-player__transport` group at the head of
+	 *         the strip, on audio and video alike; each is a seek, never a
+	 *         play(). Two new `i18n` keys (`back`, `forward`). Below 480px the
+	 *         scrubber takes its own row so the extra buttons never squeeze
+	 *         it. Additive.
 	 */
-	public const VERSION = '0.89.0';
+	public const VERSION = '0.91.0';
 
 	/**
 	 * Whether boot() has already announced readiness.

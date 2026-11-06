@@ -28,9 +28,11 @@ defined( 'ABSPATH' ) || exit;
  *
  * ⚠ `<details>`, for the reason 1.18.0 chose it: collapsing works with **no
  * JS at all**, and the keyboard and screen-reader behaviour comes from the
- * platform rather than an `aria-expanded` dance. Every module renders `open`,
- * so a member whose script never runs sees exactly what shipped before;
- * `player.js` only ever *closes* what they previously closed.
+ * platform rather than an `aria-expanded` dance. Since 1.52.0 the player
+ * renders only the module holding the current lesson `open` (Rob: "cleaner;
+ * people can open them if they want") — server-side, so there is no flash of
+ * every module open and it needs no script. `player.js` only ever *closes*
+ * what a member previously closed, and never the current module.
  *
  * @since 1.30.0
  */
@@ -44,12 +46,16 @@ final class NavModule {
 	 *                                           Navigator widget lets a studio hide
 	 *                                           headings; the summary still carries
 	 *                                           the count, so the control stays usable.
+	 * @param bool                 $open         Render the module expanded. The player
+	 *                                           opens only the module holding the current
+	 *                                           lesson (1.52.0); the locked outline and the
+	 *                                           widget keep every module open.
 	 */
-	public static function open_tag( array $module, bool $show_heading = true ): string {
+	public static function open_tag( array $module, bool $show_heading = true, bool $open = true ): string {
 		$lessons = is_array( $module['lessons'] ?? null ) ? $module['lessons'] : array();
 		$count   = count( $lessons );
 
-		$html = '<details class="gg-courses-nav__module" data-gg-module="' . esc_attr( (string) ( $module['id'] ?? 0 ) ) . '" open>'
+		$html = '<details class="gg-courses-nav__module" data-gg-module="' . esc_attr( (string) ( $module['id'] ?? 0 ) ) . '"' . ( $open ? ' open' : '' ) . '>'
 			. '<summary class="gg-courses-nav__module-summary">';
 
 		if ( $show_heading ) {
@@ -71,6 +77,28 @@ final class NavModule {
 			. '</summary>';
 
 		return $html;
+	}
+
+	/**
+	 * A lesson row's 16:9 thumbnail, for a course with thumbnails on
+	 * ({@see \GatherGrove\Courses\Lessons\LessonThumbnails}). The picture,
+	 * or — for a lesson with none — a quiet tile carrying its number, so a
+	 * column of rows stays even. Decorative (`alt=""`, the title sits right
+	 * beside it). Shared by the player nav and the Curriculum widget so the
+	 * two draw the same row.
+	 *
+	 * @param string $url    The picture, or ''.
+	 * @param int    $number The lesson's number in the course.
+	 */
+	public static function thumb( string $url, int $number ): string {
+		if ( '' === $url ) {
+			return '<span class="gg-courses-nav__thumb gg-courses-nav__thumb--empty" aria-hidden="true">'
+				. '<span class="gg-courses-nav__thumb-number">' . esc_html( (string) $number ) . '</span></span>';
+		}
+
+		return '<span class="gg-courses-nav__thumb" aria-hidden="true">'
+			. '<img src="' . esc_url( $url ) . '" alt="" loading="lazy" decoding="async" />'
+			. '</span>';
 	}
 
 	/**

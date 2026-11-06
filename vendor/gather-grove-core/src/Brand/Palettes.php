@@ -93,6 +93,12 @@ final class Palettes {
 	 *
 	 * @var array<string, array{label: string, mood: string, tokens: array<string, string>}>
 	 */
+	/**
+	 * The label every preset's primary fill takes: `--gg-color-text-inverse`'s
+	 * value. Each preset primary clears AA against it ({@see inline_vars()}).
+	 */
+	public const ON_PRIMARY = '#fefaf7';
+
 	private const PALETTES = array(
 		'grove'  => array(
 			'label'  => 'Grove',
@@ -357,6 +363,15 @@ final class Palettes {
 		foreach ( $tokens as $name => $value ) {
 			$rules[] = sprintf( '--gg-%s: %s;', $name, $value );
 		}
+
+		// 🚨 A preset re-scopes --gg-color-primary on its element, so it must
+		// re-scope the primary's LABEL too. Without this, a site whose own
+		// primary is light (StyleBridge emits a dark --gg-color-on-primary at
+		// :root, core#136) would hand that dark ink down onto this preset's
+		// dark fill. Every preset's primary is dark — pinned by
+		// PalettesTest — so its label is the pale one.
+		$rules[] = sprintf( '--gg-color-on-primary: %s;', self::ON_PRIMARY );
+
 		return implode( ' ', $rules );
 	}
 

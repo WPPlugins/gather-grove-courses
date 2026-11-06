@@ -88,12 +88,116 @@ final class LibraryView {
 
 		$this->prime_cover_caches( $cards );
 
+		// The Continue strip earns its place with two or more courses under way.
+		// With one, it would only repeat the card below it (and, on the
+		// Classroom page, the Next-Lesson Hero above), so that card carries the
+		// next lesson and the class line itself.
+		$under_way = self::continue_cards( $cards );
+		$strip     = count( $under_way ) >= 2;
+
 		$items = '';
 		foreach ( $cards as $card ) {
-			$items .= $this->render_card( $card );
+			$items .= $this->render_card( $card, ! $strip );
 		}
 
-		return '<ul class="gg-courses-library__grid">' . $items . '</ul>';
+		return ( $strip ? $this->render_continue( $under_way ) : '' )
+			. '<ul class="gg-courses-library__grid">' . $items . '</ul>';
+	}
+
+	/**
+	 * The cards the Continue strip shows: courses the member is taking, has
+	 * not finished, and that have a lesson to go to. Library order (most
+	 * recent enrollment first). Pure.
+	 *
+	 * @param list<array<string, mixed>> $cards
+	 * @return list<array<string, mixed>>
+	 */
+	public static function continue_cards( array $cards ): array {
+		return array_values(
+			array_filter(
+				LibraryService::learning_cards( $cards ),
+				static fn ( array $card ): bool => empty( $card['is_complete'] ) && ! empty( $card['next_lesson'] )
+			)
+		);
+	}
+
+	/**
+	 * The Continue strip: one tile per course under way — cover, course, the
+	 * next lesson ("Lesson 4 · Breath of fire"), where the member's class is,
+	 * and the whole tile links into the player at that lesson. Scrolls
+	 * sideways on a phone rather than stacking.
+	 *
+	 * @param list<array<string, mixed>> $cards From {@see self::continue_cards()}.
+	 */
+	private function render_continue( array $cards ): string {
+		$items = '';
+		foreach ( $cards as $card ) {
+			$class_line = self::class_line( $card );
+			$items     .= '<li class="gg-courses-continue__item">'
+				. '<a class="gg-courses-continue__card" href="' . esc_url( (string) $card['continue_url'] ) . '">'
+				. $this->render_cover( $card )
+				. '<span class="gg-courses-continue__body">'
+				. '<span class="gg-courses-continue__course">' . esc_html( (string) $card['title'] ) . '</span>'
+				. '<span class="gg-courses-continue__lesson">' . esc_html( self::next_line( $card ) ) . '</span>'
+				. ( '' !== $class_line ? '<span class="gg-courses-continue__class">' . esc_html( $class_line ) . '</span>' : '' )
+				. '<span class="gg-courses-continue__action">' . esc_html( (int) $card['completed'] > 0 ? __( 'Continue', 'gather-grove-courses' ) : __( 'Start', 'gather-grove-courses' ) ) . '</span>'
+				. '</span></a></li>';
+		}
+
+		return '<section class="gg-courses-continue">'
+			. '<h3 class="gg-courses-continue__heading">' . esc_html__( 'Continue', 'gather-grove-courses' ) . '</h3>'
+			. '<ul class="gg-courses-continue__list">' . $items . '</ul>'
+			. '</section>';
+	}
+
+	/**
+	 * "Lesson 4 · Breath of fire" — the next lesson by its number in the course
+	 * and its title, in the studio's word for a lesson. '' when there is none.
+	 *
+	 * @param array<string, mixed> $card
+	 */
+	public static function next_line( array $card ): string {
+		$next = is_array( $card['next_lesson'] ?? null ) ? $card['next_lesson'] : null;
+		if ( null === $next ) {
+			return '';
+		}
+
+		return '' === $next['title']
+			/* translators: 1: the studio's word for a lesson, 2: its number in the course. */
+			? sprintf( __( '%1$s %2$d', 'gather-grove-courses' ), Wording::singular( 'lesson' ), $next['number'] )
+			/* translators: 1: the studio's word for a lesson, 2: its number in the course, 3: its title. */
+			: sprintf( __( '%1$s %2$d · %3$s', 'gather-grove-courses' ), Wording::singular( 'lesson' ), $next['number'], $next['title'] );
+	}
+
+	/**
+	 * Where the member's class is, for a member in a calendar cohort ('' for
+	 * everyone else): "Your cohort is currently at Lesson 6", or "You're in
+	 * step with your cohort" when that is the member's own next lesson. In
+	 * the studio's words for both nouns (a studio that calls a cohort a
+	 * "class" reads "Your class is currently at Lesson 6"). Shared with the
+	 * Next-Lesson Hero so the two never word it differently.
+	 *
+	 * @param array<string, mixed> $card
+	 */
+	public static function class_line( array $card ): string {
+		$class = is_array( $card['class_lesson'] ?? null ) ? $card['class_lesson'] : null;
+		$next  = is_array( $card['next_lesson'] ?? null ) ? $card['next_lesson'] : null;
+		if ( null === $class || null === $next || ! empty( $card['is_complete'] ) ) {
+			return '';
+		}
+
+		if ( (int) $class['number'] === (int) $next['number'] ) {
+			/* translators: %s: the studio's word for a cohort, lowercase. */
+			return sprintf( __( "You're in step with your %s", 'gather-grove-courses' ), Wording::lower( 'cohort' ) );
+		}
+
+		return sprintf(
+			/* translators: 1: the studio's word for a cohort (lowercase), 2: the studio's word for a lesson, 3: the lesson's number in the course. */
+			__( 'Your %1$s is currently at %2$s %3$d', 'gather-grove-courses' ),
+			Wording::lower( 'cohort' ),
+			Wording::singular( 'lesson' ),
+			(int) $class['number']
+		);
 	}
 
 	/**
@@ -115,9 +219,12 @@ final class LibraryView {
 	 * straight into the course. A teacher who is also enrolled gets the normal
 	 * learner card, badged.
 	 *
+	 * With `$with_next` (the Continue strip is not shown), an unfinished
+	 * learner card also names its next lesson and where the class is.
+	 *
 	 * @param array{course_id:int, title:string, permalink:string, total:int, completed:int, percent:int, is_complete:bool, continue_url:string, teaches?:bool, is_learner?:bool} $card
 	 */
-	private function render_card( array $card ): string {
+	private function render_card( array $card, bool $with_next = false ): string {
 		$title_link = '' !== $card['permalink']
 			? '<a href="' . esc_url( $card['permalink'] ) . '">' . esc_html( $card['title'] ) . '</a>'
 			: esc_html( $card['title'] );
@@ -144,6 +251,7 @@ final class LibraryView {
 			. $badge
 			. '<h3 class="gg-courses-card__title">' . $title_link . '</h3>'
 			. $this->render_meta( $card )
+			. ( $with_next ? $this->render_next( $card ) : '' )
 			. $this->render_bar( $card['percent'] )
 			. $this->render_footer( $card )
 			. '</li>';
@@ -268,6 +376,27 @@ final class LibraryView {
 		$class = $card['is_complete'] ? 'gg-courses-card__meta is-complete' : 'gg-courses-card__meta';
 
 		return '<p class="' . esc_attr( $class ) . '">' . esc_html( $text ) . '</p>';
+	}
+
+	/**
+	 * "Next: Lesson 4 · Breath of fire" and the class line, on a card for an
+	 * unfinished course. Nothing for a finished one.
+	 *
+	 * @param array<string, mixed> $card
+	 */
+	private function render_next( array $card ): string {
+		$next = ! empty( $card['is_complete'] ) ? '' : self::next_line( $card );
+		if ( '' === $next ) {
+			return '';
+		}
+
+		$class = self::class_line( $card );
+
+		return '<p class="gg-courses-card__next">'
+			/* translators: %s: the next lesson, e.g. "Lesson 4 · Breath of fire". */
+			. esc_html( sprintf( __( 'Next: %s', 'gather-grove-courses' ), $next ) )
+			. '</p>'
+			. ( '' !== $class ? '<p class="gg-courses-card__class">' . esc_html( $class ) . '</p>' : '' );
 	}
 
 	/**

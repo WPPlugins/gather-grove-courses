@@ -237,13 +237,20 @@ final class ProgressRepository {
 	 * numbers (`PlayerView::render_progress()` is handed them; the Elementor
 	 * tag reads them through `CourseTagHelper`) and should not have to reach
 	 * for a repository to divide.
+	 *
+	 * `$partial` is step check-off credit in lessons ({@see StepProgress}),
+	 * 0 for every course without the setting. It can move the number but
+	 * never reach 100: rounding 99.6 up would show a finished course that has
+	 * not completed.
 	 */
-	public static function percent( int $completed, int $total ): int {
+	public static function percent( int $completed, int $total, float $partial = 0.0 ): int {
 		if ( $total <= 0 ) {
 			return 0;
 		}
 
-		return max( 0, min( 100, (int) round( ( $completed / $total ) * 100 ) ) );
+		$percent = max( 0, min( 100, (int) round( ( ( $completed + max( 0.0, $partial ) ) / $total ) * 100 ) ) );
+
+		return $partial > 0 && $completed < $total ? min( 99, $percent ) : $percent;
 	}
 
 	public function delete_for_member_course( int $member_id, int $course_id ): int {

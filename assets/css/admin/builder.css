@@ -627,3 +627,30 @@
 
 
 
+
+/* ── Audio block: the optional practice card ──────────────────────
+   A <details> under the audio URL, closed until one of its fields is
+   filled, so a plain audio block stays as short as it was. */
+
+.gg-courses-builder__audio-card {
+	margin-top: var(--gg-space-2);
+	padding: var(--gg-space-2) var(--gg-space-3);
+	border: 1px solid var(--gg-color-border);
+	border-radius: var(--gg-radius-md);
+	background: var(--gg-color-surface);
+}
+
+.gg-courses-builder__audio-card > summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.gg-courses-builder__audio-card[open] > summary {
+	margin-bottom: var(--gg-space-2);
+}
+
+.gg-courses-builder__cover-preview img {
+	max-width: 120px;
+	aspect-ratio: 1;
+	object-fit: cover;
+}

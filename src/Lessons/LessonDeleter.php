@@ -11,6 +11,7 @@ namespace GatherGrove\Courses\Lessons;
 
 use GatherGrove\Courses\Discussion\ReflectionRepository;
 use GatherGrove\Courses\Progress\ProgressRepository;
+use GatherGrove\Courses\Progress\StepCheckRepository;
 use GatherGrove\Courses\Progress\WatchStateRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -58,12 +59,14 @@ final class LessonDeleter {
 	 * @param ProgressRepository   $progress    Progress rows.
 	 * @param ReflectionRepository $reflections Lesson notes.
 	 * @param WatchStateRepository $watch_state Media watch state.
+	 * @param StepCheckRepository  $step_checks Step check-offs.
 	 */
 	public function __construct(
 		private readonly LessonRepository $lessons,
 		private readonly ProgressRepository $progress,
 		private readonly ReflectionRepository $reflections,
 		private readonly WatchStateRepository $watch_state,
+		private readonly StepCheckRepository $step_checks,
 	) {}
 
 	/**
@@ -117,6 +120,7 @@ final class LessonDeleter {
 		// Watch state (D13) — positions and satisfied gates on media that no
 		// longer exists anywhere a member could see it.
 		$this->watch_state->delete_for_lessons( $ids );
+		$this->step_checks->delete_for_lessons( $ids );
 
 		
 	}

@@ -39,7 +39,8 @@ use GatherGrove\Courses\Support\Wording;
  *
  *   text      — { format: 'html'|'md', source?, html }  html is render-ready
  *   video     — { url, watch_percent?, poster?, in_resources? } oembed / direct URL
- *   audio     — { url, watch_percent?, in_resources? }   oembed / direct URL
+ *   audio     — { url, watch_percent?, cover?, title?, teacher?, description?, in_resources? }
+ *               oembed / direct URL; with any card field, the practice card
  *   file      — { url, label, in_resources? }            download button
  *   gallery   — { images: [ { url, alt } ] }
  *   materials — { items: [ { url, label } ], in_resources? } titled download list
@@ -80,15 +81,15 @@ final class LessonContentRenderer {
 	 * it unconditionally. The transcript is NOT part of the body — callers
 	 * append {@see self::render_transcript()} after it.
 	 *
-	 * @param string                                $content_type The lesson's stored content_type (selects the primary piece of a v1 payload).
-	 * @param array<string, mixed>|null             $content      Decoded content_json (v1 or v2), or null.
-	 * @param array{lesson_id?:int, course_id?:int} $context Placement identifiers for context-aware blocks (currently `form`). Optional — blocks that don't need it are unaffected.
+	 * @param string                                                                               $content_type The lesson's stored content_type (selects the primary piece of a v1 payload).
+	 * @param array<string, mixed>|null                                                            $content      Decoded content_json (v1 or v2), or null.
+	 * @param array{lesson_id?:int, course_id?:int, steps?:list<string>, steps_done?:list<string>} $context Placement identifiers for context-aware blocks (currently `form`), plus the player's step check-offs: `steps` names the blocks that get a Done toggle after them, `steps_done` the ones the member has ticked. Optional — blocks that don't need it are unaffected.
 	 */
 	public function render_body( string $content_type, ?array $content, array $context = array() ): string {
 		$v2 = $this->migration->to_v2( $content_type, $content ?? array() );
 
 		$html = '';
-		foreach ( $v2['blocks'] as $block ) {
+		foreach ( self::merge_adjacent_materials( $v2['blocks'] ) as $block ) {
 			$html .= $this->render_block( $block, $context );
 		}
 
@@ -97,6 +98,33 @@ final class LessonContentRenderer {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Fold back-to-back Materials blocks into one, so the member sees one
+	 * "Materials" card with a row of buttons instead of the heading repeated
+	 * over every download (chakrabreathing: "Materials · Week 1 at a glance ·
+	 * Materials · Week 1 workbook"). Render-only — the stored content and the
+	 * builder keep the author's blocks exactly as they made them.
+	 *
+	 * @param list<array<string, mixed>> $blocks
+	 * @return list<array<string, mixed>>
+	 */
+	private static function merge_adjacent_materials( array $blocks ): array {
+		$out = array();
+		foreach ( $blocks as $block ) {
+			$last = count( $out ) - 1;
+			if ( 'materials' === ( $block['type'] ?? '' ) && $last >= 0 && 'materials' === ( $out[ $last ]['type'] ?? '' ) ) {
+				$items = is_array( $block['data']['items'] ?? null ) ? $block['data']['items'] : array();
+				$prior = is_array( $out[ $last ]['data']['items'] ?? null ) ? $out[ $last ]['data']['items'] : array();
+
+				$out[ $last ]['data']['items'] = array_merge( $prior, $items );
+				continue;
+			}
+			$out[] = $block;
+		}
+
+		return $out;
 	}
 
 	/**
@@ -109,7 +137,7 @@ final class LessonContentRenderer {
 	private function render_block( array $block, array $context = array() ): string {
 		$data = is_array( $block['data'] ?? null ) ? $block['data'] : array();
 
-		return match ( (string) ( $block['type'] ?? '' ) ) {
+		$html = match ( (string) ( $block['type'] ?? '' ) ) {
 			'text'        => $this->render_text_block( $data ),
 			'video'       => $this->render_video( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
 			'audio'       => $this->render_audio( $data, (string) ( $block['id'] ?? '' ), (int) ( $context['lesson_id'] ?? 0 ) ),
@@ -122,6 +150,36 @@ final class LessonContentRenderer {
 			'divider'     => $this->render_divider( $data ),
 			default       => '',
 		};
+
+		$block_id = (string) ( $block['id'] ?? '' );
+		if ( '' !== $html && '' !== $block_id && in_array( $block_id, $context['steps'] ?? array(), true ) ) {
+			// One card: the player and its Done toggle read as one thing, not a
+			// video followed by a stray button (player.css draws the card).
+			$html = '<div class="gg-courses-media-card">'
+				. $html
+				. self::render_step_toggle( $block_id, in_array( $block_id, $context['steps_done'] ?? array(), true ) )
+				. '</div>';
+		}
+
+		return $html;
+	}
+
+	/**
+	 * The Done toggle under a step (a video inside a multi-video lesson, when
+	 * the course has step check-offs on — `Progress\StepChecks`).
+	 *
+	 * A real `<button>` with `aria-pressed`, so it reads as a toggle to a
+	 * screen reader; `player.js` posts it to `/steps`. With no script it is
+	 * inert, like Mark complete.
+	 */
+	public static function render_step_toggle( string $block_id, bool $done ): string {
+		return '<div class="gg-courses-step">'
+			. '<button type="button" class="gg-courses-step__toggle' . ( $done ? ' is-done' : '' ) . '"'
+			. ' data-gg-step="' . esc_attr( $block_id ) . '"'
+			. ' aria-pressed="' . ( $done ? 'true' : 'false' ) . '">'
+			. '<span class="gg-courses-step__box" aria-hidden="true">' . ( $done ? '✓' : '' ) . '</span>'
+			. '<span class="gg-courses-step__label">' . esc_html( $done ? __( 'Done', 'gather-grove-courses' ) : __( 'Mark done', 'gather-grove-courses' ) ) . '</span>'
+			. '</button></div>';
 	}
 
 	/**
@@ -251,17 +309,23 @@ final class LessonContentRenderer {
 	 * trip — the lesson's watch gate, and must not overwrite the resume point
 	 * the member has inside the lesson.
 	 *
-	 * `$poster` is the one extra, and it is inert for gating: the frame a video
-	 * block already carries, shown before playback on OUR element only.
+	 * `$poster` and `$card` are the extras, and both are inert for gating:
+	 * the frame a video block already carries, shown before playback on OUR
+	 * element only, and an audio block's practice-card fields
+	 * ({@see self::audio_card()}), so a track replayed from Resources looks
+	 * the way it does in the lesson.
 	 *
-	 * @param string $url    Direct media URL or a provider URL (oEmbed).
-	 * @param string $type   'video' or 'audio'; anything else is treated as video.
-	 * @param string $poster Optional poster image URL (video only).
+	 * @param string               $url    Direct media URL or a provider URL (oEmbed).
+	 * @param string               $type   'video' or 'audio'; anything else is treated as video.
+	 * @param string               $poster Optional poster image URL (video only).
+	 * @param array<string, mixed> $card   Optional practice-card fields (audio only): cover, title, teacher, description.
 	 */
-	public function render_media( string $url, string $type, string $poster = '' ): string {
+	public function render_media( string $url, string $type, string $poster = '', array $card = array() ): string {
 		$type = 'audio' === $type ? 'audio' : 'video';
 
-		return $this->render_embed( $url, 'gg-courses-lesson__' . $type, $type, null, '', 0, 'video' === $type ? $poster : '' );
+		$html = $this->render_embed( $url, 'gg-courses-lesson__' . $type, $type, null, '', 0, 'video' === $type ? $poster : '' );
+
+		return 'audio' === $type ? $this->audio_card( $html, $card ) : $html;
 	}
 
 	/**
@@ -296,7 +360,7 @@ final class LessonContentRenderer {
 	 * @param int                  $lesson_id The lesson this block belongs to.
 	 */
 	private function render_audio( array $data, string $block_id = '', int $lesson_id = 0 ): string {
-		return $this->render_embed(
+		$player = $this->render_embed(
 			(string) ( $data['url'] ?? '' ),
 			'gg-courses-lesson__audio',
 			'audio',
@@ -304,6 +368,64 @@ final class LessonContentRenderer {
 			$block_id,
 			$lesson_id
 		);
+
+		return $this->audio_card( $player, $data );
+	}
+
+	/**
+	 * The practice card around an audio player: square cover art, the title,
+	 * the teacher line, the player, then a short description (Mindvalley's
+	 * daily-practice card is the model). The player inside is untouched, so
+	 * resume, the watch gate and the step toggle work exactly as on a bare
+	 * strip, and the ±15 s buttons come with core's strip.
+	 *
+	 * With no card field set, the player is returned as it came: an audio
+	 * block authored before the card renders byte-for-byte as it did.
+	 *
+	 * The cover is decorative (`alt=""`): the title beside it already names
+	 * the track, and reading it twice helps nobody.
+	 *
+	 * @param string               $player The rendered player ('' when the URL was unusable).
+	 * @param array<string, mixed> $data   The block's data (cover, title, teacher, description).
+	 */
+	private function audio_card( string $player, array $data ): string {
+		if ( '' === $player ) {
+			return '';
+		}
+
+		$cover = is_scalar( $data['cover'] ?? null ) ? $this->sanitizer->url( (string) $data['cover'] ) : '';
+		$text  = array();
+		foreach ( array_keys( LessonContentSanitizer::AUDIO_CARD_TEXT ) as $key ) {
+			$text[ $key ] = is_scalar( $data[ $key ] ?? null ) ? trim( (string) $data[ $key ] ) : '';
+		}
+
+		if ( '' === $cover && '' === implode( '', $text ) ) {
+			return $player;
+		}
+
+		$html = '<div class="gg-courses-audio-card' . ( '' !== $cover ? ' gg-courses-audio-card--cover' : '' ) . '">';
+		if ( '' !== $cover ) {
+			$html .= '<img class="gg-courses-audio-card__cover" src="' . esc_url( $cover ) . '" alt="" loading="lazy" decoding="async" />';
+		}
+
+		$html .= '<div class="gg-courses-audio-card__body">';
+		if ( '' !== $text['title'] || '' !== $text['teacher'] ) {
+			$html .= '<div class="gg-courses-audio-card__head">';
+			if ( '' !== $text['title'] ) {
+				$html .= '<p class="gg-courses-audio-card__title">' . esc_html( $text['title'] ) . '</p>';
+			}
+			if ( '' !== $text['teacher'] ) {
+				$html .= '<p class="gg-courses-audio-card__teacher">' . esc_html( $text['teacher'] ) . '</p>';
+			}
+			$html .= '</div>';
+		}
+		$html .= $player;
+		if ( '' !== $text['description'] ) {
+			$html .= '<p class="gg-courses-audio-card__description">' . nl2br( esc_html( $text['description'] ), false ) . '</p>';
+		}
+		$html .= '</div></div>';
+
+		return $html;
 	}
 
 	/**

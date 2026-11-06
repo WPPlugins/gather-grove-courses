@@ -82,6 +82,12 @@ final class StyleBridge {
 	private const DEFAULT_PRIMARY = '#254032';
 
 	/**
+	 * Dark ink for a LIGHT primary fill, when the studio's own text colour
+	 * will not do — Grove's body text. {@see on_primary_rules()}.
+	 */
+	private const DEFAULT_ON_LIGHT = '#2c2a26';
+
+	/**
 	 * Maps Booking-side option keys to our canonical categorized token
 	 * names. Booking historically uses flat names (`primary`, `text_light`,
 	 * etc.); we emit the categorized form (`color-primary`,
@@ -192,8 +198,85 @@ final class StyleBridge {
 		}
 
 		$rules = array_merge( $rules, $this->dark_surface_rules( $palette ) );
+		$rules = array_merge( $rules, $this->on_primary_rules( $palette ) );
 
 		return implode( ' ', $rules );
+	}
+
+	/**
+	 * The label for a primary FILL, when the suite's pale one will not read.
+	 *
+	 * 🚨 The bug this exists to fix (core#136): `--gg-color-primary` is a
+	 * fill, and every plugin labels it with `--gg-color-text-inverse`, a fixed
+	 * warm off-white. A studio's primary carries no promise to be dark — an
+	 * Elementor "Primary" is often the light page ground — so on
+	 * goldenturtlesound.com (Primary `#F4F3EA`) the booking CTA, the
+	 * selected calendar day and the community room's Share and Save pills
+	 * all measured about 1.06:1.
+	 *
+	 * 🔑 The brand colour is the studio's decision and is NOT changed here.
+	 * {@see ensure_contrast()} darkens, which suits the admin accent (it must
+	 * be legible as text, too) but would turn a cream button grey on the
+	 * front end. What moves is the label: dark ink on a light fill.
+	 *
+	 * ⚠ Emitted ONLY when the pale label fails AA and the dark one reads
+	 * better. Every dark-primary site — the Grove default included — gets
+	 * nothing new and stays byte-identical; consumers read
+	 * `var(--gg-color-on-primary, var(--gg-color-text-inverse, …))`, so an
+	 * absent token is the old behaviour exactly.
+	 *
+	 * The primary measured is the one the page will actually paint: the Brand
+	 * tab, else the `gg-brand-primary` Variable, else the Kit's Primary — the
+	 * same order tokens.css resolves `--gg-color-primary` in.
+	 *
+	 * @param array<string, string> $palette Booking key => colour, set keys only.
+	 * @return string[] One declaration, or none.
+	 */
+	private function on_primary_rules( array $palette ): array {
+		$ink = $this->on_primary_for( $palette );
+
+		return '' === $ink ? array() : array( sprintf( '--gg-color-on-primary: %s;', $ink ) );
+	}
+
+	/**
+	 * The `--gg-color-on-primary` value this site needs, or `''` when the
+	 * suite's pale label already reads on its primary.
+	 *
+	 * For an emitter that prints the palette itself rather than through
+	 * {@see inline_vars()} — Booking's `inject_style_defaults()` — so every
+	 * plugin answers the question the same way. {@see on_primary_rules()}.
+	 */
+	public function on_primary(): string {
+		return $this->on_primary_for( $this->resolve_palette() );
+	}
+
+	/**
+	 * @param array<string, string> $palette Booking key => colour, set keys only.
+	 */
+	private function on_primary_for( array $palette ): string {
+		$primary = $palette['primary'] ?? null;
+		if ( null === $primary ) {
+			$primary = $this->brand_variables()['primary'] ?? ( $this->site_palette()['primary'] ?? null );
+		}
+		if ( null === $primary || null === $this->to_rgb( $primary ) ) {
+			return '';
+		}
+
+		$light = self::ADMIN_ON_ACCENT;
+		if ( $this->contrast_ratio( $light, $primary ) >= 4.5 ) {
+			return '';
+		}
+
+		$text = $palette['text'] ?? null;
+		$dark = ( null !== $text && null !== $this->to_rgb( $text ) && $this->contrast_ratio( $text, $primary ) >= 4.5 )
+			? $text
+			: self::DEFAULT_ON_LIGHT;
+
+		if ( $this->contrast_ratio( $dark, $primary ) <= $this->contrast_ratio( $light, $primary ) ) {
+			return '';
+		}
+
+		return $dark;
 	}
 
 	/**

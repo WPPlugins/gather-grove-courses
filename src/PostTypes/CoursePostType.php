@@ -275,6 +275,36 @@ final class CoursePostType {
 			)
 		);
 
+		// Video check-offs: '' (off), 'video' or 'media' — read by
+		// Progress\StepChecks.
+		register_post_meta(
+			$post_type,
+			\GatherGrove\Courses\Progress\StepChecks::META,
+			array_merge(
+				$common,
+				array(
+					'type'              => 'string',
+					'description'       => __( "Video check-offs inside lessons: 'video', 'media' (video and audio) or '' (off).", 'gather-grove-courses' ),
+					'sanitize_callback' => array( \GatherGrove\Courses\Progress\StepChecks::class, 'sanitize_mode' ),
+				)
+			)
+		);
+
+		// Lesson thumbnails in the nav + Curriculum widget: '' (compact list,
+		// the default) or 'on' — read by Lessons\LessonThumbnails.
+		register_post_meta(
+			$post_type,
+			\GatherGrove\Courses\Lessons\LessonThumbnails::META,
+			array_merge(
+				$common,
+				array(
+					'type'              => 'string',
+					'description'       => __( "Lesson thumbnails in the course nav: 'on', or '' for the compact list.", 'gather-grove-courses' ),
+					'sanitize_callback' => array( \GatherGrove\Courses\Lessons\LessonThumbnails::class, 'sanitize_mode' ),
+				)
+			)
+		);
+
 		// Typography (1.23.0): heading + body font keys, read by
 		// Frontend\CourseTypography. '' = the studio default.
 		foreach ( array( \GatherGrove\Courses\Frontend\CourseTypography::META_HEADING, \GatherGrove\Courses\Frontend\CourseTypography::META_BODY ) as $font_meta ) {

@@ -9,8 +9,6 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Elementor\DynamicTags;
 
-use GatherGrove\Courses\Progress\ProgressRepository;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -39,8 +37,7 @@ final class CourseProgressPercentTag extends AbstractCourseTextTag {
 			return '';
 		}
 
-		$completed = CourseTagHelper::lessons_completed( $course_id, CourseTagHelper::current_member_id() );
-		$pct       = ProgressRepository::percent( $completed, $total );
+		$pct = CourseTagHelper::percent( $course_id, CourseTagHelper::current_member_id(), $total );
 
 		/* translators: %s: completion percentage, already localised. */
 		return sprintf( __( '%s%%', 'gather-grove-courses' ), number_format_i18n( $pct ) );

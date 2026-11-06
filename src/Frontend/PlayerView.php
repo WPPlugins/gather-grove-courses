@@ -16,9 +16,13 @@ use GatherGrove\Courses\Gating\ApplicationGate;
 use GatherGrove\Courses\Gating\Availability;
 use GatherGrove\Courses\Gating\LessonGate;
 use GatherGrove\Courses\Lessons\LessonRepository;
+use GatherGrove\Courses\Lessons\LessonThumbnails;
 use GatherGrove\Courses\Lessons\InteractiveGate;
 use GatherGrove\Courses\Lessons\WatchGate;
 use GatherGrove\Courses\Progress\ProgressRepository;
+use GatherGrove\Courses\Progress\StepCheckRepository;
+use GatherGrove\Courses\Progress\StepChecks;
+use GatherGrove\Courses\Progress\StepProgress;
 use GatherGrove\Courses\Progress\WatchStateRepository;
 use GatherGrove\Courses\Support\EnrollCtaSlot;
 use GatherGrove\Courses\Support\MemberContext;
@@ -75,6 +79,9 @@ final class PlayerView {
 		private readonly CourseTypography $typography,
 		private readonly \GatherGrove\Courses\Resources\ResourceLibrary $library,
 		private readonly WatchStateRepository $watch_state,
+		private readonly StepProgress $steps,
+		private readonly StepCheckRepository $step_checks,
+		private readonly ?LessonThumbnails $thumbnails = null,
 	) {}
 
 	/**
@@ -179,11 +186,50 @@ final class PlayerView {
 	private function flatten( array $outline ): array {
 		$ordered = array();
 		foreach ( $outline as $module ) {
-			foreach ( $module['lessons'] as $lesson ) {
-				$ordered[] = $lesson;
+			$count = count( $module['lessons'] );
+			foreach ( array_values( $module['lessons'] ) as $i => $lesson ) {
+				// Where the lesson sits, for the header's eyebrow. Underscored so
+				// nothing mistakes it for a stored lesson field.
+				$lesson['_module_title'] = (string) ( $module['title'] ?? '' );
+				$lesson['_module_pos']   = $i + 1;
+				$lesson['_module_count'] = $count;
+				$ordered[]               = $lesson;
 			}
 		}
 		return $ordered;
+	}
+
+	/**
+	 * The lesson header's eyebrow: its module and place in it ("Welcome &
+	 * Foundations · Lesson 2 of 5"), the same on every lesson. It replaced
+	 * "Today's practice", which showed only when the course was opened without
+	 * a lesson and vanished on the first click (Rob, 2026-10). Landing on the
+	 * first unfinished lesson is unchanged — only the label went.
+	 *
+	 * @param array<string, mixed>       $lesson
+	 * @param list<array<string, mixed>> $ordered
+	 */
+	private static function position_eyebrow( array $lesson, array $ordered ): string {
+		foreach ( $ordered as $entry ) {
+			if ( (int) $entry['id'] !== (int) $lesson['id'] || '' === ( $entry['_module_title'] ?? '' ) ) {
+				continue;
+			}
+
+			return '<p class="gg-courses-lesson__eyebrow">'
+				. esc_html(
+					sprintf(
+						/* translators: 1: module title, 2: the studio's word for a lesson, title case, 3: position in the module, 4: lessons in the module. */
+						__( '%1$s · %2$s %3$d of %4$d', 'gather-grove-courses' ),
+						(string) $entry['_module_title'],
+						Wording::singular( 'lesson' ),
+						(int) $entry['_module_pos'],
+						(int) $entry['_module_count']
+					)
+				)
+				. '</p>';
+		}
+
+		return '';
 	}
 
 	/**
@@ -196,11 +242,15 @@ final class PlayerView {
 	 * @param array<int, Availability>   $availability
 	 */
 	private function render_player( int $course_id, int $member_id, array $outline, array $ordered, array $completed, ?array $current, bool $is_default, array $availability ): string {
-		$total    = count( $ordered );
-		$done     = count( $completed );
-		$view     = $this->requested_view();
-		$nav      = $this->render_nav( $course_id, $outline, $completed, 'resources' === $view ? null : $current, $availability );
-		$progress = $this->render_progress( $done, $total );
+		$total = count( $ordered );
+		$done  = count( $completed );
+		$view  = $this->requested_view();
+		// Lessons the member is part way through by step check-offs (empty
+		// unless the course has them on): partial credit for the ring and a
+		// "3/8" in the nav.
+		$partial  = $this->steps->partial_lessons( $member_id, $course_id, $completed );
+		$nav      = $this->render_nav( $course_id, $outline, $completed, 'resources' === $view ? null : $current, $availability, $partial );
+		$progress = $this->render_progress( $done, $total, StepProgress::credit( $partial ) );
 
 		// 🔑 A boolean, not a built library. `render_tabs()` only ever asked
 		// whether the count was zero, and answering it by assembling the whole
@@ -320,7 +370,7 @@ final class PlayerView {
 		if ( array() !== $media ) {
 			$html .= '<div class="gg-courses-resources__media">';
 			foreach ( $media as $item ) {
-				$html .= $this->content->render_media( (string) $item['url'], (string) $item['type'], (string) ( $item['poster'] ?? '' ) );
+				$html .= $this->content->render_media( (string) $item['url'], (string) $item['type'], (string) ( $item['poster'] ?? '' ), is_array( $item['card'] ?? null ) ? $item['card'] : array() );
 			}
 			$html .= '</div>';
 		}
@@ -362,8 +412,8 @@ final class PlayerView {
 	/**
 	 * Circular progress indicator + "N of M complete" label.
 	 */
-	private function render_progress( int $done, int $total ): string {
-		$pct = ProgressRepository::percent( $done, $total );
+	private function render_progress( int $done, int $total, float $partial = 0.0 ): string {
+		$pct = ProgressRepository::percent( $done, $total, $partial );
 
 		return '<div class="gg-courses-progress" role="img" aria-label="'
 			. esc_attr(
@@ -399,19 +449,31 @@ final class PlayerView {
 	/**
 	 * The module → lesson navigation list.
 	 *
-	 * @param list<array<string, mixed>> $outline
-	 * @param array<int, true>           $completed
-	 * @param array<string, mixed>|null  $current
-	 * @param array<int, Availability>   $availability
+	 * @param list<array<string, mixed>>               $outline
+	 * @param array<int, true>                         $completed
+	 * @param array<string, mixed>|null                $current
+	 * @param array<int, Availability>                 $availability
+	 * @param array<int, array{done: int, total: int}> $partial Step check-off counts of lessons part way through.
 	 */
-	private function render_nav( int $course_id, array $outline, array $completed, ?array $current, array $availability ): string {
+	private function render_nav( int $course_id, array $outline, array $completed, ?array $current, array $availability, array $partial = array() ): string {
 		$current_id = null !== $current ? (int) $current['id'] : 0;
-		$html       = '<nav class="gg-courses-nav" data-gg-course="' . esc_attr( (string) $course_id ) . '"'
+
+		// Lesson thumbnails, when the course has them on: one read of the
+		// course's lesson content. Off (the default), the nav is unchanged.
+		$thumbs = null !== $this->thumbnails && LessonThumbnails::enabled( $course_id )
+			? $this->thumbnails->for_course( $course_id, $outline )
+			: null;
+		$number = 0;
+
+		$html = '<nav class="gg-courses-nav' . ( null !== $thumbs ? ' gg-courses-nav--thumbs' : '' ) . '" data-gg-course="' . esc_attr( (string) $course_id ) . '"'
 			. ' aria-label="' . esc_attr__( 'Course lessons', 'gather-grove-courses' ) . '">';
 
 		foreach ( $outline as $module ) {
-			$html .= NavModule::open_tag( $module );
-			$html .= '<ul class="gg-courses-nav__lessons">';
+			// Only the module the member is in starts open; the rest show their
+			// title and count, and open on a click.
+			$holds_current = in_array( $current_id, array_map( 'intval', array_column( $module['lessons'], 'id' ) ), true );
+			$html         .= NavModule::open_tag( $module, true, $holds_current );
+			$html         .= '<ul class="gg-courses-nav__lessons">';
 
 			foreach ( $module['lessons'] as $lesson ) {
 				$lesson_id  = (int) $lesson['id'];
@@ -432,8 +494,18 @@ final class PlayerView {
 				$html .= '<a href="' . esc_url( $this->lesson_url( (string) $lesson['uuid'] ) ) . '"'
 					. ( $is_current ? ' aria-current="true"' : '' ) . '>';
 				$html .= '<span class="gg-courses-nav__check" aria-hidden="true">' . $glyph . '</span>';
+				++$number;
+				if ( null !== $thumbs ) {
+					$html .= NavModule::thumb( $thumbs[ $lesson_id ] ?? '', $number );
+				}
 				$html .= '<span class="gg-courses-nav__lesson-title">' . esc_html( (string) $lesson['title'] ) . '</span>';
-				$html .= $is_locked ? $this->unlock_badge( $avail ) : $this->duration_badge( $lesson['estimated_duration_min'] ?? null );
+				if ( $is_locked ) {
+					$html .= $this->unlock_badge( $avail );
+				} elseif ( isset( $partial[ $lesson_id ] ) ) {
+					$html .= self::steps_badge( $partial[ $lesson_id ]['done'], $partial[ $lesson_id ]['total'] );
+				} else {
+					$html .= $this->duration_badge( $lesson['estimated_duration_min'] ?? null );
+				}
 				$html .= '</a></li>';
 			}
 
@@ -470,9 +542,7 @@ final class PlayerView {
 		 */
 		$decoded = apply_filters( 'gather_grove/courses/lesson_payload', $decoded, (int) $lesson['id'], $this->member_context->current_member_id() );
 
-		$eyebrow = $is_default && ! $is_complete
-			? '<p class="gg-courses-lesson__eyebrow">' . esc_html__( "Today's practice", 'gather-grove-courses' ) . '</p>'
-			: '';
+		$eyebrow = self::position_eyebrow( $lesson, $ordered );
 
 		// The member's own watch state for this lesson, from any device (D13):
 		// resume positions and satisfied gates, one indexed read.
@@ -483,19 +553,31 @@ final class PlayerView {
 		// tells media.js not to try, rather than posting saves the server 403s.
 		$teaching_only = $this->access->is_teaching_only( $member_id, $course_id );
 
+		// Step check-offs (StepChecks): a Done toggle under each video of a
+		// multi-video lesson, for a member who can make progress here. The
+		// mode comes from the course, so the toggles carry its wording.
+		$step_mode  = StepChecks::mode( $course_id );
+		$steps      = $member_id > 0 && ! $teaching_only ? $this->steps->lesson_steps( $lesson, $step_mode ) : array();
+		$steps_done = array() !== $steps ? array_values( array_intersect( $steps, $this->step_checks->for_lesson( $member_id, (int) $lesson['id'] ) ) ) : array();
+
 		$html  = '<article class="gg-courses-lesson" data-lesson-id="' . esc_attr( (string) $lesson['id'] ) . '"'
 			. ( $teaching_only ? ' data-gg-watch-sync="off"' : '' )
+			. ( array() !== $steps ? ' data-gg-steps="' . esc_attr( (string) count( $steps ) ) . '"' : '' )
 			. $this->watch_state_attribute( $watch_state ) . '>';
 		$html .= '<header class="gg-courses-lesson__header">' . $eyebrow
-			. '<h1 class="gg-courses-lesson__title">' . esc_html( (string) $lesson['title'] ) . '</h1></header>';
+			. '<h1 class="gg-courses-lesson__title">' . esc_html( (string) $lesson['title'] ) . '</h1>'
+			. ( array() !== $steps ? self::steps_summary( count( $steps_done ), count( $steps ), $step_mode ) : '' )
+			. '</header>';
 		// Blocks render in authored order inside render_body (materials included);
 		// the transcript stays a lesson-level trailer.
 		$html .= '<div class="gg-courses-lesson__content">' . $this->content->render_body(
 			(string) $lesson['content_type'],
 			is_array( $decoded ) ? $decoded : null,
 			array(
-				'lesson_id' => (int) $lesson['id'],
-				'course_id' => $course_id,
+				'lesson_id'  => (int) $lesson['id'],
+				'course_id'  => $course_id,
+				'steps'      => $steps,
+				'steps_done' => $steps_done,
 			)
 		) . '</div>';
 		$html .= $this->content->render_transcript( is_array( $decoded ) ? $decoded : null );
@@ -527,7 +609,7 @@ final class PlayerView {
 				. esc_html( sprintf( /* translators: %s: the studio's word for a course, lowercase. */ __( 'You teach this %s, so nothing here is tracked as progress for you.', 'gather-grove-courses' ), Wording::lower( 'course' ) ) )
 				. '</p>';
 		} else {
-			$html .= $this->render_completion( $lesson, $member_id, $is_complete, $can_self_complete, $watch_state );
+			$html .= $this->render_completion( $lesson, $member_id, $is_complete, $can_self_complete, $watch_state, self::next_in( $lesson, $ordered ) );
 		}
 
 		ob_start();
@@ -585,11 +667,62 @@ final class PlayerView {
 	 * @param bool                                                                  $is_complete       Whether the lesson is complete.
 	 * @param bool                                                                  $can_self_complete Whether a manual mark is allowed.
 	 * @param array<string, array{satisfied: bool, position: int, updated_at: int}> $watch_state       The member's stored state for this lesson.
+	 * @param array<string, mixed>|null                                             $next              The lesson after this one, for the finish bar's Next button.
 	 */
-	private function render_completion( array $lesson, int $member_id, bool $is_complete, bool $can_self_complete, array $watch_state ): string {
+	private function render_completion( array $lesson, int $member_id, bool $is_complete, bool $can_self_complete, array $watch_state, ?array $next = null ): string {
 		
 
-		return $this->render_complete_control( $lesson, $is_complete, $can_self_complete, $watch_state );
+		return $this->render_complete_control( $lesson, $is_complete, $can_self_complete, $watch_state, $next );
+	}
+
+	/**
+	 * The lesson after `$current` in the course's order, or null at the end.
+	 *
+	 * @param array<string, mixed>       $current
+	 * @param list<array<string, mixed>> $ordered
+	 * @return array<string, mixed>|null
+	 */
+	private static function next_in( array $current, array $ordered ): ?array {
+		foreach ( $ordered as $i => $entry ) {
+			if ( (int) $entry['id'] === (int) $current['id'] ) {
+				return $ordered[ $i + 1 ] ?? null;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * The finished bar: the lesson's completed state, with a Next button when
+	 * there is a lesson after it — complete, then continue, in one place.
+	 * `player.js` paints the same markup after a click (`onCompleted()`), from
+	 * the `data-gg-next-*` the unfinished bar carries.
+	 *
+	 * @param array<string, mixed>|null $next
+	 */
+	private function render_finished_bar( ?array $next ): string {
+		// The next lesson's title is a line of its own, not the button label:
+		// a long title in a caps pill wrapped to three lines on a phone.
+		$html = '<div class="gg-courses-lesson__status is-complete gg-courses-finish gg-courses-finish--done">'
+			. '<span class="gg-courses-finish__icon" aria-hidden="true">✓</span>'
+			. '<div class="gg-courses-finish__text">'
+			. '<p class="gg-courses-finish__title">'
+			/* translators: %s: the studio's word for a lesson, title case. */
+			. esc_html( sprintf( __( '%s complete', 'gather-grove-courses' ), Wording::singular( 'lesson' ) ) )
+			. '</p>';
+
+		if ( null === $next ) {
+			return $html . '</div></div>';
+		}
+
+		return $html
+			/* translators: %s: the next lesson's title. */
+			. '<p class="gg-courses-finish__sub">' . esc_html( sprintf( __( 'Up next: %s', 'gather-grove-courses' ), (string) $next['title'] ) ) . '</p>'
+			. '</div>'
+			. '<a class="gg-courses-button gg-courses-finish__next" href="' . esc_url( $this->lesson_url( (string) $next['uuid'] ) ) . '">'
+			/* translators: %s: the studio's word for a lesson, lowercase. */
+			. esc_html( sprintf( __( 'Next %s', 'gather-grove-courses' ), Wording::lower( 'lesson' ) ) )
+			. ' <span aria-hidden="true">→</span></a></div>';
 	}
 
 	/**
@@ -620,11 +753,9 @@ final class PlayerView {
 	 * @param array<string, mixed>                                                  $lesson
 	 * @param array<string, array{satisfied: bool, position: int, updated_at: int}> $watch_state The member's stored state for this lesson.
 	 */
-	private function render_complete_control( array $lesson, bool $is_complete, bool $can_self_complete, array $watch_state = array() ): string {
+	private function render_complete_control( array $lesson, bool $is_complete, bool $can_self_complete, array $watch_state = array(), ?array $next = null ): string {
 		if ( $is_complete ) {
-			return '<p class="gg-courses-lesson__status is-complete">'
-				. '<span aria-hidden="true">✓</span> ' . esc_html__( 'Completed', 'gather-grove-courses' )
-				. '</p>';
+			return $this->render_finished_bar( $next );
 		}
 
 		if ( ! $can_self_complete ) {
@@ -678,10 +809,24 @@ final class PlayerView {
 			$attributes .= ' disabled';
 		}
 
-		return '<div class="gg-courses-lesson__actions">'
+		// The finish bar (Rob, 2026-10: "make the Complete button at the end of
+		// a lesson larger"): a full-width card that asks the question, with the
+		// button beside it. The button stays a direct child of the actions
+		// region — player.js swaps that region for the finished bar.
+		$next_attributes = null === $next ? '' : ' data-gg-next-url="' . esc_url( $this->lesson_url( (string) $next['uuid'] ) ) . '" data-gg-next-title="' . esc_attr( (string) $next['title'] ) . '"';
+
+		return '<div class="gg-courses-lesson__actions gg-courses-finish"' . $next_attributes . '>'
+			. '<div class="gg-courses-finish__text">'
+			. '<p class="gg-courses-finish__title">'
+			/* translators: %s: the studio's word for a lesson, lowercase. */
+			. esc_html( sprintf( __( 'Finished this %s?', 'gather-grove-courses' ), Wording::lower( 'lesson' ) ) )
+			. '</p>'
+			. '<p class="gg-courses-finish__sub">' . esc_html__( 'Mark it complete to save your progress.', 'gather-grove-courses' ) . '</p>'
+			. $hint
+			. '</div>'
 			. '<button type="button" class="gg-courses-button gg-courses-button--complete"' . $attributes . '>'
 			. esc_html( $label )
-			. '</button>' . $hint . '</div>';
+			. '</button></div>';
 	}
 
 	/**
@@ -704,6 +849,43 @@ final class PlayerView {
 		}
 
 		return array() !== $gated_ids;
+	}
+
+	/**
+	 * "3 of 8 videos done" under the lesson title, so a member knows where
+	 * they are in a long lesson. `player.js` repaints the numbers in place.
+	 */
+	public static function steps_summary( int $done, int $total, string $mode ): string {
+		$text = self::steps_summary_text( $done, $total, $mode );
+
+		return '<p class="gg-courses-lesson__steps" data-gg-steps-summary data-gg-steps-mode="' . esc_attr( $mode ) . '">'
+			. '<span class="gg-courses-lesson__steps-bar" aria-hidden="true"><span style="width:' . esc_attr( (string) ( $total > 0 ? (int) round( 100 * min( $done, $total ) / $total ) : 0 ) ) . '%"></span></span>'
+			. '<span class="gg-courses-lesson__steps-text">' . esc_html( $text ) . '</span>'
+			. '</p>';
+	}
+
+	/**
+	 * The sentence inside {@see steps_summary()}. Public + static so the
+	 * `/steps` response can hand `player.js` the same words to repaint.
+	 */
+	public static function steps_summary_text( int $done, int $total, string $mode ): string {
+		if ( StepChecks::MODE_MEDIA === $mode ) {
+			/* translators: 1: steps ticked off, 2: steps in the lesson (videos and audio). */
+			return sprintf( _n( '%1$d of %2$d done', '%1$d of %2$d done', $total, 'gather-grove-courses' ), $done, $total );
+		}
+
+		/* translators: 1: videos ticked off, 2: videos in the lesson. */
+		return sprintf( _n( '%1$d of %2$d video done', '%1$d of %2$d videos done', $total, 'gather-grove-courses' ), $done, $total );
+	}
+
+	/**
+	 * The nav's "3/8" for a lesson the member is part way through.
+	 */
+	private static function steps_badge( int $done, int $total ): string {
+		return '<span class="gg-courses-nav__steps" title="' . esc_attr(
+			/* translators: 1: steps ticked off, 2: steps in the lesson. */
+			sprintf( __( '%1$d of %2$d done', 'gather-grove-courses' ), $done, $total )
+		) . '">' . esc_html( $done . '/' . $total ) . '</span>';
 	}
 
 	/**

@@ -48,12 +48,20 @@ final class LessonContentMigration {
 	 *
 	 * @param string               $content_type The lesson's stored content_type — selects the v1 primary piece.
 	 * @param array<string, mixed> $content      Decoded content_json payload.
-	 * @return array{version:int, blocks:list<array<string, mixed>>, transcript?:string}
+	 * A v2 payload's lesson-level `image` (the lesson's thumbnail)
+	 * passes through as given; v1 never had one.
+	 *
+	 * @return array{version:int, blocks:list<array<string, mixed>>, transcript?:string, image?:string}
 	 */
 	public function to_v2( string $content_type, array $content ): array {
 		if ( $this->is_v2( $content ) ) {
 			$blocks = array_values( array_filter( is_array( $content['blocks'] ?? null ) ? $content['blocks'] : array(), 'is_array' ) );
-			return $this->shape( $blocks, (string) ( $content['transcript'] ?? '' ) );
+			$out    = $this->shape( $blocks, (string) ( $content['transcript'] ?? '' ) );
+			if ( is_string( $content['image'] ?? null ) && '' !== trim( $content['image'] ) ) {
+				$out['image'] = $content['image'];
+			}
+
+			return $out;
 		}
 
 		$blocks = array();
