@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.52.0
+Stable tag: 1.52.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,9 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.52.1 =
+* Fixed: lessons in a module you have set back to draft stay closed. Before, a member could still open one from a saved link.
 
 = 1.52.0 =
 * New: practice audio cards. Give an audio block cover art, a title, a teacher line and a short description, and members see it as a card: square cover, title, who is teaching, the player and the description. Audio without these fields looks exactly as before.

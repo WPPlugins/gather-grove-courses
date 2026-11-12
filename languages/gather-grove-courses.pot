@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gather Grove Courses 1.52.0\n"
+"Project-Id-Version: Gather Grove Courses 1.52.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gather-grove-courses\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T07:16:20+00:00\n"
+"POT-Creation-Date: 2026-11-12T01:37:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gather-grove-courses\n"
@@ -624,7 +624,7 @@ msgid "Shown as a \"~N min\" badge next to the lesson in the player. Leave blank
 msgstr ""
 
 #: src/Admin/CourseBuilderPage.php:539
-#: src/Frontend/PlayerView.php:328
+#: src/Frontend/PlayerView.php:331
 msgid "Resource Library"
 msgstr ""
 
@@ -1877,21 +1877,21 @@ msgstr ""
 
 #. translators: %s: the studio's word for a lesson, title case.
 #: src/Frontend/PlayerController.php:159
-#: src/Frontend/PlayerView.php:711
+#: src/Frontend/PlayerView.php:714
 #, php-format
 msgid "%s complete"
 msgstr ""
 
 #. translators: %s: the next lesson's title.
 #: src/Frontend/PlayerController.php:161
-#: src/Frontend/PlayerView.php:720
+#: src/Frontend/PlayerView.php:723
 #, php-format
 msgid "Up next: %s"
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
 #: src/Frontend/PlayerController.php:163
-#: src/Frontend/PlayerView.php:724
+#: src/Frontend/PlayerView.php:727
 #, php-format
 msgid "Next %s"
 msgstr ""
@@ -1960,100 +1960,100 @@ msgid "%1$s · %2$s %3$d of %4$d"
 msgstr ""
 
 #. translators: 1: the studio's word for a course, 2: its word for lessons (both lowercase).
-#: src/Frontend/PlayerView.php:266
+#: src/Frontend/PlayerView.php:269
 #, php-format
 msgid "This %1$s has no %2$s yet."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:303
+#: src/Frontend/PlayerView.php:306
 msgid "Course sections"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:307
+#: src/Frontend/PlayerView.php:310
 msgid "Resources"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:331
+#: src/Frontend/PlayerView.php:334
 msgid "No resources yet."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:385
+#: src/Frontend/PlayerView.php:388
 #, php-format
 msgid "Go to this %s"
 msgstr ""
 
 #. translators: %d: course completion percentage.
-#: src/Frontend/PlayerView.php:422
+#: src/Frontend/PlayerView.php:425
 #, php-format
 msgid "%d%% complete"
 msgstr ""
 
 #. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lesson(s), lowercase, already singular or plural to match the total.
-#: src/Frontend/PlayerView.php:442
+#: src/Frontend/PlayerView.php:445
 #, php-format
 msgid "%1$d of %2$d %3$s complete"
 msgid_plural "%1$d of %2$d %3$s complete"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/PlayerView.php:469
-#: src/Frontend/PlayerView.php:1085
+#: src/Frontend/PlayerView.php:472
+#: src/Frontend/PlayerView.php:1088
 msgid "Course lessons"
 msgstr ""
 
 #. translators: %s: the studio's word for a course, lowercase.
-#: src/Frontend/PlayerView.php:609
+#: src/Frontend/PlayerView.php:612
 #, php-format
 msgid "You teach this %s, so nothing here is tracked as progress for you."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:648
+#: src/Frontend/PlayerView.php:651
 msgid "Session recording"
 msgstr ""
 
 #. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
-#: src/Frontend/PlayerView.php:654
+#: src/Frontend/PlayerView.php:657
 #, php-format
 msgid "This recording is available to %1$s %2$s who attended the live session."
 msgstr ""
 
 #. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
-#: src/Frontend/PlayerView.php:655
+#: src/Frontend/PlayerView.php:658
 msgid "The recording for this session is not yet available."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:767
+#: src/Frontend/PlayerView.php:770
 msgid "Mark as watched"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:768
+#: src/Frontend/PlayerView.php:771
 msgid "Mark complete"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:796
+#: src/Frontend/PlayerView.php:799
 #: src/REST/ProgressController.php:252
 msgid "Watch to the end to mark this complete."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:804
+#: src/Frontend/PlayerView.php:807
 msgid "Finish the activity above to mark this complete."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:822
+#: src/Frontend/PlayerView.php:825
 #, php-format
 msgid "Finished this %s?"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:824
+#: src/Frontend/PlayerView.php:827
 msgid "Mark it complete to save your progress."
 msgstr ""
 
 #. translators: 1: steps ticked off, 2: steps in the lesson (videos and audio).
 #. translators: 1: steps ticked off, 2: steps in the lesson.
-#: src/Frontend/PlayerView.php:874
-#: src/Frontend/PlayerView.php:887
+#: src/Frontend/PlayerView.php:877
+#: src/Frontend/PlayerView.php:890
 #, php-format
 msgid "%1$d of %2$d done"
 msgid_plural "%1$d of %2$d done"
@@ -2061,91 +2061,97 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: videos ticked off, 2: videos in the lesson.
-#: src/Frontend/PlayerView.php:878
+#: src/Frontend/PlayerView.php:881
 #, php-format
 msgid "%1$d of %2$d video done"
 msgid_plural "%1$d of %2$d videos done"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/PlayerView.php:942
+#: src/Frontend/PlayerView.php:945
 msgid "Lesson navigation"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:945
+#: src/Frontend/PlayerView.php:948
 msgid "Previous"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:950
+#: src/Frontend/PlayerView.php:953
 msgid "Next"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:979
+#: src/Frontend/PlayerView.php:982
 msgid "Free preview"
 msgstr ""
 
 #. translators: 1: the studio's word for a lesson, 2: its word for a course (both lowercase).
-#: src/Frontend/PlayerView.php:1031
+#: src/Frontend/PlayerView.php:1034
 #, php-format
 msgid "Enroll to unlock every %1$s in this %2$s."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1043
+#: src/Frontend/PlayerView.php:1046
 msgid "Enroll now"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1061
+#: src/Frontend/PlayerView.php:1064
 msgid "Application received — we'll email you once it has been reviewed."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1066
+#: src/Frontend/PlayerView.php:1069
 msgid "Enrollment is currently closed."
 msgstr ""
 
 #. translators: %s: the studio's word for a course, lowercase.
-#: src/Frontend/PlayerView.php:1070
+#: src/Frontend/PlayerView.php:1073
 #, php-format
 msgid "This %s requires an application before you can enroll."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1072
+#: src/Frontend/PlayerView.php:1075
 msgid "Apply now"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1099
+#: src/Frontend/PlayerView.php:1102
 msgid "Preview"
 msgstr ""
 
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:1185
+#, php-format
+msgid "This %s is not available yet."
+msgstr ""
+
 #. translators: 1: the studio's word for a lesson, 2: its word for a module (both lowercase).
-#: src/Frontend/PlayerView.php:1181
+#: src/Frontend/PlayerView.php:1190
 #, php-format
 msgid "This %1$s unlocks once you complete the earlier %2$s."
 msgstr ""
 
 #. translators: 1: the studio's word for a lesson (lowercase), 2: the date it becomes available.
-#: src/Frontend/PlayerView.php:1187
+#: src/Frontend/PlayerView.php:1196
 #, php-format
 msgid "This %1$s unlocks on %2$s."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:1194
+#: src/Frontend/PlayerView.php:1203
 #, php-format
 msgid "This %s unlocks after you attend the live session."
 msgstr ""
 
 #. translators: %s: the date the lesson becomes available.
-#: src/Frontend/PlayerView.php:1205
+#: src/Frontend/PlayerView.php:1214
 #, php-format
 msgid "Unlocks %s"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1208
+#: src/Frontend/PlayerView.php:1217
 msgid "Locked"
 msgstr ""
 
 #. translators: %d: estimated lesson duration in minutes.
-#: src/Frontend/PlayerView.php:1228
+#: src/Frontend/PlayerView.php:1237
 #, php-format
 msgid "%d min"
 msgid_plural "%d min"

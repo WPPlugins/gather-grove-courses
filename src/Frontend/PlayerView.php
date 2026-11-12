@@ -262,9 +262,12 @@ final class PlayerView {
 		if ( 'resources' === $view ) {
 			$main = $this->render_resources( $course_id, $this->library->for_course( $course_id, $outline, $availability ) );
 		} else {
+			// A lesson opened by UUID that the course map doesn't hold (its
+			// module is drafted, so gate_rows() leaves it out) asks the gate
+			// directly instead of falling through to "unlocked".
 			$main = null === $current
 				? '<p class="gg-courses-lesson__empty">' . esc_html( sprintf( /* translators: 1: the studio's word for a course, 2: its word for lessons (both lowercase). */ __( 'This %1$s has no %2$s yet.', 'gather-grove-courses' ), Wording::lower( 'course' ), Wording::lower( 'lesson', true ) ) ) . '</p>'
-				: $this->render_lesson( $course_id, $member_id, $current, $ordered, isset( $completed[ $current['id'] ] ), $is_default, $availability[ (int) $current['id'] ] ?? null );
+				: $this->render_lesson( $course_id, $member_id, $current, $ordered, isset( $completed[ $current['id'] ] ), $is_default, $availability[ (int) $current['id'] ] ?? $this->gate->evaluate( $member_id, (int) $current['id'] ) );
 		}
 
 		return $this->wrapper_open( $course_id )
@@ -1172,10 +1175,16 @@ final class PlayerView {
 	}
 
 	/**
-	 * Human sentence for why a lesson is locked: a module prerequisite, a dated
-	 * drip release, or attendance-relative drip (no fixed date).
+	 * Human sentence for why a lesson is locked: its module is drafted, a module
+	 * prerequisite, a dated drip release, or attendance-relative drip (no fixed
+	 * date).
 	 */
 	private function lock_message( Availability $availability ): string {
+		if ( 'unpublished' === $availability->reason ) {
+			/* translators: %s: the studio's word for a lesson, lowercase. */
+			return sprintf( __( 'This %s is not available yet.', 'gather-grove-courses' ), Wording::lower( 'lesson' ) );
+		}
+
 		if ( 'prereq' === $availability->reason ) {
 			/* translators: 1: the studio's word for a lesson, 2: its word for a module (both lowercase). */
 			return sprintf( __( 'This %1$s unlocks once you complete the earlier %2$s.', 'gather-grove-courses' ), Wording::lower( 'lesson' ), Wording::lower( 'module' ) );

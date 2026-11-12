@@ -76,18 +76,48 @@ final class LessonGate {
 	/**
 	 * Availability of a single lesson for a Member. Resolves the lesson's course
 	 * and delegates to {@see self::evaluate_course()} (one course-scoped batch),
-	 * keeping a single code path. A lesson the gate doesn't track (unpublished /
-	 * absent) is reported unlocked — publish state is not the gate's concern.
+	 * keeping a single code path. A lesson the gate doesn't track because it is
+	 * itself unpublished, or absent, is reported unlocked — the lesson's own
+	 * publish state is not the gate's concern.
+	 *
+	 * 🚨 **A published lesson in a drafted module is locked** (reason
+	 * `unpublished`). {@see LessonRepository::gate_rows()} leaves a drafted
+	 * module out, so the course map has no entry for its lessons — and the old
+	 * "untracked ⇒ unlocked" fallback handed a member who had the lesson's URL
+	 * or UUID the whole lesson, with drip and prerequisites never consulted
+	 * (the player opens any published lesson by UUID; the REST completion,
+	 * watch-state, step-check and quiz paths all ask this method). The manager
+	 * / teaching bypass still opens it, so the builder and the author preview
+	 * are unchanged. Not run through {@see self::UNLOCK_FILTER}: publishing a
+	 * module is the studio's switch, not an availability rule to override.
 	 */
 	public function evaluate( int $member_id, int $lesson_id ): Availability {
-		$lesson = $this->lessons->find_handshake_fields( $lesson_id );
+		$lesson = $this->lessons->find_any_status( $lesson_id );
 		if ( null === $lesson ) {
 			return Availability::unlocked();
 		}
 
-		$map = $this->evaluate_course( $member_id, (int) $lesson['course_id'] );
+		$course_id = $lesson['course_id'];
+		$map       = $this->evaluate_course( $member_id, $course_id );
+		if ( isset( $map[ $lesson_id ] ) ) {
+			return $map[ $lesson_id ];
+		}
 
-		return $map[ $lesson_id ] ?? Availability::unlocked();
+		// Untracked yet published: its module is drafted (see gate_rows()).
+		if ( 'published' === $lesson['status'] && ! $this->sees_all( $member_id, $course_id ) ) {
+			return Availability::locked( 'unpublished' );
+		}
+
+		return Availability::unlocked();
+	}
+
+	/**
+	 * Whether the viewer bypasses the gate (every lesson unlocked): a course
+	 * manager by default, through {@see self::BYPASS_FILTER} (teaching access
+	 * widens it; the drip and author "member view" previews switch it off).
+	 */
+	private function sees_all( int $member_id, int $course_id ): bool {
+		return (bool) apply_filters( self::BYPASS_FILTER, current_user_can( self::MANAGE_CAP ), $member_id, $course_id );
 	}
 
 	/**
@@ -105,7 +135,7 @@ final class LessonGate {
 
 		// Any course manager sees the unlocked course — but the drip preview
 		// suppresses this (BYPASS_FILTER → false) so it can render a member's view.
-		$sees_all = (bool) apply_filters( self::BYPASS_FILTER, current_user_can( self::MANAGE_CAP ), $member_id, $course_id );
+		$sees_all = $this->sees_all( $member_id, $course_id );
 
 		$completed   = $this->progress->completed_lesson_map( $member_id, $course_id );
 		$prereq_map  = $this->modules->prerequisite_map( $course_id );
