@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.52.1
+Stable tag: 1.53.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,11 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.53.0 =
+* Security: files used in lessons (videos, audio, PDFs) no longer show up in WordPress's public media list or on their attachment pages for visitors and members. People who manage media or courses still see them, and members still play them in the lesson as before.
+* Security: a free-preview lesson in a module set back to draft no longer opens for visitors from a saved link.
+* Security: a reflection can't be saved on a lesson that isn't open yet (not released, prerequisite not met, or in a drafted module).
 
 = 1.52.1 =
 * Fixed: lessons in a module you have set back to draft stay closed. Before, a member could still open one from a saved link.

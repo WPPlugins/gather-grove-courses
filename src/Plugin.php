@@ -824,7 +824,8 @@ final class Plugin {
 					$c->get( 'lessons.repository' ),
 					$c->get( 'discussion.bridge' ),
 					$c->get( 'enrollment.access_policy' ),
-					$c->get( 'support.member_context' )
+					$c->get( 'support.member_context' ),
+					$c->get( 'gating.lesson_gate' )
 				)
 		);
 
@@ -1001,6 +1002,11 @@ final class Plugin {
 				=> new Lessons\MediaUsage( $c->get( 'lessons.repository' ) )
 		);
 		$this->set(
+			'lessons.media_privacy',
+			static fn ( self $c ): Lessons\LessonMediaPrivacy
+				=> new Lessons\LessonMediaPrivacy( $c->get( 'lessons.repository' ) )
+		);
+		$this->set(
 			'admin.media_usage_notice',
 			static fn ( self $c ): Admin\MediaUsageNotice
 				=> new Admin\MediaUsageNotice( $c->get( 'lessons.media_usage' ) )
@@ -1175,6 +1181,11 @@ final class Plugin {
 		// must register Courses even during the REST request that lazy-loads the
 		// dashboard panel (where is_admin() is false). Inert when no shell.
 		$this->get( 'admin.modular' )->boot();
+
+		// Lesson files stay out of /wp/v2/media and attachment pages for
+		// everyone who can't manage media or courses (security audit M6).
+		// Every request: the REST route and the attachment page are not admin.
+		$this->get( 'lessons.media_privacy' )->register_hooks();
 
 		// The standalone path only wires admin-context surfaces, so it's gated on
 		// is_admin() to keep boot lean in REST / cron / front-end requests.

@@ -958,6 +958,23 @@ final class PlayerView {
 	}
 
 	/**
+	 * Whether the outline (published modules only) lists this lesson.
+	 *
+	 * @param list<array<string, mixed>> $outline Course outline.
+	 */
+	private static function outline_has( array $outline, int $lesson_id ): bool {
+		foreach ( $outline as $module ) {
+			foreach ( (array) ( $module['lessons'] ?? array() ) as $lesson ) {
+				if ( (int) ( $lesson['id'] ?? 0 ) === $lesson_id ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * The not-enrolled, locked view: description + enroll CTA + a preview-aware
 	 * outline. A previewable, currently-selected lesson still renders its body.
 	 *
@@ -965,7 +982,13 @@ final class PlayerView {
 	 * @param array<string, mixed>|null  $current
 	 */
 	private function render_locked( int $course_id, int $member_id, string $original_content, array $outline, ?array $current ): string {
-		$preview_open = null !== $current && 1 === (int) $current['is_preview'];
+		// Only a preview lesson the course's outline shows: the outline leaves
+		// out drafted modules, and a lesson looked up by its uuid was checked
+		// against the lesson's own status alone (security audit 2026-11-19,
+		// L-S2; 1.52.1 closed the enrolled path).
+		$preview_open = null !== $current
+			&& 1 === (int) $current['is_preview']
+			&& self::outline_has( $outline, (int) $current['id'] );
 
 		$html  = $this->wrapper_open( $course_id, 'gg-courses-player--locked' );
 		$html .= '<section class="gg-courses-player__main">';

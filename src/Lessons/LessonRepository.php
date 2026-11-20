@@ -392,6 +392,18 @@ final class LessonRepository {
 	}
 
 	/**
+	 * Changes whenever any lesson is added, removed or edited: the cache key
+	 * for things derived from every lesson's content ({@see LessonMediaPrivacy}).
+	 */
+	public function content_stamp(): string {
+		$wpdb = $this->wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Repository read; table from a constructor-set property.
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT COUNT(*) AS n, MAX(updated_at) AS t, MAX(id) AS m FROM %i', $this->table ), ARRAY_A );
+
+		return is_array( $row ) ? (string) $row['n'] . '|' . (string) $row['t'] . '|' . (string) $row['m'] : '';
+	}
+
+	/**
 	 * Every lesson with a body, across all courses and statuses — the rows
 	 * {@see MediaUsage} scans to answer "which lessons use this file?".
 	 *

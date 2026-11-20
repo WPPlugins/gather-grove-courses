@@ -16,6 +16,7 @@ use GatherGrove\Courses\Discussion\DiscussionPresenter;
 use GatherGrove\Courses\Discussion\DiscussionSettings;
 use GatherGrove\Courses\Discussion\ReflectionRepository;
 use GatherGrove\Courses\Enrollment\AccessPolicy;
+use GatherGrove\Courses\Gating\LessonGate;
 use GatherGrove\Courses\Lessons\LessonRepository;
 use GatherGrove\Courses\Support\MemberContext;
 use WP_Error;
@@ -51,7 +52,8 @@ final class ReflectionsController {
 		private readonly LessonRepository $lessons,
 		private readonly CommunityBridge $bridge,
 		private readonly AccessPolicy $access,
-		private readonly MemberContext $member_context
+		private readonly MemberContext $member_context,
+		private readonly ?LessonGate $gate = null
 	) {
 		$this->auth   = Auth::for( 'gg_courses' );
 		$this->errors = Errors::for( 'gg_courses' );
@@ -123,6 +125,15 @@ final class ReflectionsController {
 		}
 		if ( ! $this->access->can_complete( $member_id, $course_id ) ) {
 			return $this->errors->forbidden( __( 'You are not enrolled in this course.', 'gather-grove-courses' ) );
+		}
+
+		// The lesson must be open to this member, as for completion: a drip
+		// step not yet released, a prerequisite not met or a drafted module
+		// keeps it closed (security audit 2026-11-19, L-S3). Without this a
+		// member could post — and share to their cohort — a reflection on a
+		// lesson nobody has been given yet.
+		if ( null !== $this->gate && ! $this->gate->evaluate( $member_id, $lesson_id )->unlocked ) {
+			return $this->errors->forbidden( __( 'This lesson isn\'t open yet.', 'gather-grove-courses' ) );
 		}
 
 		$content = trim( wp_kses_post( (string) $request->get_param( 'content' ) ) );
