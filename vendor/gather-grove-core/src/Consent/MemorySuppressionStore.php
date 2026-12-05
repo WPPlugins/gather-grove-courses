@@ -62,4 +62,9 @@ final class MemorySuppressionStore implements SuppressionStore {
 		sort( $out );
 		return $out;
 	}
+
+	public function source( string $hash, string $channel, string $reason ): ?string {
+		$key = $hash . '|' . $channel . '|' . $reason;
+		return isset( $this->rows[ $key ] ) ? (string) $this->rows[ $key ]['source'] : null;
+	}
 }

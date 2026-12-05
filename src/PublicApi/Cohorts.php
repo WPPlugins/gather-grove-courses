@@ -24,6 +24,8 @@ use GatherGrove\Courses\Plugin;
  * - **Communities** Slice 6 reads the spawn-time roster snapshot when it
  *   provisions a cohort Space on `gather_grove/cohort_created`, then keeps
  *   membership current off `gather_grove/courses/enrollment_created`.
+ * - **Communities** also shows a cohort's shared progress in its room
+ *   ({@see self::progress()}).
  * - **Pulse** reads a Member's cohorts for the `cohort.starts_on` /
  *   `cohort.ends_on` sequence anchors and the cohort-as-pipeline view.
  *
@@ -100,5 +102,27 @@ final class Cohorts {
 		$enrollments = $plugin->get( 'enrollments.repository' );
 
 		return $enrollments->active_member_ids_for_cohort( $cohort_id );
+	}
+
+	/**
+	 * A cohort's shared progress: the module it is on and the share of that
+	 * module's lessons its active members have finished, as one figure for
+	 * the group (never per person). Communities shows it in the cohort's room.
+	 *
+	 * @param int $cohort_id The `wp_gg_courses_cohorts.id`.
+	 * @return array{course_id: int, module_id: int, module_title: string, percent: int, finished: bool}|null
+	 *         Null when there is nothing to show, or this build does not offer it.
+	 */
+	public static function progress( int $cohort_id ): ?array {
+		if ( $cohort_id <= 0 ) {
+			return null;
+		}
+
+		$plugin = Plugin::instance();
+		if ( ! $plugin->has( 'cohorts.progress' ) ) {
+			return null;
+		}
+
+		return $plugin->get( 'cohorts.progress' )->for_cohort( $cohort_id );
 	}
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Gating;
 
+use GatherGrove\Courses\Enrollment\EnrollmentRepository;
 use GatherGrove\Courses\PostTypes\CoursePostType;
 use GatherGrove\Courses\Support\EnrollCtaSlot;
 use GatherGrove\Courses\Support\MemberContext;
@@ -102,7 +103,10 @@ final class ApplicationGate {
 	 */
 	public const SOURCE_APPLICATION = 'application';
 
-	public function __construct( private readonly MemberContext $members ) {}
+	public function __construct(
+		private readonly MemberContext $members,
+		private readonly EnrollmentRepository $enrollments
+	) {}
 
 	/**
 	 * Subscribe the gate + the next-step-URL answer. Both hooks are inert
@@ -267,8 +271,9 @@ final class ApplicationGate {
 	 * {@see filter_can_enroll()}, applied at Booking's course-checkout rail so
 	 * a direct checkout URL is not a bypass of the Apply CTA. Booking hands us
 	 * the WP user id; the Member resolves through the `resolve_member_id` seam
-	 * (a user with no Member record can never be approved). Never grants —
-	 * only narrows. Cohort-level-only gating stays advisory here, matching
+	 * (a user with no Member record can never be approved). A member with an
+	 * active enrollment in the course passes without an application. Never
+	 * grants — only narrows. Cohort-level-only gating stays advisory here, matching
 	 * the CAN_ENROLL seam (the checkout request carries no cohort).
 	 *
 	 * @param bool $allowed    Verdict so far.
@@ -281,11 +286,19 @@ final class ApplicationGate {
 			return $allowed;
 		}
 
+		$member_id = $this->members->member_id_for_user( $user_id );
+
+		// Someone already in the course has nothing left to apply for: the
+		// gate is about getting in. A balance or add-on package that grants
+		// the same course must stay buyable for a student staff enrolled by
+		// hand, who has no application on file (chakrabreathing, 2026-12).
+		if ( $member_id > 0 && $this->enrollments->has_active( $member_id, $course_id ) ) {
+			return $allowed;
+		}
+
 		if ( ! $this->forms_active() ) {
 			return self::FALLBACK_OPEN === $this->fallback( $course_id ) ? $allowed : false;
 		}
-
-		$member_id = $this->members->member_id_for_user( $user_id );
 
 		return 'approved' === $this->state( $member_id, $course_id ) ? $allowed : false;
 	}

@@ -48,4 +48,15 @@ interface SuppressionStore {
 	 * @return array<int, string>
 	 */
 	public function reasons( string $hash, string $channel ): array;
+
+	/**
+	 * The source kept with one row, or null when there is no such row.
+	 *
+	 * @since core#245 (for {@see Suppressions::lift_operator_rows()}).
+	 *
+	 * @param string $hash    sha256 of the normalized address.
+	 * @param string $channel A `Consent::CHANNEL_*` constant.
+	 * @param string $reason  A `Suppressions::REASON_*` constant.
+	 */
+	public function source( string $hash, string $channel, string $reason ): ?string;
 }

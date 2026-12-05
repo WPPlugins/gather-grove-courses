@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace GatherGrove\Courses\Frontend;
 
+use GatherGrove\Courses\Bridge\LiveSessionJoin;
 use GatherGrove\Courses\Bridge\RecordingResolver;
 use GatherGrove\Courses\Enrollment\AccessPolicy;
 use GatherGrove\Courses\Enrollment\OpenEnrollment;
@@ -82,6 +83,7 @@ final class PlayerView {
 		private readonly StepProgress $steps,
 		private readonly StepCheckRepository $step_checks,
 		private readonly ?LessonThumbnails $thumbnails = null,
+		private readonly ?LiveSessionJoin $live_join = null,
 	) {}
 
 	/**
@@ -591,6 +593,11 @@ final class PlayerView {
 		// (§3.1), not a self-mark. On-demand lessons always allow a manual mark.
 		$can_self_complete = true;
 		if ( 1 === (int) $lesson['live_session_required'] ) {
+			// The session's time and, for a booked member, its Join button. A
+			// teacher hosts from Booking's instructor dashboard, not from here.
+			if ( ! $teaching_only ) {
+				$html .= $this->render_live_panel( (int) $lesson['id'], $member_id );
+			}
 			$recording         = $this->recordings->recording_state( (int) $lesson['id'], $member_id, (string) $lesson['recording_policy'] );
 			$html             .= $this->render_recording_panel( $recording );
 			$can_self_complete = 'available' === $recording['state'];
@@ -645,6 +652,60 @@ final class PlayerView {
 	 *
 	 * @param array{state:string, session_id:int, url:string} $recording
 	 */
+	/**
+	 * The live session for this lesson: when it is, and a Join button for a
+	 * member booked on an online one. Empty when no session is ahead.
+	 *
+	 * @param int $lesson_id The lesson.
+	 * @param int $member_id The viewing Member.
+	 */
+	private function render_live_panel( int $lesson_id, int $member_id ): string {
+		if ( null === $this->live_join ) {
+			return '';
+		}
+
+		$live = $this->live_join->join_state( $lesson_id, $this->member_context->wp_user_id_for_member( $member_id ), time() );
+
+		return self::live_panel_html( $live, $lesson_id );
+	}
+
+	/**
+	 * Markup for a join state (pure, so it is unit-testable).
+	 *
+	 * @param array{state:string, session_id:int, url:string, starts_at:int, ends_at:int, location_id:int} $live The join state.
+	 * @param int                                                                                          $lesson_id The lesson (for the data attribute).
+	 */
+	public static function live_panel_html( array $live, int $lesson_id ): string {
+		if ( LiveSessionJoin::STATE_NONE === $live['state'] || $live['starts_at'] <= 0 ) {
+			return '';
+		}
+
+		$when = Dates::format_utc( gmdate( 'Y-m-d H:i:s', $live['starts_at'] ), true );
+		if ( $live['ends_at'] > $live['starts_at'] ) {
+			$when .= ' – ' . (string) wp_date( (string) get_option( 'time_format', 'g:i a' ), $live['ends_at'] );
+		}
+
+		$html  = '<section class="gg-courses-lesson__live gg-courses-lesson__live--' . esc_attr( $live['state'] ) . '" data-gg-live-session="' . esc_attr( (string) $live['session_id'] ) . '" data-gg-lesson-live="' . esc_attr( (string) $lesson_id ) . '">';
+		$html .= '<h2 class="gg-courses-lesson__live-title">' . esc_html__( 'Live session', 'gather-grove-courses' ) . '</h2>';
+		$html .= '<p class="gg-courses-lesson__live-when">' . esc_html( $when ) . '</p>';
+
+		if ( LiveSessionJoin::STATE_JOIN === $live['state'] ) {
+			$html .= '<p class="gg-courses-lesson__live-action"><a class="gg-courses-button gg-courses-lesson__live-join" href="' . esc_url( $live['url'] ) . '" target="_blank" rel="noopener noreferrer">'
+				. esc_html(
+					sprintf(
+						/* translators: %s: the studio's word for a lesson, lowercase. */
+						__( 'Join live %s', 'gather-grove-courses' ),
+						Wording::lower( 'lesson' )
+					)
+				)
+				. '</a></p>';
+		} elseif ( LiveSessionJoin::STATE_NOT_BOOKED === $live['state'] ) {
+			$html .= '<p class="gg-courses-lesson__live-note">' . esc_html__( 'Book your place in this session and the join link appears here.', 'gather-grove-courses' ) . '</p>';
+		}
+
+		return $html . '</section>';
+	}
+
 	private function render_recording_panel( array $recording ): string {
 		if ( 'available' === $recording['state'] ) {
 			return '<section class="gg-courses-lesson__recording">'
@@ -1033,6 +1094,20 @@ final class PlayerView {
 		// is approved, the Apply state replaces the buy CTA. Null = normal CTA.
 		// Open enrollment is the studio's explicit choice and bypasses the
 		// application step (OpenEnrollment's docblock).
+		/**
+		 * Replaces the locked view's call to action when a gate has its own
+		 * story to tell ('' = the usual one). Answered by the community-level
+		 * gate in the full build.
+		 *
+		 * @param string $html      Markup ('' = none).
+		 * @param int    $course_id The course.
+		 * @param int    $member_id The viewing Member (0 = anonymous).
+		 */
+		$gate_html = (string) apply_filters( 'gather_grove/courses/locked_cta_html', '', $course_id, $member_id );
+		if ( '' !== $gate_html ) {
+			return wp_kses_post( $gate_html );
+		}
+
 		$application = OpenEnrollment::is_open( $course_id ) ? null : $this->applications->cta( $course_id, $member_id );
 		if ( null !== $application ) {
 			return $this->render_application_cta( $application );

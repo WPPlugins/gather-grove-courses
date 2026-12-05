@@ -494,6 +494,16 @@ final class Plugin {
 			}
 		);
 
+		// Live lesson → its session's time and join link (the "Join live
+		// lesson" button). Reads Booking's tables, like the recording resolver.
+		$this->set(
+			'bridge.live_session_join',
+			static function (): Bridge\LiveSessionJoin {
+				global $wpdb;
+				return new Bridge\LiveSessionJoin( $wpdb );
+			}
+		);
+
 		// Current-Member resolution seam — maps the logged-in WP user to a
 		// wp_gg_members.id via a filter, default identity (no Booking coupling).
 		$this->set(
@@ -578,7 +588,7 @@ final class Plugin {
 		$this->set(
 			'gating.application_gate',
 			static fn ( self $c ): Gating\ApplicationGate
-				=> new Gating\ApplicationGate( $c->get( 'support.member_context' ) )
+				=> new Gating\ApplicationGate( $c->get( 'support.member_context' ), $c->get( 'enrollments.repository' ) )
 		);
 		$this->set(
 			'bridge.forms_context_bridge',
@@ -647,6 +657,7 @@ final class Plugin {
 					$c->get( 'progress.steps' ),
 					$c->get( 'progress.step_checks' ),
 					thumbnails: $c->get( 'lessons.thumbnails' ),
+					live_join: $c->get( 'bridge.live_session_join' ),
 				)
 		);
 		// Author preview — grants view access to a manager holding a signed,

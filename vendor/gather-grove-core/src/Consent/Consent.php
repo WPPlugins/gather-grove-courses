@@ -143,6 +143,7 @@ final class Consent {
 	public static function register_hooks(): void {
 		Suppressions::register_hooks();
 		Reconfirm::register_hooks();
+		SuppressionsCommand::register();
 	}
 
 	/**
@@ -263,15 +264,35 @@ final class Consent {
 	 * @param string $channel   A `CHANNEL_*` constant.
 	 * @param string $purpose   A `PURPOSE_*` constant.
 	 * @param string $source    Where the withdrawal came from.
+	 * @param bool   $person_said_no core#245. True (default) when the withdrawal
+	 *                          is the person's own act — an unsubscribe link,
+	 *                          their My Account switch, staff recording what
+	 *                          they asked for. Their address goes on the
+	 *                          suppression list ({@see Suppressions}) and stays
+	 *                          there until they confirm a later "yes"
+	 *                          ({@see Reconfirm}). **Pass false for an
+	 *                          operator's assertion** — an import, a sheet:
+	 *                          nobody asked the person, so
+	 *                          the account's marketing record says withdrawn
+	 *                          (the permissive default stays off) but the
+	 *                          address is not filed as unsubscribed. Their own
+	 *                          later "yes" then simply takes effect. Mirrors
+	 *                          `grant()`'s `$person_said_yes`.
 	 */
-	public static function withdraw( int $member_id, string $channel, string $purpose, string $source = '' ): bool {
+	public static function withdraw( int $member_id, string $channel, string $purpose, string $source = '', bool $person_said_no = true ): bool {
 		$from = self::effective( $member_id, $channel, $purpose );
 
 		if ( ! self::write( $member_id, $channel, $purpose, self::STATUS_WITHDRAWN, $source ) ) {
 			return false;
 		}
 
-		self::suppress_member( $member_id, $channel, $purpose, $source );
+		// 🚨 Only the person's own "no" files their address as unsubscribed
+		// (core#245). An operator's import used to land here too, and the row it
+		// wrote outranked the person's own later opt-in: may_send() stayed false
+		// and a recorded "yes" sent a Reconfirm email nobody expected.
+		if ( $person_said_no ) {
+			self::suppress_member( $member_id, $channel, $purpose, $source );
+		}
 
 		// Withdrawing under a global stop changes nothing a sender sees: the
 		// effective status stays `opted_out`, and no event fires.
@@ -764,7 +785,9 @@ final class Consent {
 	private static function clean_source( string $source ): string {
 		$source = trim( $source );
 
-		return '' === $source ? 'unspecified' : substr( $source, 0, 191 );
+		// Never through the middle of a character: a half one makes the meta
+		// write fail, and the decision would not be recorded at all.
+		return '' === $source ? 'unspecified' : Suppressions::cut_source( $source, 191 );
 	}
 
 	/**

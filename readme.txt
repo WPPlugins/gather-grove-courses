@@ -4,7 +4,7 @@ Tags: lms, online courses, e-learning, lessons, elementor
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.53.0
+Stable tag: 1.57.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,21 @@ Microsoft privacy statement: https://privacy.microsoft.com/privacystatement
 6. What a visitor sees on an open-enrollment course: the outline with locked lessons and an Enroll now button.
 
 == Changelog ==
+
+= 1.57.1 =
+* Fixed: a student who is already in a course that needs an application can now buy another package for the same course (a balance payment, for example). Before, they were turned away for having no application on file.
+
+= 1.57.0 =
+* For developers: other Gather Grove plugins can now ask how far a cohort has got through its course, as one figure for the whole group.
+
+= 1.56.0 =
+* Developers: new `gather_grove/courses/self_enroll_allowed` filter (final say on self-enrolling in an open course) and `gather_grove/courses/locked_cta_html` filter (replace the locked course page's call to action).
+
+= 1.55.0 =
+* New: a live lesson now shows its session's date and time, and a member booked on an online session gets a Join live lesson button inside the lesson, until the session ends. Before, the join link was only in emails and on the account page.
+
+= 1.54.0 =
+* Improved: updated the shared Gather Grove library that all the Gather Grove plugins use.
 
 = 1.53.0 =
 * Security: files used in lessons (videos, audio, PDFs) no longer show up in WordPress's public media list or on their attachment pages for visitors and members. People who manage media or courses still see them, and members still play them in the lesson as before.

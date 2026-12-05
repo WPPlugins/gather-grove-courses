@@ -1401,3 +1401,27 @@
 		gap: var(--gg-space-1);
 	}
 }
+
+/* Live lesson: the session's time and, for a booked member, the Join button
+   (Bridge\LiveSessionJoin). A card like Materials, so it reads as its own
+   thing above the recording and the finish bar. */
+.gg-courses-lesson__live:not(#gg-courses-armor) {
+	padding: var(--gg-space-4, 1rem) var(--gg-space-5, 1.25rem);
+	border: 1px solid var(--gg-color-border, #e2ddd5);
+	border-radius: var(--gg-radius-md, 8px);
+	background: var(--gg-color-surface, #fff);
+}
+
+.gg-courses-lesson__live-title:not(#gg-courses-armor) {
+	margin: 0 0 var(--gg-space-1, 0.25rem);
+	font-size: var(--gg-font-size-lg, 1.125rem);
+}
+
+.gg-courses-lesson__live-when:not(#gg-courses-armor),
+.gg-courses-lesson__live-note:not(#gg-courses-armor) {
+	margin: 0;
+}
+
+.gg-courses-lesson__live-action:not(#gg-courses-armor) {
+	margin: var(--gg-space-3, 0.75rem) 0 0;
+}

@@ -121,7 +121,7 @@ final class DbSuppressionStore implements SuppressionStore {
 				$hash,
 				substr( $channel, 0, 16 ),
 				substr( $reason, 0, 20 ),
-				substr( $source, 0, 64 ),
+				Suppressions::cut_source( $source, Suppressions::SOURCE_MAX ),
 				gmdate( 'Y-m-d H:i:s' )
 			)
 		);
@@ -167,6 +167,25 @@ final class DbSuppressionStore implements SuppressionStore {
 			)
 		);
 		return is_array( $rows ) ? array_values( array_map( 'strval', $rows ) ) : array();
+	}
+
+	public function source( string $hash, string $channel, string $reason ): ?string {
+		if ( ! $this->table_exists() ) {
+			return null;
+		}
+
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$source = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT source FROM %i WHERE address_hash = %s AND channel = %s AND reason = %s',
+				self::table(),
+				$hash,
+				$channel,
+				$reason
+			)
+		);
+		return null === $source ? null : (string) $source;
 	}
 
 	/**

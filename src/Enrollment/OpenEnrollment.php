@@ -107,6 +107,23 @@ final class OpenEnrollment {
 	}
 
 	/**
+	 * Final say on self-enrolling in an open course, beyond prerequisites.
+	 * Open enrollment deliberately skips the application step, so it does not
+	 * ask `can_enroll`; a gate that must hold here too (the community-level
+	 * gate in the full build) answers this instead.
+	 */
+	public static function allowed( int $member_id, int $course_id ): bool {
+		/**
+		 * May this Member enroll themselves in this open course?
+		 *
+		 * @param bool $allowed   True unless a gate says no.
+		 * @param int  $member_id The Member.
+		 * @param int  $course_id The course.
+		 */
+		return (bool) apply_filters( 'gather_grove/courses/self_enroll_allowed', true, $member_id, $course_id );
+	}
+
+	/**
 	 * `gather_grove/courses/enroll_url` subscriber.
 	 *
 	 * @param string $url       URL so far.
@@ -125,6 +142,9 @@ final class OpenEnrollment {
 
 		if ( (int) $member_id > 0 && array() !== $this->eligibility->unmet_prerequisites( (int) $member_id, $course_id ) ) {
 			return ''; // Prerequisites first: no button until they are done.
+		}
+		if ( ! self::allowed( (int) $member_id, $course_id ) ) {
+			return '';
 		}
 
 		return self::self_enroll_url( $course_id );
@@ -199,7 +219,7 @@ final class OpenEnrollment {
 			return EnrollmentService::EXISTING;
 		}
 
-		if ( array() !== $this->eligibility->unmet_prerequisites( $member_id, $course_id ) ) {
+		if ( array() !== $this->eligibility->unmet_prerequisites( $member_id, $course_id ) || ! self::allowed( $member_id, $course_id ) ) {
 			return 'invalid';
 		}
 

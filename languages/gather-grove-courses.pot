@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gather Grove Courses 1.53.0\n"
+"Project-Id-Version: Gather Grove Courses 1.57.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gather-grove-courses\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T01:06:05+00:00\n"
+"POT-Creation-Date: 2026-12-05T19:03:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gather-grove-courses\n"
@@ -624,7 +624,7 @@ msgid "Shown as a \"~N min\" badge next to the lesson in the player. Leave blank
 msgstr ""
 
 #: src/Admin/CourseBuilderPage.php:539
-#: src/Frontend/PlayerView.php:331
+#: src/Frontend/PlayerView.php:333
 msgid "Resource Library"
 msgstr ""
 
@@ -760,194 +760,194 @@ msgstr ""
 msgid "Keep access"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:132
+#: src/Admin/CourseSettingsMetaBox.php:133
 msgid "Enrollment"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:136
-#: src/Admin/CourseSettingsMetaBox.php:328
+#: src/Admin/CourseSettingsMetaBox.php:137
+#: src/Admin/CourseSettingsMetaBox.php:329
 msgid "Open enrollment"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:138
-#: src/Admin/CourseSettingsMetaBox.php:202
-#: src/Admin/CourseSettingsMetaBox.php:236
+#: src/Admin/CourseSettingsMetaBox.php:139
+#: src/Admin/CourseSettingsMetaBox.php:203
+#: src/Admin/CourseSettingsMetaBox.php:237
 msgid "Off"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:139
+#: src/Admin/CourseSettingsMetaBox.php:140
 msgid "On — logged-in members can enroll themselves"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:143
+#: src/Admin/CourseSettingsMetaBox.php:144
 msgid "Adds an Enroll button to the course page. Visitors who are not logged in are asked to log in first. When this is on, the button enrolls for free even if the course is also sold or needs an application; course prerequisites still apply."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:160
+#: src/Admin/CourseSettingsMetaBox.php:161
 #: src/Admin/SettingsPage.php:273
 msgid "Typography"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:161
+#: src/Admin/CourseSettingsMetaBox.php:162
 msgid "Fonts for the lesson player. Pick an Elementor global font to match the rest of your site, or choose a face just for this course."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:163
+#: src/Admin/CourseSettingsMetaBox.php:164
 msgid "— Studio default —"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:167
+#: src/Admin/CourseSettingsMetaBox.php:168
 #: src/Admin/SettingsPage.php:354
 msgid "Heading font"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:173
+#: src/Admin/CourseSettingsMetaBox.php:174
 #: src/Admin/SettingsPage.php:355
 msgid "Body font"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:195
+#: src/Admin/CourseSettingsMetaBox.php:196
 #: src/Discussion/DiscussionPresenter.php:83
 msgid "Reflections & discussion"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:196
+#: src/Admin/CourseSettingsMetaBox.php:197
 msgid "Adds a note box under every lesson. Notes save privately (visible to the member and to you); members can also choose to share a note with their cohort, or — for members without a cohort — with the space chosen below."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:200
+#: src/Admin/CourseSettingsMetaBox.php:201
 #: src/Privacy/PersonalData.php:563
 msgid "Lesson reflections"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:203
+#: src/Admin/CourseSettingsMetaBox.php:204
 msgid "On"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:208
+#: src/Admin/CourseSettingsMetaBox.php:209
 msgid "— None (cohort members only) —"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:214
+#: src/Admin/CourseSettingsMetaBox.php:215
 msgid "Discussion space for members without a cohort"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:229
+#: src/Admin/CourseSettingsMetaBox.php:230
 msgid "Video check-offs"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:230
+#: src/Admin/CourseSettingsMetaBox.php:231
 msgid "In a lesson with several videos, members can tick each one off as they finish it. Their progress percentage moves with every tick, and ticking the last one completes the lesson."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:234
+#: src/Admin/CourseSettingsMetaBox.php:235
 msgid "Check off each video"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:237
+#: src/Admin/CourseSettingsMetaBox.php:238
 msgid "Each video"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:238
+#: src/Admin/CourseSettingsMetaBox.php:239
 msgid "Each video and audio"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:252
+#: src/Admin/CourseSettingsMetaBox.php:253
 msgid "Lesson list"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:253
+#: src/Admin/CourseSettingsMetaBox.php:254
 msgid "Show a picture beside each lesson in the course menu and the Curriculum widget. Each lesson uses its own image if it has one, otherwise its first video's poster. Best for shorter courses; long courses read better as the compact list."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:257
+#: src/Admin/CourseSettingsMetaBox.php:258
 msgid "Lesson list style"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:259
+#: src/Admin/CourseSettingsMetaBox.php:260
 msgid "Compact list"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:260
+#: src/Admin/CourseSettingsMetaBox.php:261
 msgid "With thumbnails"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:308
+#: src/Admin/CourseSettingsMetaBox.php:309
 msgid "Application gate"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:309
+#: src/Admin/CourseSettingsMetaBox.php:310
 msgid "Require an approved application (a Gather Grove Forms form) before members can enroll."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:313
+#: src/Admin/CourseSettingsMetaBox.php:314
 msgid "Application form"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:316
+#: src/Admin/CourseSettingsMetaBox.php:317
 msgid "— No application required —"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:325
+#: src/Admin/CourseSettingsMetaBox.php:326
 msgid "If Forms is unavailable"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:327
+#: src/Admin/CourseSettingsMetaBox.php:328
 msgid "Block enrollment (default)"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:334
+#: src/Admin/CourseSettingsMetaBox.php:335
 msgid "Application page URL"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:336
+#: src/Admin/CourseSettingsMetaBox.php:337
 msgid "The page embedding the application form — where the Apply button sends visitors. Add course_id (and cohort_id) to the form shortcode on that page."
 msgstr ""
 
 #. translators: %s: cohort name.
-#: src/Admin/CourseSettingsMetaBox.php:360
+#: src/Admin/CourseSettingsMetaBox.php:361
 #, php-format
 msgid "Cohort override — %s"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:366
+#: src/Admin/CourseSettingsMetaBox.php:367
 msgid "— Inherit course setting —"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:367
+#: src/Admin/CourseSettingsMetaBox.php:368
 msgid "No application for this cohort"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:390
+#: src/Admin/CourseSettingsMetaBox.php:391
 msgid "Form uuid"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:391
+#: src/Admin/CourseSettingsMetaBox.php:392
 msgid "Gather Grove Forms is not active — paste the application form's uuid."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:512
+#: src/Admin/CourseSettingsMetaBox.php:513
 #: src/Admin/StarterPageImporter.php:564
 msgid "Instructor"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:520
+#: src/Admin/CourseSettingsMetaBox.php:521
 msgid "No one to choose yet. Instructors come from Gather Grove Booking, or from any user with a teaching role."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:527
+#: src/Admin/CourseSettingsMetaBox.php:528
 msgid "— None —"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:565
+#: src/Admin/CourseSettingsMetaBox.php:566
 msgid "Prerequisite courses"
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:568
+#: src/Admin/CourseSettingsMetaBox.php:569
 msgid "No other published courses to require yet."
 msgstr ""
 
-#: src/Admin/CourseSettingsMetaBox.php:578
+#: src/Admin/CourseSettingsMetaBox.php:579
 msgid "Members must complete these courses before they can enroll. Hold Ctrl/⌘ to select more than one."
 msgstr ""
 
@@ -1768,7 +1768,7 @@ msgstr ""
 msgid "A four-week journey into a grounded morning practice — breath, alignment, and a steady flow you can return to."
 msgstr ""
 
-#: src/Enrollment/OpenEnrollment.php:143
+#: src/Enrollment/OpenEnrollment.php:163
 msgid "Log in to enroll"
 msgstr ""
 
@@ -1877,21 +1877,21 @@ msgstr ""
 
 #. translators: %s: the studio's word for a lesson, title case.
 #: src/Frontend/PlayerController.php:159
-#: src/Frontend/PlayerView.php:714
+#: src/Frontend/PlayerView.php:775
 #, php-format
 msgid "%s complete"
 msgstr ""
 
 #. translators: %s: the next lesson's title.
 #: src/Frontend/PlayerController.php:161
-#: src/Frontend/PlayerView.php:723
+#: src/Frontend/PlayerView.php:784
 #, php-format
 msgid "Up next: %s"
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
 #: src/Frontend/PlayerController.php:163
-#: src/Frontend/PlayerView.php:727
+#: src/Frontend/PlayerView.php:788
 #, php-format
 msgid "Next %s"
 msgstr ""
@@ -1954,106 +1954,120 @@ msgid "Exit full screen"
 msgstr ""
 
 #. translators: 1: module title, 2: the studio's word for a lesson, title case, 3: position in the module, 4: lessons in the module.
-#: src/Frontend/PlayerView.php:222
+#: src/Frontend/PlayerView.php:224
 #, php-format
 msgid "%1$s · %2$s %3$d of %4$d"
 msgstr ""
 
 #. translators: 1: the studio's word for a course, 2: its word for lessons (both lowercase).
-#: src/Frontend/PlayerView.php:269
+#: src/Frontend/PlayerView.php:271
 #, php-format
 msgid "This %1$s has no %2$s yet."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:306
+#: src/Frontend/PlayerView.php:308
 msgid "Course sections"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:310
+#: src/Frontend/PlayerView.php:312
 msgid "Resources"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:334
+#: src/Frontend/PlayerView.php:336
 msgid "No resources yet."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:388
+#: src/Frontend/PlayerView.php:390
 #, php-format
 msgid "Go to this %s"
 msgstr ""
 
 #. translators: %d: course completion percentage.
-#: src/Frontend/PlayerView.php:425
+#: src/Frontend/PlayerView.php:427
 #, php-format
 msgid "%d%% complete"
 msgstr ""
 
 #. translators: 1: completed lesson count, 2: total lesson count, 3: the studio's word for lesson(s), lowercase, already singular or plural to match the total.
-#: src/Frontend/PlayerView.php:445
+#: src/Frontend/PlayerView.php:447
 #, php-format
 msgid "%1$d of %2$d %3$s complete"
 msgid_plural "%1$d of %2$d %3$s complete"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/PlayerView.php:472
-#: src/Frontend/PlayerView.php:1111
+#: src/Frontend/PlayerView.php:474
+#: src/Frontend/PlayerView.php:1186
 msgid "Course lessons"
 msgstr ""
 
 #. translators: %s: the studio's word for a course, lowercase.
-#: src/Frontend/PlayerView.php:612
+#: src/Frontend/PlayerView.php:619
 #, php-format
 msgid "You teach this %s, so nothing here is tracked as progress for you."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:651
+#: src/Frontend/PlayerView.php:689
+msgid "Live session"
+msgstr ""
+
+#. translators: %s: the studio's word for a lesson, lowercase.
+#: src/Frontend/PlayerView.php:697
+#, php-format
+msgid "Join live %s"
+msgstr ""
+
+#: src/Frontend/PlayerView.php:703
+msgid "Book your place in this session and the join link appears here."
+msgstr ""
+
+#: src/Frontend/PlayerView.php:712
 msgid "Session recording"
 msgstr ""
 
 #. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
-#: src/Frontend/PlayerView.php:657
+#: src/Frontend/PlayerView.php:718
 #, php-format
 msgid "This recording is available to %1$s %2$s who attended the live session."
 msgstr ""
 
 #. translators: 1: the studio's word for a cohort, 2: its word for members (both lowercase) — reads "cohort members" by default.
-#: src/Frontend/PlayerView.php:658
+#: src/Frontend/PlayerView.php:719
 msgid "The recording for this session is not yet available."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:770
+#: src/Frontend/PlayerView.php:831
 msgid "Mark as watched"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:771
+#: src/Frontend/PlayerView.php:832
 msgid "Mark complete"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:799
+#: src/Frontend/PlayerView.php:860
 #: src/REST/ProgressController.php:252
 msgid "Watch to the end to mark this complete."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:807
+#: src/Frontend/PlayerView.php:868
 msgid "Finish the activity above to mark this complete."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:825
+#: src/Frontend/PlayerView.php:886
 #, php-format
 msgid "Finished this %s?"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:827
+#: src/Frontend/PlayerView.php:888
 msgid "Mark it complete to save your progress."
 msgstr ""
 
 #. translators: 1: steps ticked off, 2: steps in the lesson (videos and audio).
 #. translators: 1: steps ticked off, 2: steps in the lesson.
-#: src/Frontend/PlayerView.php:877
-#: src/Frontend/PlayerView.php:890
+#: src/Frontend/PlayerView.php:938
+#: src/Frontend/PlayerView.php:951
 #, php-format
 msgid "%1$d of %2$d done"
 msgid_plural "%1$d of %2$d done"
@@ -2061,97 +2075,97 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: videos ticked off, 2: videos in the lesson.
-#: src/Frontend/PlayerView.php:881
+#: src/Frontend/PlayerView.php:942
 #, php-format
 msgid "%1$d of %2$d video done"
 msgid_plural "%1$d of %2$d videos done"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/PlayerView.php:945
+#: src/Frontend/PlayerView.php:1006
 msgid "Lesson navigation"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:948
+#: src/Frontend/PlayerView.php:1009
 msgid "Previous"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:953
+#: src/Frontend/PlayerView.php:1014
 msgid "Next"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1005
+#: src/Frontend/PlayerView.php:1066
 msgid "Free preview"
 msgstr ""
 
 #. translators: 1: the studio's word for a lesson, 2: its word for a course (both lowercase).
-#: src/Frontend/PlayerView.php:1057
+#: src/Frontend/PlayerView.php:1132
 #, php-format
 msgid "Enroll to unlock every %1$s in this %2$s."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1069
+#: src/Frontend/PlayerView.php:1144
 msgid "Enroll now"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1087
+#: src/Frontend/PlayerView.php:1162
 msgid "Application received — we'll email you once it has been reviewed."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1092
+#: src/Frontend/PlayerView.php:1167
 msgid "Enrollment is currently closed."
 msgstr ""
 
 #. translators: %s: the studio's word for a course, lowercase.
-#: src/Frontend/PlayerView.php:1096
+#: src/Frontend/PlayerView.php:1171
 #, php-format
 msgid "This %s requires an application before you can enroll."
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1098
+#: src/Frontend/PlayerView.php:1173
 msgid "Apply now"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1125
+#: src/Frontend/PlayerView.php:1200
 msgid "Preview"
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:1208
+#: src/Frontend/PlayerView.php:1283
 #, php-format
 msgid "This %s is not available yet."
 msgstr ""
 
 #. translators: 1: the studio's word for a lesson, 2: its word for a module (both lowercase).
-#: src/Frontend/PlayerView.php:1213
+#: src/Frontend/PlayerView.php:1288
 #, php-format
 msgid "This %1$s unlocks once you complete the earlier %2$s."
 msgstr ""
 
 #. translators: 1: the studio's word for a lesson (lowercase), 2: the date it becomes available.
-#: src/Frontend/PlayerView.php:1219
+#: src/Frontend/PlayerView.php:1294
 #, php-format
 msgid "This %1$s unlocks on %2$s."
 msgstr ""
 
 #. translators: %s: the studio's word for a lesson, lowercase.
-#: src/Frontend/PlayerView.php:1226
+#: src/Frontend/PlayerView.php:1301
 #, php-format
 msgid "This %s unlocks after you attend the live session."
 msgstr ""
 
 #. translators: %s: the date the lesson becomes available.
-#: src/Frontend/PlayerView.php:1237
+#: src/Frontend/PlayerView.php:1312
 #, php-format
 msgid "Unlocks %s"
 msgstr ""
 
-#: src/Frontend/PlayerView.php:1240
+#: src/Frontend/PlayerView.php:1315
 msgid "Locked"
 msgstr ""
 
 #. translators: %d: estimated lesson duration in minutes.
-#: src/Frontend/PlayerView.php:1260
+#: src/Frontend/PlayerView.php:1335
 #, php-format
 msgid "%d min"
 msgid_plural "%d min"

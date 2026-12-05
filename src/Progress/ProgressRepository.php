@@ -35,6 +35,43 @@ final class ProgressRepository {
 	}
 
 	/**
+	 * How many of these Members completed each of these lessons, as
+	 * `lesson_id => count` (lessons nobody completed are absent). One query, for
+	 * a cohort's shared progress: a group total, never who did what.
+	 *
+	 * @param list<int> $lesson_ids The lessons.
+	 * @param list<int> $member_ids The Members (wp_gg_members.id).
+	 * @return array<int, int>
+	 */
+	public function completed_counts( array $lesson_ids, array $member_ids ): array {
+		$lesson_ids = array_values( array_unique( array_filter( array_map( 'intval', $lesson_ids ) ) ) );
+		$member_ids = array_values( array_unique( array_filter( array_map( 'intval', $member_ids ) ) ) );
+		if ( array() === $lesson_ids || array() === $member_ids ) {
+			return array();
+		}
+
+		$wpdb = $this->wpdb;
+
+		// The IN lists are built inline from array_fill() so the wp.org scanner
+		// (which ignores annotations) can see they are placeholders only.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Repository read; every value parameterized.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT lesson_id, COUNT(*) AS done FROM %i WHERE state = %s AND lesson_id IN (' . implode( ', ', array_fill( 0, count( $lesson_ids ), '%d' ) ) . ') AND member_id IN (' . implode( ', ', array_fill( 0, count( $member_ids ), '%d' ) ) . ') GROUP BY lesson_id',
+				array_merge( array( $this->table, 'completed' ), $lesson_ids, $member_ids )
+			),
+			ARRAY_A
+		);
+
+		$out = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[ (int) $row['lesson_id'] ] = (int) $row['done'];
+		}
+
+		return $out;
+	}
+
+	/**
 	 * Is this lesson already completed for the Member? The attendance bridge must
 	 * be idempotent (activity-events.md §2.1 / §4 natural-key rule): a
 	 * re-recorded attendance must not re-fire `lesson.completed`.

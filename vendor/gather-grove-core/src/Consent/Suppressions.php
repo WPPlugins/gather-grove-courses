@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * | Reason | Comes from | Lifted by |
  * |---|---|---|
- * | `unsubscribed` | `Consent::withdraw()` / `opt_out()` for marketing, an unsubscribe link, a provider's unsubscribe, a guest's opt-out | the account holder granting marketing again (`Consent::grant()`) |
+ * | `unsubscribed` | the person's own `Consent::withdraw()` / `opt_out()` for marketing (not an operator's import since core#245), an unsubscribe link, a provider's unsubscribe, a guest's opt-out | the account holder granting marketing again (`Consent::grant()`) |
  * | `complained`   | a spam complaint | the same — an affirmative grant |
  * | `bounced`      | a permanent bounce | nothing automatic ({@see lift()} only) |
  *
@@ -76,6 +76,9 @@ final class Suppressions {
 
 	/** The reasons an account holder's own "yes" lifts. A bounce is not one. */
 	public const OPT_OUT_REASONS = array( self::REASON_UNSUBSCRIBED, self::REASON_COMPLAINED );
+
+	/** The list's `source` column is VARCHAR(64); a row's source is cut to fit. */
+	public const SOURCE_MAX = 64;
 
 	/** Schema version, kept in a network option so the table is made once. */
 	public const SCHEMA_VERSION = '1';
@@ -253,6 +256,171 @@ final class Suppressions {
 			Logger::error( 'Could not lift a suppression.', array( 'error' => $e->getMessage() ) );
 			return 0;
 		}
+	}
+
+	/**
+	 * Lifts the `unsubscribed` rows an operator's import wrote before core#245
+	 * — when, and only when, each one can be shown to be that import's and
+	 * nothing the person did since. Behind `wp gg consent
+	 * lift-operator-suppressions` ({@see SuppressionsCommand}).
+	 *
+	 * The list itself cannot tell an import's row from the person's own
+	 * unsubscribe: it keeps a hash, a reason and the FIRST source (a later
+	 * opt-out of the same address folds into the row already there). So the
+	 * operator names the import's source, exactly as it was recorded, and a
+	 * member's row is lifted only if all of these hold:
+	 *
+	 * 1. the address's `unsubscribed` row carries that source — a row an
+	 *    earlier unsubscribe, deletion or backfill wrote does not. A source
+	 *    longer than the column is on the row cut short ({@see row_sources()}),
+	 *    so the operator still names the FULL source, as the account's
+	 *    consent history shows it;
+	 * 2. the account's email-marketing record is still `withdrawn` with that
+	 *    same source — an unsubscribe link, a My Account switch, a provider
+	 *    report or a later "yes" all overwrite it;
+	 * 3. the account has no global email stop (`opt_out()`).
+	 *
+	 * The account stays `withdrawn`: this only stops the address being
+	 * treated as an unsubscribe, so the person's own later "yes" works. A
+	 * member who said yes since keeps their row, and Reconfirm stays the way
+	 * off the list for them (Rob 2026-10-18).
+	 *
+	 * @since core#245
+	 *
+	 * @param string          $source     The import's source, as recorded.
+	 * @param array<int, int> $member_ids Accounts to consider.
+	 * @param bool            $dry_run    True to report only.
+	 * @return array{lifted: array<int, int>, skipped: array<int, string>} Member ids lifted
+	 *         (or that would be), and skipped ids => why. Accounts with no such
+	 *         row are left out of both.
+	 */
+	public static function lift_operator_rows( string $source, array $member_ids, bool $dry_run = true ): array {
+		$out = array(
+			'lifted'  => array(),
+			'skipped' => array(),
+		);
+
+		$source = trim( $source );
+		if ( ! self::is_operator_source( $source ) ) {
+			return $out;
+		}
+		// The account's record keeps up to 191 bytes of the source; the row only
+		// SOURCE_MAX. A long source is on the row cut short, so the row is
+		// matched on every way that cut can have been made.
+		$meta_source = self::cut_source( $source, 191 );
+		$row_sources = self::row_sources( $source );
+		$channel     = Consent::CHANNEL_EMAIL;
+
+		foreach ( array_unique( array_map( 'intval', $member_ids ) ) as $member_id ) {
+			$email = $member_id > 0 ? Consent::email_of( $member_id ) : '';
+			$hash  = self::hash( $email, $channel );
+			if ( '' === $hash ) {
+				continue;
+			}
+
+			try {
+				$on_row = self::store()->source( $hash, $channel, self::REASON_UNSUBSCRIBED );
+			} catch ( Throwable $e ) {
+				$out['skipped'][ $member_id ] = 'unreadable';
+				continue;
+			}
+
+			if ( null === $on_row ) {
+				continue;
+			}
+			if ( ! in_array( $on_row, $row_sources, true ) ) {
+				$out['skipped'][ $member_id ] = 'row_has_other_source';
+				continue;
+			}
+			if ( Consent::is_opted_out( $member_id, $channel ) ) {
+				$out['skipped'][ $member_id ] = 'global_stop';
+				continue;
+			}
+
+			$record = Consent::basis( $member_id, $channel, Consent::PURPOSE_MARKETING );
+			if ( Consent::STATUS_WITHDRAWN !== $record['status'] || $meta_source !== (string) $record['source'] ) {
+				$out['skipped'][ $member_id ] = 'changed_since';
+				continue;
+			}
+
+			if ( ! $dry_run ) {
+				self::lift( $email, $channel, array( self::REASON_UNSUBSCRIBED ) );
+			}
+			$out['lifted'][] = $member_id;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * A source cut to at most `$bytes` bytes, never through the middle of a
+	 * character. A plain `substr()` can leave half of an em dash or an accented
+	 * letter at the end; MySQL then drops or refuses the value, and what is on
+	 * file no longer equals what the code thinks it wrote.
+	 *
+	 * @param string $source A source, already trimmed.
+	 * @param int    $bytes  The most bytes to keep.
+	 */
+	public static function cut_source( string $source, int $bytes ): string {
+		if ( strlen( $source ) <= $bytes ) {
+			return $source;
+		}
+		if ( function_exists( 'mb_strcut' ) ) {
+			return mb_strcut( $source, 0, $bytes, 'UTF-8' );
+		}
+
+		$cut = substr( $source, 0, $bytes );
+		// Drop the bytes of a character the cut went through (at most three).
+		$tries = 0;
+		while ( $tries < 3 && '' !== $cut && 1 !== preg_match( '//u', $cut ) ) {
+			$cut = substr( $cut, 0, -1 );
+			++$tries;
+		}
+		return $cut;
+	}
+
+	/**
+	 * Every form a source can have on a row of the list, whose column holds
+	 * SOURCE_MAX characters: itself when it fits, otherwise cut short — at
+	 * SOURCE_MAX bytes (how core has always written it), at the last whole
+	 * character before that (what MySQL keeps when the byte cut splits one),
+	 * or at SOURCE_MAX characters (a row written or altered outside core).
+	 *
+	 * Not a prefix match: "Notion" must never claim the rows of "Notion
+	 * client import".
+	 *
+	 * @param string $source The full source, already trimmed.
+	 * @return array<int, string>
+	 */
+	public static function row_sources( string $source ): array {
+		$forms = array(
+			$source,
+			self::cut_source( $source, self::SOURCE_MAX ),
+			substr( $source, 0, self::SOURCE_MAX ),
+		);
+		if ( function_exists( 'mb_substr' ) ) {
+			$forms[] = mb_substr( $source, 0, self::SOURCE_MAX, 'UTF-8' );
+		}
+		return array_values( array_unique( array_filter( $forms, static fn ( string $form ): bool => '' !== $form ) ) );
+	}
+
+	/**
+	 * Whether a source could be an operator's import, not a person's act or
+	 * core's own bookkeeping. {@see lift_operator_rows()} refuses the rest.
+	 *
+	 * @param string $source A recorded source.
+	 */
+	public static function is_operator_source( string $source ): bool {
+		$source = strtolower( trim( $source ) );
+		if ( in_array( $source, array( '', 'unspecified', 'backfill', 'member_deleted', 'profile' ), true ) ) {
+			return false;
+		}
+		foreach ( array( 'unsubscribe', 'complaint', 'bounce', 'reconfirm', 'sms_stop' ) as $person ) {
+			if ( str_starts_with( $source, $person ) ) {
+				return false;
+			}
+		}
+		return self::REASON_UNSUBSCRIBED === self::reason_for_source( $source );
 	}
 
 	/**

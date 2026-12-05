@@ -114,6 +114,7 @@ final class CourseSettingsMetaBox {
 		
 
 		$this->render_enrollment_fields( $post->ID );
+		
 		$this->render_application_fields( $post->ID );
 		$this->render_typography_fields( $post->ID );
 		$this->render_discussion_fields( $post->ID );

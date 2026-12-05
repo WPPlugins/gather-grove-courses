@@ -1302,6 +1302,17 @@ final class Core {
 	 *         now also declares its preset's own `--gg-color-on-primary` (NEW
 	 *         `Palettes::ON_PRIMARY`), so a form or widget that re-scopes the
 	 *         primary never inherits a light site's dark ink. Additive.
+	 * 0.92.0: an operator's "no" is not an unsubscribe (core#245).
+	 *         `Consent::withdraw()` gains `bool $person_said_no = true`; only
+	 *         true files the address in `Consent\Suppressions` as
+	 *         unsubscribed. An import's / sheet's / unticked form's "no"
+	 *         (Pulse MemberAdder passes false) still records the account as
+	 *         withdrawn, so the person's own later yes takes effect without a
+	 *         Reconfirm email. Reconfirm and every person-made withdrawal are
+	 *         unchanged. New `wp gather-grove consent lift-operator-suppressions
+	 *         --source=<import> [--dry-run]` (`Suppressions::lift_operator_rows()`,
+	 *         `SuppressionStore::source()`) lifts rows an import filed before
+	 *         this. Additive (default argument).
 	 * 0.91.0: the player's back 15 / forward 15 buttons (Courses practice
 	 *         audio card). `gg-player.js` wraps Back 15 · Play · Forward 15 in
 	 *         a NEW `.gg-courses-media-player__transport` group at the head of
@@ -1309,8 +1320,17 @@ final class Core {
 	 *         play(). Two new `i18n` keys (`back`, `forward`). Below 480px the
 	 *         scrubber takes its own row so the extra buttons never squeeze
 	 *         it. Additive.
+	 * 0.93.0: a plain buy button while a trial runs (a studio on a trial
+	 *         couldn't find where to buy, 2026-12-02). NEW
+	 *         `TrialBuyPrompt::register()`: a plugin passes its product name,
+	 *         price label, its gathergrove.io `/buy/` URL and two readers (in
+	 *         trial? ends when?). Core prints a notice on that plugin's own
+	 *         screens only (days left, the button) and adds a menu item, both
+	 *         only while the trial runs and only for manage_options. Lives in
+	 *         the folder every wp.org build deletes, so the free zip never
+	 *         carries it. Callers guard with class_exists(). Additive.
 	 */
-	public const VERSION = '0.91.0';
+	public const VERSION = '0.93.0';
 
 	/**
 	 * Whether boot() has already announced readiness.
